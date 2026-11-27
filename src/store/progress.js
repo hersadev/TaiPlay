@@ -22,6 +22,9 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   welcomed: si ya se ha visto (y cerrado) el panel de bienvenida
 //   sesion:   la última sesión del día terminada { day, ok, total } (ver
 //             engine/sesion.js)
+//   lastBackup: cuándo se exportó la última copia de seguridad (ms) o null
+//   enCurso:  el simulacro o supuesto que se está haciendo, para retomarlo
+//             (ver engine/enCurso.js); null si no hay ninguno
 export const DEFAULT_SETTINGS = { penalty: 1 / 3, simulacroMin: 120, supuestoMin: 30, examDate: null };
 
 // localStorage puede no existir o lanzar (modo privado, almacenamiento
@@ -54,7 +57,23 @@ const EMPTY = {
   roadLoco: EMPTY_ROAD,
   welcomed: false,
   sesion: null,
+  enCurso: null,
+  lastBackup: null,
 };
+
+export const VERSION = 4;
+
+// v1 → v2: llegan los logros, la racha y los días de estudio.
+// v2 → v3: llega el repaso espaciado (cards). El Road (road y roadLoco) no
+// necesita migración: si falta, se toma el valor inicial.
+// v3 → v4: el simulacro pasa de 100 a 120 min (bases de la convocatoria de
+// 2025); solo se cambia a quien conservaba el valor por defecto.
+// También se usa al importar una copia de seguridad (utils/backup.js).
+export function migrateState(state, version) {
+  const next = { ...EMPTY, ...state };
+  if (version < 4 && next.settings?.simulacroMin === 100) next.settings = { ...next.settings, simulacroMin: 120 };
+  return next;
+}
 
 export const useProgress = create(
   persist(
@@ -102,24 +121,22 @@ export const useProgress = create(
 
       markWelcomed: () => set({ welcomed: true }),
 
+      saveEnCurso: (enCurso) => set({ enCurso }),
+      clearEnCurso: () => set({ enCurso: null }),
+
+      // Sustituye todo el progreso por el de una copia ya validada.
+      importState: (state, version) => set((s) => ({ ...migrateState(state, version), enCurso: null, lastBackup: s.lastBackup })),
+      markBackup: () => set({ lastBackup: Date.now() }),
+
       finishSesion: (ok, total) => set((s) => ({ sesion: { day: today(), ok, total }, days: withToday(s.days) })),
 
       reset: () => set(EMPTY),
     }),
     {
       name: 'taiplay:progress',
-      version: 4,
+      version: VERSION,
       storage: safeStorage,
-      // v1 → v2: llegan los logros, la racha y los días de estudio.
-      // v2 → v3: llega el repaso espaciado (cards). El Road (road y
-      // roadLoco) no necesita migración: si falta, se toma el valor inicial.
-      // v3 → v4: el simulacro pasa de 100 a 120 min (bases de la convocatoria
-      // de 2025); solo se cambia a quien conservaba el valor por defecto.
-      migrate: (state, version) => {
-        const next = { ...EMPTY, ...state };
-        if (version < 4 && next.settings?.simulacroMin === 100) next.settings = { ...next.settings, simulacroMin: 120 };
-        return next;
-      },
+      migrate: migrateState,
     },
   ),
 );

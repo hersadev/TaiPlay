@@ -6,6 +6,7 @@ import { scoreExam } from '../../utils/scoring';
 import { useProgress } from '../../store/progress';
 import { findExam } from '../../data/exams';
 import { seenBefore } from '../../engine/simulacro';
+import { secondsLeft, toItems } from '../../engine/enCurso.js';
 import { useKeys } from '../../hooks/useKeys';
 import KeyHints from '../ui/KeyHints';
 
@@ -14,15 +15,20 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 // Examen cronometrado: respondes sin ver soluciones, puedes marcar preguntas
 // para revisar y saltar entre ellas, y al entregar (o al acabarse el tiempo)
 // se corrige con la penalización configurada.
-export default function ExamRunner({ title, questions, timeLimitMin, kind, onExit }) {
-  const { settings, addAttempt, recordAnswer } = useProgress();
-  const [answers, setAnswers] = useState({});
-  const [flags, setFlags] = useState({});
-  const [idx, setIdx] = useState(0);
+//
+// Mientras dura se guarda en el progreso (store.enCurso): si se recarga, se
+// cierra la pestaña o se va a otra sección, se retoma con `resume` (lo
+// guardado). El reloj sigue corriendo mientras tanto, como en el examen.
+// route: { path, params } de la página que lo abre, para volver a ella.
+export default function ExamRunner({ title, questions, timeLimitMin, kind, route, resume = null, onExit }) {
+  const { settings, addAttempt, recordAnswer, saveEnCurso, clearEnCurso } = useProgress();
+  const [answers, setAnswers] = useState(() => resume?.answers ?? {});
+  const [flags, setFlags] = useState(() => resume?.flags ?? {});
+  const [idx, setIdx] = useState(() => Math.min(resume?.idx ?? 0, questions.length - 1));
   const [result, setResult] = useState(null);
   const [confirming, setConfirming] = useState(false);
-  const [left, setLeft] = useState(timeLimitMin * 60);
-  const startedAt = useRef(Date.now());
+  const [startedAt] = useState(() => resume?.startedAt ?? Date.now());
+  const [left, setLeft] = useState(() => secondsLeft(startedAt, timeLimitMin));
   // Se cuenta al empezar: al corregir, todas pasan a estar respondidas.
   const [seen] = useState(() => seenBefore(questions, useProgress.getState().answers));
 
@@ -41,7 +47,7 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, onExi
       at: Date.now(),
       kind,
       title,
-      seconds: Math.round((Date.now() - startedAt.current) / 1000),
+      seconds: Math.round((Date.now() - startedAt) / 1000),
       correct: r.correct,
       wrong: r.wrong,
       blank: r.blank,
@@ -51,18 +57,45 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, onExi
       seen: seen.seen,
       seenTotal: seen.total,
     });
+    clearEnCurso();
     setResult(r);
     window.scrollTo(0, 0);
   };
 
-  // Cuenta atrás; al llegar a cero se entrega solo.
+  // Guarda el intento tras cada cambio para poder retomarlo.
+  const [items] = useState(() => toItems(questions));
+  useEffect(() => {
+    if (result) return;
+    saveEnCurso({ kind, title, route, timeLimitMin, startedAt, items, answers, flags, idx });
+  }, [answers, flags, idx]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Recargar o cerrar la pestaña a medias pide confirmación (lo respondido
+  // está guardado, pero el reloj no se para).
+  useEffect(() => {
+    if (result) return undefined;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [result]);
+
+  // Cuenta atrás a partir de la hora de inicio: con el móvil bloqueado o la
+  // pestaña en segundo plano los intervalos se frenan, pero al volver el
+  // reloj marca lo que de verdad queda. Al llegar a cero se entrega solo.
   const finishRef = useRef(finish);
   finishRef.current = finish;
   useEffect(() => {
     if (result) return undefined;
-    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(t);
-  }, [result]);
+    const tick = () => setLeft(secondsLeft(startedAt, timeLimitMin));
+    const t = setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [result, startedAt, timeLimitMin]);
   useEffect(() => {
     if (left === 0 && !result) finishRef.current();
   }, [left, result]);

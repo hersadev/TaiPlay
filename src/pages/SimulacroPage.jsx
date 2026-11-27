@@ -4,6 +4,8 @@ import { useProgress } from '../store/progress';
 import { navigate } from '../hooks/useRoute';
 import ExamRunner from '../components/exam/ExamRunner';
 import { buildMixedExam } from '../engine/simulacro';
+import { EnCursoCard } from '../components/exam/EnCurso';
+import { confirmReplace, resumeQuestions } from '../components/exam/retomar';
 
 const MEZCLA = 'mezcla';
 const SUPUESTOS_MEZCLA = [
@@ -30,8 +32,13 @@ export default function SimulacroPage() {
   const answers = useProgress((s) => s.answers);
   const nuevasTeoria = ALL_QUESTIONS.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && !answers[q.id]).length;
   const exam = EXAMS.find((e) => e.id === examId);
+  const enCurso = useProgress((s) => s.enCurso);
+  const pendiente = enCurso?.kind === 'simulacro' ? enCurso : null;
+
+  const resume = () => setRunning({ title: pendiente.title, questions: resumeQuestions(pendiente), resume: pendiente });
 
   const start = () => {
+    if (!confirmReplace(enCurso)) return;
     if (examId === MEZCLA) {
       const mixed = buildMixedExam(ALL_QUESTIONS, EXAMS, { supuesto, answers, soloNuevas });
       setRunning({ title: `Simulacro · ${mixed.title}`, questions: mixed.questions });
@@ -49,8 +56,10 @@ export default function SimulacroPage() {
       <ExamRunner
         title={running.title}
         questions={running.questions}
-        timeLimitMin={settings.simulacroMin}
+        timeLimitMin={running.resume?.timeLimitMin ?? settings.simulacroMin}
         kind="simulacro"
+        route={{ path: 'simulacro' }}
+        resume={running.resume}
         onExit={() => {
           setRunning(null);
           navigate('simulacro');
@@ -69,7 +78,9 @@ export default function SimulacroPage() {
         supuestos, contra el reloj.
       </p>
 
-      <div className="mt-6 space-y-5 rounded-xl border border-gray-700 bg-gray-900 p-5">
+      <div className="mt-6">{pendiente && <EnCursoCard enCurso={pendiente} onResume={resume} />}</div>
+
+      <div className="space-y-5 rounded-xl border border-gray-700 bg-gray-900 p-5">
         <Choice
           label="Examen"
           value={examId}

@@ -1,9 +1,11 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useRoute, href } from './hooks/useRoute';
 import { useProgress } from './store/progress';
 import HomePage from './pages/HomePage';
 import LogroToast from './components/logros/LogroToast';
 import WelcomePanel from './components/ui/WelcomePanel';
+import ExamCountdown from './components/hoy/ExamCountdown';
+import { EnCursoBanner } from './components/exam/EnCurso';
 import { useAchievements, useLevel } from './hooks/useAchievements';
 
 // Cada apartado se descarga al entrar en él: los simuladores (terminal, IOS,
@@ -63,7 +65,7 @@ function Page({ segments, params }) {
     case 'road':
       return <RoadPage params={params} />;
     case 'progreso':
-      return <ProgresoPage />;
+      return <ProgresoPage params={params} />;
     case 'sesion':
       return <SesionPage />;
     default:
@@ -80,6 +82,12 @@ export default function App() {
   const markWelcomed = useProgress((s) => s.markWelcomed);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Pide al navegador que no borre el progreso cuando le falte espacio o,
+  // en Safari, tras 7 días sin visitar la web. Puede decir que no; entonces
+  // queda la copia de seguridad (Progreso → Copia de seguridad).
+  useEffect(() => {
+    navigator.storage?.persist?.().catch(() => {});
+  }, []);
   const closeWelcome = useCallback(() => {
     setWelcomeOpen(false);
     markWelcomed();
@@ -118,6 +126,7 @@ export default function App() {
             <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
             {NAV.find(([path]) => path === section)?.[1] ?? 'Menú'}
           </button>
+          <ExamCountdown />
           <button
             type="button"
             onClick={() => setWelcomeOpen(true)}
@@ -150,6 +159,7 @@ export default function App() {
           </nav>
         )}
       </header>
+      <EnCursoBanner segments={segments} />
       <LogroToast logro={logro} onClose={dismiss} />
       {(welcomeOpen || !welcomed) && <WelcomePanel onClose={closeWelcome} />}
       <main className="flex-1">
@@ -192,9 +202,14 @@ function Footer() {
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => setConfirm(true)} className="hover:text-gray-300">
-              Reiniciar progreso
-            </button>
+            <>
+              <a href={href('progreso', { copia: 1 })} className="mr-4 hover:text-gray-300">
+                Exportar / importar progreso
+              </a>
+              <button type="button" onClick={() => setConfirm(true)} className="hover:text-gray-300">
+                Reiniciar progreso
+              </button>
+            </>
           )}
         </span>
       </div>

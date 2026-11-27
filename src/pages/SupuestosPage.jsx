@@ -6,6 +6,8 @@ import ExamRunner from '../components/exam/ExamRunner';
 import SupuestoContext from '../components/exam/SupuestoContext';
 import QuestionCard from '../components/quiz/QuestionCard';
 import { NotFound } from './LearnPage';
+import { EnCursoCard } from '../components/exam/EnCurso';
+import { confirmReplace, resumeQuestions } from '../components/exam/retomar';
 
 const SUPUESTOS = EXAMS.flatMap((e) => e.parts.filter((p) => p.id !== 'primera').map((p) => ({ exam: e, part: p })));
 
@@ -55,15 +57,33 @@ export function SupuestoPage({ examId, partId, params }) {
   const exam = findExam(examId);
   const part = exam?.parts.find((p) => p.id === partId && p.id !== 'primera');
   const minutes = useProgress((s) => s.settings.supuestoMin);
-  const [started, setStarted] = useState(false);
+  const enCurso = useProgress((s) => s.enCurso);
+  // null: sin empezar; { resume }: en marcha (resume, si se retoma uno guardado).
+  const [started, setStarted] = useState(null);
   if (!part) return <NotFound />;
   const questions = partQuestions(examId, partId);
   const title = `${exam.title} · ${part.title}`;
+  const route = { path: `supuestos/${examId}/${partId}`, params: { modo: 'examen' } };
+  const pendiente = enCurso?.kind === 'supuesto' && enCurso.route?.path === route.path ? enCurso : null;
 
   if (params.get('modo') === 'examen') {
-    if (started) return <ExamRunner title={title} questions={questions} timeLimitMin={minutes} kind="supuesto" onExit={() => navigate('supuestos')} />;
+    if (started) {
+      const saved = started.resume;
+      return (
+        <ExamRunner
+          title={title}
+          questions={saved ? resumeQuestions(saved) : questions}
+          timeLimitMin={saved?.timeLimitMin ?? minutes}
+          kind="supuesto"
+          route={route}
+          resume={saved}
+          onExit={() => navigate('supuestos')}
+        />
+      );
+    }
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
+        {pendiente && <EnCursoCard enCurso={pendiente} onResume={() => setStarted({ resume: pendiente })} />}
         <h1 className="text-2xl font-bold text-gray-100">{title}</h1>
         <ul className="mt-4 list-disc space-y-1 pl-5 text-gray-300">
           <li>{questions.filter((q) => !q.reserve).length} preguntas + {questions.filter((q) => q.reserve).length} de reserva.</li>
@@ -71,8 +91,8 @@ export function SupuestoPage({ examId, partId, params }) {
           <li>No verás la solución hasta entregar. Puedes marcar preguntas para revisarlas.</li>
           <li>Las reservas solo cuentan si alguna pregunta resultó anulada, igual que en el examen real.</li>
         </ul>
-        <button type="button" onClick={() => setStarted(true)} className="mt-6 rounded-lg bg-yellow-400 px-5 py-2 font-semibold text-gray-950 hover:bg-yellow-300">
-          Empezar
+        <button type="button" onClick={() => confirmReplace(enCurso) && setStarted({ resume: null })} className="mt-6 rounded-lg bg-yellow-400 px-5 py-2 font-semibold text-gray-950 hover:bg-yellow-300">
+          {pendiente ? 'Empezar de nuevo' : 'Empezar'}
         </button>
       </div>
     );

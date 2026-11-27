@@ -93,8 +93,16 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   al azar de todos los años con el reparto por bloques de los exámenes reales, más un
   supuesto real completo. Puede priorizar las preguntas que nunca has respondido, y al
   corregir dice cuántas ya habías visto: si son muchas, la nota mide en parte memoria.
+  Si recargas o te vas a otra sección a medias, se retoma donde lo dejaste; el reloj
+  sigue corriendo, como en el examen.
+- **Sesión del día y plan**: en la portada, una sesión que junta las falladas que tocan,
+  tarjetas de legislación y preguntas nuevas de tu tema más flojo. Con la fecha del
+  examen, cuenta atrás en la cabecera y el ritmo diario para llegar con todo visto.
+- **Atajos de teclado**: `1–4` o `A–D` para responder, `←`/`→` para moverse y `M` para
+  marcar en los simulacros.
 - **Progreso**: la evolución de la nota en los simulacros, los temas con peor
-  porcentaje de acierto y cuánto has visto de cada bloque del programa.
+  porcentaje de acierto y cuánto has visto de cada bloque del programa. Desde aquí se
+  exporta e importa una copia de seguridad del progreso en JSON.
 - **Sin conexión**: es una PWA. Se puede instalar en el móvil o el ordenador y, una vez
   cargada, funciona sin red (service worker en [pwa/sw.js](pwa/sw.js)).
 

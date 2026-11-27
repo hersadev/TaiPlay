@@ -7,13 +7,14 @@ import { href } from '../hooks/useRoute';
 import { repasoStats } from '../engine/repaso/falladas.js';
 import { simulacroSeries, weakTemas, coverage } from '../engine/progreso.js';
 import { today } from '../utils/dates';
+import BackupCard from '../components/ui/BackupCard';
 
 const pct = (x) => `${Math.round(x * 100)} %`;
 const fecha = (at) => new Date(at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 
 // Panel de progreso: evolución en los simulacros, temas más flojos y cuánto
 // se ha visto de cada bloque del programa.
-export default function ProgresoPage() {
+export default function ProgresoPage({ params }) {
   const { lessons, answers, attempts } = useProgress();
   const series = useMemo(() => simulacroSeries(attempts), [attempts]);
   const weak = useMemo(() => weakTemas(BANK, answers, TEMAS), [answers]);
@@ -149,6 +150,10 @@ export default function ProgresoPage() {
             ))}
           </ul>
         </section>
+      </div>
+
+      <div className="mt-6">
+        <BackupCard focus={params?.has('copia')} />
       </div>
     </div>
   );
