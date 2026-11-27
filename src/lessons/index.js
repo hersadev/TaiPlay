@@ -12,6 +12,7 @@ import { redes } from './redes.js';
 import { seguridad } from './seguridad.js';
 import { programacion } from './programacion.js';
 import { git } from './git.js';
+import { web } from './web.js';
 import { legislacion } from './legislacion.js';
 
 export const TRACKS = [
@@ -77,6 +78,15 @@ export const TRACKS = [
     lessons: programacion,
     topics: ['programacion', 'datos', 'desarrollo-web', 'ing-software'],
     temas: ['B2T03', 'B3T02', 'B3T04', 'B3T05', 'B3T06', 'B3T07', 'B3T09'],
+  },
+  {
+    id: 'web',
+    title: 'Desarrollo web: HTML, CSS y XML',
+    icon: '</>',
+    description: 'HTML5 semántico, tablas y formularios con vista previa al momento, retos de selectores CSS, especificidad y cascada, Flexbox y media queries, y XML: bien formado, válido con un DTD, XSD y consultas XPath.',
+    lessons: web,
+    topics: ['desarrollo-web'],
+    temas: ['B3T07'],
   },
   {
     id: 'git',

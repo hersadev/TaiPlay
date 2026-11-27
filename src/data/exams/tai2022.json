@@ -1850,7 +1850,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "El aspecto visual (color de un botón) se cambia con **CSS**. XSL transforma XML, y XML y SGML son lenguajes de marcado."
+     "explanation": "El aspecto visual (color de un botón) se cambia con **CSS**. XSL transforma XML, y XML y SGML son lenguajes de marcado.",
+     "learn": "web-css"
     },
     {
      "id": "tai2022-S1-18",

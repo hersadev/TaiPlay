@@ -1544,7 +1544,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Texto centrado (`text-align`) y en negrita (`font-weight`). `border-radius` redondea las esquinas de la caja, pero sigue siendo rectangular. `box-shadow` da sombra **a la caja**: la sombra del texto sería `text-shadow`."
+     "explanation": "Texto centrado (`text-align`) y en negrita (`font-weight`). `border-radius` redondea las esquinas de la caja, pero sigue siendo rectangular. `box-shadow` da sombra **a la caja**: la sombra del texto sería `text-shadow`.",
+     "learn": "web-css"
     },
     {
      "id": "tai2025X-S1-4",

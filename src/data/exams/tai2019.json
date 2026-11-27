@@ -901,7 +901,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "Los comentarios en XML (igual que en HTML) son `<!-- comentario -->`.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-xml"
     },
     {
      "id": "tai2019-P53",
@@ -1572,7 +1573,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "`<th>` define una celda de **encabezado** de tabla, que el navegador muestra en negrita y centrada. Las demás etiquetas no existen.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-formularios"
     },
     {
      "id": "tai2019-S1-2",
@@ -1590,7 +1592,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "Una lista anidada va **dentro del `<li>`** del elemento padre: `<ul><li>Opositor<ul><li>Nota 1</li><li>Nota 2</li></ul></li></ul>`.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-estructura"
     },
     {
      "id": "tai2019-S1-3",
@@ -1608,7 +1611,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "El atributo booleano **`required`** de HTML5 hace obligatorio el campo. enforced, mandatory y compulsory no existen.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-formularios"
     },
     {
      "id": "tai2019-S1-4",
@@ -1626,7 +1630,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "`li > a` es el **selector de hijo directo**: los `<a>` hijos de un `<li>`. `li.a` busca la clase «a» y `li#a` el id «a».",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-selectores"
     },
     {
      "id": "tai2019-S1-5",
@@ -1644,7 +1649,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "Flexbox se activa con **`display: flex`** en el contenedor.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-css"
     },
     {
      "id": "tai2019-S1-6",
@@ -1662,7 +1668,8 @@
      "topic": "desarrollo-web",
      "tema": "B3T07",
      "explanation": "XML distingue mayúsculas y exige cerrar las etiquetas en orden. Solo la c) está bien formada: `<Nota1/>` y `<Nota2/>` son elementos vacíos y `<Opositor>` cierra bien. La a) mezcla mayúsculas, la b) cierra cruzado y la d) usa `</>`.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "web-xml"
     },
     {
      "id": "tai2019-S1-7",

@@ -56,6 +56,13 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     para señalar la línea del error y decir si es de compilación o de ejecución. Cada
     lección acaba con retos de programar: en JavaScript escribes una función y se
     corrige con pruebas automáticas; en Java y C#, completas el código que falta.
+  - *Desarrollo web*: escribes HTML y CSS y la vista previa se actualiza al momento:
+    la estructura de una página HTML5 y sus etiquetas semánticas, tablas y
+    formularios (`required`, `maxlength`, `label`), Flexbox, el modelo de caja y
+    media queries. Retos de selectores CSS que marcan en la página lo que pide cada
+    uno y lo que marca el tuyo, y ejercicios al azar de especificidad y cascada. Y
+    XML: arreglar un documento mal formado, escribir su DTD hasta que sea válido,
+    XSD y consultas XPath con el resultado al instante.
   - *Git y control de versiones*: un Git simulado en la terminal, con los mensajes de
     Git en castellano: `init`, `add`, `commit`, `status`, `diff`, `restore` y
     `.gitignore`; ramas con `switch` y `merge` (avance rápido y commit de fusión) y
@@ -93,7 +100,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   Hay dos caminos con su propio avance: el **seguro**, en el que cada tramo pregunta por
   sus temas, y el **alocado**, con los mismos tramos pero con las 10 preguntas de cada
   tirada sacadas de todo el temario.
-- **Logros**: 61 logros en siete categorías (incluidos los del Road), niveles por puntos,
+- **Logros**: 63 logros en siete categorías (incluidos los del Road), niveles por puntos,
   racha de días de estudio y de aciertos seguidos, con aviso al desbloquear cada uno.
 - **Editor**: un editor libre de JavaScript con consola, ejemplos y una API de alumnos
   simulada, para practicar lo que quieras. El código se guarda en el navegador.
@@ -168,6 +175,10 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
 - [src/engine/repaso/](src/engine/repaso/): la repetición espaciada (de las tarjetas y
   de las preguntas falladas) y el generador de los tests de legislación. Las tarjetas están en
   [src/data/legislacion/](src/data/legislacion/).
+- [src/engine/web/](src/engine/web/): el motor de las prácticas web, sin navegador:
+  `markup.js` (HTML tolerante y XML estricto, con los errores de buena formación),
+  `css.js` (selectores, especificidad y cascada), `xpath.js` (XPath 1.0) y `dtd.js`
+  (validación con un DTD). La vista previa es un iframe aislado, sin scripts.
 - [src/engine/sql/](src/engine/sql/): la base de datos de práctica sobre sql.js, con
   las tablas de los supuestos (`seeds.js`) y los errores de SQLite traducidos.
 - [src/lessons/](src/lessons/): una ruta por fichero. Los validadores reutilizables

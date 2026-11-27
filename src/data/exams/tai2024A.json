@@ -827,7 +827,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "XHTML es HTML con las reglas estrictas de XML: <head> obligatorio, etiquetas en minúscula, todo cerrado y atributos entre comillas."
+     "explanation": "XHTML es HTML con las reglas estrictas de XML: <head> obligatorio, etiquetas en minúscula, todo cerrado y atributos entre comillas.",
+     "learn": "web-estructura"
     },
     {
      "id": "tai2024A-P49",
@@ -844,7 +845,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "onmouseover se dispara al pasar el puntero por encima de un elemento. onmouseout salta al salir de él."
+     "explanation": "onmouseover se dispara al pasar el puntero por encima de un elemento. onmouseout salta al salir de él.",
+     "learn": "web-formularios"
     },
     {
      "id": "tai2024A-P50",
@@ -1451,7 +1453,8 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Q (cuarto de milímetro) es una unidad absoluta de CSS. vw, ex y ch son relativas."
+     "explanation": "Q (cuarto de milímetro) es una unidad absoluta de CSS. vw, ex y ch son relativas.",
+     "learn": "web-css"
     },
     {
      "id": "tai2024A-PR5",
@@ -1491,7 +1494,8 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "maxlength limita el número de caracteres que se pueden escribir. size solo cambia el ancho visible y max es para números o fechas."
+     "explanation": "maxlength limita el número de caracteres que se pueden escribir. size solo cambia el ancho visible y max es para números o fechas.",
+     "learn": "web-formularios"
     },
     {
      "id": "tai2024A-S1-2",
@@ -1831,7 +1835,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Especificidad: input (elemento) = 0-0-1 y :required (pseudoclase) = 0-1-0. En total, 0-1-1."
+     "explanation": "Especificidad: input (elemento) = 0-0-1 y :required (pseudoclase) = 0-1-0. En total, 0-1-1.",
+     "learn": "web-especificidad"
     },
     {
      "id": "tai2024A-S1R2",

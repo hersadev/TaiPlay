@@ -20,6 +20,7 @@ import CodeExercises from '../components/code/CodeExercises';
 import Challenges from '../components/code/Challenges';
 import Flashcards from '../components/repaso/Flashcards';
 import TemaTest from '../components/repaso/TemaTest';
+import WebLab from '../components/web/WebLab';
 import { TARJETAS } from '../data/legislacion/tarjetas.js';
 import { NotFound } from './LearnPage';
 
@@ -30,7 +31,7 @@ export default function LessonPage({ trackId, lessonId }) {
   const i = track.lessons.findIndex((l) => l.id === lesson.id);
   const next = track.lessons[i + 1] ?? null;
   const prev = track.lessons[i - 1] ?? null;
-  const Component = { terminal: TerminalLesson, sql: SqlLesson, ios: IosLesson, powershell: PowerShellLesson, drill: DrillLesson, match: MatchLesson, code: CodeLesson, flashcards: FlashcardsLesson, test: TestLesson }[lesson.type] ?? ConceptLesson;
+  const Component = { terminal: TerminalLesson, sql: SqlLesson, ios: IosLesson, powershell: PowerShellLesson, drill: DrillLesson, match: MatchLesson, code: CodeLesson, flashcards: FlashcardsLesson, test: TestLesson, web: WebLesson }[lesson.type] ?? ConceptLesson;
   return <Component key={lesson.id} lesson={lesson} track={track} next={next} prev={prev} />;
 }
 
@@ -454,5 +455,18 @@ function ConceptLesson({ lesson, track, next, prev }) {
       <ExamLinks ids={lesson.exam} />
       <NextNav track={track} next={next} prev={prev} done={Boolean(saved?.done)} />
     </div>
+  );
+}
+
+// Prácticas de desarrollo web: HTML y CSS con vista previa, retos de
+// selectores, XML con su DTD y consultas XPath (ver engine/web).
+function WebLesson({ lesson, track, next, prev }) {
+  const objectives = useObjectives(lesson);
+  const [nonce, setNonce] = useState(0);
+  return (
+    <PracticeLayout>
+      <PracticeText {...{ lesson, track, next, prev, objectives }} onRestart={() => setNonce((n) => n + 1)} restartLabel="Volver al código inicial" />
+      <WebLab key={nonce} lesson={lesson} done={objectives.done} onState={objectives.evaluate} className="lg:h-auto" />
+    </PracticeLayout>
   );
 }

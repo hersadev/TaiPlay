@@ -291,6 +291,57 @@
       ]
     },
     {
+      "id": "web",
+      "title": "Desarrollo web: HTML, CSS y XML",
+      "icon": "</>",
+      "lecciones": [
+        {
+          "id": "web-estructura",
+          "title": "La estructura de una página HTML5"
+        },
+        {
+          "id": "web-formularios",
+          "title": "Tablas y formularios"
+        },
+        {
+          "id": "web-semantica",
+          "title": "Las etiquetas semánticas de HTML5"
+        },
+        {
+          "id": "web-selectores",
+          "title": "Selectores CSS"
+        },
+        {
+          "id": "web-especificidad",
+          "title": "Practica: especificidad y cascada"
+        },
+        {
+          "id": "web-css",
+          "title": "CSS: caja, Flexbox y diseño adaptable"
+        },
+        {
+          "id": "web-xml",
+          "title": "XML bien formado"
+        },
+        {
+          "id": "web-xml-errores",
+          "title": "Practica: ¿está bien formado?"
+        },
+        {
+          "id": "web-dtd",
+          "title": "XML válido: el DTD"
+        },
+        {
+          "id": "web-xsd",
+          "title": "XML Schema (XSD), XSLT y la familia de XML"
+        },
+        {
+          "id": "web-xpath",
+          "title": "Consultas XPath"
+        }
+      ]
+    },
+    {
       "id": "git",
       "title": "Git y control de versiones",
       "icon": "⎇",

@@ -309,7 +309,7 @@ Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NE
     short: 'Aplicaciones web: HTML, CSS, JS y XML',
     title:
       'Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.',
-    lessons: [],
+    lessons: ['web-estructura', 'web-formularios', 'web-selectores', 'web-css', 'web-xml', 'web-dtd', 'web-xpath'],
     body: `## HTML
 - \`<!DOCTYPE html>\` va en la **primera línea**, antes de \`<html>\`. Luego vienen \`<head>\` (con \`<title>\`, metadatos y enlaces) y \`<body>\`.
 - **Semántica HTML5**: \`<header>\`, \`<nav>\`, \`<main>\`, \`<section>\`, \`<article>\`, \`<aside>\` y \`<footer>\`.

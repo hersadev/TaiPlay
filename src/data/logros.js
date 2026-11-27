@@ -105,6 +105,8 @@ export const LOGROS = [
   { id: 'ruta-seguridad', cat: 'aprende', icon: '🛡️', name: 'Guardián del ENS', desc: 'Completa la ruta de Seguridad.', ...fromProgress(trackProgress('seguridad')) },
   { id: 'js-ejecutado', cat: 'aprende', icon: '🟨', name: 'Lo he visto con mis ojos', desc: 'Resuelve todos los ejercicios de JavaScript.', check: (c) => ['pg-js-tipos', 'pg-js-control', 'pg-js-funciones', 'pg-js-async'].every((id) => done(c, id)) },
   { id: 'ruta-programacion', cat: 'aprende', icon: '💻', name: 'Lector de código', desc: 'Completa la ruta de Programación.', ...fromProgress(trackProgress('programacion')) },
+  { id: 'selectores', cat: 'aprende', icon: '🎯', name: 'Puntería CSS', desc: 'Supera los ocho retos de selectores CSS.', check: (c) => done(c, 'web-selectores') },
+  { id: 'ruta-web', cat: 'aprende', icon: '🧱', name: 'Maquetador', desc: 'Completa la ruta de Desarrollo web: HTML, CSS y XML.', ...fromProgress(trackProgress('web')) },
   { id: 'git-conflicto', cat: 'aprende', icon: '🔀', name: 'Sin miedo a los conflictos', desc: 'Resuelve a mano un conflicto de fusión en Git.', check: (c) => done(c, 'git-conflictos') },
   { id: 'ruta-git', cat: 'aprende', icon: '🌳', name: 'Guardián del historial', desc: 'Completa la ruta de Git y control de versiones.', ...fromProgress(trackProgress('git')) },
   { id: 'ruta-legislacion', cat: 'aprende', icon: '⚖️', name: 'Jurista de guardia', desc: 'Completa la ruta de Legislación y Administración.', ...fromProgress(trackProgress('legislacion')) },

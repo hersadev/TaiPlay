@@ -896,7 +896,8 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "<!DOCTYPE html> va en la primera línea, antes del elemento <html>."
+     "explanation": "<!DOCTYPE html> va en la primera línea, antes del elemento <html>.",
+     "learn": "web-estructura"
     },
     {
      "id": "tai2025A-P53",
@@ -913,7 +914,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Un XML bien formado tiene un único elemento raíz que contiene a todos los demás."
+     "explanation": "Un XML bien formado tiene un único elemento raíz que contiene a todos los demás.",
+     "learn": "web-xml"
     },
     {
      "id": "tai2025A-P54",
@@ -1647,7 +1649,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Un documento HTML5 válido empieza por <!DOCTYPE html> y tiene <html>, <head> con <title> y <body>."
+     "explanation": "Un documento HTML5 válido empieza por <!DOCTYPE html> y tiene <html>, <head> con <title> y <body>.",
+     "learn": "web-estructura"
     },
     {
      "id": "tai2025A-S1-11",
@@ -1664,7 +1667,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Bien formado = cada etiqueta se cierra en orden y con el mismo nombre, y hay un único elemento raíz."
+     "explanation": "Bien formado = cada etiqueta se cierra en orden y con el mismo nombre, y hay un único elemento raíz.",
+     "learn": "web-xml"
     },
     {
      "id": "tai2025A-S1-12",
@@ -1681,7 +1685,8 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Los atributos XML van dentro de la etiqueta de apertura, como nombre=\"valor\" y siempre con comillas."
+     "explanation": "Los atributos XML van dentro de la etiqueta de apertura, como nombre=\"valor\" y siempre con comillas.",
+     "learn": "web-xml"
     },
     {
      "id": "tai2025A-S1-13",
