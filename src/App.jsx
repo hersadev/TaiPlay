@@ -8,6 +8,7 @@ import WelcomePanel from './components/ui/WelcomePanel';
 import ExamCountdown from './components/hoy/ExamCountdown';
 import { EnCursoBanner } from './components/exam/EnCurso';
 import { useAchievements, useLevel } from './hooks/useAchievements';
+import { useTheme } from './hooks/useTheme';
 
 // Cada apartado se descarga al entrar en él: los simuladores (terminal, IOS,
 // SQL…) y sus lecciones no tienen por qué viajar en la carga inicial.
@@ -96,6 +97,7 @@ export default function App() {
     navigate('buscar');
     return true;
   });
+  const { theme, toggle: toggleTheme } = useTheme();
   const closeWelcome = useCallback(() => {
     setWelcomeOpen(false);
     markWelcomed();
@@ -148,6 +150,7 @@ export default function App() {
               <path d="m13 13 4.5 4.5" strokeLinecap="round" />
             </svg>
           </a>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden sm:grid" />
           <button
             type="button"
             onClick={() => setWelcomeOpen(true)}
@@ -171,6 +174,13 @@ export default function App() {
                 {label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="col-span-2 rounded-lg border border-gray-700 px-3 py-2.5 text-left text-gray-300 hover:bg-gray-900 hover:text-gray-100 sm:hidden"
+            >
+              {theme === 'light' ? '🌙 Cambiar a modo noche' : '☀️ Cambiar a modo día'}
+            </button>
           </nav>
         )}
       </header>
@@ -189,6 +199,22 @@ export default function App() {
 
 // El nivel y los avisos de logros van en componentes propios: así, al
 // responder una pregunta solo se repintan ellos y no toda la app.
+// Botón de modo día / noche: muestra el modo al que cambia.
+function ThemeToggle({ theme, onToggle, className = '' }) {
+  const label = theme === 'light' ? 'Cambiar a modo noche' : 'Cambiar a modo día';
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      title={label}
+      aria-label={label}
+      className={`h-8 w-8 shrink-0 place-items-center rounded-lg border border-gray-700 text-sm text-gray-300 hover:border-gray-500 hover:text-gray-100 ${className}`}
+    >
+      <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
+    </button>
+  );
+}
+
 function NivelLink({ active }) {
   const level = useLevel();
   return (

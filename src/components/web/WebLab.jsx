@@ -83,7 +83,7 @@ function Preview({ srcDoc, title = 'Vista previa', className = 'h-64' }) {
     <section>
       <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{title}</h3>
       {/* sandbox vacío: sin scripts, formularios ni navegación. */}
-      <iframe title={title} sandbox="" srcDoc={srcDoc} className={`w-full rounded-md border border-gray-700 bg-white ${className}`} />
+      <iframe title={title} sandbox="" srcDoc={srcDoc} className={`w-full rounded-md border border-gray-700 bg-[#fff] ${className}`} />
     </section>
   );
 }
@@ -200,7 +200,7 @@ function XPathPanel({ lesson, input, set, state, current }) {
           className="mt-1 w-full rounded-lg border border-gray-600 bg-[#1d2021] p-2 font-mono text-sm text-gray-100 outline-none focus:border-yellow-400"
         />
       </label>
-      <div className="rounded-lg border border-gray-700 bg-black/40 p-3 font-mono text-[13px]" aria-live="polite">
+      <div className="rounded-lg border border-gray-700 bg-[#1d2021] p-3 font-mono text-[13px]" aria-live="polite">
         {state.error ? (
           <p className="text-red-300">{state.error}</p>
         ) : !r ? (

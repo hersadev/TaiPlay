@@ -240,7 +240,7 @@ function DateForm({ initial, onSave, onCancel, onClear }) {
         min={min}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100 [color-scheme:dark] focus:border-yellow-400 focus:outline-none"
+        className="rounded-lg border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100 focus:border-yellow-400 focus:outline-none"
       />
       <button type="submit" disabled={!valid} className="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-950 hover:bg-yellow-300 disabled:opacity-40">
         Guardar

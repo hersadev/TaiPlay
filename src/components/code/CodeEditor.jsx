@@ -43,7 +43,7 @@ export default function CodeEditor({ value, onChange, onRun, label = 'Código', 
 // Salida de consola común (ejercicios, retos y editor libre).
 export function ConsoleOutput({ lines, empty = '(No imprime nada)', className = 'max-h-64' }) {
   return (
-    <div className={`overflow-y-auto rounded-lg border border-gray-700 bg-black/40 p-3 font-mono text-[13px] ${className}`} role="log" aria-label="Salida de la consola">
+    <div className={`overflow-y-auto rounded-lg border border-gray-700 bg-[#1d2021] p-3 font-mono text-[13px] ${className}`} role="log" aria-label="Salida de la consola">
       {lines.length === 0 && <p className="text-gray-500">{empty}</p>}
       {lines.map((l, i) => (
         <p

@@ -8,7 +8,11 @@
    tailwind.config.js mapea las escalas de color a estas variables.
    Paleta Gruvbox (cálida / terminal), la misma familia visual que GitPlay.
    ============================================================ */
-:root {
+:root,
+.siempre-oscuro,
+[class*='bg-[#1d2021]'],
+[class*='bg-[#012456]'] {
+  color-scheme: dark;
   --c-white: 251 241 199;
 
   --c-gray-100: 235 219 178;
@@ -33,28 +37,40 @@
   --c-green-700: 114 112 16;
   --c-green-800: 90 88 12;
   --c-green-900: 69 68 8;
+  --c-green-950: 5 46 22;
 
+  --c-yellow-100: 254 249 195;
   --c-yellow-200: 251 229 160;
   --c-yellow-300: 252 213 97;
   --c-yellow-400: 250 189 47;
+  --c-yellow-500: 234 179 8;
+  --c-yellow-600: 202 138 4;
   --c-yellow-700: 181 118 20;
+  --c-yellow-800: 133 77 14;
   --c-yellow-900: 122 82 16;
 
   --c-red-100: 251 215 208;
   --c-red-200: 246 176 164;
+  --c-red-300: 252 165 165;
   --c-red-400: 251 73 52;
+  --c-red-500: 239 68 68;
   --c-red-600: 204 36 29;
   --c-red-700: 157 0 6;
   --c-red-800: 121 4 11;
+  --c-red-900: 127 29 29;
+  --c-red-950: 69 10 10;
 
   --c-purple-100: 243 221 230;
   --c-purple-200: 232 188 203;
   --c-purple-300: 222 161 179;
   --c-purple-400: 211 134 155;
+  --c-purple-500: 168 85 247;
   --c-purple-600: 177 98 134;
   --c-purple-700: 143 79 109;
+  --c-purple-800: 107 33 168;
   --c-purple-900: 87 50 74;
 
+  --c-blue-200: 191 219 254;
   --c-blue-300: 166 192 180;
   --c-blue-400: 131 165 152;
   --c-blue-700: 53 110 111;
@@ -62,6 +78,7 @@
 
   --c-orange-100: 253 225 198;
   --c-orange-300: 253 184 119;
+  --c-orange-400: 251 146 60;
   --c-orange-500: 254 128 25;
   --c-orange-700: 214 93 14;
   --c-orange-900: 138 61 11;
@@ -72,7 +89,102 @@
   --c-sky-900: 12 74 110;
 
   --c-emerald-400: 142 192 124;
+  --c-cyan-300: 103 232 249;
   --c-cyan-400: 142 192 124;
+}
+
+/* ============================================================
+   Modo día (Gruvbox claro). Lo activa hooks/useTheme.js poniendo
+   data-theme="light" en <html> (y index.html antes de pintar, para que
+   no parpadee). Mantiene los papeles de cada número: los bajos son
+   texto (aquí, oscuros) y los altos, fondos y bordes (aquí, claros).
+   Algunos tonos de acento se usan como fondo con texto encima:
+   - yellow-300/400 son los botones, con text-gray-950 (aquí crema):
+     ámbar oscuro para que el texto claro se lea.
+   - green-600, red-500, orange-700 y blue-700 llevan text-white (aquí
+     casi negro): tonos claros.
+   Las terminales y editores (fondo #1d2021) siguen oscuros: ver arriba.
+   ============================================================ */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-white: 29 32 33;
+
+  --c-gray-100: 40 40 40;
+  --c-gray-200: 60 56 54;
+  --c-gray-300: 80 73 69;
+  --c-gray-400: 94 85 78;
+  --c-gray-500: 112 100 90;
+  --c-gray-600: 168 153 132;
+  --c-gray-700: 213 196 161;
+  --c-gray-750: 224 210 172;
+  --c-gray-800: 235 222 183;
+  --c-gray-850: 244 234 200;
+  --c-gray-900: 252 247 226;
+  --c-gray-950: 242 233 196;
+
+  --c-green-100: 52 60 8;
+  --c-green-200: 62 72 10;
+  --c-green-300: 74 86 12;
+  --c-green-400: 92 100 14;
+  --c-green-500: 121 116 14;
+  --c-green-600: 176 196 110;
+  --c-green-700: 160 170 80;
+  --c-green-800: 196 202 138;
+  --c-green-900: 222 230 176;
+  --c-green-950: 236 241 204;
+
+  --c-yellow-100: 98 58 6;
+  --c-yellow-200: 112 66 8;
+  --c-yellow-300: 128 76 8;
+  --c-yellow-400: 144 87 8;
+  --c-yellow-500: 181 118 20;
+  --c-yellow-600: 200 140 40;
+  --c-yellow-700: 214 162 72;
+  --c-yellow-800: 228 190 112;
+  --c-yellow-900: 248 222 156;
+
+  --c-red-100: 110 8 8;
+  --c-red-200: 128 12 10;
+  --c-red-300: 146 18 14;
+  --c-red-400: 170 32 24;
+  --c-red-500: 242 150 132;
+  --c-red-600: 204 36 29;
+  --c-red-700: 226 128 112;
+  --c-red-800: 240 186 172;
+  --c-red-900: 247 212 202;
+  --c-red-950: 251 230 222;
+
+  --c-purple-100: 90 28 66;
+  --c-purple-200: 104 38 76;
+  --c-purple-300: 120 48 90;
+  --c-purple-400: 143 63 113;
+  --c-purple-500: 168 98 138;
+  --c-purple-600: 188 128 162;
+  --c-purple-700: 204 158 184;
+  --c-purple-800: 220 186 204;
+  --c-purple-900: 240 220 228;
+
+  --c-blue-200: 6 74 90;
+  --c-blue-300: 7 92 110;
+  --c-blue-400: 20 102 118;
+  --c-blue-700: 168 204 208;
+  --c-blue-900: 214 232 230;
+
+  --c-orange-100: 122 42 4;
+  --c-orange-300: 150 50 4;
+  --c-orange-400: 168 66 8;
+  --c-orange-500: 214 93 14;
+  --c-orange-700: 250 192 144;
+  --c-orange-900: 252 226 200;
+
+  --c-sky-50: 12 64 96;
+  --c-sky-300: 7 89 133;
+  --c-sky-800: 186 226 248;
+  --c-sky-900: 222 240 252;
+
+  --c-emerald-400: 56 108 76;
+  --c-cyan-300: 30 100 96;
+  --c-cyan-400: 56 108 76;
 }
 
 @layer base {

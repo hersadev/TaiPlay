@@ -8,6 +8,15 @@
     <meta name="theme-color" content="#1d2021" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TaiPlay — Prepara el TAI practicando</title>
+    <script>
+      // Modo día antes de pintar, para que no parpadee (ver src/hooks/useTheme.js).
+      try {
+        if (localStorage.getItem('taiplay-tema') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2e9c4');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
