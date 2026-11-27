@@ -6,7 +6,7 @@ export const bloque4 = [
     short: 'Administración del sistema operativo',
     title:
       'Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.',
-    lessons: ['lx-sistema', 'lx-permisos', 'lx-leer', 'lx-cron'],
+    lessons: ['lx-sistema', 'lx-leer', 'lx-permisos', 'lx-procesos', 'lx-disco', 'lx-lvm', 'lx-cron', 'lx-paquetes', 'win-dc', 'win-replicacion', 'win-sfc'],
     body: `## Funciones del administrador
 Gestionar usuarios y permisos, instalar y actualizar software (parches de seguridad), vigilar el rendimiento y los registros, hacer copias de seguridad, automatizar tareas y documentar todos los cambios.
 
@@ -59,7 +59,7 @@ PV (volumen físico) → **VG** (grupo de volúmenes) → **LV** (volumen lógic
     short: 'Bases de datos, almacenamiento y backup',
     title:
       'Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.',
-    lessons: ['dk-conceptos'],
+    lessons: ['dk-conceptos', 'f-almacenamiento', 'lx-disco', 'lx-lvm', 'lx-sistema'],
     body: `## El administrador de bases de datos (DBA)
 Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuperaciones, ajusta el rendimiento (índices, planes de ejecución) y vigila la integridad y la seguridad.
 
@@ -104,7 +104,7 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
     short: 'Correo, contenedores y cloud',
     title:
       'Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.',
-    lessons: ['dk-conceptos', 'dk-imagenes', 'dk-primer', 'dk-servicios', 'dk-parar', 'dk-exec', 'dk-k8s'],
+    lessons: ['dk-conceptos', 'dk-imagenes', 'dk-primer', 'dk-servicios', 'dk-parar', 'dk-exec', 'dk-build', 'dk-compose', 'dk-k8s'],
     body: `## Correo electrónico
 - **SMTP** envía el correo entre servidores (puertos 25, 587 de *submission* y 465 sobre TLS).
 - **POP3** (puerto 110; **995** con TLS) **descarga** el correo al cliente, y la sincronización va en un solo sentido.
@@ -169,7 +169,7 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
     id: 'B4T04',
     short: 'Administración de redes locales',
     title: 'Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.',
-    lessons: ['f-redes'],
+    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan', 'rd-ios-svi', 'lx-red', 'win-ad'],
     body: `## Usuarios: Active Directory
 - **Dominio**, **árbol** y **bosque**. Las **Unidades Organizativas (OU)** organizan los objetos y a ellas se vinculan las **GPO** (directivas de grupo).
 - Herramientas: **dsa.msc** (Usuarios y equipos de AD), gpmc.msc (directivas), \`repadmin /replsummary\` (resumen de la replicación entre controladores de dominio) y \`dcdiag\` (diagnóstico).
@@ -212,7 +212,7 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
     short: 'Seguridad: conceptos, amenazas y criptografía',
     title:
       'Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.',
-    lessons: [],
+    lessons: ['sg-conceptos', 'sg-hashes', 'sg-permisos-calc', 'sg-bastionado', 'sg-ccn'],
     body: `## Dimensiones de la seguridad
 Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilidad. Ejemplo: una base de datos corrupta e inaccesible afecta a la **integridad** y a la **disponibilidad**.
 
@@ -295,7 +295,7 @@ Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilida
     short: 'Comunicaciones: medios, equipos y redes',
     title:
       'Comunicaciones. Medios de transmisión. Modos de comunicación. Equipos terminales y equipos de interconexión y conmutación. Redes de comunicaciones. Redes de conmutación y redes de difusión. Comunicaciones móviles e inalámbricas.',
-    lessons: ['f-redes'],
+    lessons: ['f-redes', 'rd-protocolos', 'rd-vlan'],
     body: `## Medios de transmisión
 - **Par trenzado** (UTP/STP), por categorías: **Cat 5e** (1 Gbps), **Cat 6** (1 Gbps; 10 Gbps solo en distancias cortas), **Cat 6A** (**10 Gbps** a 100 m) y Cat 8 (25-40 Gbps a 30 m).
 - **Fibra óptica**: monomodo (largas distancias) y multimodo (cortas). Es inmune a las interferencias electromagnéticas.
@@ -342,7 +342,7 @@ Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilida
     short: 'Modelos OSI y TCP/IP, direccionamiento IP',
     title:
       'El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO. Protocolos TCP/IP.',
-    lessons: ['f-redes'],
+    lessons: ['f-redes', 'rd-subnet-basico', 'rd-subnet-dividir', 'rd-protocolos', 'rd-puertos-ipv6'],
     body: `## OSI: 7 capas (ISO/IEC 7498-1:1994)
 1. **Física**: bits, cables y señales.
 2. **Enlace**: tramas y MAC; se divide en las subcapas **LLC** y **MAC**.
@@ -395,7 +395,7 @@ FTP 20/21 · **SSH/SFTP 22** · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67/68 · 
     id: 'B4T08',
     short: 'Internet, HTTP y TLS',
     title: 'Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.',
-    lessons: [],
+    lessons: ['rd-protocolos', 'rd-puertos-ipv6', 'lx-red'],
     body: `## Arquitectura y gobierno de Internet
 - Nació con **ARPANET** (1969); en 1983 adoptó **TCP/IP**, y en 1989-1991 llegó la **WWW** (Tim Berners-Lee, en el CERN).
 - La red está formada por sistemas autónomos (AS) que se conectan entre sí con **BGP**, y por puntos neutros (IXP; en España, **Espanix**).
@@ -442,7 +442,7 @@ FTP 20/21 · **SSH/SFTP 22** · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67/68 · 
     short: 'Seguridad en redes: perímetro, VPN y wifi',
     title:
       'Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.',
-    lessons: [],
+    lessons: ['sg-firewall', 'win-firewall', 'lx-red', 'rd-ios-svi'],
     body: `## Seguridad perimetral
 - **Cortafuegos** de filtrado de paquetes, con estado (*stateful*), de aplicación (proxy) y **NGFW** (de nueva generación). Los **WAF** protegen las aplicaciones web.
 - **DMZ**: una zona aislada con cortafuegos donde van los servidores expuestos a Internet, para que una intrusión en ellos no alcance directamente la red interna.
@@ -489,7 +489,7 @@ Antivirus y **EDR**, actualizaciones, mínimo privilegio, cifrado del disco (Bit
     id: 'B4T10',
     short: 'Redes locales y wifi',
     title: 'Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.',
-    lessons: ['f-redes'],
+    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan'],
     body: `## Topologías
 - **Estrella**: todos se conectan a un nodo central (switch). Es la habitual.
 - **Bus**: un cable común con **terminadores** en los extremos, que absorben la señal y evitan los rebotes.

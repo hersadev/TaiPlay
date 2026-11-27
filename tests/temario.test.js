@@ -50,3 +50,18 @@ test('nada publicable menciona la academia del temario', () => {
   walk(ROOT);
   assert.deepEqual(hits, []);
 });
+
+// Desde cada ficha se llega a las prácticas de su tema. B2T06 (IA y BI) aún
+// no tiene lecciones: solo ficha, test y preguntas propias.
+test('cada ficha enlaza al menos una lección (salvo las que aún no tienen)', () => {
+  const SIN_LECCIONES = new Set(['B2T06']);
+  const vacias = TEMAS.filter((t) => !t.lessons.length && !SIN_LECCIONES.has(t.id)).map((t) => t.id);
+  assert.deepEqual(vacias, []);
+  // Y ninguna ruta tiene lecciones a las que no se llegue desde ninguna ficha
+  // de sus temas, salvo las de introducción y los ejercicios sueltos.
+  const enlazadas = new Set(TEMAS.flatMap((t) => t.lessons));
+  for (const tr of TRACKS) {
+    const sueltas = tr.lessons.filter((l) => !enlazadas.has(l.id)).map((l) => l.id);
+    assert.ok(sueltas.length <= Math.ceil(tr.lessons.length / 2), `${tr.id}: ${sueltas.join(', ')}`);
+  }
+});

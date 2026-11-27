@@ -59,7 +59,7 @@ export const bloque3 = [
     short: 'Lenguajes de programación',
     title:
       'Lenguajes de programación. Representación de tipos de datos. Operadores. Instrucciones condicionales. Bucles y recursividad. Procedimientos, funciones y parámetros. Vectores y registros. Estructura de un programa.',
-    lessons: ['f-programar'],
+    lessons: ['f-programar', 'pg-js-tipos', 'pg-js-control', 'pg-js-funciones', 'pg-java', 'pg-csharp'],
     body: `## Clasificaciones
 - **Compilados** (C, C++, Go) frente a **interpretados** (Python, JavaScript). **Java** y **C#** compilan a un código intermedio (bytecode o IL) que ejecuta una máquina virtual con **JIT**.
 - Paradigmas: imperativo y estructurado, **orientado a objetos**, funcional, lógico (Prolog) y declarativo (SQL).
@@ -204,7 +204,7 @@ PRIMARY KEY, **FOREIGN KEY … REFERENCES**, **UNIQUE** (que además crea un ín
     short: 'Jakarta EE y .NET',
     title:
       'Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.',
-    lessons: [],
+    lessons: ['pg-java', 'pg-csharp'],
     body: `## Java / Jakarta EE
 - **JVM** (máquina virtual que ejecuta el **bytecode**), **JIT** (que lo compila a código máquina en tiempo de ejecución) y el recolector de basura. JDK (para desarrollar) frente a JRE (para ejecutar).
 - Componentes web: **Servlets**, JSP, JSF. Lógica: **EJB** y CDI. Servicios web: **JAX-RS** (REST) y **JAX-WS** (SOAP). **JAXB** mapea XML a clases Java.
@@ -261,7 +261,7 @@ Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NE
     short: 'Cliente/servidor y servicios web',
     title:
       'Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación. Arquitecturas de servicios web y protocolos asociados.',
-    lessons: [],
+    lessons: ['rd-protocolos', 'pg-js-async'],
     body: `## Cliente/servidor y capas
 - **Dos capas**: el cliente y el servidor de datos. **Tres capas**: presentación, lógica de negocio y datos. **N capas** o microservicios.
 - Los **sistemas distribuidos** se caracterizan por la escalabilidad, la transparencia, la concurrencia y la tolerancia a fallos.
@@ -309,7 +309,7 @@ Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NE
     short: 'Aplicaciones web: HTML, CSS, JS y XML',
     title:
       'Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.',
-    lessons: ['web-estructura', 'web-formularios', 'web-selectores', 'web-css', 'web-xml', 'web-dtd', 'web-xpath'],
+    lessons: ['web-estructura', 'web-formularios', 'web-semantica', 'web-selectores', 'web-especificidad', 'web-css', 'web-xml', 'web-dtd', 'web-xsd', 'web-xpath'],
     body: `## HTML
 - \`<!DOCTYPE html>\` va en la **primera línea**, antes de \`<html>\`. Luego vienen \`<head>\` (con \`<title>\`, metadatos y enlaces) y \`<body>\`.
 - **Semántica HTML5**: \`<header>\`, \`<nav>\`, \`<main>\`, \`<section>\`, \`<article>\`, \`<aside>\` y \`<footer>\`.
@@ -359,7 +359,7 @@ Diseño responsive, PWA, frameworks (React, Angular, Vue) y apps híbridas o nat
     short: 'Accesibilidad, usabilidad y seguridad en el desarrollo',
     title:
       'Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.',
-    lessons: [],
+    lessons: ['web-semantica', 'web-formularios', 'sg-bastionado'],
     body: `## Normas
 - **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del sector público, que traspone la Directiva (UE) 2016/2102. Exige cumplir la norma **UNE-EN 301 549** (equivalente a **WCAG 2.1 nivel AA**).
 - Obligaciones: publicar una **declaración de accesibilidad** y ofrecer un mecanismo de comunicación para **solicitudes de información accesible y quejas**, que deben responderse en **20 días hábiles**.
@@ -430,7 +430,7 @@ Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevenci
     short: 'Repositorios, metodologías, pruebas y Git',
     title:
       'Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.',
-    lessons: ['git-primeros-pasos', 'git-ramas', 'git-rebase', 'git-remoto', 'git-interior'],
+    lessons: ['git-primeros-pasos', 'git-cambios', 'git-ramas', 'git-conflictos', 'git-rebase', 'git-deshacer', 'git-remoto', 'git-interior'],
     body: `## Control de versiones
 - **Centralizados**: CVS y **Subversion (SVN)**. **Distribuidos**: **Git** y **Mercurial**.
 - Git: \`clone\`, \`add\`, \`commit\`, \`push\`, \`pull\` (que equivale a fetch + merge) y **\`fetch\`** (descarga del remoto y actualiza las ramas de seguimiento \`origin/…\` sin tocar tu rama). También \`branch\`, \`merge\`, \`rebase\` y \`tag\`.

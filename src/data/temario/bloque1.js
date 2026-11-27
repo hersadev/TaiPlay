@@ -9,6 +9,7 @@ export const bloque1 = [
     short: 'Constitución: derechos y Corona',
     title:
       'La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.',
+    lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## La Constitución en cifras
 - Aprobada en referéndum el **6 de diciembre de 1978**, sancionada el 27 y publicada en el BOE el **29 de diciembre**.
 - **169 artículos**, un preámbulo, 10 títulos (más el preliminar), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.
@@ -58,6 +59,7 @@ export const bloque1 = [
     short: 'Cortes Generales, TC y Defensor del Pueblo',
     title:
       'Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.',
+    lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## Cortes Generales (Título III)
 - Representan al pueblo español y están formadas por el **Congreso** y el **Senado** (bicameralismo imperfecto: el Congreso tiene más peso).
 - **Funciones (art. 66)**: ejercen la potestad legislativa del Estado, aprueban los Presupuestos y controlan la acción del Gobierno.
@@ -105,6 +107,7 @@ export const bloque1 = [
     short: 'El Gobierno',
     title:
       'El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.',
+    lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## Composición y regulación
 - Título IV de la CE (arts. 97-107) y **Ley 50/1997, de 27 de noviembre, del Gobierno**.
 - Lo forman el **Presidente**, los **Vicepresidentes** (si los hay) y los **Ministros**. Actúa colegiadamente como **Consejo de Ministros** y también a través de las **Comisiones Delegadas**. El **Secretario del Consejo de Ministros es el Ministro de la Presidencia**.
@@ -151,6 +154,7 @@ export const bloque1 = [
     short: 'Empleo público, transparencia y Agenda 2030',
     title:
       'El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.',
+    lessons: ['lg-test-empleo', 'lg-repaso'],
     body: `## TREBEP (RDL 5/2015)
 - **Clases de personal**: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, por tiempo indefinido o temporal) y personal eventual (confianza o asesoramiento especial).
 - **Acceso**: igualdad, mérito, capacidad y publicidad. Los sistemas son oposición, concurso-oposición y, excepcionalmente, concurso.
@@ -196,6 +200,7 @@ export const bloque1 = [
     short: 'Igualdad, LGTBI, discapacidad y dependencia',
     title:
       'Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.',
+    lessons: ['lg-test-empleo', 'lg-repaso'],
     body: `## Normas clave
 - **LO 3/2007**, para la igualdad efectiva de mujeres y hombres: discriminación directa e indirecta, acoso sexual y por razón de sexo, acciones positivas, **planes de igualdad** (obligatorios en empresas de 50 o más trabajadores) y **composición equilibrada** (cada sexo, ni más del 60 % ni menos del 40 %).
 - LO 3/2007, artículos que caen: el trato desfavorable por **embarazo o maternidad** es discriminación **directa** (art. 8); las represalias por reclamar la igualdad son también **discriminación por razón de sexo** (art. 9, indemnidad); y para los planes de igualdad **voluntarios** el Gobierno establece **medidas de fomento** dirigidas sobre todo a las **pequeñas y medianas empresas** (art. 49).
@@ -239,6 +244,7 @@ export const bloque1 = [
     short: 'Sociedad de la información, firma electrónica y DNIe',
     title:
       'La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.',
+    lessons: ['lg-test-digital', 'lg-repaso'],
     body: `## Normas que hay que reconocer
 - **LSSI, Ley 34/2002**, de servicios de la sociedad de la información y comercio electrónico: obligaciones de información de los prestadores, responsabilidad de los intermediarios, comunicaciones comerciales y contratación electrónica.
 - **Ley 56/2007**, de Medidas de Impulso de la Sociedad de la Información: entre otras cosas, la factura electrónica, cuyos formatos estructurados permiten visualizarla y emitirla en las distintas lenguas oficiales.
@@ -292,6 +298,7 @@ export const bloque1 = [
     short: 'Protección de datos y Reglamento de IA',
     title:
       'La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.',
+    lessons: ['lg-test-digital', 'lg-repaso'],
     body: `## Normas
 - **RGPD**, Reglamento (UE) 2016/679, aplicable desde el 25 de mayo de 2018.
 - **LOPDGDD**, Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.
@@ -380,6 +387,7 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
     short: 'Procedimiento electrónico, ENS y ENI',
     title:
       'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.',
+    lessons: ['lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn'],
     body: `## Normas
 - **Ley 39/2015**, del Procedimiento Administrativo Común de las AAPP (la relación con los ciudadanos), y **Ley 40/2015**, de Régimen Jurídico del Sector Público (la organización y relación entre Administraciones).
 - **RD 203/2021**, Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Entre sus principios está el de **personalización y proactividad**: servicios precumplimentados y anticiparse a las necesidades del ciudadano.
@@ -448,6 +456,7 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
     short: 'Sedes, identificación y servicios comunes',
     title:
       'Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.',
+    lessons: ['lg-test-electronica', 'lg-repaso'],
     body: `## Sede electrónica y puntos de acceso
 - La **sede electrónica** es la dirección electrónica cuya titularidad corresponde a una Administración, con la que el ciudadano realiza trámites con garantías (certificado de sede). El RD 203/2021 fija su contenido mínimo; entre otras cosas, la normativa reguladora del Registro accesible desde ella, la fecha y hora oficial y los días inhábiles.
 - **PAGe**, el Punto de Acceso General electrónico (administracion.gob.es): la entrada a la información y los trámites de la AGE, con la **Carpeta Ciudadana**.

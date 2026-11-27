@@ -6,7 +6,7 @@ export const bloque2 = [
     short: 'Informática básica y arquitectura',
     title:
       'Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.',
-    lessons: ['f-ordenador', 'f-numeracion'],
+    lessons: ['f-ordenador', 'f-numeracion', 'f-bases', 'f-almacenamiento'],
     body: `## Datos, información y sistemas de información
 - Un **dato** es un hecho sin interpretar; la **información** es el dato procesado con significado.
 - Un **sistema de información** recoge, almacena, procesa y distribuye información. Sus elementos son las personas, los procedimientos, los datos y los recursos técnicos (hardware y software). El **sistema informático** es solo la parte técnica.
@@ -55,7 +55,7 @@ Clasifica según los flujos de **instrucciones** y de **datos**: **SISD** (el cl
     short: 'Periféricos, impresión, almacenamiento y videoconferencia',
     title:
       'Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.',
-    lessons: ['f-ordenador'],
+    lessons: ['f-ordenador', 'f-almacenamiento'],
     body: `## Periféricos y conectividad
 - Periféricos de **entrada** (teclado, ratón, escáner), de **salida** (monitor, impresora) y de **entrada/salida** (disco, pantalla táctil).
 - El **controlador** de un periférico es su componente **electrónico**, que se conecta al sistema; el resto del dispositivo es la parte mecánica.
@@ -165,7 +165,7 @@ Un TAD define **qué operaciones** ofrece un tipo con independencia de **cómo**
     short: 'Sistemas operativos: Windows, Linux y móviles',
     title:
       'Sistemas operativos. Características y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.',
-    lessons: ['f-so', 'lx-terminal', 'lx-permisos'],
+    lessons: ['f-so', 'lx-terminal', 'lx-navegar', 'lx-permisos', 'win-basico', 'win-ad'],
     body: `## Conceptos
 - El **kernel** gestiona procesos, memoria, dispositivos y el sistema de ficheros. Hay núcleos **monolíticos** (Linux), **micronúcleos** (Minix, QNX) e **híbridos** (Windows NT, el XNU de macOS).
 - **Proceso**: un programa en ejecución, con estados nuevo, listo, ejecución, bloqueado y terminado. **Hilo**: una unidad de ejecución dentro de un proceso que comparte su memoria.
