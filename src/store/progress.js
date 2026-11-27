@@ -11,7 +11,8 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //             (box y due: repaso espaciado de las falladas, ver
 //             engine/repaso/falladas.js)
 //   attempts: últimos simulacros/supuestos hechos en modo examen
-//   settings: penalización por error y duración de los simulacros
+//   settings: penalización por error, duración de los simulacros y fecha
+//             del examen (examDate, AAAA-MM-DD o null; ver engine/plan.js)
 //   badges:   { [logroId]: fecha en que se ganó }
 //   streak:   aciertos seguidos en el banco { current, best }
 //   days:     días (AAAA-MM-DD, hora local) en los que se ha estudiado
@@ -19,7 +20,9 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   road:     el camino seguro del Road { cleared, fails } (ver engine/road.js)
 //   roadLoco: el camino alocado del Road, con la misma forma
 //   welcomed: si ya se ha visto (y cerrado) el panel de bienvenida
-export const DEFAULT_SETTINGS = { penalty: 1 / 3, simulacroMin: 120, supuestoMin: 30 };
+//   sesion:   la última sesión del día terminada { day, ok, total } (ver
+//             engine/sesion.js)
+export const DEFAULT_SETTINGS = { penalty: 1 / 3, simulacroMin: 120, supuestoMin: 30, examDate: null };
 
 // localStorage puede no existir o lanzar (modo privado, almacenamiento
 // bloqueado): en ese caso la app funciona igual, solo que sin guardar.
@@ -50,6 +53,7 @@ const EMPTY = {
   road: EMPTY_ROAD,
   roadLoco: EMPTY_ROAD,
   welcomed: false,
+  sesion: null,
 };
 
 export const useProgress = create(
@@ -97,6 +101,8 @@ export const useProgress = create(
       roadFail: (stages, id, key = 'road') => set((s) => ({ [key]: failStage(s[key], stages, id), days: withToday(s.days) })),
 
       markWelcomed: () => set({ welcomed: true }),
+
+      finishSesion: (ok, total) => set((s) => ({ sesion: { day: today(), ok, total }, days: withToday(s.days) })),
 
       reset: () => set(EMPTY),
     }),

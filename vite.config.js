@@ -5,13 +5,16 @@ import { createHash } from 'node:crypto'
 import { join, relative } from 'node:path'
 
 // Agrupa lo que se carga al arrancar en piezas de menos de 500 KB que el
-// navegador descarga en paralelo y cachea por separado: React, cada examen
-// y el temario. Lo demás se parte por página (App.jsx).
+// navegador descarga en paralelo y cachea por separado: React, cada examen,
+// el temario, las preguntas no oficiales y las tarjetas. Lo demás se parte
+// por página (App.jsx).
 function manualChunks(id) {
   if (id.includes('node_modules/react') || id.includes('node_modules/scheduler') || id.includes('node_modules/zustand')) return 'react'
   const exam = id.match(/src\/data\/exams\/(tai\w+)\.json/)
   if (exam) return `examen-${exam[1]}`
   if (id.includes('/src/data/temario/')) return 'temario'
+  if (id.includes('/src/data/propias/')) return 'propias'
+  if (id.includes('/src/data/legislacion/')) return 'tarjetas'
 }
 
 // sql.js trae una rama para Node que hace require('fs'), 'path' y 'crypto'.

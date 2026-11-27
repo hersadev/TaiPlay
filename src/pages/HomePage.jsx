@@ -7,6 +7,7 @@ import { deckStats } from '../engine/repaso/srs.js';
 import { repasoStats } from '../engine/repaso/falladas.js';
 import { today } from '../utils/dates';
 import { SECTIONS } from '../data/secciones';
+import HoyPanel from '../components/hoy/HoyPanel';
 
 
 export default function HomePage() {
@@ -51,16 +52,7 @@ export default function HomePage() {
           <Stat value={attempts.length} label="supuestos y simulacros hechos" />
         </section>
       )}
-      {falladas.pendientes > 0 && (
-        <a href={href('preguntas', { estado: 'repaso' })} className="mt-3 inline-block text-sm text-red-300 hover:text-red-200">
-          Te toca repasar {falladas.pendientes} pregunta{falladas.pendientes === 1 ? '' : 's'} fallada{falladas.pendientes === 1 ? '' : 's'} hoy →
-        </a>
-      )}
-      {repaso.pendientes > 0 && (
-        <a href={href('aprende/legislacion/lg-repaso')} className="mt-3 block text-sm text-yellow-300 hover:text-yellow-200">
-          Te toca repasar {repaso.pendientes} tarjeta{repaso.pendientes === 1 ? '' : 's'} de legislación hoy →
-        </a>
-      )}
+      <HoyPanel falladas={falladas.pendientes} tarjetas={repaso.pendientes} />
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SECTIONS.map((s) => (
