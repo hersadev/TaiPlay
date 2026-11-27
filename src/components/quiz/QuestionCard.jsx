@@ -7,6 +7,8 @@ import { findExam } from '../../data/exams';
 import { findLesson } from '../../lessons';
 import { href } from '../../hooks/useRoute';
 import SupuestoContext from '../exam/SupuestoContext';
+import { useKeys } from '../../hooks/useKeys';
+import { optionIndex } from '../../utils/keys';
 
 const LETTERS = ['a', 'b', 'c', 'd'];
 
@@ -15,7 +17,18 @@ const LETTERS = ['a', 'b', 'c', 'd'];
 //             estadísticas); onAnswer(acertada) avisa a quien la usa
 //   exam:     eliges sin ver la solución (la corrige quien la usa)
 //   review:   muestra tu respuesta y la correcta, con la explicación
-export default function QuestionCard({ question: q, mode = 'practice', selected, onSelect, onAnswer, showSource = true, showContext = false }) {
+// keyboard: responder con 1-4 o A-D. Solo debe activarse si es la única
+// pregunta en pantalla (no en el modo estudio de los supuestos, por ejemplo).
+export default function QuestionCard({
+  question: q,
+  mode = 'practice',
+  selected,
+  onSelect,
+  onAnswer,
+  showSource = true,
+  showContext = false,
+  keyboard = false,
+}) {
   const recordAnswer = useProgress((s) => s.recordAnswer);
   const [picked, setPicked] = useState(null);
   const [contextOpen, setContextOpen] = useState(false);
@@ -33,6 +46,13 @@ export default function QuestionCard({ question: q, mode = 'practice', selected,
       onSelect?.(selected === letter ? null : letter);
     }
   };
+
+  useKeys((key) => {
+    const i = optionIndex(key);
+    if (i < 0 || i >= q.options.length) return false;
+    choose(LETTERS[i]);
+    return true;
+  }, keyboard && mode !== 'review');
 
   const part = showContext && q.partId !== 'primera' ? findExam(q.examId)?.parts.find((p) => p.id === q.partId) : null;
   const lesson = q.learn ? findLesson(q.learn) : null;

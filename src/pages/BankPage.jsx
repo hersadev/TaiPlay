@@ -7,6 +7,8 @@ import { navigate } from '../hooks/useRoute';
 import QuestionCard from '../components/quiz/QuestionCard';
 import { repasoQueue, repasoStats } from '../engine/repaso/falladas.js';
 import { today } from '../utils/dates';
+import { useKeys } from '../hooks/useKeys';
+import KeyHints from '../components/ui/KeyHints';
 
 // Banco de preguntas reales: filtras por tema, examen y estado, y practicas
 // una a una con corrección y explicación inmediatas. Los filtros viven en la
@@ -70,6 +72,13 @@ export default function BankPage({ params }) {
   }, [tema, programa, examen, parte, estado, orden, origen, seed]);
 
   const q = list[Math.min(idx, list.length - 1)];
+  const go = (d) => setIdx((i) => Math.max(0, Math.min(list.length - 1, Math.min(i, list.length - 1) + d)));
+  useKeys((key) => {
+    if (key === 'arrowleft') go(-1);
+    else if (key === 'arrowright') go(1);
+    else return false;
+    return true;
+  }, list.length > 0);
   const repaso = useMemo(() => repasoStats(BANK, answers, today()), [answers]);
 
   const stats = useMemo(
@@ -202,7 +211,7 @@ export default function BankPage({ params }) {
                   </button>
                 )}
               </div>
-              <QuestionCard key={q.id + seed} question={q} mode="practice" showContext />
+              <QuestionCard key={q.id + seed} question={q} mode="practice" showContext keyboard />
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -221,6 +230,12 @@ export default function BankPage({ params }) {
                   Siguiente →
                 </button>
               </div>
+              <KeyHints
+                items={[
+                  [['1–4', 'A–D'], 'responder'],
+                  [['←', '→'], 'anterior y siguiente'],
+                ]}
+              />
             </>
           )}
         </main>

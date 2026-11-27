@@ -6,6 +6,8 @@ import { scoreExam } from '../../utils/scoring';
 import { useProgress } from '../../store/progress';
 import { findExam } from '../../data/exams';
 import { seenBefore } from '../../engine/simulacro';
+import { useKeys } from '../../hooks/useKeys';
+import KeyHints from '../ui/KeyHints';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -64,6 +66,19 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, onExi
   useEffect(() => {
     if (left === 0 && !result) finishRef.current();
   }, [left, result]);
+
+  // Atajos: 1-4/A-D responden (en QuestionCard), ←/→ se mueven y M marca.
+  // Con la confirmación de entrega abierta no se mueve nada.
+  useKeys(
+    (key) => {
+      if (key === 'arrowleft') setIdx((i) => Math.max(0, i - 1));
+      else if (key === 'arrowright') setIdx((i) => Math.min(questions.length - 1, i + 1));
+      else if (key === 'm') setFlags((f) => ({ ...f, [q.id]: !f[q.id] }));
+      else return false;
+      return true;
+    },
+    !result && !confirming,
+  );
 
   if (result) return <ExamResults title={title} questions={questions} answers={answers} result={result} seen={seen} onExit={onExit} />;
 
@@ -135,6 +150,7 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, onExi
             selected={answers[q.id] ?? null}
             onSelect={(l) => setAnswers((a) => ({ ...a, [q.id]: l }))}
             showSource={false}
+            keyboard={!confirming}
           />
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -161,6 +177,14 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, onExi
               Siguiente →
             </button>
           </div>
+
+          <KeyHints
+            items={[
+              [['1–4', 'A–D'], 'responder (otra vez para borrar)'],
+              [['←', '→'], 'anterior y siguiente'],
+              [['M'], 'marcar para revisar'],
+            ]}
+          />
 
           <nav className="space-y-3 rounded-xl border border-gray-800 p-3" aria-label="Ir a la pregunta">
             {sections.map((s) => (

@@ -4,6 +4,9 @@ import { TEMAS } from '../../data/temario';
 import { buildPool, drawRound } from '../../engine/repaso/pool.js';
 import { useProgress } from '../../store/progress';
 import RichText from '../ui/RichText';
+import KeyHints from '../ui/KeyHints';
+import { useKeys } from '../../hooks/useKeys';
+import { optionIndex } from '../../utils/keys';
 
 const SIZE = 10;
 const PASS = 8;
@@ -29,6 +32,18 @@ export default function TemaTest({ temas, done, onPass }) {
     const total = questions.filter((x, k) => (k === i ? j : picks[k]) === x.answer).length;
     if (i === questions.length - 1 && total >= PASS && !done) onPass();
   };
+
+  useKeys((key) => {
+    if (picks[i] === undefined) {
+      const j = optionIndex(key);
+      if (j < 0 || j >= q.options.length) return false;
+      choose(j);
+      return true;
+    }
+    if (key !== 'arrowright') return false;
+    setI((k) => k + 1);
+    return true;
+  }, !finished);
 
   const again = () => {
     setRound((r) => r + 1);
@@ -109,6 +124,14 @@ export default function TemaTest({ temas, done, onPass }) {
           </button>
         </>
       )}
+      <div className="mt-3">
+        <KeyHints
+          items={[
+            [['1–4', 'A–D'], 'responder'],
+            [['→', 'Intro'], 'siguiente'],
+          ]}
+        />
+      </div>
     </section>
   );
 }

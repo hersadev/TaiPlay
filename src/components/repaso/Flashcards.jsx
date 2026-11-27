@@ -4,6 +4,8 @@ import { TARJETAS } from '../../data/legislacion/tarjetas.js';
 import { sessionQueue, deckStats, INTERVALS, MAX_BOX } from '../../engine/repaso/srs.js';
 import { findTema } from '../../data/temario';
 import { today } from '../../utils/dates';
+import { useKeys } from '../../hooks/useKeys';
+import KeyHints from '../ui/KeyHints';
 
 const NEW_PER_SESSION = 15;
 
@@ -39,6 +41,18 @@ export default function Flashcards({ temas }) {
     });
     setShown(false);
   };
+
+  useKeys((key) => {
+    if (!shown) {
+      if (key !== ' ' && key !== 'enter') return false;
+      setShown(true);
+      return true;
+    }
+    if (key === 'arrowleft' || key === '1') answer(false);
+    else if (key === 'arrowright' || key === '2') answer(true);
+    else return false;
+    return true;
+  }, Boolean(card));
 
   const temaChips = ['todos', ...temas];
 
@@ -118,6 +132,15 @@ export default function Flashcards({ temas }) {
               Mostrar la respuesta
             </button>
           )}
+          <div className="mt-3">
+            <KeyHints
+              items={[
+                [['Espacio'], 'mostrar'],
+                [['←', '1'], 'no la sabía'],
+                [['→', '2'], 'la sabía'],
+              ]}
+            />
+          </div>
         </div>
       )}
 

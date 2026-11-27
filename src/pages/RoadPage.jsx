@@ -3,6 +3,8 @@ import { ALL_QUESTIONS } from '../data/exams';
 import { useProgress } from '../store/progress';
 import { href } from '../hooks/useRoute';
 import QuestionCard from '../components/quiz/QuestionCard';
+import KeyHints from '../components/ui/KeyHints';
+import { useKeys } from '../hooks/useKeys';
 import { buildRoad, alocadoRoad, drawRun, PATHS, RUN, EMPTY_ROAD } from '../engine/road.js';
 
 const SEGURO = buildRoad(ALL_QUESTIONS);
@@ -196,6 +198,12 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
     }
   };
 
+  useKeys((key) => {
+    if (key !== 'arrowright') return false;
+    advance();
+    return true;
+  }, phase === 'playing' && answered);
+
   if (phase === 'passed') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 text-center">
@@ -254,7 +262,7 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
         ))}
       </ol>
 
-      <QuestionCard key={q.id} question={q} mode="practice" onAnswer={onAnswer} />
+      <QuestionCard key={q.id} question={q} mode="practice" onAnswer={onAnswer} keyboard={phase === 'playing'} />
 
       {phase === 'failed' ? (
         <div className="mt-4 rounded-xl border border-red-800 bg-red-900/30 p-4">
@@ -280,6 +288,14 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
           </div>
         )
       )}
+      <div className="mt-4">
+        <KeyHints
+          items={[
+            [['1–4', 'A–D'], 'responder'],
+            [['→', 'Intro'], 'siguiente'],
+          ]}
+        />
+      </div>
     </div>
   );
 }
