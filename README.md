@@ -108,7 +108,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
 
 ## Cómo ejecutarlo
 
-Con Node 20 o superior:
+Con Node 22 (la versión del CI y de la imagen de Docker):
 
 ```bash
 npm install

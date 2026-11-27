@@ -1,8 +1,10 @@
-FROM node:20-alpine AS build
+# Node 22 y npm ci, como en el CI (.github/workflows/pages.yml). Lo que no
+# entra en la imagen (el temario, los códigos de acceso…) está en .dockerignore.
+FROM node:22-alpine AS build
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY . .
 RUN npm run build
