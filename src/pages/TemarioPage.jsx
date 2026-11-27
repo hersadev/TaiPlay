@@ -147,7 +147,7 @@ export function TemaPage({ temaId }) {
           <a
             href={href('preguntas', { programa: tema.id, origen: 'propias' })}
             className="rounded-lg border border-purple-700 px-3 py-1.5 text-purple-200 hover:border-purple-500"
-            title="Redactadas por TaiPlay a partir de la norma o el estándar citado, porque de este tema han caído pocas"
+            title="Redactadas por TaiPlay a partir de la norma o el estándar citado, sobre lo que aún no ha caído de este tema"
           >
             {nPropias} preguntas extra (no oficiales) →
           </a>

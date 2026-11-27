@@ -97,7 +97,7 @@ export default function BankPage({ params }) {
       <h1 className="text-2xl font-bold text-gray-100">Banco de preguntas</h1>
       <p className="mt-1 text-gray-400">
         {ALL_QUESTIONS.length} preguntas reales de los exámenes TAI con la respuesta de la plantilla oficial definitiva y una explicación, y{' '}
-        {PROPIAS.length} preguntas propias, marcadas como no oficiales, para los temas que menos han caído.
+        {PROPIAS.length} preguntas propias, marcadas como no oficiales, sobre lo que aún no ha caído de cada tema.
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">

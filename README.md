@@ -95,11 +95,10 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   por tema, materia, examen, parte o «falladas», y cada pregunta enlaza con la lección que la explica.
   Las que fallas entran en un **repaso espaciado**: vuelven el mismo día, a los 3 y a los
   7 días, y salen al acertarlas esas tres veces seguidas.
-  Además hay **230 preguntas propias, marcadas como no oficiales**, para los temas que
-  menos han caído o que son nuevos en el programa de 2026: todo el bloque I (B1T01 a
-  B1T09, con dos tandas en B1T07: protección de datos y Reglamento de IA), B2T01, B2T03, B2T05,
-  B2T06 (dos tandas), B3T02, B3T08, B3T09, B4T01, B4T03, B4T05, B4T06 y B4T09. Cada una cita su
-  fuente (artículo del BOE, estándar o RFC) y se revisó contra ella. La lista de cada tema está en
+  Además hay **360 preguntas propias, marcadas como no oficiales**: diez de cada uno de los
+  34 temas del programa (veinte en B1T07, protección de datos y Reglamento de IA, y en B2T06,
+  nuevo en 2026). Se centran en lo que aún no ha caído en los exámenes oficiales. Cada una
+  cita su fuente (artículo del BOE, estándar, especificación o RFC) y se revisó contra ella. La lista de cada tema está en
   [src/data/propias/preguntas.js](src/data/propias/preguntas.js). Entran en el
   banco y en los tests por tema, pero nunca en los simulacros, en el Road ni en los
   logros de preguntas.
