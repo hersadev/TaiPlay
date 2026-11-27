@@ -955,7 +955,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "En Git, un cambio **staged** (preparado con `git add`) está marcado para entrar en el próximo commit. Los tres estados son modificado, preparado y confirmado."
+     "explanation": "En Git, un cambio **staged** (preparado con `git add`) está marcado para entrar en el próximo commit. Los tres estados son modificado, preparado y confirmado.",
+     "learn": "git-primeros-pasos"
     },
     {
      "id": "tai2025X-P56",
@@ -972,7 +973,8 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "`git commit` guarda en el repositorio local una instantánea de los cambios preparados. `git push` los sube al remoto, `git clone` copia un repositorio y `git status` muestra el estado."
+     "explanation": "`git commit` guarda en el repositorio local una instantánea de los cambios preparados. `git push` los sube al remoto, `git clone` copia un repositorio y `git status` muestra el estado.",
+     "learn": "git-primeros-pasos"
     },
     {
      "id": "tai2025X-P57",
@@ -1813,7 +1815,8 @@
      "topic": "ing-software",
      "tema": "B3T09",
      "explanation": "`git cherry-pick <commit>` aplica un commit concreto sobre la rama actual. Las demás opciones no existen.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "git-rebase"
     },
     {
      "id": "tai2025X-S1-19",
@@ -1916,7 +1919,8 @@
      "topic": "ing-software",
      "tema": "B3T09",
      "explanation": "`git clone <url>` copia un repositorio remoto entero en el equipo. `git init` crea uno vacío y `git create` no existe.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "git-remoto"
     },
     {
      "id": "tai2025X-S1R5",

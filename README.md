@@ -56,6 +56,13 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     para señalar la línea del error y decir si es de compilación o de ejecución. Cada
     lección acaba con retos de programar: en JavaScript escribes una función y se
     corrige con pruebas automáticas; en Java y C#, completas el código que falta.
+  - *Git y control de versiones*: un Git simulado en la terminal, con los mensajes de
+    Git en castellano: `init`, `add`, `commit`, `status`, `diff`, `restore` y
+    `.gitignore`; ramas con `switch` y `merge` (avance rápido y commit de fusión) y
+    `log --graph`; conflictos con sus marcadores de verdad; `rebase` y `cherry-pick`;
+    `stash`, `reset`, `revert` y `reflog`; un remoto con `clone`, `fetch`, `pull` y
+    `push` (con el rechazo cuando otro ha publicado antes) y una mirada a `.git` con
+    `git cat-file` para ver objetos, referencias, índice y reflog.
   - *Legislación*: repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
     mayorías, normas y artículos del Bloque I, y tests por bloque de temas que mezclan
     preguntas reales, las de las fichas y otras generadas a partir de las tarjetas.
@@ -86,7 +93,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   Hay dos caminos con su propio avance: el **seguro**, en el que cada tramo pregunta por
   sus temas, y el **alocado**, con los mismos tramos pero con las 10 preguntas de cada
   tirada sacadas de todo el temario.
-- **Logros**: 59 logros en siete categorías (incluidos los del Road), niveles por puntos,
+- **Logros**: 61 logros en siete categorías (incluidos los del Road), niveles por puntos,
   racha de días de estudio y de aciertos seguidos, con aviso al desbloquear cada uno.
 - **Editor**: un editor libre de JavaScript con consola, ejemplos y una API de alumnos
   simulada, para practicar lo que quieras. El código se guarda en el navegador.
@@ -145,7 +152,8 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
   ficheros en memoria), `parse.js` (comillas, `|`, `>`, `>>`, `&&`), `commands.js`
   (las órdenes de Linux), `security.js` (hashes, chown, firewalld, nc, sysctl),
   `sysadmin.js` (discos y LVM, red, procesos, journalctl, crontab y paquetes),
-  `docker.js` (incluido `docker build`), `compose.js` con su `yaml.js`, y `shell.js`,
+  `docker.js` (incluido `docker build`), `compose.js` con su `yaml.js`, `git.js` (Git, con
+  `gitcore.js`: diferencias, fusión de tres vías, revisiones e historia) y `shell.js`,
   que lo une todo. No depende del navegador.
 - [src/engine/powershell/](src/engine/powershell/): PowerShell simulado (Windows 11 y
   Windows Server 2019) con cmdlets, alias, `netsh`, `repadmin`, `dcdiag`, `sfc` y

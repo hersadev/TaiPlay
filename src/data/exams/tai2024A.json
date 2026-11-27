@@ -913,7 +913,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "GitLab, GitHub y Subversion son de control de versiones. Selenium y Cucumber son de pruebas."
+     "explanation": "GitLab, GitHub y Subversion son de control de versiones. Selenium y Cucumber son de pruebas.",
+     "learn": "git-interior"
     },
     {
      "id": "tai2024A-P54",

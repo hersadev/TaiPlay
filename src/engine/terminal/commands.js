@@ -22,6 +22,7 @@ import {
 } from './vfs.js';
 import { makeSecurityCommands, SECURITY_MANUAL } from './security.js';
 import { makeSysadminCommands, SYSADMIN_MANUAL, journalAdd, nodeSize } from './sysadmin.js';
+import { makeGitCommands, GIT_MANUAL } from './git.js';
 
 const ok = (out = '') => ({ out, err: '', code: 0 });
 const fail = (err, code = 1, out = '') => ({ out, err, code });
@@ -762,3 +763,5 @@ Object.assign(MANUAL, SECURITY_MANUAL);
 Object.assign(commands, makeSecurityCommands({ ok, fail, abs, isRoot, readFile, joinLines, lines, walk }));
 Object.assign(MANUAL, SYSADMIN_MANUAL);
 Object.assign(commands, makeSysadminCommands({ ok, fail, abs, isRoot, readFile, joinLines, lines, routeFor, getopts, writeFile }));
+Object.assign(MANUAL, GIT_MANUAL);
+Object.assign(commands, makeGitCommands());

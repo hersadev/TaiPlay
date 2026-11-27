@@ -78,6 +78,51 @@ const SOLUTIONS = {
     'curl localhost:8080',
     'docker compose down',
   ],
+  'git-primeros-pasos': ['git config --global user.name "Ana Ruiz"', 'git config --global user.email ana@taiplay.es', 'git init', 'git status', 'git add .', 'git commit -m "Primera versión"', 'git log'],
+  'git-cambios': ['git diff', 'git restore estilo.css', 'echo "*.log" > .gitignore', 'git status', 'git add index.html .gitignore', 'git commit -m "Añade el plazo e ignora los logs"', 'git show'],
+  'git-ramas': [
+    'git switch -c formulario',
+    'echo "<form></form>" > formulario.html',
+    'git add formulario.html',
+    'git commit -m "Añade el formulario"',
+    'git switch main',
+    'git merge formulario',
+    'git merge accesibilidad',
+    'git log --oneline --graph --all',
+    'git branch -d formulario',
+  ],
+  'git-conflictos': [
+    'git merge plazos',
+    'git status',
+    'echo "<h1>Becas de estudio</h1>" > index.html',
+    'echo "<p>Plazo: hasta el 30 de junio</p>" >> index.html',
+    'echo "<p>Requisitos: estar matriculado este curso</p>" >> index.html',
+    'echo "<p>Contacto: ayudas@taiplay.es</p>" >> index.html',
+    'git add index.html',
+    'git commit',
+  ],
+  'git-rebase': ['git switch buscador', 'git rebase main', 'git log --oneline --graph --all', 'git switch main', 'git merge buscador', 'git cherry-pick experimentos~1'],
+  'git-deshacer': ['git stash', 'git reset HEAD~1', 'git revert HEAD', 'git stash pop', 'git reflog'],
+  'git-remoto': [
+    'cd ~',
+    'git clone https://git.taiplay.es/intranet.git',
+    'cd ~/becas',
+    'git remote -v',
+    'git fetch',
+    'echo "<p>Plazo: hasta el 30 de junio</p>" >> index.html',
+    'git commit -am "Añade el plazo"',
+    'git push',
+    'git pull',
+    'git push',
+    'git switch -c correccion-plazos',
+    'git push -u origin correccion-plazos',
+  ],
+  'git-interior': (sh) => {
+    sh.run('git cat-file -p HEAD');
+    const tree = /^tree ([0-9a-f]{40})$/m.exec(sh.log.at(-1).out)[1];
+    sh.log = [];
+    return ['cat .git/HEAD', 'ls .git/refs/heads', 'cat .git/refs/heads/main', 'git cat-file -p HEAD', `git cat-file -p ${tree}`, 'git cat-file -t HEAD', 'git ls-files'];
+  },
   'dk-exec': [
     'docker exec web ls /usr/share/nginx/html',
     'docker exec -it web bash',

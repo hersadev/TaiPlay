@@ -969,7 +969,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Un `commit` almacena una nueva **instantánea** del estado del proyecto en el historial de Git."
+     "explanation": "Un `commit` almacena una nueva **instantánea** del estado del proyecto en el historial de Git.",
+     "learn": "git-primeros-pasos"
     },
     {
      "id": "tai2019-P57",
@@ -1917,7 +1918,8 @@
      "topic": "ing-software",
      "tema": "B3T09",
      "explanation": "`git log` muestra el historial de commits. `git fetch` descarga del remoto y `git status` muestra el estado del área de trabajo.",
-     "codeOptions": true
+     "codeOptions": true,
+     "learn": "git-primeros-pasos"
     },
     {
      "id": "tai2019-S1R1",

@@ -291,6 +291,45 @@
       ]
     },
     {
+      "id": "git",
+      "title": "Git y control de versiones",
+      "icon": "⎇",
+      "lecciones": [
+        {
+          "id": "git-primeros-pasos",
+          "title": "Tu primer repositorio: init, add y commit"
+        },
+        {
+          "id": "git-cambios",
+          "title": "Ver y deshacer cambios: diff, restore y .gitignore"
+        },
+        {
+          "id": "git-ramas",
+          "title": "Ramas: branch, switch y merge"
+        },
+        {
+          "id": "git-conflictos",
+          "title": "Resolver un conflicto de fusión"
+        },
+        {
+          "id": "git-rebase",
+          "title": "Rebase y cherry-pick"
+        },
+        {
+          "id": "git-deshacer",
+          "title": "Deshacer: stash, reset, revert y reflog"
+        },
+        {
+          "id": "git-remoto",
+          "title": "Trabajo en equipo: clone, fetch, pull y push"
+        },
+        {
+          "id": "git-interior",
+          "title": "Por dentro de .git: objetos, referencias, índice y reflog"
+        }
+      ]
+    },
+    {
       "id": "seguridad",
       "title": "Seguridad",
       "icon": "⛨",

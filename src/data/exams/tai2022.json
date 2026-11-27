@@ -1039,7 +1039,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "**JMeter** es una herramienta de pruebas de carga y rendimiento. Subversion, Mercurial y Git son sistemas de control de versiones."
+     "explanation": "**JMeter** es una herramienta de pruebas de carga y rendimiento. Subversion, Mercurial y Git son sistemas de control de versiones.",
+     "learn": "git-interior"
     },
     {
      "id": "tai2022-P61",

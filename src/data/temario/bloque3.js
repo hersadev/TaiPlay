@@ -430,7 +430,7 @@ Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevenci
     short: 'Repositorios, metodologías, pruebas y Git',
     title:
       'Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.',
-    lessons: [],
+    lessons: ['git-primeros-pasos', 'git-ramas', 'git-rebase', 'git-remoto', 'git-interior'],
     body: `## Control de versiones
 - **Centralizados**: CVS y **Subversion (SVN)**. **Distribuidos**: **Git** y **Mercurial**.
 - Git: \`clone\`, \`add\`, \`commit\`, \`push\`, \`pull\` (que equivale a fetch + merge) y **\`fetch\`** (descarga del remoto y actualiza las ramas de seguimiento \`origin/…\` sin tocar tu rama). También \`branch\`, \`merge\`, \`rebase\` y \`tag\`.

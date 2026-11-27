@@ -11,6 +11,7 @@ import { bbdd } from './bbdd.js';
 import { redes } from './redes.js';
 import { seguridad } from './seguridad.js';
 import { programacion } from './programacion.js';
+import { git } from './git.js';
 import { legislacion } from './legislacion.js';
 
 export const TRACKS = [
@@ -76,6 +77,15 @@ export const TRACKS = [
     lessons: programacion,
     topics: ['programacion', 'datos', 'desarrollo-web', 'ing-software'],
     temas: ['B2T03', 'B3T02', 'B3T04', 'B3T05', 'B3T06', 'B3T07', 'B3T09'],
+  },
+  {
+    id: 'git',
+    title: 'Git y control de versiones',
+    icon: '⎇',
+    description: 'Un Git simulado en la terminal: commits, ramas, fusiones con conflictos, rebase y cherry-pick, deshacer con reset y revert, el trabajo en equipo con clone, fetch, pull y push, y qué hay dentro de .git.',
+    lessons: git,
+    topics: ['ing-software'],
+    temas: ['B3T09'],
   },
   {
     id: 'seguridad',

@@ -981,7 +981,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Una pull request es una propuesta para fusionar los cambios de una rama en otra, normalmente con revisión de por medio."
+     "explanation": "Una pull request es una propuesta para fusionar los cambios de una rama en otra, normalmente con revisión de por medio.",
+     "learn": "git-remoto"
     },
     {
      "id": "tai2025A-P58",
@@ -1799,7 +1800,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "git fetch descarga del remoto y actualiza las ramas de seguimiento (origin/…) sin tocar tu rama actual. git pull es fetch + merge."
+     "explanation": "git fetch descarga del remoto y actualiza las ramas de seguimiento (origin/…) sin tocar tu rama actual. git pull es fetch + merge.",
+     "learn": "git-remoto"
     },
     {
      "id": "tai2025A-S1-20",
@@ -1833,7 +1835,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Los workflows de GitHub Actions van en .github/workflows/ con extensión .yml o .yaml."
+     "explanation": "Los workflows de GitHub Actions van en .github/workflows/ con extensión .yml o .yaml.",
+     "learn": "git-remoto"
     },
     {
      "id": "tai2025A-S1R2",
@@ -1868,7 +1871,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Según la documentación de Git, su modelo de datos se compone de objects, references, el index y los reflogs."
+     "explanation": "Según la documentación de Git, su modelo de datos se compone de objects, references, el index y los reflogs.",
+     "learn": "git-interior"
     },
     {
      "id": "tai2025A-S1R4",

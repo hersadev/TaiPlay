@@ -69,7 +69,8 @@ const DEFAULT_NET = () => ({
 //   procs: procesos sueltos ({ pid, user, cmd, cpu, mem, port })
 //   distro: 'rhel' (por defecto) o 'debian' (apt en vez de dnf)
 //   files admite también size (bytes «de mentira» para df y du)
-//   setup(sh): función para retoques más finos
+//   prepare(sh): se ejecuta antes que commands (p. ej. crear un remoto de Git)
+//   setup(sh): función para retoques más finos, al final
 export function createShell(setup = {}) {
   const fs = defaultFs();
   const own = (p) => (p.startsWith(HOME) ? USER : 'root');
@@ -128,6 +129,7 @@ export function createShell(setup = {}) {
     },
   };
   for (const name of setup.images ?? []) dockerCommand(sh, ['docker', 'pull', name]);
+  setup.prepare?.(sh);
   // Órdenes previas para dejar el escenario montado (contenedores en marcha,
   // servicios…): se ejecutan de verdad pero no quedan en pantalla, en el
   // historial ni en el log que miran los validadores.
