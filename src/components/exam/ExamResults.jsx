@@ -2,6 +2,7 @@ import { useState } from 'react';
 import QuestionCard from '../quiz/QuestionCard';
 import { topicLabel } from '../../data/topics';
 import { useProgress } from '../../store/progress';
+import CorteCard from './CorteCard';
 
 const pct = (x) => `${Math.round(x * 100)} %`;
 const PENALTY_LABEL = { 0: 'sin penalización', [1 / 4]: '−1/4 por error', [1 / 3]: '−1/3 por error' };
@@ -40,6 +41,8 @@ export default function ExamResults({ title, questions, answers, result, seen, o
           estimación para compararte contigo mismo. Las preguntas anuladas no cuentan y en su lugar entran las de reserva.
         </p>
       </header>
+
+      <CorteCard questions={questions} answers={answers} result={result} penalty={penalty} />
 
       <section className="rounded-xl border border-gray-700 bg-gray-900 p-5">
         <h2 className="mb-3 font-semibold text-gray-100">Por temas (de peor a mejor)</h2>

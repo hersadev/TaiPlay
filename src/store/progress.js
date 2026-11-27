@@ -10,7 +10,8 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   answers:  { [questionId]: { ok, ko, last: 'ok' | 'ko', at, box, due } }
 //             (box y due: repaso espaciado de las falladas, ver
 //             engine/repaso/falladas.js)
-//   attempts: últimos simulacros/supuestos hechos en modo examen
+//   attempts: últimos simulacros/supuestos hechos en modo examen (con
+//             topics, su desglose por tema, desde que hay simulacro dirigido)
 //   settings: penalización por error, duración de los simulacros y fecha
 //             del examen (examDate, AAAA-MM-DD o null; ver engine/plan.js)
 //   badges:   { [logroId]: fecha en que se ganó }

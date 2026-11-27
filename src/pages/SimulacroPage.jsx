@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { EXAMS, ALL_QUESTIONS } from '../data/exams';
 import { useProgress } from '../store/progress';
 import { useShallow } from 'zustand/react/shallow';
 import { navigate } from '../hooks/useRoute';
 import ExamRunner from '../components/exam/ExamRunner';
-import { buildMixedExam } from '../engine/simulacro';
+import { buildMixedExam, statsFromAttempts, statsFromAnswers, topicsDebiles, DIRIGIDAS } from '../engine/simulacro';
+import { topicLabel } from '../data/topics';
 import { EnCursoCard } from '../components/exam/EnCurso';
 import { confirmReplace, resumeQuestions } from '../components/exam/retomar';
 
 const MEZCLA = 'mezcla';
+const DIRIGIDO = 'dirigido';
 const SUPUESTOS_MEZCLA = [
   ['supuesto1', 'Supuesto I (bloque III, desarrollo) de un año al azar'],
   ['supuesto2', 'Supuesto II (bloque IV, sistemas) de un año al azar'],
@@ -35,6 +37,15 @@ export default function SimulacroPage() {
   const answers = useProgress((s) => s.answers);
   const nuevasTeoria = ALL_QUESTIONS.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && !answers[q.id]).length;
   const exam = EXAMS.find((e) => e.id === examId);
+  const mezclado = examId === MEZCLA || examId === DIRIGIDO;
+  // Temas flojos para el dirigido: el desglose por tema de los últimos
+  // simulacros y supuestos (el de scoreExam) o, si aún no hay, las respuestas.
+  const flojos = useMemo(() => {
+    const { stats, n } = statsFromAttempts(attempts);
+    const base = n ? { stats, origen: n === 1 ? 'tu último simulacro o supuesto' : `tus ${n} últimos simulacros y supuestos` } : null;
+    const { stats: s, origen } = base ?? { stats: statsFromAnswers(ALL_QUESTIONS, answers), origen: 'tus respuestas a preguntas de examen' };
+    return { temas: topicsDebiles(s, { penalty: settings.penalty }), origen };
+  }, [attempts, answers, settings.penalty]);
   const enCurso = useProgress((s) => s.enCurso);
   const pendiente = enCurso?.kind === 'simulacro' ? enCurso : null;
 
@@ -42,8 +53,9 @@ export default function SimulacroPage() {
 
   const start = () => {
     if (!confirmReplace(enCurso)) return;
-    if (examId === MEZCLA) {
-      const mixed = buildMixedExam(ALL_QUESTIONS, EXAMS, { supuesto, answers, soloNuevas });
+    if (mezclado) {
+      const foco = examId === DIRIGIDO ? flojos.temas.map((t) => t.id) : [];
+      const mixed = buildMixedExam(ALL_QUESTIONS, EXAMS, { supuesto, answers, soloNuevas, foco });
       setRunning({ title: `Simulacro · ${mixed.title}`, questions: mixed.questions });
       return;
     }
@@ -88,14 +100,22 @@ export default function SimulacroPage() {
           label="Examen"
           value={examId}
           onChange={setExamId}
-          options={[[MEZCLA, 'Mezclado: preguntas al azar de todos los años'], ...EXAMS.map((e) => [e.id, e.title])]}
+          options={[
+            [MEZCLA, 'Mezclado: preguntas al azar de todos los años'],
+            [DIRIGIDO, 'Dirigido: más preguntas de tus temas flojos'],
+            ...EXAMS.map((e) => [e.id, e.title]),
+          ]}
         />
-        {examId === MEZCLA && (
+        {mezclado && (
           <>
-            <p className="-mt-2 text-xs text-gray-500">
-              80 preguntas reales con el reparto por bloques de los exámenes (I: 21, II: 14, III: 23, IV: 22) y 5 de reserva. Cada vez
-              sale un examen distinto.
-            </p>
+            {examId === MEZCLA ? (
+              <p className="-mt-2 text-xs text-gray-500">
+                80 preguntas reales con el reparto por bloques de los exámenes (I: 21, II: 14, III: 23, IV: 22) y 5 de reserva. Cada vez
+                sale un examen distinto.
+              </p>
+            ) : (
+              <Flojos flojos={flojos} />
+            )}
             <label className="flex items-start gap-2 text-sm text-gray-300">
               <input type="checkbox" checked={soloNuevas} onChange={(e) => setSoloNuevas(e.target.checked)} className="mt-1 accent-yellow-400" />
               <span>
@@ -135,7 +155,12 @@ export default function SimulacroPage() {
             </p>
           </div>
         </details>
-        <button type="button" onClick={start} className="rounded-lg bg-yellow-400 px-5 py-2 font-semibold text-gray-950 hover:bg-yellow-300">
+        <button
+          type="button"
+          onClick={start}
+          disabled={examId === DIRIGIDO && !flojos.temas.length}
+          className="rounded-lg bg-yellow-400 px-5 py-2 font-semibold text-gray-950 hover:bg-yellow-300 disabled:opacity-40"
+        >
           Empezar simulacro ({settings.simulacroMin} min)
         </button>
       </div>
@@ -155,6 +180,35 @@ export default function SimulacroPage() {
           </ul>
         </section>
       )}
+    </div>
+  );
+}
+
+// Los temas a los que va dirigido el simulacro, con su rendimiento.
+function Flojos({ flojos }) {
+  if (!flojos.temas.length) {
+    return (
+      <p className="-mt-2 rounded-lg bg-gray-800 p-3 text-sm text-gray-300">
+        Aún no hay datos para saber cuáles son tus temas flojos: haz un simulacro o un supuesto, o responde preguntas en el banco (al
+        menos 5 de un tema).
+      </p>
+    );
+  }
+  return (
+    <div className="-mt-2 rounded-lg bg-gray-800/60 p-3 text-sm">
+      <p className="text-gray-300">
+        {DIRIGIDAS} de las 80 preguntas salen de tus temas más flojos según {flojos.origen}; el resto, de cualquier tema.
+      </p>
+      <ul className="mt-2 space-y-1">
+        {flojos.temas.map((t) => (
+          <li key={t.id} className="flex justify-between gap-3">
+            <span className="text-gray-200">{topicLabel(t.id)}</span>
+            <span className="font-mono text-red-300">
+              {Math.round(t.pct * 100)} % <span className="text-xs text-gray-500">de {t.total}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

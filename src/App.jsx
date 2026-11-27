@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { useRoute, href } from './hooks/useRoute';
+import { useRoute, href, navigate } from './hooks/useRoute';
+import { useKeys } from './hooks/useKeys';
 import { useProgress } from './store/progress';
 import HomePage from './pages/HomePage';
 import LogroToast from './components/logros/LogroToast';
@@ -29,6 +30,7 @@ const EditorPage = lazy(() => import('./pages/EditorPage'));
 const ProgresoPage = lazy(() => import('./pages/ProgresoPage'));
 const RoadPage = lazy(() => import('./pages/RoadPage'));
 const SesionPage = lazy(() => import('./pages/SesionPage'));
+const BuscarPage = lazy(() => import('./pages/BuscarPage'));
 
 const NAV = [
   ['aprende', 'Aprende'],
@@ -68,6 +70,8 @@ function Page({ segments, params }) {
       return <ProgresoPage params={params} />;
     case 'sesion':
       return <SesionPage />;
+    case 'buscar':
+      return <BuscarPage params={params} />;
     default:
       return <NotFound />;
   }
@@ -86,6 +90,12 @@ export default function App() {
   useEffect(() => {
     navigator.storage?.persist?.().catch(() => {});
   }, []);
+  // «/» abre el buscador desde cualquier página (no mientras se escribe).
+  useKeys((key) => {
+    if (key !== '/' || section === 'buscar') return false;
+    navigate('buscar');
+    return true;
+  });
   const closeWelcome = useCallback(() => {
     setWelcomeOpen(false);
     markWelcomed();
@@ -125,6 +135,19 @@ export default function App() {
             {NAV.find(([path]) => path === section)?.[1] ?? 'Menú'}
           </button>
           <ExamCountdown />
+          <a
+            href={href('buscar')}
+            title="Buscar en preguntas, fichas y lecciones (tecla /)"
+            aria-label="Buscar"
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border text-sm ${
+              section === 'buscar' ? 'border-yellow-400 text-yellow-300' : 'border-gray-700 text-gray-300 hover:border-gray-500 hover:text-gray-100'
+            }`}
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="m13 13 4.5 4.5" strokeLinecap="round" />
+            </svg>
+          </a>
           <button
             type="button"
             onClick={() => setWelcomeOpen(true)}

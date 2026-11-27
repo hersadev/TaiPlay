@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildMixedExam, REPARTO, RESERVAS } from '../src/engine/simulacro.js';
+import { buildMixedExam, REPARTO, RESERVAS, PRIMERA, DIRIGIDAS, statsFromAttempts, statsFromAnswers, topicsDebiles } from '../src/engine/simulacro.js';
 import { scoreExam } from '../src/utils/scoring.js';
 import { seeded } from '../src/engine/drills/random.js';
 
@@ -60,4 +60,48 @@ test('priorizar preguntas nuevas: primero las no respondidas y el supuesto menos
   const s = seenBefore(questions, answers);
   assert.equal(s.seen, 40);
   assert.equal(s.total, questions.filter((q) => !q.reserve && !q.annulled).length);
+});
+
+test('simulacro dirigido: la mitad de la primera parte sale de los temas de foco', () => {
+  const rng = seeded(7);
+  for (const foco of [['redes', 'seguridad', 'bbdd'], ['proteccion-datos', 'accesibilidad'], ['redes']]) {
+    const { title, questions } = buildMixedExam(ALL, EXAMS, { supuesto: 'supuesto2', rng, foco });
+    const main = questions.filter((q) => q.partId === 'primera' && !q.reserve);
+    assert.equal(main.length, PRIMERA);
+    assert.equal(new Set(questions.map((q) => q.id)).size, questions.length, 'sin repetidas');
+    const enFoco = main.filter((q) => foco.includes(q.topic)).length;
+    const hay = ALL.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && foco.includes(q.topic)).length;
+    assert.ok(enFoco >= Math.min(DIRIGIDAS, hay), `${foco}: solo ${enFoco} de los temas de foco`);
+    assert.match(title, /^Simulacro dirigido/);
+    // Reparto a partes iguales: ningún tema de foco con muchas preguntas se
+    // come el cupo de los demás.
+    if (foco.length === 3) for (const t of foco) assert.ok(main.filter((q) => q.topic === t).length >= 13, t);
+  }
+  // Protección de datos y accesibilidad solo tienen 9 + 9 en la primera
+  // parte: se usan todas y el resto sale de los demás temas.
+  const { questions } = buildMixedExam(ALL, EXAMS, { rng, foco: ['proteccion-datos', 'accesibilidad'] });
+  const disponibles = ALL.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && ['proteccion-datos', 'accesibilidad'].includes(q.topic));
+  const main = questions.filter((q) => q.partId === 'primera' && !q.reserve);
+  assert.equal(main.filter((q) => ['proteccion-datos', 'accesibilidad'].includes(q.topic)).length, disponibles.length);
+});
+
+test('temas flojos a partir del desglose por tema de scoreExam', () => {
+  const qs = ALL.filter((q) => q.examId === 'tai2024A' && q.partId === 'primera');
+  // Acierta todo menos redes, que falla entera.
+  const answers = Object.fromEntries(qs.map((q) => [q.id, q.topic === 'redes' ? (q.answer === 'a' ? 'b' : 'a') : q.answer]));
+  const r = scoreExam(qs, answers, 1 / 3);
+  const attempts = [{ topics: r.topics }, { at: 1 }]; // el segundo, de antes del desglose
+  const { stats, n } = statsFromAttempts(attempts);
+  assert.equal(n, 1);
+  const flojos = topicsDebiles(stats);
+  assert.equal(flojos[0].id, 'redes');
+  assert.equal(flojos[0].pct, 0);
+  assert.ok(flojos.length <= 3);
+  // Los temas con menos de 5 preguntas no cuentan.
+  assert.ok(topicsDebiles({ so: { correct: 0, wrong: 4, total: 4 } }).length === 0);
+  // Sin simulacros, salen de las respuestas guardadas (último intento).
+  const desdeRespuestas = statsFromAnswers(qs, Object.fromEntries(qs.map((q) => [q.id, { last: q.topic === 'bbdd' ? 'ko' : 'ok' }])));
+  assert.equal(topicsDebiles(desdeRespuestas)[0].id, 'bbdd');
+  // Se suman varios intentos.
+  assert.equal(statsFromAttempts([{ topics: { so: { correct: 1, wrong: 2, total: 4 } } }, { topics: { so: { correct: 3, wrong: 0, total: 4 } } }]).stats.so.correct, 4);
 });

@@ -65,6 +65,8 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
       penalty: settings.penalty,
       seen: seen.seen,
       seenTotal: seen.total,
+      // Desglose por tema, para el simulacro dirigido (engine/simulacro.js).
+      topics: Object.fromEntries(Object.entries(r.topics).map(([id, t]) => [id, { correct: t.correct, wrong: t.wrong, total: t.total }])),
     });
     clearEnCurso();
     setResult(r);

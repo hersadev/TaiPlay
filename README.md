@@ -94,7 +94,16 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   supuesto real completo. Puede priorizar las preguntas que nunca has respondido, y al
   corregir dice cuántas ya habías visto: si son muchas, la nota mide en parte memoria.
   Si recargas o te vas a otra sección a medias, se retoma donde lo dejaste; el reloj
-  sigue corriendo, como en el examen.
+  sigue corriendo, como en el examen. El **dirigido** saca la mitad de la primera parte
+  de tus tres temas más flojos, según el desglose por tema de tus últimos simulacros y
+  supuestos (o de tus respuestas, si aún no tienes). Al corregir dice si **aprobarías**
+  con las puntuaciones mínimas oficiales de cada convocatoria desde 2019, con la
+  calificación que saldría con la fórmula de transformación del INAP, y si **tendrías
+  plaza**: si llegas a la nota del último que entró según las relaciones oficiales de
+  aprobados (52,38 en 2025, provisional; en 2023 y 2024 entraron todos los aprobados).
+- **Buscador**: la lupa de la cabecera (o la tecla `/`) busca a la vez en las
+  preguntas, las fichas del temario y las lecciones, sin tildes ni mayúsculas. Las
+  preguntas se pueden responder ahí mismo.
 - **Sesión del día y plan**: en la portada, una sesión que junta las falladas que tocan,
   tarjetas de legislación y preguntas nuevas de tu tema más flojo. Con la fecha del
   examen, cuenta atrás en la cabecera y el ritmo diario para llegar con todo visto.
@@ -159,8 +168,10 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
 - [src/data/logros.js](src/data/logros.js): los logros y los niveles, calculados a
   partir del progreso guardado.
 - [src/utils/scoring.js](src/utils/scoring.js): la corrección (penalización y
-  reservas). El simulacro mezclado se monta en
-  [src/engine/simulacro.js](src/engine/simulacro.js) y el Road (tramos, tiradas y
+  reservas). El simulacro mezclado y el dirigido se montan en
+  [src/engine/simulacro.js](src/engine/simulacro.js), las notas de corte están en
+  [src/engine/corte.js](src/engine/corte.js) (con el enlace a la nota oficial de cada
+  año), el buscador en [src/engine/buscar.js](src/engine/buscar.js) y el Road (tramos, tiradas y
   avance) en [src/engine/road.js](src/engine/road.js).
 
 Pruebas (`npm test`): el motor de la terminal, la corrección, los logros y, sobre todo,
