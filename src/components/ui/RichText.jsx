@@ -14,8 +14,9 @@ function inline(text, keyBase) {
           {p.slice(1, -1)}
         </code>
       );
-    if (p.startsWith('**') && p.endsWith('**')) return <strong key={key} className="font-semibold text-gray-100">{p.slice(2, -2)}</strong>;
-    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{p.slice(1, -1)}</em>;
+    // La negrita y la cursiva pueden llevar código dentro (**`pom.xml`**).
+    if (p.startsWith('**') && p.endsWith('**')) return <strong key={key} className="font-semibold text-gray-100">{inline(p.slice(2, -2), key)}</strong>;
+    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{inline(p.slice(1, -1), key)}</em>;
     return p;
   });
 }

@@ -335,6 +335,114 @@ int longitud = email{{1}}Length {{2}} 0;`,
       why: '?. solo accede si no es null (si lo es, da null) y ?? pone el valor por defecto.',
     },
   ],
+  'jk-java-codigo': [
+    {
+      kind: 'gaps',
+      lang: 'java',
+      title: 'Un controlador REST',
+      task: 'Completa las anotaciones para que la clase sea un controlador REST de Spring que responde a GET /convocatorias con JSON.',
+      code: `{{1}}
+public class ConvocatoriaController {
+
+    private final ConvocatoriaRepository repositorio;
+
+    public ConvocatoriaController(ConvocatoriaRepository repositorio) {
+        this.repositorio = repositorio;
+    }
+
+    {{2}}("/convocatorias")
+    public List<Convocatoria> todas() {
+        return repositorio.findAll();
+    }
+}`,
+      gaps: [{ accept: ['@RestController'] }, { accept: ['@GetMapping'] }],
+      why: '@RestController convierte lo que devuelven los métodos en JSON, y @GetMapping asocia el método con GET en esa ruta. El repositorio llega por el constructor (inyección de dependencias).',
+    },
+    {
+      kind: 'gaps',
+      lang: 'java',
+      title: 'La clave de la entidad',
+      task: 'Completa la entidad JPA para que Hibernate sepa cuál es su clave primaria.',
+      code: `@Entity
+public class Convocatoria {
+    {{1}}
+    @GeneratedValue
+    private Long codigo;
+    private String titulo;
+    private int anio;
+}`,
+      gaps: [{ accept: ['@Id'] }],
+      why: 'Toda entidad necesita un @Id. @GeneratedValue hace que la base de datos genere el valor.',
+    },
+    {
+      kind: 'gaps',
+      lang: 'java',
+      title: 'Contar con un stream',
+      task: 'Completa la cadena para contar cuántas solicitudes están en estado "CONCEDIDA".',
+      code: `long concedidas = solicitudes.stream()
+    .{{1}}(s -> s.getEstado().equals("CONCEDIDA"))
+    .{{2}}();`,
+      gaps: [{ accept: ['filter'] }, { accept: ['count'] }],
+      why: 'filter se queda con los elementos que cumplen la condición y count los cuenta (devuelve un long).',
+    },
+    {
+      kind: 'gaps',
+      lang: 'java',
+      title: 'Consulta sin inyección SQL',
+      task: 'Completa la sentencia preparada: un hueco para el DNI y el método que le da valor.',
+      code: `PreparedStatement ps = con.prepareStatement(
+    "SELECT nombre FROM alumno WHERE dni = {{1}}");
+ps.{{2}}(1, dni);
+ResultSet rs = ps.executeQuery();`,
+      gaps: [{ accept: ['?'] }, { accept: ['setString'] }],
+      why: 'Cada ? es un parámetro, numerado desde 1, que se rellena con setString, setInt… El valor nunca se interpreta como SQL.',
+    },
+  ],
+  'jk-dotnet-codigo': [
+    {
+      kind: 'gaps',
+      lang: 'csharp',
+      title: 'Buscar con EF Core',
+      task: 'Completa la consulta del supuesto: los usuarios cuyo primer apellido contiene el texto, de forma asíncrona.',
+      code: `var usuarios = await context.Usuarios
+    .{{1}}(u => u.Apellido1.Contains(texto))
+    .{{2}}();`,
+      gaps: [{ accept: ['Where'] }, { accept: ['ToListAsync'] }],
+      why: 'Where filtra y ToListAsync ejecuta la consulta y devuelve un Task<List<Usuario>>, que se espera con await.',
+    },
+    {
+      kind: 'gaps',
+      lang: 'csharp',
+      title: 'Liberar la conexión',
+      task: 'Completa la instrucción para que se llame a Dispose sobre la conexión al terminar el bloque.',
+      code: `{{1}} (SqlConnection conn = new SqlConnection(connString))
+{
+    conn.Open();
+    // …
+}`,
+      gaps: [{ accept: ['using'] }],
+      why: 'La instrucción using llama a Dispose al salir del bloque, también si hay una excepción.',
+    },
+    {
+      kind: 'gaps',
+      lang: 'csharp',
+      title: 'Una traza informativa',
+      task: 'Completa el método de ILogger para registrar un mensaje informativo (supuesto de 2025).',
+      code: `logger.{{1}}("Ejecución del método finalizada correctamente.");`,
+      gaps: [{ accept: ['LogInformation'] }],
+      why: 'ILogger tiene un método por nivel: LogTrace, LogDebug, LogInformation, LogWarning, LogError y LogCritical.',
+    },
+    {
+      kind: 'gaps',
+      lang: 'csharp',
+      title: 'Registrar el contexto',
+      task: 'Completa Program.cs para registrar el DbContext en la inyección de dependencias, usando SQL Server.',
+      code: `var builder = WebApplication.CreateBuilder(args);
+builder.Services.{{1}}<BecasContext>(o => o.UseSqlServer(cadena));`,
+      gaps: [{ accept: ['AddDbContext'] }],
+      why: 'AddDbContext registra el contexto (uno por petición) para que ASP.NET Core lo entregue a los controladores y endpoints que lo pidan.',
+    },
+  ],
 };
 
 // Para comparar: sin espacios fuera de las comillas.

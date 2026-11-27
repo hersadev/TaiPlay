@@ -347,7 +347,7 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
     short: 'Jakarta EE y .NET',
     title:
       'Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.',
-    lessons: ['pg-java', 'pg-csharp'],
+    lessons: ['jk-plataformas', 'jk-equivalencias', 'jk-maven', 'jk-dotnet', 'jk-java-codigo', 'jk-dotnet-codigo', 'pg-java', 'pg-csharp'],
     body: `## Java / Jakarta EE
 **Cómo se ejecuta Java**:
 - El código fuente se compila a **bytecode**, un código intermedio que ejecuta la **JVM** (*Java Virtual Machine*, máquina virtual de Java). Por eso un programa Java funciona en cualquier sistema que tenga JVM.

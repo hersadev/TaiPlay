@@ -75,6 +75,19 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     Fault, HTTPS con el handshake de TLS 1.3, certificados con `openssl s_client` y
     `x509` (y uno caducado), y el DNS con `dig`. Más ejercicios al azar de códigos de
     estado y métodos, y la teoría de arquitecturas, SOA e Internet.
+  - *Jakarta EE y .NET*: las dos plataformas comparadas (JVM y CLR, bytecode e IL, JIT,
+    ensamblados, las especificaciones de Jakarta EE) y sus piezas homólogas para
+    emparejar. Una API de Spring Boot con Maven simulado: pruebas que fallan por una
+    entidad JPA sin `@Id`, la versión en el `pom.xml`, el `.jar` y `curl` contra la API.
+    Una API de ASP.NET Core con la CLI `dotnet`: paquetes NuGet (`dotnet add package` y
+    el `dotnet package add` de .NET 10), los errores de C# de Entity Framework Core sin
+    su paquete ni su proveedor, `build`, `run` y `publish`. Y código de JPA, Spring,
+    JDBC, LINQ y ASP.NET Core como el de los supuestos, con retos de completar.
+  - *IA y análisis de datos*: qué es la IA y cómo aprende una máquina, los tipos de
+    aprendizaje, las herramientas que caen (TensorFlow, Keras, Machine Learning Services
+    de SQL Server), la IA generativa y su uso responsable, la inteligencia de negocio y
+    OLAP con SQL de verdad sobre un almacén en estrella (roll-up, drill-down, slice,
+    dice y pivot).
   - *Git y control de versiones*: un Git simulado en la terminal, con los mensajes de
     Git en castellano: `init`, `add`, `commit`, `status`, `diff`, `restore` y
     `.gitignore`; ramas con `switch` y `merge` (avance rápido y commit de fusión) y

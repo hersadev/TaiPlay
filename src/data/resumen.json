@@ -311,6 +311,37 @@
       ]
     },
     {
+      "id": "jakarta",
+      "title": "Jakarta EE y .NET",
+      "icon": "☕",
+      "lecciones": [
+        {
+          "id": "jk-plataformas",
+          "title": "Dos plataformas: Java/Jakarta EE y .NET"
+        },
+        {
+          "id": "jk-equivalencias",
+          "title": "Cada pieza de Java y su homóloga en .NET"
+        },
+        {
+          "id": "jk-maven",
+          "title": "Maven y Spring Boot: probar, versionar, empaquetar y arrancar"
+        },
+        {
+          "id": "jk-dotnet",
+          "title": ".NET con la CLI: paquetes NuGet, compilar, ejecutar y publicar"
+        },
+        {
+          "id": "jk-java-codigo",
+          "title": "Jakarta EE y Spring en código"
+        },
+        {
+          "id": "jk-dotnet-codigo",
+          "title": "ASP.NET Core y Entity Framework Core en código"
+        }
+      ]
+    },
+    {
       "id": "web",
       "title": "Desarrollo web: HTML, CSS y XML",
       "icon": "</>",

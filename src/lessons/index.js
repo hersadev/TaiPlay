@@ -15,6 +15,7 @@ import { git } from './git.js';
 import { web } from './web.js';
 import { servicios } from './servicios.js';
 import { ia } from './ia.js';
+import { jakarta } from './jakarta.js';
 import { legislacion } from './legislacion.js';
 
 export const TRACKS = [
@@ -80,6 +81,15 @@ export const TRACKS = [
     lessons: programacion,
     topics: ['programacion', 'datos', 'desarrollo-web', 'ing-software'],
     temas: ['B2T03', 'B3T02', 'B3T04', 'B3T05', 'B3T06', 'B3T07', 'B3T09'],
+  },
+  {
+    id: 'jakarta',
+    title: 'Jakarta EE y .NET',
+    icon: '☕',
+    description: 'Las dos plataformas del desarrollo empresarial comparadas pieza a pieza, Maven y Spring Boot en la terminal (pruebas, versión en el pom.xml, .jar y curl), la CLI de .NET con paquetes NuGet y Entity Framework Core, y código de JPA, Spring, LINQ y ASP.NET Core como el de los supuestos.',
+    lessons: jakarta,
+    topics: ['programacion'],
+    temas: ['B3T05'],
   },
   {
     id: 'web',

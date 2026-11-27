@@ -25,6 +25,7 @@ import { makeSysadminCommands, SYSADMIN_MANUAL, journalAdd, nodeSize } from './s
 import { makeGitCommands, GIT_MANUAL } from './git.js';
 import { httpCurl, HTTP_MANUAL } from './http.js';
 import { makeTlsCommands, TLS_MANUAL } from './tls.js';
+import { DEV_MANUAL, makeDevCommands, devCurl } from './dev.js';
 
 const ok = (out = '') => ({ out, err: '', code: 0 });
 const fail = (err, code = 1, out = '') => ({ out, err, code });
@@ -772,4 +773,7 @@ Object.assign(commands, makeTlsCommands({ ok, fail, readFile }));
 // curl habla con los servicios web simulados (http.js) y, para cualquier
 // otro host, sigue siendo el de los contenedores y servicios locales.
 const localCurl = commands.curl;
-commands.curl = (sh, ctx, argv, stdin) => httpCurl(sh, ctx, argv, readFile, writeFile) ?? localCurl(sh, ctx, argv, stdin);
+commands.curl = (sh, ctx, argv, stdin) => httpCurl(sh, ctx, argv, readFile, writeFile) ?? devCurl(sh, ctx, argv) ?? localCurl(sh, ctx, argv, stdin);
+// Maven, java, dotnet y sed (ruta de Jakarta EE y .NET).
+Object.assign(MANUAL, DEV_MANUAL);
+Object.assign(commands, makeDevCommands({ ok, fail, readFile, writeFile }));
