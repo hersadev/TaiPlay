@@ -37,10 +37,20 @@ export function TemarioPage() {
       <h1 className="text-2xl font-bold text-gray-100">Temario</h1>
       <p className="mt-1 max-w-3xl text-gray-400">
         Los 33 temas del programa oficial, con una ficha de repaso de lo esencial, un test corto y las preguntas reales que han
-        caído de cada uno. La barra verde muestra cuántas de esas preguntas tienes dominadas.
+        caído de cada uno.
       </p>
       <p className="mt-2 text-sm text-gray-500">
         {done}/{TEMAS.length} fichas superadas
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
+        <span className="flex items-center gap-1.5">
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-green-600 text-[10px] text-white">✓</span>
+          Has aprobado el test de la ficha
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-1.5 w-6 rounded bg-green-500" />
+          Preguntas de examen del tema que aciertas
+        </span>
       </p>
 
       <div className="mt-6 space-y-8">
@@ -60,6 +70,7 @@ export function TemarioPage() {
                       className="flex h-full items-start gap-3 rounded-xl border border-gray-700 bg-gray-900 p-3 hover:border-yellow-400"
                     >
                       <span
+                        title={s.done ? 'Ficha superada: has aprobado su test de repaso' : `Tema ${t.n}`}
                         className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-mono text-sm ${
                           s.done ? 'bg-green-600 text-white' : 'bg-gray-800 text-gray-300'
                         }`}
@@ -70,17 +81,19 @@ export function TemarioPage() {
                         <p className="font-medium text-gray-100">{t.short}</p>
                         <p className="line-clamp-1 text-xs text-gray-500">{t.title}</p>
                         <div className="mt-2 flex items-center gap-2 text-xs text-gray-400">
-                          <span className="h-1.5 w-16 rounded bg-gray-800" title={`${s.ok}/${s.total} preguntas dominadas`}>
+                          <span className="h-1.5 w-16 rounded bg-gray-800" title={`Aciertas ${s.ok} de ${s.total} preguntas de examen de este tema`}>
                             <span
                               className="block h-1.5 rounded bg-green-500"
                               style={{ width: `${s.total ? (s.ok / s.total) * 100 : 0}%` }}
                             />
                           </span>
-                          <span title="Preguntas de este tema en los exámenes oficiales">{weight} preguntas</span>
-                          {s.seen > 0 && (
+                          <span title="Preguntas de este tema en los exámenes oficiales">{weight} preguntas de examen</span>
+                          {s.seen > 0 ? (
                             <span className="ml-auto text-green-300">
                               {s.ok}/{s.total} dominadas
                             </span>
+                          ) : (
+                            <span className="ml-auto text-gray-500">sin practicar</span>
                           )}
                         </div>
                       </div>
