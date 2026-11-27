@@ -1,9 +1,13 @@
 import { useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { CATEGORIES, LOGROS, dayStreak, xpOf, levelOf } from '../data/logros';
-import { useLogrosContext } from '../hooks/useAchievements';
+import { useProgress } from '../store/progress';
+import { logrosContext } from '../engine/evaluarLogros.js';
 
 export default function LogrosPage() {
-  const { ctx, badges } = useLogrosContext();
+  // useShallow conserva el mismo objeto mientras no cambie ninguna parte.
+  const ctx = useProgress(useShallow(logrosContext));
+  const badges = useProgress((s) => s.badges);
   const level = useMemo(() => levelOf(xpOf(ctx, badges)), [ctx, badges]);
   const earned = LOGROS.filter((l) => badges[l.id]).length;
   const pct = level.to ? ((level.xp - level.from) / (level.to - level.from)) * 100 : 100;

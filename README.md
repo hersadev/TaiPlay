@@ -168,6 +168,12 @@ que **cada lección práctica (terminal o SQL) se puede completar** con su soluc
 objetivo se cumple sin hacer nada. Si añades una lección, añade su solución a
 [tests/lessons.test.js](tests/lessons.test.js). También hay lint (`npm run lint`).
 
+La portada no importa las lecciones ni los exámenes (se descargan al entrar en
+cada apartado): pinta los títulos y recuentos de
+[src/data/resumen.json](src/data/resumen.json), que genera `npm run resumen`. Se
+regenera solo antes de `npm run dev` y `npm run build`, y un test avisa si se queda
+desfasado.
+
 ## Fuentes
 
 Los enunciados proceden de los cuestionarios oficiales publicados por el INAP, y las

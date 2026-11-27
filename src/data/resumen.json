@@ -1,0 +1,352 @@
+{
+  "preguntas": 675,
+  "rutas": [
+    {
+      "id": "fundamentos",
+      "title": "Empieza desde cero",
+      "icon": "◎",
+      "lecciones": [
+        {
+          "id": "f-ordenador",
+          "title": "¿Qué hay dentro de un ordenador?"
+        },
+        {
+          "id": "f-numeracion",
+          "title": "Bits, bytes y sistemas de numeración"
+        },
+        {
+          "id": "f-bases",
+          "title": "Practica: binario, octal, hexadecimal y bits"
+        },
+        {
+          "id": "f-almacenamiento",
+          "title": "Practica: KB y KiB, velocidades y RAID"
+        },
+        {
+          "id": "f-so",
+          "title": "El sistema operativo, archivos y carpetas"
+        },
+        {
+          "id": "f-redes",
+          "title": "Redes: IP, máscaras y el modelo OSI"
+        },
+        {
+          "id": "f-programar",
+          "title": "¿Qué es programar?"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "title": "Linux y la terminal",
+      "icon": "›_",
+      "lecciones": [
+        {
+          "id": "lx-terminal",
+          "title": "Tu primera terminal"
+        },
+        {
+          "id": "lx-navegar",
+          "title": "Moverse por las carpetas"
+        },
+        {
+          "id": "lx-crear",
+          "title": "Crear y borrar"
+        },
+        {
+          "id": "lx-leer",
+          "title": "Leer ficheros y vigilar logs"
+        },
+        {
+          "id": "lx-copiar",
+          "title": "Copiar, mover y escribir en ficheros"
+        },
+        {
+          "id": "lx-buscar",
+          "title": "Buscar: grep, find y tuberías"
+        },
+        {
+          "id": "lx-permisos",
+          "title": "Permisos, chmod y sudo"
+        },
+        {
+          "id": "lx-sistema",
+          "title": "Administrar el servidor web01"
+        },
+        {
+          "id": "lx-procesos",
+          "title": "Procesos, journalctl y kill"
+        },
+        {
+          "id": "lx-red",
+          "title": "Diagnosticar la red y abrir el cortafuegos"
+        },
+        {
+          "id": "lx-disco",
+          "title": "Disco lleno y fsck"
+        },
+        {
+          "id": "lx-lvm",
+          "title": "Ampliar un volumen LVM en caliente"
+        },
+        {
+          "id": "lx-cron",
+          "title": "Tareas programadas con cron"
+        },
+        {
+          "id": "lx-cron-calc",
+          "title": "Practica: leer y escribir crontab"
+        },
+        {
+          "id": "lx-paquetes",
+          "title": "Instalar software y programar tareas"
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Windows y PowerShell",
+      "icon": "⊞",
+      "lecciones": [
+        {
+          "id": "win-basico",
+          "title": "PowerShell desde cero"
+        },
+        {
+          "id": "win-copiar",
+          "title": "Copiar carpetas con Copy-Item"
+        },
+        {
+          "id": "win-firewall",
+          "title": "El Firewall de Windows: netsh y New-NetFirewallRule"
+        },
+        {
+          "id": "win-ad",
+          "title": "Active Directory en lo esencial"
+        },
+        {
+          "id": "win-dc",
+          "title": "Instalar un controlador de dominio"
+        },
+        {
+          "id": "win-replicacion",
+          "title": "Errores de replicación: repadmin y dcdiag"
+        },
+        {
+          "id": "win-sfc",
+          "title": "Reparar Windows: sfc y DISM"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker y contenedores",
+      "icon": "▣",
+      "lecciones": [
+        {
+          "id": "dk-conceptos",
+          "title": "¿Qué es un contenedor?"
+        },
+        {
+          "id": "dk-imagenes",
+          "title": "Descargar imágenes"
+        },
+        {
+          "id": "dk-primer",
+          "title": "Tu primer contenedor"
+        },
+        {
+          "id": "dk-servicios",
+          "title": "Un servidor web en segundo plano"
+        },
+        {
+          "id": "dk-parar",
+          "title": "Parar, matar y borrar"
+        },
+        {
+          "id": "dk-exec",
+          "title": "Trabajar dentro de un contenedor"
+        },
+        {
+          "id": "dk-build",
+          "title": "Tu propia imagen: Dockerfile y docker build"
+        },
+        {
+          "id": "dk-compose",
+          "title": "Varios servicios con Docker Compose"
+        },
+        {
+          "id": "dk-k8s",
+          "title": "Kubernetes: orquestar contenedores"
+        }
+      ]
+    },
+    {
+      "id": "redes",
+      "title": "Redes y comunicaciones",
+      "icon": "⇄",
+      "lecciones": [
+        {
+          "id": "rd-subnet-basico",
+          "title": "Subnetting I: máscaras, hosts, red y broadcast"
+        },
+        {
+          "id": "rd-subnet-dividir",
+          "title": "Subnetting II: dividir una red"
+        },
+        {
+          "id": "rd-protocolos",
+          "title": "Capas, protocolos y puertos"
+        },
+        {
+          "id": "rd-puertos-ipv6",
+          "title": "Practica: puertos e IPv6"
+        },
+        {
+          "id": "rd-vlan",
+          "title": "Switches y VLAN"
+        },
+        {
+          "id": "rd-ios-vlan",
+          "title": "Cisco IOS I: crear VLAN y asignar puertos"
+        },
+        {
+          "id": "rd-ios-svi",
+          "title": "Cisco IOS II: SVI, DHCP relay, troncal y port-security"
+        }
+      ]
+    },
+    {
+      "id": "bbdd",
+      "title": "Bases de datos y SQL",
+      "icon": "▤",
+      "lecciones": [
+        {
+          "id": "bd-modelo",
+          "title": "¿Qué es una base de datos relacional?"
+        },
+        {
+          "id": "sql-select",
+          "title": "Tu primera consulta: SELECT"
+        },
+        {
+          "id": "sql-filtros",
+          "title": "Filtrar y ordenar: WHERE, LIKE, IN y ORDER BY"
+        },
+        {
+          "id": "sql-modificar",
+          "title": "Modificar datos: INSERT, UPDATE y DELETE"
+        },
+        {
+          "id": "sql-crear",
+          "title": "Crear tablas y restricciones"
+        },
+        {
+          "id": "sql-join",
+          "title": "Combinar tablas: JOIN"
+        },
+        {
+          "id": "sql-agrupar",
+          "title": "Contar y agrupar: COUNT, GROUP BY y HAVING"
+        },
+        {
+          "id": "sql-subconsultas",
+          "title": "Subconsultas"
+        },
+        {
+          "id": "sql-transacciones",
+          "title": "Transacciones y disparadores"
+        }
+      ]
+    },
+    {
+      "id": "programacion",
+      "title": "Programación",
+      "icon": "{}",
+      "lecciones": [
+        {
+          "id": "pg-js-tipos",
+          "title": "JavaScript I: tipos y operadores"
+        },
+        {
+          "id": "pg-js-control",
+          "title": "JavaScript II: condiciones y bucles"
+        },
+        {
+          "id": "pg-js-funciones",
+          "title": "JavaScript III: funciones, arrays y objetos"
+        },
+        {
+          "id": "pg-js-async",
+          "title": "JavaScript IV: asincronía, fetch y errores"
+        },
+        {
+          "id": "pg-java",
+          "title": "Java: leer código y encontrar el error"
+        },
+        {
+          "id": "pg-csharp",
+          "title": "C# y .NET: leer código y encontrar el error"
+        }
+      ]
+    },
+    {
+      "id": "seguridad",
+      "title": "Seguridad",
+      "icon": "⛨",
+      "lecciones": [
+        {
+          "id": "sg-conceptos",
+          "title": "Dimensiones de la seguridad y tipos de ataque"
+        },
+        {
+          "id": "sg-permisos-calc",
+          "title": "Permisos de Linux: octal, rwx y umask"
+        },
+        {
+          "id": "sg-bastionado",
+          "title": "Bastionar ficheros: find -perm, chmod y chown"
+        },
+        {
+          "id": "sg-hashes",
+          "title": "Comprobar descargas con hashes"
+        },
+        {
+          "id": "sg-firewall",
+          "title": "El cortafuegos de RHEL: firewall-cmd"
+        },
+        {
+          "id": "sg-ccn",
+          "title": "Las herramientas del CCN-CERT"
+        }
+      ]
+    },
+    {
+      "id": "legislacion",
+      "title": "Legislación y Administración",
+      "icon": "§",
+      "lecciones": [
+        {
+          "id": "lg-repaso",
+          "title": "Repaso espaciado: plazos, mayorías y artículos"
+        },
+        {
+          "id": "lg-test-constitucion",
+          "title": "Test: Constitución, Cortes y Gobierno"
+        },
+        {
+          "id": "lg-test-empleo",
+          "title": "Test: empleo público, transparencia e igualdad"
+        },
+        {
+          "id": "lg-test-digital",
+          "title": "Test: firma electrónica y protección de datos"
+        },
+        {
+          "id": "lg-test-electronica",
+          "title": "Test: procedimiento y administración electrónica"
+        }
+      ]
+    }
+  ]
+}

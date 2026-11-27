@@ -3,6 +3,7 @@ import { BLOQUES, findTema, TEMAS } from '../data/temario';
 import { ALL_QUESTIONS, PROPIAS } from '../data/exams';
 import { findLesson } from '../lessons';
 import { useProgress } from '../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { href } from '../hooks/useRoute';
 import RichText from '../components/ui/RichText';
 import ConceptQuiz from '../components/quiz/ConceptQuiz';
@@ -13,7 +14,7 @@ const questionsOf = (temaId) => ALL_QUESTIONS.filter((q) => q.tema === temaId);
 // Estado de un tema para el alumno: ficha superada (test) y dominio de sus
 // preguntas reales (acertadas la última vez / total no anuladas).
 function useTemaStats() {
-  const { lessons, answers } = useProgress();
+  const { lessons, answers } = useProgress(useShallow((s) => ({ lessons: s.lessons, answers: s.answers })));
   return useMemo(() => {
     const stats = {};
     for (const t of TEMAS) {

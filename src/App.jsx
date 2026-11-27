@@ -76,8 +76,6 @@ function Page({ segments, params }) {
 export default function App() {
   const { segments, params } = useRoute();
   const section = segments[0];
-  const { current: logro, dismiss } = useAchievements();
-  const level = useLevel();
   const welcomed = useProgress((s) => s.welcomed);
   const markWelcomed = useProgress((s) => s.markWelcomed);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
@@ -136,13 +134,7 @@ export default function App() {
           >
             ?
           </button>
-          <a
-            href={href('logros')}
-            title={`Nivel ${level.n}: ${level.name} · ${level.xp} puntos`}
-            className={`shrink-0 rounded-lg px-2 py-1.5 text-sm ${section === 'logros' ? 'bg-gray-800 text-yellow-300' : 'text-gray-300 hover:bg-gray-900'}`}
-          >
-            🏆 <span className="font-mono">Nv {level.n}</span>
-          </a>
+          <NivelLink active={section === 'logros'} />
         </div>
         {menuOpen && (
           <nav id="menu-movil" className="grid grid-cols-2 gap-1 border-t border-gray-800 px-4 py-3 text-sm lg:hidden">
@@ -160,7 +152,7 @@ export default function App() {
         )}
       </header>
       <EnCursoBanner segments={segments} />
-      <LogroToast logro={logro} onClose={dismiss} />
+      <LogrosAvisos />
       {(welcomeOpen || !welcomed) && <WelcomePanel onClose={closeWelcome} />}
       <main className="flex-1">
         <Suspense fallback={<p className="px-4 py-8 text-center text-sm text-gray-500">Cargando…</p>}>
@@ -170,6 +162,26 @@ export default function App() {
       {section !== 'aprende' && <Footer />}
     </div>
   );
+}
+
+// El nivel y los avisos de logros van en componentes propios: así, al
+// responder una pregunta solo se repintan ellos y no toda la app.
+function NivelLink({ active }) {
+  const level = useLevel();
+  return (
+    <a
+      href={href('logros')}
+      title={`Nivel ${level.n}: ${level.name} · ${level.xp} puntos`}
+      className={`shrink-0 rounded-lg px-2 py-1.5 text-sm ${active ? 'bg-gray-800 text-yellow-300' : 'text-gray-300 hover:bg-gray-900'}`}
+    >
+      🏆 <span className="font-mono">Nv {level.n}</span>
+    </a>
+  );
+}
+
+function LogrosAvisos() {
+  const { current, dismiss } = useAchievements();
+  return <LogroToast logro={current} onClose={dismiss} />;
 }
 
 function Footer() {

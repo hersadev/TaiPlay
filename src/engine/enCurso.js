@@ -5,6 +5,9 @@
 // items son las preguntas en su orden, solo con lo que no está en el banco:
 // { id, reserve, seq } (el simulacro mezclado renumera y elige las reservas).
 
+// Cómo se nombra cada tipo de examen en los avisos.
+export const KIND = { simulacro: 'simulacro', supuesto: 'supuesto' };
+
 export const toItems = (questions) => questions.map((q) => ({ id: q.id, reserve: Boolean(q.reserve), seq: q.seq ?? null }));
 
 // find: id → pregunta del banco. Las que ya no existan (el banco cambia

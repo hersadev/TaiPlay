@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useProgress } from '../../store/progress';
 import { href } from '../../hooks/useRoute';
 import { useHoy } from '../../hooks/useHoy';
-import { addDays } from '../../engine/repaso/srs.js';
+import { addDays, deckStats } from '../../engine/repaso/srs.js';
+import { repasoStats } from '../../engine/repaso/falladas.js';
+import { BANK } from '../../data/exams';
+import { TARJETAS } from '../../data/legislacion/tarjetas.js';
 import { today } from '../../utils/dates';
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -13,9 +16,15 @@ const fmtDay = (day) => {
   return new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 };
 
-// Portada: la sesión del día y el plan hasta el examen.
-export default function HoyPanel({ falladas, tarjetas }) {
+// Portada: la sesión del día y el plan hasta el examen. Necesita el banco y
+// las tarjetas, así que HomePage lo carga aparte (lazy).
+export default function HoyPanel() {
   const { plan, sesion } = useHoy();
+  const answers = useProgress((s) => s.answers);
+  const cards = useProgress((s) => s.cards);
+  const day = today();
+  const falladas = useMemo(() => repasoStats(BANK, answers, day).pendientes, [answers, day]);
+  const tarjetas = useMemo(() => deckStats(TARJETAS, cards, day).pendientes, [cards, day]);
   return (
     <section className="mt-8 grid gap-4 lg:grid-cols-2">
       <SesionCard sesion={sesion} falladas={falladas} tarjetas={tarjetas} />

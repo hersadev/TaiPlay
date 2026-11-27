@@ -3,6 +3,7 @@ import { findLesson, findTrack } from '../lessons';
 import { findQuestion } from '../data/exams';
 import { createShell } from '../engine/terminal/shell.js';
 import { useProgress } from '../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { href } from '../hooks/useRoute';
 import RichText from '../components/ui/RichText';
 import Terminal from '../components/terminal/Terminal';
@@ -90,7 +91,7 @@ export function ExamLinks({ ids }) {
 // la shell o la base de datos que reciben los check().
 function useObjectives(lesson) {
   const saved = useProgress((s) => s.lessons[lesson.id]);
-  const { saveObjectives, completeLesson } = useProgress();
+  const { saveObjectives, completeLesson } = useProgress(useShallow((s) => ({ saveObjectives: s.saveObjectives, completeLesson: s.completeLesson })));
   const [done, setDone] = useState(() => lesson.objectives.map((_, i) => Boolean(saved?.objectives?.[i])));
   const allDone = done.every(Boolean);
 
@@ -317,7 +318,7 @@ function ReadingLayout({ lesson, track, next, prev, done, wide = false, children
 // La lección se completa cuando están todos.
 function CodeLesson({ lesson, track, next, prev }) {
   const saved = useProgress((s) => s.lessons[lesson.id]);
-  const { saveObjectives, completeLesson } = useProgress();
+  const { saveObjectives, completeLesson } = useProgress(useShallow((s) => ({ saveObjectives: s.saveObjectives, completeLesson: s.completeLesson })));
   const nEx = lesson.exercises.length;
   const solved = [...lesson.exercises, ...lesson.challenges].map((_, i) => Boolean(saved?.objectives?.[i]));
   const onSolve = (i) => {

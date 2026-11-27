@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ALL_QUESTIONS } from '../data/exams';
 import { useProgress } from '../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { href } from '../hooks/useRoute';
 import QuestionCard from '../components/quiz/QuestionCard';
 import KeyHints from '../components/ui/KeyHints';
@@ -170,7 +171,7 @@ function StageNode({ stage, n, state, fails, onPlay }) {
 function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit }) {
   const answers = useProgress.getState().answers;
   const [questions] = useState(() => drawRun(stage, ALL_QUESTIONS, answers));
-  const { roadPass, roadFail } = useProgress();
+  const { roadPass, roadFail } = useProgress(useShallow((s) => ({ roadPass: s.roadPass, roadFail: s.roadFail })));
   const key = PATHS[mode].key;
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState([]);

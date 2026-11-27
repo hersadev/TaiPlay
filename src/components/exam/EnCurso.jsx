@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useProgress } from '../../store/progress';
 import { href } from '../../hooks/useRoute';
-import { secondsLeft } from '../../engine/enCurso.js';
-import { KIND } from './retomar';
+import { secondsLeft, KIND } from '../../engine/enCurso.js';
 
 // Segundos que le quedan, refrescado cada `every` ms.
 function useLeft(enCurso, every = 1000) {

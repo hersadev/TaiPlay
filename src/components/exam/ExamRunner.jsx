@@ -4,6 +4,7 @@ import SupuestoContext from './SupuestoContext';
 import ExamResults from './ExamResults';
 import { scoreExam } from '../../utils/scoring';
 import { useProgress } from '../../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { findExam } from '../../data/exams';
 import { seenBefore } from '../../engine/simulacro';
 import { secondsLeft, toItems } from '../../engine/enCurso.js';
@@ -21,7 +22,15 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 // guardado). El reloj sigue corriendo mientras tanto, como en el examen.
 // route: { path, params } de la página que lo abre, para volver a ella.
 export default function ExamRunner({ title, questions, timeLimitMin, kind, route, resume = null, onExit }) {
-  const { settings, addAttempt, recordAnswer, saveEnCurso, clearEnCurso } = useProgress();
+  const { settings, addAttempt, recordAnswer, saveEnCurso, clearEnCurso } = useProgress(
+    useShallow((s) => ({
+      settings: s.settings,
+      addAttempt: s.addAttempt,
+      recordAnswer: s.recordAnswer,
+      saveEnCurso: s.saveEnCurso,
+      clearEnCurso: s.clearEnCurso,
+    })),
+  );
   const [answers, setAnswers] = useState(() => resume?.answers ?? {});
   const [flags, setFlags] = useState(() => resume?.flags ?? {});
   const [idx, setIdx] = useState(() => Math.min(resume?.idx ?? 0, questions.length - 1));

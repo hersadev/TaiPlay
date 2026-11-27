@@ -11,16 +11,12 @@ import { TEMAS, BLOQUES } from './temario/index.js';
 import { today } from '../utils/dates.js';
 import { buildRoad, cleanStreak, passedAfterFails, stageCleared } from '../engine/road.js';
 import { inRepaso } from '../engine/repaso/falladas.js';
+import { examAnswers, answered, correct, xpOf, LEVELS, levelOf } from './niveles.js';
 
 const done = (ctx, id) => Boolean(ctx.lessons[id]?.done);
 const trackLessons = (id) => TRACKS.find((t) => t.id === id)?.lessons ?? [];
 const trackProgress = (id) => (ctx) => [trackLessons(id).filter((l) => done(ctx, l.id)).length, trackLessons(id).length];
 const temasDone = (ctx, list = TEMAS) => list.filter((t) => done(ctx, t.id)).length;
-// Solo preguntas de examen: las propias de TaiPlay (ids «tp-…», no
-// oficiales) no cuentan para los logros de preguntas.
-const examAnswers = (ctx) => Object.entries(ctx.answers).filter(([id]) => !id.startsWith('tp-')).map(([, a]) => a);
-const answered = (ctx) => examAnswers(ctx).length;
-const correct = (ctx) => examAnswers(ctx).filter((a) => a.last === 'ok').length;
 const examAttempts = (ctx, kind) => ctx.attempts.filter((a) => a.kind === kind);
 const pctOf = (a) => (a.total ? a.net / a.total : 0);
 const bestPct = (ctx, kind) => Math.max(0, ...examAttempts(ctx, kind).map(pctOf));
@@ -46,11 +42,25 @@ export function dayStreak(days, now = new Date()) {
 
 // Un tema está dominado si se han acertado (en el último intento) todas sus
 // preguntas no anuladas, y tiene al menos 3.
-const temasDominados = (ctx) =>
-  TEMAS.filter((t) => {
-    const qs = ctx.questions.filter((q) => q.tema === t.id && !q.annulled);
+// Las preguntas no anuladas, en total y por tema, se agrupan una vez por
+// lista: los logros se evalúan tras cada respuesta.
+const validCache = new WeakMap();
+const validOf = (ctx) => {
+  if (!validCache.has(ctx.questions)) {
+    const all = ctx.questions.filter((q) => !q.annulled);
+    const porTema = new Map();
+    for (const q of all) porTema.set(q.tema, [...(porTema.get(q.tema) ?? []), q]);
+    validCache.set(ctx.questions, { all, porTema });
+  }
+  return validCache.get(ctx.questions);
+};
+const temasDominados = (ctx) => {
+  const { porTema } = validOf(ctx);
+  return TEMAS.filter((t) => {
+    const qs = porTema.get(t.id) ?? [];
     return qs.length >= 3 && qs.every((q) => ctx.answers[q.id]?.last === 'ok');
   }).length;
+};
 
 // Los tramos del Road dependen de las preguntas: se calculan una vez por lista.
 const roadCache = new WeakMap();
@@ -119,7 +129,7 @@ export const LOGROS = [
     name: 'Las he visto todas',
     desc: 'Responde todas las preguntas del banco (no anuladas) al menos una vez.',
     ...fromProgress((c) => {
-      const valid = c.questions.filter((q) => !q.annulled);
+      const valid = validOf(c).all;
       return [valid.filter((q) => c.answers[q.id]).length, valid.length];
     }),
   },
@@ -177,38 +187,9 @@ export const LOGROS = [
   { id: 'dias-30', cat: 'constancia', icon: '🌳', name: 'Hábito de opositor', desc: 'Acumula 30 días de estudio.', ...counter((c) => c.days.length, 30) },
 ];
 
-// Experiencia y niveles: una forma sencilla de ver el avance de un vistazo.
-export function xpOf(ctx, badges = {}) {
-  const lessons = Object.entries(ctx.lessons).filter(([, l]) => l.done);
-  const temas = lessons.filter(([id]) => /^B\dT\d\d$/.test(id)).length;
-  return (
-    (lessons.length - temas) * 20 +
-    temas * 15 +
-    correct(ctx) * 3 +
-    answered(ctx) +
-    ctx.attempts.length * 25 +
-    ((ctx.road?.cleared ?? 0) + (ctx.roadLoco?.cleared ?? 0)) * 15 +
-    Object.keys(badges).length * 10
-  );
-}
-
-export const LEVELS = [
-  { min: 0, name: 'Primeros pasos' },
-  { min: 100, name: 'En marcha' },
-  { min: 250, name: 'Cogiendo ritmo' },
-  { min: 500, name: 'Constancia' },
-  { min: 850, name: 'Buen nivel' },
-  { min: 1300, name: 'Dominio' },
-  { min: 1900, name: 'Experto en el temario' },
-  { min: 2600, name: 'Preparado para el examen' },
-];
-
-export function levelOf(xp) {
-  let i = 0;
-  while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1].min) i++;
-  const next = LEVELS[i + 1];
-  return { n: i + 1, name: LEVELS[i].name, xp, from: LEVELS[i].min, to: next?.min ?? null };
-}
+// Los niveles viven en data/niveles.js (los pinta la cabecera); se
+// reexportan aquí para quien ya los toma de este módulo.
+export { xpOf, LEVELS, levelOf };
 
 // Logros que se acaban de conseguir (no ganados todavía y con check cierto).
 export function newlyEarned(ctx, badges) {

@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/resumen.js",
     "build": "vite build",
+    "prebuild": "node scripts/resumen.js",
     "lint": "eslint .",
     "test": "node --test",
     "preview": "vite preview",
-    "codigo": "node scripts/codigo.js"
+    "codigo": "node scripts/codigo.js",
+    "resumen": "node scripts/resumen.js"
   },
   "dependencies": {
     "react": "^18.3.1",

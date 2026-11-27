@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EXAMS, ALL_QUESTIONS } from '../data/exams';
 import { useProgress } from '../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { navigate } from '../hooks/useRoute';
 import ExamRunner from '../components/exam/ExamRunner';
 import { buildMixedExam } from '../engine/simulacro';
@@ -24,7 +25,9 @@ const PENALTIES = [
 // examen pasado tal cual o uno mezclado (engine/simulacro.js), que se monta
 // de nuevo cada vez que se empieza.
 export default function SimulacroPage() {
-  const { settings, updateSettings, attempts } = useProgress();
+  const { settings, updateSettings, attempts } = useProgress(
+    useShallow((s) => ({ settings: s.settings, updateSettings: s.updateSettings, attempts: s.attempts })),
+  );
   const [examId, setExamId] = useState(MEZCLA);
   const [supuesto, setSupuesto] = useState('supuesto1');
   const [running, setRunning] = useState(null);

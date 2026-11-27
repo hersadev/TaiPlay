@@ -1,24 +1,29 @@
-import { ALL_LESSONS, TRACKS } from '../lessons';
-import { ALL_QUESTIONS, BANK } from '../data/exams';
+import { lazy, Suspense } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { useProgress } from '../store/progress';
 import { href } from '../hooks/useRoute';
-import { TARJETAS } from '../data/legislacion/tarjetas.js';
-import { deckStats } from '../engine/repaso/srs.js';
-import { repasoStats } from '../engine/repaso/falladas.js';
-import { today } from '../utils/dates';
 import { SECTIONS } from '../data/secciones';
-import HoyPanel from '../components/hoy/HoyPanel';
+import { answered, correct } from '../data/niveles.js';
+import RESUMEN from '../data/resumen.json';
 
+// La portada solo usa recuentos ya calculados (data/resumen.json, ver
+// scripts/resumen.js): las lecciones y los exámenes se descargan al entrar en
+// sus apartados. El panel de hoy sí necesita el banco para montar la sesión,
+// así que se carga aparte, después de pintar lo demás.
+const HoyPanel = lazy(() => import('../components/hoy/HoyPanel'));
+
+const TRACKS = RESUMEN.rutas;
+const ALL_LESSONS = TRACKS.flatMap((t) => t.lecciones.map((l) => ({ ...l, trackId: t.id })));
 
 export default function HomePage() {
-  const { lessons, answers, attempts, cards } = useProgress();
-  const repaso = deckStats(TARJETAS, cards, today());
+  const { lessons, answers, attempts } = useProgress(
+    useShallow((s) => ({ lessons: s.lessons, answers: s.answers, attempts: s.attempts })),
+  );
   const doneLessons = ALL_LESSONS.filter((l) => lessons[l.id]?.done).length;
-  const seen = ALL_QUESTIONS.filter((q) => answers[q.id]).map((q) => answers[q.id]);
-  const ok = seen.filter((a) => a.last === 'ok').length;
+  const seen = Math.min(answered({ answers }), RESUMEN.preguntas);
+  const ok = correct({ answers });
   const nextLesson = ALL_LESSONS.find((l) => !lessons[l.id]?.done);
-  const falladas = repasoStats(BANK, answers, today());
-  const isNew = doneLessons === 0 && seen.length === 0;
+  const isNew = doneLessons === 0 && seen === 0;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -26,7 +31,7 @@ export default function HomePage() {
         <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ ./preparar-tai</p>
         <h1 className="mt-2 text-3xl font-bold text-gray-100 sm:text-4xl">Prepara el TAI practicando, aunque partas de cero</h1>
         <p className="mt-3 text-lg text-gray-400">
-          Aprende cada tema con explicaciones sencillas y ejercicios guiados, practica con las {ALL_QUESTIONS.length} preguntas reales de
+          Aprende cada tema con explicaciones sencillas y ejercicios guiados, practica con las {RESUMEN.preguntas} preguntas reales de
           los últimos exámenes y ensaya los supuestos prácticos en condiciones de examen. Todo se guarda en tu navegador.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -47,12 +52,14 @@ export default function HomePage() {
       {!isNew && (
         <section className="mt-8 grid gap-3 sm:grid-cols-4">
           <Stat value={`${doneLessons}/${ALL_LESSONS.length}`} label="lecciones completadas" />
-          <Stat value={`${seen.length}/${ALL_QUESTIONS.length}`} label="preguntas practicadas" />
-          <Stat value={seen.length ? `${Math.round((ok / seen.length) * 100)} %` : '—'} label="aciertos (último intento)" />
+          <Stat value={`${seen}/${RESUMEN.preguntas}`} label="preguntas practicadas" />
+          <Stat value={seen ? `${Math.round((ok / seen) * 100)} %` : '—'} label="aciertos (último intento)" />
           <Stat value={attempts.length} label="supuestos y simulacros hechos" />
         </section>
       )}
-      <HoyPanel falladas={falladas.pendientes} tarjetas={repaso.pendientes} />
+      <Suspense fallback={<div className="mt-8 min-h-[16rem] rounded-xl border border-gray-800 bg-gray-900/50" aria-hidden="true" />}>
+        <HoyPanel />
+      </Suspense>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SECTIONS.map((s) => (
@@ -70,7 +77,7 @@ export default function HomePage() {
           {TRACKS.map((t) => (
             <a key={t.id} href={href(`aprende/${t.id}`)} className="rounded-full border border-gray-700 px-3 py-1 text-sm text-gray-300 hover:border-yellow-400">
               <span className="mr-1 font-mono text-yellow-400">{t.icon}</span> {t.title}
-              {!t.lessons.length && <span className="ml-1 text-gray-500">(pronto)</span>}
+              {!t.lecciones.length && <span className="ml-1 text-gray-500">(pronto)</span>}
             </a>
           ))}
         </div>

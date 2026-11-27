@@ -1,7 +1,5 @@
 import { findQuestion } from '../../data/exams';
-import { fromItems } from '../../engine/enCurso.js';
-
-export const KIND = { simulacro: 'simulacro', supuesto: 'supuesto' };
+import { fromItems, KIND } from '../../engine/enCurso.js';
 
 // Las preguntas de un intento guardado, tal como estaban al empezar.
 export const resumeQuestions = (enCurso) => fromItems(enCurso.items, findQuestion);

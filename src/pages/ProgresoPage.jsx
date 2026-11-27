@@ -3,6 +3,7 @@ import { ALL_LESSONS } from '../lessons';
 import { ALL_QUESTIONS, BANK } from '../data/exams';
 import { BLOQUES, TEMAS } from '../data/temario';
 import { useProgress } from '../store/progress';
+import { useShallow } from 'zustand/react/shallow';
 import { href } from '../hooks/useRoute';
 import { repasoStats } from '../engine/repaso/falladas.js';
 import { simulacroSeries, weakTemas, coverage } from '../engine/progreso.js';
@@ -15,7 +16,9 @@ const fecha = (at) => new Date(at).toLocaleDateString('es-ES', { day: 'numeric',
 // Panel de progreso: evolución en los simulacros, temas más flojos y cuánto
 // se ha visto de cada bloque del programa.
 export default function ProgresoPage({ params }) {
-  const { lessons, answers, attempts } = useProgress();
+  const { lessons, answers, attempts } = useProgress(
+    useShallow((s) => ({ lessons: s.lessons, answers: s.answers, attempts: s.attempts })),
+  );
   const series = useMemo(() => simulacroSeries(attempts), [attempts]);
   const weak = useMemo(() => weakTemas(BANK, answers, TEMAS), [answers]);
   const cover = useMemo(() => coverage(ALL_QUESTIONS, answers, BLOQUES, lessons), [answers, lessons]);
