@@ -5,7 +5,7 @@ export const bloque4 = [
     id: 'B4T01',
     short: 'Administración del sistema operativo',
     title:
-      'Administración del sistema operativo y software de base. Funciones y responsabilidades. Actualización, mantenimiento y reparación del sistema operativo.',
+      'Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.',
     lessons: ['lx-sistema', 'lx-permisos', 'lx-leer', 'lx-cron'],
     body: `## Funciones del administrador
 Gestionar usuarios y permisos, instalar y actualizar software (parches de seguridad), vigilar el rendimiento y los registros, hacer copias de seguridad, automatizar tareas y documentar todos los cambios.
@@ -58,7 +58,7 @@ PV (volumen físico) → **VG** (grupo de volúmenes) → **LV** (volumen lógic
     id: 'B4T02',
     short: 'Bases de datos, almacenamiento y backup',
     title:
-      'Administración de bases de datos. Funciones y responsabilidades. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.',
+      'Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.',
     lessons: ['dk-conceptos'],
     body: `## El administrador de bases de datos (DBA)
 Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuperaciones, ajusta el rendimiento (índices, planes de ejecución) y vigila la integridad y la seguridad.
@@ -101,8 +101,9 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
   },
   {
     id: 'B4T03',
-    short: 'Correo electrónico y contenedores',
-    title: 'Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios.',
+    short: 'Correo, contenedores y cloud',
+    title:
+      'Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.',
     lessons: ['dk-conceptos', 'dk-imagenes', 'dk-primer', 'dk-servicios', 'dk-parar', 'dk-exec', 'dk-k8s'],
     body: `## Correo electrónico
 - **SMTP** envía el correo entre servidores (puertos 25, 587 de *submission* y 465 sobre TLS).
@@ -117,7 +118,20 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
 
 ## Microservicios y Kubernetes
 - **Microservicios**: aplicaciones partidas en servicios pequeños e independientes, que se comunican por API y se despliegan por separado.
-- **Kubernetes**: Pods, Deployments y **Services** (que admiten **TCP**, UDP y SCTP). El plano de control lo forman **kube-apiserver**, **etcd** (el estado), **kube-scheduler** (que decide en qué nodo va cada Pod) y kube-controller-manager. En cada nodo trabajan el kubelet y kube-proxy.`,
+- **Kubernetes**: Pods, Deployments y **Services** (que admiten **TCP**, UDP y SCTP). El plano de control lo forman **kube-apiserver**, **etcd** (el estado), **kube-scheduler** (que decide en qué nodo va cada Pod) y kube-controller-manager. En cada nodo trabajan el kubelet y kube-proxy.
+
+## Cloud computing
+- Definición del **NIST** (SP 800-145): un modelo para acceder por red, bajo demanda, a un conjunto compartido de recursos configurables que se aprovisionan y liberan rápidamente con un esfuerzo mínimo de gestión.
+- **Cinco características esenciales**: **autoservicio bajo demanda**, **amplio acceso a la red**, **agrupación de recursos** (*pooling*, multiusuario), **elasticidad rápida** y **servicio medido** (pagas por lo que usas).
+- **Modelos de servicio**, de más a menos control para el cliente:
+  - **IaaS** (infraestructura): el proveedor da máquinas virtuales, red y almacenamiento; el cliente gestiona el sistema operativo y todo lo que hay encima. Ejemplos: Amazon EC2, Azure Virtual Machines, Google Compute Engine.
+  - **PaaS** (plataforma): el proveedor gestiona también el sistema operativo y el entorno de ejecución; el cliente solo despliega su código y sus datos. Ejemplos: Azure App Service, Google App Engine, Heroku.
+  - **SaaS** (software): el cliente usa una aplicación terminada. Ejemplos: Microsoft 365, Gmail, Salesforce.
+  - **FaaS** o *serverless*: se ejecutan funciones sueltas en respuesta a eventos y se paga por ejecución (AWS Lambda, Azure Functions).
+- **Responsabilidad compartida**: la seguridad *de* la nube es del proveedor y la seguridad *en* la nube (datos, identidades, configuración), del cliente. Cuanto más se sube de IaaS a SaaS, más responsabilidad asume el proveedor; los **datos** y los accesos son siempre del cliente.
+- **Modelos de despliegue**: nube **privada** (para una sola organización, en sus instalaciones o en las de un tercero; por ejemplo, con **OpenStack**), **pública** (de un proveedor, compartida por muchos clientes: AWS, Azure, Google Cloud), **comunitaria** (compartida por organizaciones con necesidades comunes) e **híbrida** (combina privada y pública, con portabilidad entre ellas). **Multinube**: usar varios proveedores públicos a la vez.
+- **Riesgos**: dependencia del proveedor (*vendor lock-in*), la ubicación de los datos (RGPD), la disponibilidad de la conexión y una mala configuración.
+- En el sector público, los servicios en la nube deben cumplir el **ENS**: el proveedor necesita la certificación de conformidad en la categoría del sistema, y la guía **CCN-STIC 823** explica cómo usarlos de forma segura.`,
     quiz: [
       {
         q: 'Puerto estándar de IMAPS:',
@@ -136,6 +150,18 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
         options: ['Son lo mismo', 'stop manda SIGTERM (cierre ordenado) y kill SIGKILL (inmediato)', 'kill borra el contenedor', 'stop borra la imagen'],
         answer: 1,
         why: 'kill corta al instante; ninguno de los dos borra nada.',
+      },
+      {
+        q: 'Si el proveedor gestiona el sistema operativo y el entorno de ejecución, y el cliente solo despliega su código, el modelo es…',
+        options: ['IaaS', 'PaaS', 'SaaS', 'On-premise'],
+        answer: 1,
+        why: 'En IaaS el cliente gestiona el sistema operativo; en SaaS ni siquiera despliega código.',
+      },
+      {
+        q: '¿Cuál NO es una de las cinco características esenciales del cloud según el NIST?',
+        options: ['Elasticidad rápida', 'Servicio medido', 'Autoservicio bajo demanda', 'Ubicación fija de los datos'],
+        answer: 3,
+        why: 'Las otras dos son el amplio acceso a la red y la agrupación de recursos.',
       },
     ],
   },
@@ -185,7 +211,7 @@ Instala y configura el SGBD, gestiona usuarios y permisos, hace copias y recuper
     id: 'B4T05',
     short: 'Seguridad: conceptos, amenazas y criptografía',
     title:
-      'Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de alimentación ininterrumpida.',
+      'Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.',
     lessons: [],
     body: `## Dimensiones de la seguridad
 Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilidad. Ejemplo: una base de datos corrupta e inaccesible afecta a la **integridad** y a la **disponibilidad**.
@@ -211,7 +237,26 @@ Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilida
 ## CPD y su infraestructura
 - **TIA-942**: niveles **Tier I a IV**, de menor a mayor redundancia (el Tier III permite mantenimiento sin parar). Zonas: MDA (distribución principal), HDA y **EDA** (donde van los equipos finales).
 - La climatización y la humedad deben ser propias del CPD. El **SAI** (UPS) puede ser off-line, interactivo o **on-line de doble conversión**. Detección y extinción de incendios con gas inerte.
-- Herramientas del **CCN-CERT**: **LUCIA** (gestión de incidentes), CLAUDIA y microCLAUDIA (detección y vacunas en el puesto), **EMMA** (visibilidad y control de la red), CARMEN (detección de amenazas en la red), PILAR (análisis de riesgos), INES (informe del estado de seguridad del ENS) y ATENEA (formación).`,
+- Herramientas del **CCN-CERT**: **LUCIA** (gestión de incidentes), CLAUDIA y microCLAUDIA (detección y vacunas en el puesto), **EMMA** (visibilidad y control de la red), CARMEN (detección de amenazas en la red), PILAR (análisis de riesgos), INES (informe del estado de seguridad del ENS) y ATENEA (formación).
+
+## Sistemas de gestión de incidencias
+- Se basan en **ITIL**, el marco de buenas prácticas de gestión de servicios TI. ITIL 4 es de 2019, y en 2026 se ha anunciado ITIL 5. Distingue:
+  - **Incidencia**: una **interrupción no planificada** de un servicio o una reducción de su calidad. El objetivo es **restablecerlo cuanto antes**, aunque sea con una solución provisional.
+  - **Problema**: la **causa, o causa potencial, de una o varias incidencias**. La gestión de problemas busca la causa raíz. Cuando ya se ha analizado y documentado, pero aún no está resuelto, es un **error conocido**, con su solución provisional (*workaround*), y se guarda en la base de datos de errores conocidos (KEDB).
+  - **Petición de servicio**: algo que el usuario pide y no es un fallo (una cuenta nueva, un software, una contraseña olvidada).
+  - **Cambio**: añadir, modificar o retirar algo que puede afectar al servicio, con su evaluación y aprobación.
+- **Ciclo de una incidencia**: registro (un *ticket*), clasificación, **priorización**, diagnóstico, **escalado**, resolución y **cierre** (tras confirmarlo con el usuario).
+- **Prioridad = impacto × urgencia**. El **impacto** mide a cuántos usuarios o servicios afecta y la **urgencia**, cuánto puede esperar.
+- **Niveles de soporte**: el **nivel 1** (el *service desk* o centro de atención a usuarios, punto único de contacto, que resuelve lo sencillo) escala al **nivel 2** (técnicos especialistas) y este al **nivel 3** (expertos, desarrolladores o el fabricante). El **escalado funcional** pasa la incidencia a un nivel más especializado y el **jerárquico**, a un responsable con más autoridad.
+- Los **ANS** o SLA (acuerdos de nivel de servicio) fijan los tiempos máximos de respuesta y de resolución. La **CMDB** es la base de datos de los elementos de configuración.
+- **Herramientas**: **GLPI** (de software libre, con inventario), OTRS/Znuny, osTicket, Jira Service Management, ServiceNow y Remedy. Para los ciberincidentes en el sector público: **LUCIA** y la guía **CCN-STIC 817**.
+
+## Control remoto de puestos de usuario
+- Sirve para dar **soporte** sin desplazarse: ver la pantalla del usuario y manejar su equipo.
+- **RDP** (*Remote Desktop Protocol*, de Microsoft, puerto **3389** TCP y UDP): el Escritorio remoto, que se abre con \`mstsc\`. Con **NLA** (autenticación a nivel de red), el usuario se autentica antes de abrir la sesión.
+- **VNC** (protocolo **RFB**, puerto **5900** + N, donde N es el número de pantalla): multiplataforma y comparte la pantalla tal cual. **SSH** (puerto 22) da acceso remoto seguro por línea de comandos.
+- Otras herramientas: la **Asistencia rápida** de Windows, TeamViewer, AnyDesk, Chrome Remote Desktop y las consolas de gestión (Microsoft Intune, SCCM).
+- **Seguridad**: pedir el **consentimiento** del usuario antes de conectarse, cifrar la sesión, autenticar con fuerza (MFA), **no exponer RDP directamente a internet** (mejor tras una VPN) y **registrar** quién se conecta y cuándo.`,
     quiz: [
       {
         q: 'Engañar a alguien por teléfono para robarle datos es…',
@@ -230,6 +275,18 @@ Confidencialidad, **integridad**, **disponibilidad**, autenticidad y trazabilida
         options: ['EMMA', 'LUCIA', 'PILAR', 'CARMEN'],
         answer: 1,
         why: 'LUCIA.',
+      },
+      {
+        q: 'Según ITIL, la causa, o causa potencial, de una o varias incidencias es…',
+        options: ['Una petición de servicio', 'Un problema', 'Un cambio', 'Un evento'],
+        answer: 1,
+        why: 'La incidencia se restablece; el problema busca la causa raíz.',
+      },
+      {
+        q: 'Puerto por defecto del Escritorio remoto de Windows (RDP):',
+        options: ['22', '3389', '5900', '8080'],
+        answer: 1,
+        why: '22 es SSH y 5900 es VNC.',
       },
     ],
   },

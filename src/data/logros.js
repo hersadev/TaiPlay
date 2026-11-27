@@ -108,7 +108,7 @@ export const LOGROS = [
     desc: `Supera todas las fichas del bloque ${b.roman}: ${b.title}.`,
     ...fromProgress((c) => [temasDone(c, TEMAS.filter((t) => t.bloque === b.n)), b.temas.length]),
   })),
-  { id: 'temario-completo', cat: 'temario', icon: '🎓', name: 'Temario al completo', desc: 'Supera las 33 fichas del temario.', ...counter((c) => temasDone(c), TEMAS.length) },
+  { id: 'temario-completo', cat: 'temario', icon: '🎓', name: 'Temario al completo', desc: 'Supera las 34 fichas del temario.', ...counter((c) => temasDone(c), TEMAS.length) },
 
   { id: 'preguntas-25', cat: 'preguntas', icon: '🎯', name: 'Calentando', desc: 'Responde 25 preguntas de examen distintas.', ...counter(answered, 25) },
   { id: 'preguntas-100', cat: 'preguntas', icon: '💯', name: 'Centenario', desc: 'Responde 100 preguntas de examen distintas.', ...counter(answered, 100) },

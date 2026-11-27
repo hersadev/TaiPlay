@@ -57,7 +57,7 @@ export const bloque1 = [
     id: 'B1T02',
     short: 'Cortes Generales, TC y Defensor del Pueblo',
     title:
-      'Las Cortes Generales: atribuciones del Congreso de los Diputados y Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.',
+      'Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.',
     body: `## Cortes Generales (Título III)
 - Representan al pueblo español y están formadas por el **Congreso** y el **Senado** (bicameralismo imperfecto: el Congreso tiene más peso).
 - **Funciones (art. 66)**: ejercen la potestad legislativa del Estado, aprueban los Presupuestos y controlan la acción del Gobierno.
@@ -150,7 +150,7 @@ export const bloque1 = [
     id: 'B1T04',
     short: 'Empleo público, transparencia y Agenda 2030',
     title:
-      'El texto refundido del Estatuto Básico del Empleado Público: derechos y deberes, provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.',
+      'El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.',
     body: `## TREBEP (RDL 5/2015)
 - **Clases de personal**: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, por tiempo indefinido o temporal) y personal eventual (confianza o asesoramiento especial).
 - **Acceso**: igualdad, mérito, capacidad y publicidad. Los sistemas son oposición, concurso-oposición y, excepcionalmente, concurso.
@@ -289,8 +289,9 @@ export const bloque1 = [
   },
   {
     id: 'B1T07',
-    short: 'Protección de datos',
-    title: 'La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales.',
+    short: 'Protección de datos y Reglamento de IA',
+    title:
+      'La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.',
     body: `## Normas
 - **RGPD**, Reglamento (UE) 2016/679, aplicable desde el 25 de mayo de 2018.
 - **LOPDGDD**, Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.
@@ -320,7 +321,27 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
 ## Derechos digitales (Título X LOPDGDD, arts. 79-97)
 - Art. 79: los derechos y libertades constitucionales son **plenamente aplicables en Internet**, con la colaboración de los prestadores de servicios.
 - Otros: neutralidad de la red, acceso universal, seguridad digital, educación digital, rectificación en Internet, desconexión digital en el trabajo, intimidad frente a la videovigilancia y la geolocalización, derecho al olvido en buscadores y redes sociales…
-- **Testamento digital (art. 96)**: el acceso a los contenidos de personas fallecidas gestionados por prestadores de servicios de la sociedad de la información.`,
+- **Testamento digital (art. 96)**: el acceso a los contenidos de personas fallecidas gestionados por prestadores de servicios de la sociedad de la información.
+
+## Reglamento europeo de IA (RIA)
+- **Reglamento (UE) 2024/1689**, de 13 de junio de 2024, de inteligencia artificial (en inglés, *AI Act*). Es un reglamento: se aplica directamente en toda la UE, sin necesidad de transponerlo. Entró en vigor el **1 de agosto de 2024**.
+- Su enfoque se **basa en el riesgo**, con cuatro niveles:
+  - **Riesgo inaceptable**: prácticas **prohibidas** (art. 5), como la manipulación subliminal, aprovecharse de la vulnerabilidad de las personas, la **puntuación social**, predecir delitos solo a partir de perfiles, crear bases de reconocimiento facial extrayendo imágenes de forma indiscriminada de internet, reconocer emociones en el trabajo o en los centros educativos (salvo por motivos médicos o de seguridad), la **categorización biométrica** para deducir la raza, las opiniones políticas, la afiliación sindical, las creencias o la orientación sexual, y la identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas). El Ómnibus de 2026 añade la prohibición de los sistemas que generan **material íntimo sin consentimiento** o de abuso sexual infantil.
+  - **Alto riesgo** (art. 6): los productos regulados del **anexo I** y los ámbitos del **anexo III** (biometría, infraestructuras críticas, educación, **empleo**, acceso a servicios esenciales y prestaciones públicas, aplicación de la ley, migración, justicia y procesos democráticos). Exigen gestión de riesgos, gobernanza de los datos, documentación técnica, registros, transparencia, **supervisión humana**, precisión, solidez y ciberseguridad, además de evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Antes de desplegarlos, los **organismos de Derecho público** y las entidades privadas que prestan servicios públicos (y quien los use para evaluar la solvencia de las personas o fijar el precio de seguros de vida y salud) deben hacer una **evaluación de impacto en los derechos fundamentales** (art. 27).
+  - **Riesgo limitado**: obligaciones de **transparencia** (art. 50). El **proveedor** debe avisar de que se está hablando con una IA y marcar los contenidos sintéticos en un formato legible por máquina. Quien despliega una **ultrasuplantación** (*deepfake*) debe hacer público que es un contenido generado o manipulado artificialmente.
+  - **Riesgo mínimo**: no hay obligaciones; como mucho, códigos de conducta voluntarios.
+- **Modelos de IA de uso general**: obligaciones propias (documentación técnica, política de derechos de autor y un resumen de los datos de entrenamiento), que son más estrictas si el modelo tiene **riesgo sistémico**.
+- **Actores**: **proveedor** (quien lo desarrolla y lo comercializa con su nombre), **responsable del despliegue** (quien lo usa en su actividad, como una Administración), importador y distribuidor.
+- **Alfabetización en IA (art. 4)**: proveedores y responsables del despliegue deben formar a su personal. El Ómnibus de 2026 lo suavizó: ahora «adoptarán medidas para apoyar» esa alfabetización, sin exigir un nivel concreto.
+- **Gobernanza**: la **Oficina de IA** (dentro de la Comisión) y el **Comité Europeo de IA**. En cada país, autoridades de vigilancia del mercado.
+- **Multas** (art. 99): hasta **35 millones de euros o el 7 %** del volumen de negocios mundial por usar prácticas prohibidas, hasta 15 millones o el 3 % por incumplir otras obligaciones (incluidas las de transparencia) y hasta 7,5 millones o el 1 % por dar información incorrecta. Se aplica la cantidad mayor, salvo a las pymes, a las que se aplica la menor.
+- **Calendario**: el **2 de febrero de 2025** empezaron a aplicarse las prohibiciones y la alfabetización; el **2 de agosto de 2025**, los modelos de uso general, la gobernanza y las sanciones; el **2 de agosto de 2026**, el resto con carácter general. Las prohibiciones añadidas por el Ómnibus se aplican desde el **2 de diciembre de 2026**.
+- **Ómnibus digital sobre IA**, **Reglamento (UE) 2026/1744**, de 8 de julio de 2026 (en vigor desde el 27 de julio de 2026): simplifica el RIA y **retrasa las obligaciones del alto riesgo** (art. 113): el **2 de diciembre de 2027** para los del anexo III y el **2 de agosto de 2028** para los del anexo I. Con el texto original eran el 2 de agosto de 2026 y de 2027.
+
+## Adaptación española
+- **AESIA**, la Agencia Española de Supervisión de la Inteligencia Artificial: tiene su sede en **A Coruña** y su Estatuto se aprobó por el **RD 729/2023**, de 22 de agosto.
+- **RD 817/2023**, de 8 de noviembre: un **entorno controlado de pruebas** (*sandbox*) para probar sistemas de IA frente a los requisitos del RIA.
+- El **proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA**, que debía fijar las autoridades y el régimen sancionador, lo aprobó el Consejo de Ministros el 26 de mayo de 2026, pero **caducó** al disolverse las Cortes en octubre de 2026. Hoy no hay ley española de IA: rige directamente el Reglamento europeo.`,
     quiz: [
       {
         q: '¿Qué principio exige que los datos sean adecuados, pertinentes y limitados a lo necesario?',
@@ -340,13 +361,25 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
         answer: 1,
         why: 'Art. 7 LOPDGDD: a partir de los 14 años.',
       },
+      {
+        q: 'Según el Reglamento europeo de IA, un sistema de puntuación social de los ciudadanos es…',
+        options: ['De riesgo mínimo', 'De riesgo limitado', 'De alto riesgo', 'Una práctica prohibida'],
+        answer: 3,
+        why: 'Art. 5 RIA: riesgo inaceptable, prohibido desde el 2 de febrero de 2025.',
+      },
+      {
+        q: '¿Dónde tiene su sede la AESIA?',
+        options: ['Madrid', 'Barcelona', 'A Coruña', 'León'],
+        answer: 2,
+        why: 'Su Estatuto es el RD 729/2023.',
+      },
     ],
   },
   {
     id: 'B1T08',
     short: 'Procedimiento electrónico, ENS y ENI',
     title:
-      'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad e Interoperabilidad. Normas técnicas de interoperabilidad.',
+      'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.',
     body: `## Normas
 - **Ley 39/2015**, del Procedimiento Administrativo Común de las AAPP (la relación con los ciudadanos), y **Ley 40/2015**, de Régimen Jurídico del Sector Público (la organización y relación entre Administraciones).
 - **RD 203/2021**, Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Entre sus principios está el de **personalización y proactividad**: servicios precumplimentados y anticiparse a las necesidades del ciudadano.
@@ -369,7 +402,20 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
 - Dimensiones de la interoperabilidad: organizativa, semántica y técnica (además de la temporal).
 - La **guía de auditoría del ENI** agrupa sus controles en marco organizativo, marco operacional y medidas técnicas.
 - NTI de **Digitalización**: resolución mínima de **200 ppp** tanto en blanco y negro como en color o escala de grises.
-- **Normas Técnicas de Interoperabilidad (NTI)**: documento electrónico, expediente electrónico, digitalización, copiado auténtico, política de firma, **reutilización de activos**, protocolos de intermediación de datos, relación de modelos de datos, política de gestión de documentos, **requisitos de conexión a la Red SARA**, modelo de datos para el intercambio de asientos registrales, **plan de direccionamiento**, catálogo de estándares, **sistema de referencia de documentos y repositorios de confianza**… No existe una NTI de «plan de seguridad».`,
+- **Normas Técnicas de Interoperabilidad (NTI)**: documento electrónico, expediente electrónico, digitalización, copiado auténtico, política de firma, **reutilización de activos**, protocolos de intermediación de datos, relación de modelos de datos, política de gestión de documentos, **requisitos de conexión a la Red SARA**, modelo de datos para el intercambio de asientos registrales, **plan de direccionamiento**, catálogo de estándares, **sistema de referencia de documentos y repositorios de confianza**… No existe una NTI de «plan de seguridad».
+
+## Guías CCN-STIC 800
+- El **Centro Criptológico Nacional** (CCN, adscrito al CNI) publica las guías CCN-STIC. La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo, pero no es una norma obligatoria por sí misma.
+- **800**: glosario de términos y abreviaturas del ENS.
+- **801**: responsabilidades y funciones (los roles del ENS).
+- **802**: **auditoría** del ENS. Según el art. 31 del RD 311/2022, los sistemas se auditan **al menos cada 2 años** (y siempre que cambien de forma sustancial). Los de categoría **BÁSICA** pueden limitarse a una **autoevaluación** (anexo III).
+- **803**: **valoración** de los sistemas (cómo asignar el nivel de cada dimensión y, con él, la categoría).
+- **804**: **medidas de implantación**, es decir, cómo aplicar las medidas del anexo II.
+- **805**: política de seguridad de la información. **806**: plan de adecuación al ENS.
+- **808**: verificación del cumplimiento. **809**: declaración y certificación de conformidad con el ENS.
+- **815**: métricas e indicadores. **817**: **gestión de ciberincidentes**. **818**: herramientas de seguridad.
+- **821**: normas de seguridad. **822**: procedimientos de seguridad. **823**: uso de servicios en la nube.
+- **824**: el **Informe del Estado de la Seguridad** (que se hace con la herramienta **INES**). **825**: relación entre el ENS y la ISO 27001. **830**: ámbito de aplicación del ENS.`,
     quiz: [
       {
         q: 'Una notificación electrónica se entiende rechazada si pasan sin acceder…',
@@ -388,6 +434,12 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
         options: ['Cualquier persona física', 'Las personas jurídicas', 'Solo los funcionarios', 'Nadie: siempre es voluntario'],
         answer: 1,
         why: 'Art. 14.2 Ley 39/2015.',
+      },
+      {
+        q: '¿Qué guía CCN-STIC trata la auditoría del ENS?',
+        options: ['CCN-STIC 801', 'CCN-STIC 802', 'CCN-STIC 817', 'CCN-STIC 824'],
+        answer: 1,
+        why: '801 son las responsabilidades, 817 la gestión de ciberincidentes y 824 el informe del estado de la seguridad.',
       },
     ],
   },

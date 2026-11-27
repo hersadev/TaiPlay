@@ -59,7 +59,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   - *Legislación*: repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
     mayorías, normas y artículos del Bloque I, y tests por bloque de temas que mezclan
     preguntas reales, las de las fichas y otras generadas a partir de las tarjetas.
-- **Temario**: los 33 temas del programa oficial (4 bloques), cada uno con una ficha de
+- **Temario**: los 34 temas del programa oficial (4 bloques), cada uno con una ficha de
   repaso propia (lo esencial y lo que más cae), un test corto, las lecciones relacionadas
   y sus preguntas reales. Se ve cuánto ha pesado cada tema en los exámenes.
 - **Banco de preguntas**: las 675 preguntas de los exámenes de 2019, 2022, 2024 y 2025
@@ -144,7 +144,7 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
   las tablas de los supuestos (`seeds.js`) y los errores de SQLite traducidos.
 - [src/lessons/](src/lessons/): una ruta por fichero. Los validadores reutilizables
   están en [src/lessons/_helpers.js](src/lessons/_helpers.js).
-- [src/data/temario/](src/data/temario/): las fichas de los 33 temas, un fichero por bloque.
+- [src/data/temario/](src/data/temario/): las fichas de los 34 temas, un fichero por bloque.
 - [src/data/exams/](src/data/exams/): un JSON por examen con el enunciado, las
   opciones, la respuesta oficial, el tema y la explicación. Es la fuente de verdad: si
   encuentras una errata, corrígela ahí.

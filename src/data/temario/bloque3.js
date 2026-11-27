@@ -202,7 +202,8 @@ PRIMARY KEY, **FOREIGN KEY … REFERENCES**, **UNIQUE** (que además crea un ín
   {
     id: 'B3T05',
     short: 'Jakarta EE y .NET',
-    title: 'Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos.',
+    title:
+      'Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.',
     lessons: [],
     body: `## Java / Jakarta EE
 - **JVM** (máquina virtual que ejecuta el **bytecode**), **JIT** (que lo compila a código máquina en tiempo de ejecución) y el recolector de basura. JDK (para desarrollar) frente a JRE (para ejecutar).
@@ -219,7 +220,15 @@ PRIMARY KEY, **FOREIGN KEY … REFERENCES**, **UNIQUE** (que además crea un ín
 - Registro de trazas con ILogger: \`LogInformation\`, \`LogWarning\` y \`LogError\`.
 
 ## Seguridad
-Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NET Identity), además de OAuth 2 y OpenID Connect.`,
+Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NET Identity), además de OAuth 2 y OpenID Connect.
+
+## Desarrollo de interfaces
+- **Java de escritorio**: AWT (la primera, que usa los controles del sistema operativo), **Swing** (componentes propios, como \`JFrame\` y \`JButton\`) y **JavaFX**, cuya interfaz se puede describir en **FXML** y diseñar con Scene Builder.
+- **Java web**: **JSF** (Jakarta Faces), con vistas Facelets (XHTML) y bibliotecas de componentes como PrimeFaces.
+- **.NET de escritorio**: **Windows Forms** (arrastrar controles y programar eventos), **WPF** (interfaz en **XAML**, con enlace de datos o *data binding*) y WinUI 3. **.NET MAUI** usa también XAML para Android, iOS, macOS y Windows.
+- **.NET web**: ASP.NET Core MVC y Razor Pages (se generan en el servidor) y **Blazor**, que crea interfaces web interactivas en **C#** en lugar de JavaScript, ejecutándose en el servidor o en el navegador con **WebAssembly**.
+- **Patrones**: **MVC** (modelo, vista y controlador), **MVP** y **MVVM** (modelo, vista y modelo de vista), que es el habitual con XAML porque la vista se enlaza a las propiedades del modelo de vista.
+- Una interfaz se programa **por eventos**: el código reacciona a lo que hace el usuario (un clic, una tecla), con los *listeners* de Java o los manejadores de eventos de .NET.`,
     quiz: [
       {
         q: '¿Qué componente de .NET gestiona la memoria y las excepciones?',
@@ -238,6 +247,12 @@ Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NE
         options: ['El compilador javac', 'El JIT', 'El garbage collector', 'Maven'],
         answer: 1,
         why: 'Just-In-Time compiler.',
+      },
+      {
+        q: '¿Qué lenguaje describe la interfaz en WPF y .NET MAUI?',
+        options: ['FXML', 'XAML', 'Razor', 'JSX'],
+        answer: 1,
+        why: 'XAML. FXML es el equivalente en JavaFX.',
       },
     ],
   },
@@ -341,9 +356,9 @@ Diseño responsive, PWA, frameworks (React, Angular, Vue) y apps híbridas o nat
   },
   {
     id: 'B3T08',
-    short: 'Accesibilidad y usabilidad',
+    short: 'Accesibilidad, usabilidad y seguridad en el desarrollo',
     title:
-      'Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Software para aplicaciones de accesibilidad.',
+      'Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.',
     lessons: [],
     body: `## Normas
 - **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del sector público, que traspone la Directiva (UE) 2016/2102. Exige cumplir la norma **UNE-EN 301 549** (equivalente a **WCAG 2.1 nivel AA**).
@@ -363,7 +378,20 @@ Uso equitativo, uso flexible, uso simple e intuitivo, información perceptible, 
 Validadores automáticos como TAW, WAVE, Lighthouse, axe, **QualWeb** y AccessMonitor. Lectores de pantalla como JAWS, **NVDA**, VoiceOver y TalkBack. Ninguna herramienta automática sustituye a la revisión manual.
 
 ## Usabilidad
-Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevención de errores…), la norma ISO 9241-11 (eficacia, eficiencia y satisfacción), y las pruebas con usuarios y el *card sorting*.`,
+Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevención de errores…), la norma ISO 9241-11 (eficacia, eficiencia y satisfacción), y las pruebas con usuarios y el *card sorting*.
+
+## Confidencialidad y disponibilidad en el puesto de usuario
+- El ENS lo trata en las medidas de **protección de los equipos** (anexo II): **mp.eq.1**, puesto de trabajo **despejado** (no dejar papeles ni soportes a la vista); **mp.eq.2**, **bloqueo** del puesto tras un tiempo de inactividad; **mp.eq.3**, protección de los dispositivos portátiles, y **mp.eq.4**, otros dispositivos conectados a la red.
+- **Confidencialidad**: bloquear la sesión al levantarse (Windows + L), **cifrar el disco** (BitLocker, LUKS, FileVault), trabajar con un usuario **sin privilegios de administrador**, controlar los USB, no usar herramientas no autorizadas (incluida la IA en la nube con datos de trabajo) y **borrar de forma segura** los soportes antes de reutilizarlos o tirarlos.
+- **Disponibilidad**: guardar el trabajo en las unidades de red o en la nube corporativa, que tienen **copia de seguridad**, en lugar de en el disco local; mantener el sistema actualizado y el antivirus o **EDR** activo, y tener un procedimiento para recuperar el puesto si falla.
+- Las amenazas típicas son el **phishing**, el *ransomware*, la ingeniería social y la pérdida o el robo del portátil.
+
+## Seguridad en el desarrollo
+- **Seguridad desde el diseño y por defecto**: se piensa desde el principio del ciclo de vida, no se añade al final. Un ciclo de desarrollo seguro (**S-SDLC**, como el SDL de Microsoft) mete actividades de seguridad en cada fase: requisitos, **modelado de amenazas** (STRIDE), codificación segura, pruebas y despliegue.
+- El ENS lo recoge en **mp.sw.1** (desarrollo de aplicaciones, con un entorno de desarrollo **separado** del de producción y sin usar datos reales en las pruebas) y **mp.sw.2** (aceptación y puesta en servicio).
+- **OWASP**: su **Top 10** (edición vigente, la de **2025**) recoge los riesgos más graves de las aplicaciones web, con el **control de acceso roto** (*Broken Access Control*) en primer lugar, igual que en la de 2021. La guía **ASVS** sirve para verificar los requisitos de seguridad.
+- **Buenas prácticas**: **validar todas las entradas**, usar **consultas parametrizadas** contra la inyección SQL, escapar las salidas contra el XSS, guardar las contraseñas con un **hash con sal** (bcrypt o Argon2), aplicar el **mínimo privilegio** y la defensa en profundidad, no dejar **secretos** en el código y mantener al día las dependencias.
+- **Pruebas de seguridad**: **SAST** (análisis estático del código fuente, sin ejecutarlo), **DAST** (análisis dinámico de la aplicación en ejecución, desde fuera), IAST (que combina los dos), **SCA** (análisis de las dependencias de terceros y sus vulnerabilidades) y las pruebas de penetración (*pentesting*).`,
     quiz: [
       {
         q: '¿Qué pautas se dirigen a las herramientas de autor?',
@@ -383,13 +411,25 @@ Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevenci
         answer: 0,
         why: 'POUR.',
       },
+      {
+        q: 'Analizar el código fuente de una aplicación en busca de vulnerabilidades, sin ejecutarla, es…',
+        options: ['DAST', 'SAST', 'Pentesting', 'Fuzzing'],
+        answer: 1,
+        why: 'Static Application Security Testing. DAST prueba la aplicación en ejecución.',
+      },
+      {
+        q: '¿Qué medida del ENS exige bloquear el puesto de trabajo tras un tiempo de inactividad?',
+        options: ['mp.eq.1', 'mp.eq.2', 'mp.sw.1', 'op.exp.1'],
+        answer: 1,
+        why: 'mp.eq.1 es el puesto despejado y mp.sw.1 el desarrollo de aplicaciones.',
+      },
     ],
   },
   {
     id: 'B3T09',
     short: 'Repositorios, metodologías, pruebas y Git',
     title:
-      'Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.',
+      'Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.',
     lessons: [],
     body: `## Control de versiones
 - **Centralizados**: CVS y **Subversion (SVN)**. **Distribuidos**: **Git** y **Mercurial**.
@@ -398,9 +438,18 @@ Los **10 heurísticos de Nielsen** (visibilidad del estado del sistema, prevenci
 - Plataformas: GitHub, GitLab y Bitbucket. Una **pull request** (o *merge request*) es la propuesta de fusionar los cambios de una rama en otra, con revisión. **GitHub Actions** guarda sus flujos en \`.github/workflows/*.yml\`. El README.md explica el proyecto.
 
 ## Metodologías
-- **Clásicas**: en cascada y en V. **Métrica v3**, la metodología de la Administración española, organiza el trabajo en procesos (PSI, EVS, ASI, DSI, CSI, IAS y MSI) e interfaces (Gestión de proyectos, Seguridad, Aseguramiento de la calidad y Gestión de la configuración).
-- **Ágiles**: **Scrum**, cuyos roles son el Product Owner, el Scrum Master y los Developers, y cuyos eventos son el Sprint, la Sprint Planning, la **Daily** (15 minutos), la **Sprint Review** (se revisa el producto) y la **Sprint Retrospective** (se revisa cómo se ha trabajado para mejorar). También Kanban, XP y Lean.
-- **DevOps** y **CI/CD**: integración y despliegue continuos (Jenkins, GitHub Actions, GitLab CI).
+- **Clásicas**: **en cascada** (fases secuenciales: no se empieza una hasta acabar la anterior), **en V** (cada fase de desarrollo tiene enfrente su nivel de pruebas), **incremental**, por **prototipos** y **en espiral** (de Boehm: iterativo y centrado en el **análisis de riesgos** en cada vuelta). **RUP** (Proceso Unificado) es iterativo, dirigido por **casos de uso** y centrado en la arquitectura, con cuatro fases: inicio, elaboración, construcción y transición.
+- **Métrica v3**, la metodología de la Administración española, organiza el trabajo en procesos (PSI, EVS, ASI, DSI, CSI, IAS y MSI) e interfaces (Gestión de proyectos, Seguridad, Aseguramiento de la calidad y Gestión de la configuración).
+- **Ágiles**: parten del **Manifiesto Ágil** (2001), que valora más a los individuos y su interacción que los procesos y las herramientas, el software que funciona que la documentación exhaustiva, la colaboración con el cliente que la negociación del contrato, y la respuesta al cambio que seguir un plan.
+- **Scrum**, cuyos roles son el Product Owner, el Scrum Master y los Developers, y cuyos eventos son el Sprint, la Sprint Planning, la **Daily** (15 minutos), la **Sprint Review** (se revisa el producto) y la **Sprint Retrospective** (se revisa cómo se ha trabajado para mejorar). Sus artefactos son el *Product Backlog*, el *Sprint Backlog* y el incremento.
+- **Kanban** (tablero con columnas y **límite de trabajo en curso**, WIP), **XP** (programación extrema: programación en parejas, TDD, integración continua y entregas pequeñas) y **Lean** (eliminar desperdicio).
+
+## Integración continua
+- **Integración continua (CI)**: cada desarrollador integra sus cambios en la rama principal **con frecuencia** (varias veces al día), y cada integración lanza automáticamente la **compilación y las pruebas**, para detectar los fallos cuanto antes.
+- **Entrega continua**: además, el software queda siempre **listo para desplegar**, aunque el paso a producción se aprueba a mano. **Despliegue continuo**: también se despliega solo en producción si pasa todas las pruebas.
+- Un **pipeline** encadena etapas (compilar, probar, analizar la calidad, empaquetar y desplegar). Se define como código en el repositorio: el **Jenkinsfile** en Jenkins, \`.gitlab-ci.yml\` en GitLab CI y \`.github/workflows/*.yml\` en GitHub Actions.
+- **Herramientas**: **Jenkins** (de código abierto y con muchísimos *plugins*), GitLab CI/CD, GitHub Actions, Azure DevOps Pipelines, Bamboo y TeamCity. Repositorios de artefactos: **Nexus** y **Artifactory**. Calidad: **SonarQube**. Infraestructura como código: Ansible y Terraform.
+- Va de la mano de **DevOps**, que une desarrollo y operaciones para entregar más rápido y con menos fallos.
 
 ## Pruebas
 - **Unitarias** (cada componente), de **integración** (las interfaces entre componentes), de **sistema**, de **aceptación** (las hace el usuario), de **regresión** (que un cambio no rompa lo que ya funcionaba), de rendimiento y de carga.
@@ -432,6 +481,18 @@ Maven y Gradle (\`mvn spring-boot:run\`), npm y dotnet. Generación de documenta
         options: ['unitarias', 'de regresión', 'de aceptación', 'de carga'],
         answer: 1,
         why: 'Regresión.',
+      },
+      {
+        q: '¿Qué modelo clásico de ciclo de vida se centra en el análisis de riesgos en cada iteración?',
+        options: ['Cascada', 'En V', 'En espiral', 'Incremental'],
+        answer: 2,
+        why: 'El modelo en espiral de Boehm.',
+      },
+      {
+        q: 'Si cada cambio que pasa las pruebas se pone en producción automáticamente, sin aprobación manual, hablamos de…',
+        options: ['Integración continua', 'Entrega continua', 'Despliegue continuo', 'Control de versiones'],
+        answer: 2,
+        why: 'En la entrega continua el paso a producción se aprueba a mano.',
       },
     ],
   },

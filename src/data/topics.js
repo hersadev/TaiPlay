@@ -9,6 +9,7 @@ export const TOPICS = [
   { id: 'datos', label: 'Estructuras de datos y algoritmos', block: 'II' },
   { id: 'so', label: 'Sistemas operativos', block: 'II' },
   { id: 'bbdd', label: 'Bases de datos y SQL', block: 'II' },
+  { id: 'ia', label: 'Inteligencia artificial y BI', block: 'II' },
   { id: 'programacion', label: 'Programación', block: 'III' },
   { id: 'desarrollo-web', label: 'Desarrollo web', block: 'III' },
   { id: 'accesibilidad', label: 'Accesibilidad', block: 'III' },

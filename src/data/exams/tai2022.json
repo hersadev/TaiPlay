@@ -604,7 +604,7 @@
      ],
      "answer": "b",
      "topic": "bbdd",
-     "tema": "B2T05",
+     "tema": "B2T06",
      "explanation": "**Machine Learning Services** permite ejecutar scripts de **Python y R** dentro de SQL Server con datos relacionales. La a) describe la replicación y la c) Data Quality Services."
     },
     {
@@ -1435,7 +1435,7 @@
      ],
      "answer": "c",
      "topic": "bbdd",
-     "tema": "B2T05",
+     "tema": "B2T06",
      "explanation": "**RevoScaleR** es el paquete de R de Machine Learning Services para transformación de datos, estadística, visualización y modelado. Revoscalepy es su equivalente en Python."
     },
     {

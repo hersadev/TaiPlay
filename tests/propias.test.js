@@ -26,10 +26,12 @@ test('preguntas propias: forma, fuente y opciones', () => {
   }
 });
 
-test('preguntas propias: 10 por cada tema elegido, y respuestas repartidas', () => {
+// Van en tandas de 10 por tema. B1T07 tiene dos: protección de datos y,
+// desde el programa de 2026, el Reglamento europeo de IA.
+test('preguntas propias: tandas de 10 por tema, y respuestas repartidas', () => {
   const porTema = {};
   for (const q of PROPIAS) porTema[q.tema] = (porTema[q.tema] ?? 0) + 1;
-  assert.deepEqual(Object.values(porTema), Object.values(porTema).map(() => 10));
+  for (const [tema, n] of Object.entries(porTema)) assert.equal(n % 10, 0, `${tema}: ${n} preguntas`);
   // Que la correcta no sea casi siempre la misma letra.
   const letras = {};
   for (const q of PROPIAS) letras[q.answer] = (letras[q.answer] ?? 0) + 1;

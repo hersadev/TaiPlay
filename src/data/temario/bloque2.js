@@ -52,9 +52,9 @@ Clasifica según los flujos de **instrucciones** y de **datos**: **SISD** (el cl
   },
   {
     id: 'B2T02',
-    short: 'Periféricos e impresión, almacenamiento y vídeo',
+    short: 'Periféricos, impresión, almacenamiento y videoconferencia',
     title:
-      'Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización.',
+      'Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.',
     lessons: ['f-ordenador'],
     body: `## Periféricos y conectividad
 - Periféricos de **entrada** (teclado, ratón, escáner), de **salida** (monitor, impresora) y de **entrada/salida** (disco, pantalla táctil).
@@ -75,7 +75,15 @@ Clasifica según los flujos de **instrucciones** y de **datos**: **SISD** (el cl
 ## Visualización y digitalización
 - Paneles LCD: **TN** (rápido y barato), **IPS** (mejores colores y ángulos de visión) y **VA** (buen contraste). También **OLED**, en el que cada píxel emite su propia luz.
 - Resoluciones: HD 1280×720, Full HD 1920×1080, **WQHD/QHD 2560×1440**, 4K UHD 3840×2160 y 8K 7680×4320.
-- Digitalización: el escáner (resolución óptica en ppp) y el **OCR**, que convierte la imagen en texto.`,
+- Digitalización: el escáner (resolución óptica en ppp) y el **OCR**, que convierte la imagen en texto.
+
+## Videoconferencia
+- **Elementos**: cámara (en las salas, cámaras **PTZ**, que giran, se inclinan y hacen zoom), micrófonos, altavoces con **cancelación de eco**, pantalla y el **códec**, que comprime y descomprime el audio y el vídeo.
+- **Códecs**: de vídeo, **H.264** (AVC), **H.265** (HEVC), VP8/VP9 y **AV1**; de audio, G.711, G.722 y **Opus**.
+- **Protocolos de señalización**: **H.323** (de la UIT-T; su *gatekeeper* controla las llamadas), **SIP** (del IETF, el más extendido en telefonía IP) y **WebRTC**, que permite videollamadas desde el navegador sin instalar nada. El audio y el vídeo viajan por **RTP** (o SRTP, cifrado), controlado por RTCP.
+- **Multiconferencia**: una **MCU** (*Multipoint Control Unit*) recibe todos los flujos y normalmente los **mezcla** en uno solo que devuelve a cada participante (también puede conmutarlos). Exige mucho procesamiento en el servidor, pero poco ancho de banda en el cliente. Una **SFU** (*Selective Forwarding Unit*) solo **reenvía** los flujos sin mezclarlos, y cada participante recibe los de los demás por separado. Gasta menos servidor y añade menos retardo, y es el modelo más común en WebRTC.
+- **Calidad**: depende del ancho de banda, la **latencia** (según la Recomendación UIT-T **G.114**, por debajo de unos **150 ms** en un sentido la conversación es fluida), el *jitter* (la variación del retardo) y la pérdida de paquetes. Por eso en la red se prioriza este tráfico con **QoS**.
+- **Plataformas**: Microsoft Teams, Zoom, Cisco Webex o **Jitsi**, que es software libre.`,
     quiz: [
       {
         q: 'Resolución WQHD:',
@@ -94,6 +102,12 @@ Clasifica según los flujos de **instrucciones** y de **datos**: **SISD** (el cl
         options: ['10 Gbps', '18 Gbps', '48 Gbps', '80 Gbps'],
         answer: 2,
         why: 'HDMI 2.1: 48 Gbps.',
+      },
+      {
+        q: 'En una multiconferencia, el equipo que recibe los flujos de todos, los mezcla y devuelve uno a cada participante es…',
+        options: ['Un gatekeeper', 'Una MCU', 'Una SFU', 'Un proxy SIP'],
+        answer: 1,
+        why: 'La MCU mezcla; la SFU solo reenvía los flujos.',
       },
     ],
   },
@@ -247,6 +261,93 @@ Un TAD define **qué operaciones** ofrece un tipo con independencia de **cómo**
         options: ['MongoDB', 'Cassandra', 'Neo4j', 'Redis'],
         answer: 2,
         why: 'Neo4j, una base de datos de grafos.',
+      },
+    ],
+  },
+  {
+    id: 'B2T06',
+    short: 'Inteligencia artificial, BI y OLAP',
+    title:
+      'Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.',
+    lessons: [],
+    body: `## Qué es la IA
+- La **inteligencia artificial** es la disciplina que construye sistemas capaces de hacer tareas que asociamos a la inteligencia humana: reconocer, razonar, predecir, decidir o generar contenido. El **test de Turing** (1950) propuso juzgarla por si una persona distingue a la máquina de otra persona en una conversación.
+- **IA débil o estrecha**: resuelve una tarea concreta, y es toda la que existe hoy. **IA general** (AGI): igualaría a la inteligencia humana en cualquier tarea; de momento es teórica.
+- **Simbólica**: reglas y lógica escritas por expertos, como los **sistemas expertos** (base de conocimiento más motor de inferencia). **Conexionista**: aprende de los datos, con redes neuronales.
+
+## Aprendizaje automático (machine learning)
+- El sistema **aprende de los datos** en lugar de seguir reglas programadas a mano.
+- **Supervisado**: con datos **etiquetados**. Sirve para la **clasificación** (spam o no spam) y la **regresión** (predecir un precio). Algoritmos: regresión lineal y logística, árboles de decisión, *random forest*, SVM, k-NN.
+- **No supervisado**: sin etiquetas, busca la estructura de los datos. **Clustering** (k-means), reducción de dimensionalidad (PCA) y reglas de asociación (la cesta de la compra).
+- **Por refuerzo**: un agente aprende por prueba y error, con **recompensas** y castigos (juegos, robótica).
+- Problemas típicos: el **sobreajuste** (*overfitting*: memoriza los datos de entrenamiento y falla con datos nuevos) y el subajuste. Por eso se separan los datos de **entrenamiento**, **validación** y **prueba**.
+
+## Aprendizaje profundo y tecnologías asociadas
+- **Redes neuronales artificiales**: capas de neuronas conectadas por **pesos** que se ajustan al entrenar (retropropagación). El **aprendizaje profundo** (*deep learning*) usa muchas capas ocultas.
+- **CNN** (redes convolucionales): imágenes y **visión artificial**. **RNN** y LSTM: secuencias. **Transformers** (2017), basados en el mecanismo de **atención**: son la base de los modelos de lenguaje actuales.
+- **PLN** (procesamiento del lenguaje natural): traducción, resumen, análisis de sentimiento, chatbots.
+- **IA generativa**: crea contenido nuevo (texto, imagen, audio, código). Los **LLM** (grandes modelos de lenguaje) se entrenan con enormes cantidades de texto para predecir el siguiente **token**. Las instrucciones que se le dan son el **prompt**. La técnica **RAG** (generación aumentada por recuperación) le añade documentos propios para que responda con ellos.
+- **Áreas de aplicación**: asistentes y chatbots de atención ciudadana, clasificación de documentos, detección de fraude, diagnóstico médico por imagen, mantenimiento predictivo, vehículos autónomos y ciberseguridad. En España, la **Estrategia de IA** y el proyecto **ALIA** (modelos de lenguaje públicos en castellano y lenguas cooficiales).
+
+## Uso responsable y riesgos
+- **Sesgos**: si los datos de entrenamiento están sesgados, el sistema discrimina.
+- **Alucinaciones**: la IA generativa puede inventar datos con total seguridad. Hay que verificar lo que produce.
+- **Opacidad** (caja negra): cuesta explicar por qué decide algo. De ahí la **IA explicable** (XAI).
+- **Privacidad** y protección de datos (RGPD), **propiedad intelectual**, **ultrasuplantaciones** (*deepfakes*) y desinformación, y **seguridad** (inyección de *prompts*, envenenamiento de datos).
+- Principios de una **IA fiable**: supervisión humana, solidez técnica, privacidad, transparencia, no discriminación, bienestar social y rendición de cuentas.
+- En el puesto de trabajo: no introducir datos personales ni información sensible en herramientas no autorizadas y revisar siempre el resultado. El marco legal es el **Reglamento europeo de IA** (ver el tema 7 del bloque I).
+
+## Inteligencia de negocio (BI)
+- Convertir los datos de la organización en **información para decidir**.
+- **Data warehouse** (almacén de datos). Según **Inmon**, es una colección de datos **orientada a temas, integrada, no volátil y variable en el tiempo** (guarda el histórico). Un **data mart** es un almacén más pequeño de un departamento. Kimball propone construirlo de abajo arriba, a partir de los data marts.
+- **ETL** (*Extract, Transform, Load*): extrae los datos de los sistemas de origen, los limpia y transforma, y los carga en el almacén. En la variante **ELT**, se transforman después de cargarlos.
+- **Minería de datos** (*data mining*): descubre patrones ocultos (clasificación, clustering, asociación). **Big data**: volumen, velocidad y variedad (más veracidad y valor).
+- **Cuadro de mando** (*dashboard*): muestra de un vistazo los **KPI** (indicadores clave de rendimiento). El **cuadro de mando integral** (*Balanced Scorecard*, de **Kaplan y Norton**) mide cuatro perspectivas: **financiera, clientes, procesos internos y aprendizaje y crecimiento**.
+- Herramientas: Power BI, Tableau, Qlik, Looker Studio.
+
+## OLTP frente a OLAP
+| | OLTP | OLAP |
+|---|---|---|
+| Para qué | La operación diaria (transacciones) | El **análisis** y la toma de decisiones |
+| Operaciones | Muchas lecturas y escrituras cortas | Consultas complejas, casi solo de lectura |
+| Datos | Actuales, **normalizados** | **Históricos**, agregados, desnormalizados |
+| Usuarios | Muchos usuarios operativos | Pocos analistas y directivos |
+| Ejemplo | Registro de solicitudes | Almacén de datos de solicitudes por año y provincia |
+
+- OLAP organiza los datos en **cubos** multidimensionales. Las **dimensiones** son los ejes (tiempo, territorio, producto) y los **hechos** o medidas, lo que se cuenta (importe, número de solicitudes).
+- **Modelo en estrella**: una **tabla de hechos** central rodeada de **tablas de dimensiones** desnormalizadas. **Copo de nieve**: las dimensiones se normalizan en varias tablas. **Constelación**: varias tablas de hechos que comparten dimensiones.
+- **Operaciones**: **drill-down** (bajar al detalle: de año a mes), **roll-up** (agregar: de mes a año), **slice** (fijar una dimensión, como quedarse con un año), **dice** (un subcubo con varias dimensiones filtradas) y **pivot** (rotar los ejes).
+- **Almacenamiento**: **MOLAP** (cubos multidimensionales propios, muy rápido), **ROLAP** (sobre tablas relacionales, escala mejor) y **HOLAP** (híbrido de los dos).`,
+    quiz: [
+      {
+        q: 'Agrupar clientes por parecido sin tener etiquetas previas es aprendizaje…',
+        options: ['Supervisado', 'No supervisado', 'Por refuerzo', 'Simbólico'],
+        answer: 1,
+        why: 'El clustering (k-means, por ejemplo) es no supervisado.',
+      },
+      {
+        q: 'Según Inmon, un data warehouse es una colección de datos orientada a temas, integrada, variable en el tiempo y…',
+        options: ['Volátil', 'No volátil', 'Normalizada', 'Transaccional'],
+        answer: 1,
+        why: 'No volátil: los datos se cargan y se consultan, pero no se modifican.',
+      },
+      {
+        q: 'Pasar de ver las ventas por año a verlas por mes en un cubo OLAP es…',
+        options: ['Roll-up', 'Drill-down', 'Slice', 'Pivot'],
+        answer: 1,
+        why: 'Drill-down baja al detalle; roll-up hace lo contrario.',
+      },
+      {
+        q: '¿Qué perspectiva NO forma parte del cuadro de mando integral de Kaplan y Norton?',
+        options: ['Financiera', 'Clientes', 'Competencia', 'Aprendizaje y crecimiento'],
+        answer: 2,
+        why: 'Las cuatro son financiera, clientes, procesos internos y aprendizaje y crecimiento.',
+      },
+      {
+        q: 'Un sistema OLTP se caracteriza por…',
+        options: ['Datos históricos agregados', 'Muchas transacciones cortas sobre datos actuales', 'Cubos multidimensionales', 'Consultas complejas de solo lectura'],
+        answer: 1,
+        why: 'Lo demás describe un sistema OLAP.',
       },
     ],
   },

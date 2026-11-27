@@ -1,5 +1,5 @@
-// Temario oficial del TAI (ingreso libre), organizado en 4 bloques y 33
-// temas. Cada tema lleva una ficha de repaso propia, un test corto y las
+// Temario oficial del TAI (ingreso libre), según el programa de la
+// convocatoria de 2026 (BOE-A-2026-24839): 4 bloques y 34 temas. Cada tema lleva una ficha de repaso propia, un test corto y las
 // lecciones de TaiPlay relacionadas; sus preguntas reales se enlazan por el
 // campo `tema` de cada pregunta del banco.
 import { bloque1 } from './bloque1.js';

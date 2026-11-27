@@ -10,7 +10,7 @@ export const SECTIONS = [
   {
     path: 'temario',
     title: 'Temario',
-    text: 'Los 33 temas del programa oficial con fichas de repaso, test y las preguntas que han caído de cada uno.',
+    text: 'Los 34 temas del programa oficial con fichas de repaso, test y las preguntas que han caído de cada uno.',
     icon: '§',
   },
   {

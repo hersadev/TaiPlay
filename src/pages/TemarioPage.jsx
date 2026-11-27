@@ -36,7 +36,7 @@ export function TemarioPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-bold text-gray-100">Temario</h1>
       <p className="mt-1 max-w-3xl text-gray-400">
-        Los 33 temas del programa oficial, con una ficha de repaso de lo esencial, un test corto y las preguntas reales que han
+        Los 34 temas del programa oficial, con una ficha de repaso de lo esencial, un test corto y las preguntas reales que han
         caído de cada uno.
       </p>
       <p className="mt-2 text-sm text-gray-500">

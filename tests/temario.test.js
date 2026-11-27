@@ -7,10 +7,10 @@ import { ALL_LESSONS, TRACKS } from '../src/lessons/index.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
-test('el temario tiene los 33 temas del programa, en orden y completos', () => {
+test('el temario tiene los 34 temas del programa, en orden y completos', () => {
   assert.deepEqual(
     BLOQUES.map((b) => b.temas.length),
-    [9, 5, 9, 10],
+    [9, 6, 9, 10],
   );
   for (const b of BLOQUES) {
     b.temas.forEach((t, i) => {
