@@ -9,7 +9,6 @@ import ConceptQuiz from '../components/quiz/ConceptQuiz';
 import { NotFound } from './LearnPage';
 
 const questionsOf = (temaId) => ALL_QUESTIONS.filter((q) => q.tema === temaId);
-const MAX_WEIGHT = Math.max(...TEMAS.map((t) => questionsOf(t.id).length));
 
 // Estado de un tema para el alumno: ficha superada (test) y dominio de sus
 // preguntas reales (acertadas la última vez / total no anuladas).
@@ -38,7 +37,7 @@ export function TemarioPage() {
       <h1 className="text-2xl font-bold text-gray-100">Temario</h1>
       <p className="mt-1 max-w-3xl text-gray-400">
         Los 33 temas del programa oficial, con una ficha de repaso de lo esencial, un test corto y las preguntas reales que han
-        caído de cada uno. La barra amarilla indica cuánto ha pesado el tema en los exámenes de 2024 y 2025.
+        caído de cada uno. La barra verde muestra cuántas de esas preguntas tienes dominadas.
       </p>
       <p className="mt-2 text-sm text-gray-500">
         {done}/{TEMAS.length} fichas superadas
@@ -71,10 +70,13 @@ export function TemarioPage() {
                         <p className="font-medium text-gray-100">{t.short}</p>
                         <p className="line-clamp-1 text-xs text-gray-500">{t.title}</p>
                         <div className="mt-2 flex items-center gap-2 text-xs text-gray-400">
-                          <span className="h-1.5 w-16 rounded bg-gray-800" title={`${weight} preguntas en los exámenes`}>
-                            <span className="block h-1.5 rounded bg-yellow-400" style={{ width: `${(weight / MAX_WEIGHT) * 100}%` }} />
+                          <span className="h-1.5 w-16 rounded bg-gray-800" title={`${s.ok}/${s.total} preguntas dominadas`}>
+                            <span
+                              className="block h-1.5 rounded bg-green-500"
+                              style={{ width: `${s.total ? (s.ok / s.total) * 100 : 0}%` }}
+                            />
                           </span>
-                          <span>{weight} preguntas</span>
+                          <span title="Preguntas de este tema en los exámenes oficiales">{weight} preguntas</span>
                           {s.seen > 0 && (
                             <span className="ml-auto text-green-300">
                               {s.ok}/{s.total} dominadas
