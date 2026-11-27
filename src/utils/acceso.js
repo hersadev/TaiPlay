@@ -20,6 +20,28 @@ export function generarCodigo(azar) {
 
 export const hashCodigo = (codigo) => sha256(`${SAL}:${normalizar(codigo)}`);
 
+// El nombre de quien tiene cada código va cifrado con ese mismo código: en
+// el repositorio público solo se ve texto ilegible, y al entrar la app lo
+// descifra para el aviso. Es un XOR con bytes sacados de SHA-256(código, iv,
+// bloque); el iv (aleatorio) hace que renombrar un código no reutilice bytes.
+function claveNombre(codigo, iv, largo) {
+  let hex = '';
+  for (let i = 0; hex.length < largo * 2; i++) hex += sha256(`${SAL}:nombre:${normalizar(codigo)}:${iv}:${i}`);
+  return Uint8Array.from({ length: largo }, (_, i) => parseInt(hex.slice(i * 2, i * 2 + 2), 16));
+}
+
+export function cifrarNombre(codigo, nombre, iv) {
+  const bytes = new TextEncoder().encode(nombre);
+  const clave = claveNombre(codigo, iv, bytes.length);
+  return Array.from(bytes, (b, i) => (b ^ clave[i]).toString(16).padStart(2, '0')).join('');
+}
+
+export function descifrarNombre(codigo, cifrado, iv) {
+  const bytes = Uint8Array.from(cifrado.match(/../g) ?? [], (h) => parseInt(h, 16));
+  const clave = claveNombre(codigo, iv, bytes.length);
+  return new TextDecoder().decode(bytes.map((b, i) => b ^ clave[i]));
+}
+
 // «Android (móvil)», «macOS (ordenador)»… a partir del user agent. Basta para
 // distinguir dispositivos en el aviso; no identifica a nadie.
 export function describirDispositivo(ua = '') {

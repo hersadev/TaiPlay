@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CODIGOS, CANAL_AVISOS } from '../../data/codigos';
-import { hashCodigo, describirDispositivo, mensajeAviso } from '../../utils/acceso';
+import { hashCodigo, descifrarNombre, describirDispositivo, mensajeAviso } from '../../utils/acceso';
 
 // Pantalla de acceso: hasta que no se escribe un código válido no se ve la
 // app. El hash aceptado se recuerda en este navegador y se vuelve a comprobar
@@ -10,9 +10,10 @@ const VALIDOS = new Set(CODIGOS.map((c) => c.hash));
 
 // Avisa por ntfy.sh de que un código se ha activado en este dispositivo. Si
 // falla (sin conexión, ntfy caído) se pierde el aviso, pero se entra igual.
-function avisar(hash) {
-  const nota = CODIGOS.find((c) => c.hash === hash)?.nota ?? 'desconocido';
-  const cuerpo = mensajeAviso(CANAL_AVISOS, nota, describirDispositivo(navigator.userAgent), import.meta.env.DEV);
+function avisar(codigo, hash) {
+  const c = CODIGOS.find((x) => x.hash === hash);
+  const nombre = c ? descifrarNombre(codigo, c.nombre, c.iv) : 'desconocido';
+  const cuerpo = mensajeAviso(CANAL_AVISOS, nombre, describirDispositivo(navigator.userAgent), import.meta.env.DEV);
   fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(cuerpo), keepalive: true }).catch(() => {});
 }
 
@@ -42,7 +43,7 @@ export default function AccessGate({ children }) {
     const hash = hashCodigo(codigo);
     if (VALIDOS.has(hash)) {
       guardar(hash);
-      avisar(hash);
+      avisar(codigo, hash);
       setOk(true);
     } else {
       setError(true);

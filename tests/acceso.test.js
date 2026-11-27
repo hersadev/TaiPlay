@@ -1,7 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { sha256, normalizar, generarCodigo, hashCodigo, ALFABETO, describirDispositivo, mensajeAviso } from '../src/utils/acceso.js';
+import {
+  sha256,
+  normalizar,
+  generarCodigo,
+  hashCodigo,
+  ALFABETO,
+  describirDispositivo,
+  mensajeAviso,
+  cifrarNombre,
+  descifrarNombre,
+} from '../src/utils/acceso.js';
 import { CODIGOS, CANAL_AVISOS } from '../src/data/codigos.js';
 
 test('sha256 coincide con el de Node', () => {
@@ -35,10 +45,24 @@ test('el aviso describe el dispositivo sin datos personales', () => {
   assert.match(CANAL_AVISOS, /^[A-Za-z0-9_-]{1,64}$/);
 });
 
+test('el nombre solo se descifra con su código', () => {
+  for (const nombre of ['Rocío', 'Invitado 1', 'José Ñúñez Peña-Álvarez de la Torre y Castro']) {
+    const cifrado = cifrarNombre('TAI-ABCD-EFGH', nombre, '0a1b2c3d');
+    assert.match(cifrado, /^([0-9a-f]{2})+$/);
+    const claro = Array.from(new TextEncoder().encode(nombre), (b) => b.toString(16).padStart(2, '0')).join('');
+    assert.notEqual(cifrado, claro);
+    assert.equal(descifrarNombre('tai abcd efgh', cifrado, '0a1b2c3d'), nombre);
+    assert.notEqual(descifrarNombre('TAI-ABCD-EFGJ', cifrado, '0a1b2c3d'), nombre);
+  }
+  assert.notEqual(cifrarNombre('TAI-ABCD-EFGH', 'Rocío', '00000000'), cifrarNombre('TAI-ABCD-EFGH', 'Rocío', '00000001'));
+});
+
 test('la lista de códigos es válida y sin repetidos', () => {
   for (const c of CODIGOS) {
+    assert.deepEqual(Object.keys(c).sort(), ['hash', 'iv', 'nombre'], 'sin nombres en claro');
     assert.match(c.hash, /^[0-9a-f]{64}$/);
-    assert.ok(c.nota?.trim(), 'cada código lleva su nota');
+    assert.match(c.iv, /^[0-9a-f]{8}$/);
+    assert.match(c.nombre, /^([0-9a-f]{2})+$/);
   }
   assert.equal(new Set(CODIGOS.map((c) => c.hash)).size, CODIGOS.length);
 });
