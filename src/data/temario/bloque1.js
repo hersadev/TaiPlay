@@ -11,28 +11,62 @@ export const bloque1 = [
       'La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.',
     lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## La Constitución en cifras
-- Aprobada en referéndum el **6 de diciembre de 1978**, sancionada el 27 y publicada en el BOE el **29 de diciembre**.
-- **169 artículos**, un preámbulo, 10 títulos (más el preliminar), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final.
-- España se constituye en un Estado **social y democrático de Derecho**; su forma política es la **Monarquía parlamentaria** (art. 1).
-- **Reformas**: cuatro, todas por el procedimiento ordinario del art. 167: art. 13.2 (1992, sufragio pasivo de los ciudadanos de la UE en las municipales), art. 135 (2011, estabilidad presupuestaria), art. 49 (2024, personas con discapacidad) y art. 69.3 (BOE de 20 de mayo de 2026, Formentera elige su propio senador).
+La Constitución es la norma suprema del ordenamiento: ninguna ley puede contradecirla. Se aprobó en **referéndum** (una votación directa de toda la ciudadanía) el **6 de diciembre de 1978**, el Rey la **sancionó** (la firmó) el 27 y se publicó en el BOE el **29 de diciembre**, que es cuando entró en vigor.
+
+Tiene **169 artículos**, un preámbulo, 10 títulos (más el **Título Preliminar**, que recoge los principios básicos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final. Estas cifras caen a menudo en el test.
+
+El art. 1 define a España como un Estado **social y democrático de Derecho**. *De Derecho* significa que todos, también los poderes públicos, están sometidos a la ley; *democrático*, que la soberanía reside en el pueblo; y *social*, que los poderes públicos deben procurar el bienestar y la igualdad real de los ciudadanos. Su forma política es la **Monarquía parlamentaria**: el Rey es el Jefe del Estado, pero no gobierna; gobierna quien tiene la confianza del Parlamento.
+
+**Reformas**: ha habido cuatro, todas por el procedimiento **ordinario del art. 167** (aprobación por 3/5 de cada Cámara y referéndum solo si lo pide una décima parte de los diputados o de los senadores). El procedimiento **agravado del art. 168**, mucho más exigente, no se ha usado nunca. Las cuatro reformas son:
+- **Art. 13.2 (1992)**: permitió que los ciudadanos de la UE puedan ser elegidos (sufragio pasivo) en las elecciones municipales. Se hizo para poder ratificar el Tratado de Maastricht.
+- **Art. 135 (2011)**: introdujo el principio de **estabilidad presupuestaria**, es decir, el límite al déficit y a la deuda públicos.
+- **Art. 49 (2024)**: cambió el término «disminuidos» por **personas con discapacidad**.
+- **Art. 69.3 (BOE de 20 de mayo de 2026)**: **Formentera** pasa a elegir su propio senador.
 
 ## El Título I y sus niveles de protección
-- **Art. 14**: igualdad ante la ley.
-- **Arts. 15 a 29** (Sección 1ª): derechos fundamentales y libertades públicas (vida, libertad ideológica, intimidad, reunión, asociación, educación, sindicación, huelga, petición…).
-- **Arts. 30 a 38** (Sección 2ª): derechos y deberes de los ciudadanos (servicio militar/objeción, tributos, matrimonio, **propiedad privada (33)**, trabajo, libertad de empresa).
-- **Arts. 39 a 52** (Capítulo III): principios rectores de la política social y económica. Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos, pero solo se pueden alegar ante los jueces según las leyes que los desarrollen.
+El Título I recoge los derechos y deberes, pero no todos tienen la misma protección. Lo importante es saber en qué bloque está cada derecho, porque de eso depende cómo se defiende ante los tribunales:
+- **Art. 14**: igualdad ante la ley y prohibición de discriminación por nacimiento, raza, sexo, religión, opinión o cualquier otra circunstancia.
+- **Arts. 15 a 29** (Capítulo II, **Sección 1ª**): los **derechos fundamentales y libertades públicas**, los más protegidos. Entre ellos están la vida, la libertad ideológica, la intimidad, la reunión, la asociación, la educación, la sindicación, la huelga y la petición.
+- **Arts. 30 a 38** (Sección 2ª): **derechos y deberes de los ciudadanos**: el servicio militar y la objeción de conciencia, contribuir con los tributos, el matrimonio, la **propiedad privada (art. 33)**, el trabajo y la libertad de empresa. Que la propiedad privada *no* sea un derecho fundamental es una pregunta típica.
+- **Arts. 39 a 52** (Capítulo III): **principios rectores de la política social y económica**, como la protección de la familia, la salud, el medio ambiente o la vivienda. No son derechos que se puedan exigir directamente: orientan («informan») la legislación, la práctica judicial y la actuación de los poderes públicos, y solo se pueden alegar ante los jueces según lo que digan las leyes que los desarrollen.
 
-**Garantías (art. 53)**: todos vinculan a los poderes públicos. Los del 14 al 29 y la objeción de conciencia (30.2) tienen además **procedimiento preferente y sumario** ante los tribunales y **recurso de amparo** ante el Tribunal Constitucional. Los de la Sección 1ª (arts. 15-29) se desarrollan por **ley orgánica** (art. 81); el resto del Capítulo II, por ley que respete su contenido esencial (art. 53.1).
+**Garantías (art. 53)**: todos estos derechos vinculan a los poderes públicos. Los de los arts. 14 a 29 y la objeción de conciencia (art. 30.2) tienen además dos protecciones reforzadas:
+- Un **procedimiento preferente y sumario** ante los tribunales ordinarios: *preferente* porque pasa por delante de otros asuntos y *sumario* porque es más rápido y con menos trámites.
+- El **recurso de amparo** ante el Tribunal Constitucional, que es el último recurso cuando los tribunales ordinarios no han reparado la vulneración.
 
-## Suspensión (art. 55)
-- **General**: en los estados de **excepción** y **sitio** se pueden suspender ciertos derechos (detención, inviolabilidad del domicilio, libre circulación, expresión, reunión, huelga…). En el estado de **alarma** no se suspenden derechos, solo se limitan.
-- **Individual**: para investigaciones sobre bandas armadas o terrorismo, con control judicial y parlamentario.
-- Alarma: la declara el Gobierno (15 días, prórroga con autorización del Congreso). Excepción: el Gobierno con autorización previa del Congreso (30 días, prorrogable otros 30). Sitio: el Congreso por mayoría absoluta.
+Los derechos de la Sección 1ª (arts. 15-29) se desarrollan por **ley orgánica** (art. 81), que es la que necesita la **mayoría absoluta del Congreso** en una votación final sobre el conjunto del proyecto. El resto del Capítulo II se regula por ley ordinaria, que en todo caso debe respetar su **contenido esencial** (el núcleo del derecho que ninguna ley puede vaciar, art. 53.1).
+
+## Suspensión de derechos (art. 55)
+En situaciones graves la Constitución permite dejar sin efecto algunos derechos temporalmente. Hay dos modalidades:
+- **General**: afecta a todos y solo es posible en los estados de **excepción** y de **sitio**. Se pueden suspender, entre otros, los derechos relativos a la detención, la inviolabilidad del domicilio, la libre circulación, la libertad de expresión, la reunión y la huelga. En el estado de **alarma** no se suspende ningún derecho: solo se **limitan** (es la diferencia que más se pregunta).
+- **Individual**: afecta a personas concretas investigadas por actuaciones de **bandas armadas o elementos terroristas**, siempre con intervención judicial y control parlamentario.
+
+Los tres estados (regulados también en la LO 4/1981) se distinguen por su gravedad y por quién los declara:
+- **Alarma**: para catástrofes, crisis sanitarias, paralización de servicios esenciales o desabastecimientos. La declara el **Gobierno** por decreto para un máximo de **15 días**; para prorrogarla necesita la autorización del Congreso.
+- **Excepción**: para alteraciones graves del orden público o del funcionamiento de las instituciones. La declara el **Gobierno con autorización previa del Congreso**, por **30 días** prorrogables otros 30.
+- **Sitio**: ante una insurrección o un acto de fuerza contra la soberanía o la integridad territorial. La declara el **Congreso por mayoría absoluta**, a propuesta exclusiva del Gobierno.
 
 ## La Corona (Título II, arts. 56-65)
-- El Rey es el **Jefe del Estado**, símbolo de su unidad y permanencia. Su persona es **inviolable** y no está sujeta a responsabilidad: sus actos han de ir **refrendados** (por el Presidente del Gobierno o los ministros).
-- **Sucesión (art. 57)**: la línea anterior se prefiere a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer; y en el mismo sexo, la persona de más edad.
-- **Funciones (art. 62)**: sancionar y promulgar las leyes; convocar y disolver las Cortes y convocar elecciones; **convocar referéndum** en los casos previstos (la autorización la da el **Congreso**, art. 92); proponer al candidato a Presidente del Gobierno, nombrarlo y cesarlo; nombrar y separar a los ministros a propuesta del Presidente; **expedir los decretos acordados en el Consejo de Ministros**; el mando supremo de las Fuerzas Armadas; el derecho de gracia (sin indultos generales); el Alto Patronazgo de las Reales Academias.`,
+El Rey es el **Jefe del Estado**, símbolo de su unidad y permanencia, y asume la más alta representación de España en las relaciones internacionales.
+
+Su persona es **inviolable** y no está sujeta a responsabilidad. Como no responde de sus actos, estos deben ir **refrendados**: firmados también por el Presidente del Gobierno o por los ministros competentes, que son quienes asumen la responsabilidad. Sin refrendo, los actos del Rey no son válidos. Hay una excepción que se pregunta: la propuesta y el nombramiento del Presidente del Gobierno y la disolución de las Cortes del art. 99 los refrenda el **Presidente del Congreso**.
+
+**Sucesión (art. 57)**: la Corona se hereda según cuatro criterios, aplicados por este orden:
+1. La **línea** anterior se prefiere a las posteriores (los descendientes del primogénito antes que los de sus hermanos).
+2. En la misma línea, el **grado** más próximo al más remoto (el hijo antes que el nieto).
+3. En el mismo grado, el **varón** a la mujer.
+4. En el mismo sexo, la persona de **más edad**.
+
+**Funciones (art. 62)**. Casi todas son actos debidos: el Rey los realiza, pero la decisión la toman otros órganos.
+- **Sancionar y promulgar** las leyes: sancionar es firmarlas; promulgar es dar fe de que existen y ordenar que se publiquen y se cumplan.
+- **Convocar y disolver** las Cortes y **convocar elecciones**.
+- **Convocar referéndum** en los casos previstos. La autorización previa la da el **Congreso** (art. 92).
+- **Proponer** al candidato a Presidente del Gobierno, **nombrarlo** y, en su caso, **cesarlo**.
+- **Nombrar y separar a los ministros**, siempre a propuesta del Presidente.
+- **Expedir los decretos acordados en el Consejo de Ministros**, conferir los empleos civiles y militares y conceder honores y distinciones.
+- El **mando supremo** de las Fuerzas Armadas.
+- Ejercer el **derecho de gracia** (los indultos), con arreglo a la ley. No puede conceder **indultos generales**, es decir, perdonar a la vez a todo un colectivo.
+- El **Alto Patronazgo** de las Reales Academias.`,
     quiz: [
       {
         q: '¿Qué derecho NO es fundamental (arts. 15-29)?',
@@ -61,26 +95,50 @@ export const bloque1 = [
       'Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.',
     lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## Cortes Generales (Título III)
-- Representan al pueblo español y están formadas por el **Congreso** y el **Senado** (bicameralismo imperfecto: el Congreso tiene más peso).
-- **Funciones (art. 66)**: ejercen la potestad legislativa del Estado, aprueban los Presupuestos y controlan la acción del Gobierno.
-- **Congreso**: entre 300 y 400 diputados (la ley fija 350), elegidos por 4 años en circunscripción provincial con sistema proporcional (D'Hondt).
-- **Senado**: cámara de representación territorial; 4 senadores por provincia, más los designados por las Comunidades Autónomas. En las islas, cada isla o agrupación con Cabildo o Consejo Insular es una circunscripción: 3 senadores para Gran Canaria, Mallorca y Tenerife y 1 para cada una de las demás. Desde la reforma del art. 69.3 de 2026, **Formentera elige su propio senador** (antes iba agrupada con Ibiza).
-- **Inviolabilidad** por las opiniones y **inmunidad** (solo pueden ser detenidos en caso de flagrante delito y procesados con la autorización de su Cámara). En las causas contra diputados y senadores es competente la **Sala de lo Penal del Tribunal Supremo** (art. 71).
-- **Periodos de sesiones**: dos ordinarios (septiembre-diciembre y febrero-junio). Las sesiones extraordinarias se celebran a petición del Gobierno, de la Diputación Permanente o de la **mayoría absoluta** de una Cámara.
-- **Diputación Permanente (art. 78)**: un mínimo de **21 miembros**, en proporción a los grupos, y la preside el Presidente de cada Cámara. Actúa entre periodos de sesiones y cuando las Cámaras están disueltas, en este caso **hasta la constitución de las nuevas Cortes** (art. 78.3).
-- **Comisiones de investigación**: sus conclusiones **no vinculan** a los tribunales.
-- Las Cámaras reciben **peticiones** individuales y colectivas, siempre por escrito; se prohíbe la presentación directa por manifestaciones ciudadanas (art. 77).
-- No se puede delegar en las comisiones legislativas la aprobación de reformas constitucionales, asuntos internacionales, leyes orgánicas y de bases, ni Presupuestos (art. 75.3).
+Las Cortes Generales son el Parlamento español: representan al pueblo y están formadas por dos Cámaras, el **Congreso de los Diputados** y el **Senado**. Se habla de **bicameralismo imperfecto** porque las dos no pesan lo mismo: el Congreso tiene la última palabra en las leyes (puede levantar el veto del Senado o rechazar sus enmiendas), es quien inviste al Presidente del Gobierno y quien puede derribarlo con una moción de censura.
+
+**Funciones (art. 66)**: ejercen la **potestad legislativa** del Estado (hacen las leyes), aprueban los **Presupuestos Generales** y **controlan la acción del Gobierno**.
+
+**Congreso**: tiene entre **300 y 400 diputados**; la ley electoral fija **350**. Se eligen por **4 años**, con la **provincia** como circunscripción y un sistema proporcional (la **ley D'Hondt**, un método de reparto de escaños que, en la práctica, favorece un poco a los partidos más votados).
+
+**Senado**: es la **cámara de representación territorial**. Cada provincia elige **4 senadores**, y además las Comunidades Autónomas **designan** otros (uno por comunidad y otro más por cada millón de habitantes). En las islas, cada isla o agrupación de islas con Cabildo o Consejo Insular es una circunscripción: Gran Canaria, Mallorca y Tenerife eligen **3 senadores** cada una y las demás, **1**. Desde la reforma del art. 69.3 de 2026, **Formentera elige su propio senador** (antes iba agrupada con Ibiza).
+
+**Prerrogativas de los parlamentarios**. Sirven para proteger la función, no a la persona:
+- **Inviolabilidad**: no se les puede exigir responsabilidad por las **opiniones** que manifiesten en el ejercicio de sus funciones.
+- **Inmunidad**: durante su mandato solo pueden ser **detenidos en caso de flagrante delito** (sorprendidos mientras lo cometen), y para **procesarlos** hace falta la autorización de su Cámara (el llamado **suplicatorio**).
+- **Fuero**: en las causas penales contra diputados y senadores es competente la **Sala de lo Penal del Tribunal Supremo** (art. 71).
+
+**Periodos de sesiones**: hay dos ordinarios al año, de **septiembre a diciembre** y de **febrero a junio**. Fuera de ellos solo hay sesiones extraordinarias, que se celebran a petición del Gobierno, de la Diputación Permanente o de la **mayoría absoluta** de los miembros de una Cámara.
+
+**Diputación Permanente (art. 78)**: es un órgano reducido que mantiene la continuidad del Parlamento cuando el Pleno no se reúne. Tiene un mínimo de **21 miembros**, que representan a los grupos parlamentarios en proporción a su importancia, y la preside el Presidente de cada Cámara. Actúa entre periodos de sesiones y cuando las Cámaras están disueltas; en ese caso, sigue en funciones **hasta que se constituyan las nuevas Cortes** (art. 78.3).
+
+Otros detalles que caen:
+- **Comisiones de investigación**: se crean sobre cualquier asunto de interés público, pero sus conclusiones **no vinculan a los tribunales** ni afectan a las resoluciones judiciales (aunque el resultado se puede comunicar al Ministerio Fiscal).
+- **Peticiones**: las Cámaras reciben peticiones individuales y colectivas, siempre **por escrito**. Está prohibido presentarlas directamente mediante manifestaciones ciudadanas (art. 77).
+- **Delegación en comisiones**: las Cámaras pueden delegar en sus comisiones legislativas la aprobación de leyes, salvo las **reformas constitucionales**, las cuestiones internacionales, las **leyes orgánicas y de bases** y los **Presupuestos**, que siempre debe votar el Pleno (art. 75.3).
 
 ## Tribunal Constitucional (Título IX)
-- **12 magistrados** nombrados por el Rey: 4 a propuesta del Congreso y 4 del Senado (por 3/5), 2 del Gobierno y 2 del CGPJ.
-- Mandato de **9 años**, renovado **por terceras partes cada 3**. El Presidente se elige entre ellos por 3 años.
-- Competencias: recurso de **inconstitucionalidad** (contra leyes), **cuestión** de inconstitucionalidad (la plantean jueces), recurso de **amparo** (derechos de los arts. 14-29 y 30.2) y **conflictos de competencias**.
+El Tribunal Constitucional (TC) es el **intérprete supremo de la Constitución**. No forma parte del Poder Judicial: está fuera y por encima de él en lo que toca a la Constitución.
+
+**Composición**: **12 magistrados** nombrados por el Rey, elegidos entre juristas de reconocida competencia con más de 15 años de ejercicio profesional:
+- 4 a propuesta del **Congreso** y 4 del **Senado**, por mayoría de **3/5** en cada caso.
+- 2 a propuesta del **Gobierno**.
+- 2 a propuesta del **CGPJ** (el Consejo General del Poder Judicial, el órgano de gobierno de los jueces).
+
+Su mandato es de **9 años** y se renueva **por terceras partes cada 3 años**, para que nunca cambie todo el tribunal a la vez. El **Presidente** lo eligen los propios magistrados entre ellos, por **3 años**.
+
+**Competencias**. Conviene no confundir las tres primeras:
+- **Recurso de inconstitucionalidad**: se dirige directamente contra una **ley** (o norma con rango de ley) que se considera contraria a la Constitución. Lo pueden interponer, entre otros, el Presidente del Gobierno, el Defensor del Pueblo, 50 diputados o 50 senadores.
+- **Cuestión de inconstitucionalidad**: la plantea un **juez** que, durante un proceso, duda de que la ley que tiene que aplicar sea constitucional.
+- **Recurso de amparo**: protege a las personas frente a vulneraciones de los derechos de los **arts. 14 a 29 y 30.2** (la objeción de conciencia).
+- **Conflictos de competencias** entre el Estado y las Comunidades Autónomas o de estas entre sí.
 
 ## Defensor del Pueblo (art. 54; LO 3/1981)
-- Alto comisionado de las Cortes para la defensa de los derechos del Título I; supervisa a la Administración.
-- Lo eligen las Cortes por **5 años**, con 3/5 de cada Cámara. Puede ser elegido **cualquier español mayor de edad** en pleno disfrute de sus derechos civiles y políticos.
-- Tiene dos adjuntos y presenta un **informe anual** a las Cortes.`,
+Es el **alto comisionado de las Cortes Generales** para la defensa de los derechos del Título I. Para ello **supervisa la actividad de la Administración**: investiga las quejas de los ciudadanos y puede hacer recomendaciones, aunque no anular actos administrativos.
+
+Lo eligen las Cortes por **5 años**, con una mayoría de **3/5 de cada Cámara**. Puede ser elegido **cualquier español mayor de edad** que esté en pleno disfrute de sus derechos civiles y políticos: no se exige ser jurista ni tener una profesión concreta.
+
+Lo auxilian **dos adjuntos** y cada año presenta un **informe anual** a las Cortes sobre su gestión.`,
     quiz: [
       {
         q: '¿Cuántos magistrados del TC propone el Gobierno?',
@@ -109,25 +167,43 @@ export const bloque1 = [
       'El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.',
     lessons: ['lg-test-constitucion', 'lg-repaso'],
     body: `## Composición y regulación
-- Título IV de la CE (arts. 97-107) y **Ley 50/1997, de 27 de noviembre, del Gobierno**.
-- Lo forman el **Presidente**, los **Vicepresidentes** (si los hay) y los **Ministros**. Actúa colegiadamente como **Consejo de Ministros** y también a través de las **Comisiones Delegadas**. El **Secretario del Consejo de Ministros es el Ministro de la Presidencia**.
-- **Funciones (art. 97)**: dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria.
+El Gobierno es el órgano que dirige la política del país y la Administración. Lo regulan el **Título IV de la Constitución (arts. 97-107)** y la **Ley 50/1997, de 27 de noviembre, del Gobierno**.
+
+Lo forman el **Presidente**, los **Vicepresidentes** (si los hay, porque no son obligatorios) y los **Ministros**. Puede actuar de dos maneras:
+- Como **Consejo de Ministros**, que es el Gobierno reunido como órgano colegiado: las decisiones se toman en conjunto.
+- A través de las **Comisiones Delegadas del Gobierno**, grupos más pequeños de ministros que preparan los asuntos que afectan a varios ministerios.
+
+El **Secretario del Consejo de Ministros es el Ministro de la Presidencia**: levanta acta de las reuniones y certifica los acuerdos.
+
+**Funciones (art. 97)**: el Gobierno **dirige la política interior y exterior**, la **Administración civil y militar** y la **defensa del Estado**. Además ejerce la **función ejecutiva** (aplicar las leyes y hacerlas cumplir) y la **potestad reglamentaria**, que es la capacidad de dictar **reglamentos**: normas de rango inferior a la ley, como los reales decretos o las órdenes ministeriales, que desarrollan o complementan las leyes.
 
 ## Nombramiento: la investidura (art. 99)
-1. El Rey, tras consultar a los grupos, propone un candidato a través del Presidente del Congreso.
-2. Primera votación: **mayoría absoluta** del Congreso.
-3. Si no la obtiene, 48 horas después basta la **mayoría simple**.
-4. Si en **dos meses** desde la primera votación ningún candidato obtiene la confianza, el Rey disuelve las Cámaras y convoca elecciones.
+El Presidente del Gobierno no lo eligen directamente los ciudadanos, sino el Congreso, en un procedimiento llamado **investidura**:
+1. Después de cada renovación del Congreso, el **Rey consulta** a los representantes de los grupos políticos y propone un candidato **a través del Presidente del Congreso**.
+2. El candidato expone su programa y se somete a una primera votación, en la que necesita la **mayoría absoluta** del Congreso (más de la mitad de los miembros: 176 de 350).
+3. Si no la obtiene, se vota otra vez **48 horas después** y basta la **mayoría simple** (más votos a favor que en contra).
+4. Si en **dos meses** desde la primera votación ningún candidato obtiene la confianza, el Rey **disuelve ambas Cámaras** y convoca nuevas elecciones, con el refrendo del Presidente del Congreso.
 
 ## Cese y Gobierno en funciones
-- El Gobierno cesa tras las elecciones generales, por pérdida de la confianza parlamentaria (cuestión de confianza o moción de censura) o por dimisión o fallecimiento del Presidente.
-- **En funciones**: limita su gestión al **despacho ordinario de los asuntos públicos**. No puede aprobar el proyecto de Presupuestos ni presentar proyectos de ley, y el Presidente no puede proponer la disolución ni plantear la cuestión de confianza.
+El Gobierno cesa en estos casos: tras la celebración de **elecciones generales**, cuando **pierde la confianza parlamentaria** (porque pierde una cuestión de confianza o prospera una moción de censura) y por **dimisión o fallecimiento del Presidente**.
+
+El Gobierno cesante sigue **en funciones** hasta que toma posesión el nuevo, para que el país no quede sin gobierno. En esa situación limita su gestión al **despacho ordinario de los asuntos públicos**, es decir, al día a día, sin tomar decisiones de fondo salvo urgencia. En concreto, **no puede aprobar el proyecto de Presupuestos** ni **presentar proyectos de ley**, y el Presidente **no puede proponer la disolución** de las Cámaras ni **plantear la cuestión de confianza**.
 
 ## Relaciones con las Cortes
-- **Moción de censura (art. 113)**: la exige el Congreso para hacer efectiva la **responsabilidad política** del Gobierno. Necesita la firma de una décima parte de los diputados y un **candidato alternativo** (es constructiva), y se aprueba por **mayoría absoluta**.
-- **Cuestión de confianza (art. 112)**: la plantea el Presidente, previa deliberación del Consejo de Ministros, y se otorga por **mayoría simple**.
-- Preguntas e interpelaciones, comparecencias y el deber de información.
-- **Decretos-leyes (art. 86)**: los dicta el Gobierno en casos de extraordinaria y urgente necesidad, y el Congreso debe convalidarlos en **30 días**. **Decretos legislativos (art. 82)**: delegación de las Cortes para textos articulados (con ley de bases) o textos refundidos (con ley ordinaria).`,
+El Gobierno responde **solidariamente** de su gestión política ante el **Congreso**: si cae el Presidente, cae todo el Gobierno. Los mecanismos son estos:
+
+**Moción de censura (art. 113)**: es la iniciativa del Congreso para exigir la **responsabilidad política** del Gobierno y sustituirlo.
+- Debe proponerla al menos **una décima parte de los diputados** (35).
+- Tiene que incluir un **candidato alternativo** a la Presidencia. Por eso se dice que es una moción **constructiva**: no basta con tumbar al Gobierno, hay que proponer otro.
+- Se aprueba por **mayoría absoluta**. Si sale adelante, el candidato queda investido automáticamente.
+
+**Cuestión de confianza (art. 112)**: es la iniciativa contraria. La plantea el **Presidente**, previa deliberación del Consejo de Ministros, sobre su programa o sobre una declaración de política general. La confianza se entiende otorgada si vota a favor la **mayoría simple**. Si la pierde, el Gobierno debe dimitir y se abre una nueva investidura.
+
+**Control ordinario**: las **preguntas** (sobre asuntos concretos) y las **interpelaciones** (sobre la política general de un ministerio, que pueden terminar en una moción), las comparecencias de los miembros del Gobierno y el **deber de información** a las Cámaras.
+
+**Normas con rango de ley que dicta el Gobierno**. En principio las leyes las hacen las Cortes, pero la Constitución admite dos excepciones:
+- **Decretos-leyes (art. 86)**: los dicta el Gobierno en casos de **extraordinaria y urgente necesidad**. Son provisionales: el Congreso debe **convalidarlos** (o derogarlos) en un plazo de **30 días** desde su promulgación. No pueden afectar, entre otras materias, a las instituciones básicas del Estado ni a los derechos y libertades del Título I.
+- **Decretos legislativos (art. 82)**: aquí son las Cortes las que **delegan** en el Gobierno la tarea de redactar una norma. Hay dos tipos: los **textos articulados**, que desarrollan una **ley de bases** aprobada por las Cortes, y los **textos refundidos**, que reúnen en un solo texto varias leyes dispersas, autorizados por una **ley ordinaria**. El TREBEP, por ejemplo, es un texto refundido.`,
     quiz: [
       {
         q: '¿Qué mayoría exige la moción de censura?',
@@ -156,24 +232,78 @@ export const bloque1 = [
       'El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.',
     lessons: ['lg-test-empleo', 'lg-repaso'],
     body: `## TREBEP (RDL 5/2015)
-- **Clases de personal**: funcionarios de carrera, funcionarios interinos, personal laboral (fijo, por tiempo indefinido o temporal) y personal eventual (confianza o asesoramiento especial).
-- **Acceso**: igualdad, mérito, capacidad y publicidad. Los sistemas son oposición, concurso-oposición y, excepcionalmente, concurso.
-- **Provisión de puestos (art. 78)**: con los principios de **igualdad, mérito, capacidad y publicidad**. Los procedimientos son el **concurso** (el sistema normal, que valora méritos) y la **libre designación** (con convocatoria pública, para puestos de especial responsabilidad).
-- **Carrera**: horizontal (progresar sin cambiar de puesto), vertical (ascender de puesto), **promoción interna vertical** (pasar a un cuerpo de un subgrupo superior) y horizontal (a otro cuerpo del mismo subgrupo).
-- **Situaciones administrativas**: servicio activo, servicios especiales, servicio en otras Administraciones, **excedencia** (voluntaria por interés particular, por agrupación familiar, por cuidado de familiares, por razón de violencia de género o de violencia sexual y por razón de violencia terrorista) y **suspensión de funciones**.
-- **Deberes**: código de conducta con principios éticos y de conducta (arts. 52-54).
-- **Régimen disciplinario**: faltas muy graves, graves y leves. Prescripción de las **faltas**: 3 años, 2 años y 6 meses. Prescripción de las **sanciones**: 3 años, 2 años y 1 año. La separación del servicio solo procede por falta muy grave.
-- **Incompatibilidades**: Ley 53/1984. Como regla general no se pueden ocupar dos puestos públicos, y las actividades privadas necesitan reconocimiento de compatibilidad. Todas las resoluciones de compatibilidad se inscriben en los **Registros de Personal** correspondientes (art. 18).
+El **Texto Refundido de la Ley del Estatuto Básico del Empleado Público** (TREBEP) es la norma común a todos los empleados públicos de todas las Administraciones. Es un *real decreto legislativo* porque refunde en un solo texto leyes anteriores.
+
+**Clases de personal**. Es la primera distinción que hay que tener clara:
+- **Funcionarios de carrera**: están vinculados a la Administración por una relación **estatutaria** (regulada por ley, no por contrato) y **permanente**, tras superar un proceso selectivo.
+- **Funcionarios interinos**: se nombran por razones de **necesidad y urgencia** para cubrir temporalmente funciones de funcionario de carrera (por ejemplo, una plaza vacante o la sustitución de un titular).
+- **Personal laboral**: está vinculado por un **contrato de trabajo**, que puede ser **fijo**, **por tiempo indefinido** o **temporal**.
+- **Personal eventual**: realiza funciones de **confianza o asesoramiento especial** (por ejemplo, en un gabinete ministerial) y cesa cuando cesa la autoridad a la que asesora.
+
+**Acceso**: se rige por los principios de **igualdad, mérito, capacidad y publicidad**. Los sistemas de selección son la **oposición** (superar pruebas de conocimientos y aptitud), el **concurso-oposición** (pruebas más valoración de méritos) y, solo excepcionalmente, el **concurso** (únicamente valoración de méritos).
+
+**Provisión de puestos (art. 78)**: una vez que se es funcionario, hay que ocupar un puesto concreto. Se hace también con los principios de **igualdad, mérito, capacidad y publicidad**, por dos procedimientos:
+- El **concurso**, que es el sistema **normal**: se valoran los méritos de los candidatos (antigüedad, formación, experiencia…).
+- La **libre designación**, con convocatoria pública, reservada a puestos de **especial responsabilidad** o confianza. El órgano competente elige al candidato que considera más idóneo y, del mismo modo, puede cesarlo.
+
+**Carrera profesional**: es el conjunto de oportunidades de ascenso y progreso del funcionario. Hay cuatro modalidades que suelen confundirse:
+- **Carrera horizontal**: progresar de grado o categoría **sin cambiar de puesto**, por ejemplo por la evaluación del desempeño.
+- **Carrera vertical**: **ascender de puesto** dentro de la estructura, mediante los procedimientos de provisión.
+- **Promoción interna vertical**: pasar a un **cuerpo de un subgrupo superior** (por ejemplo, de un cuerpo C1 a uno A2).
+- **Promoción interna horizontal**: pasar a **otro cuerpo del mismo subgrupo**.
+
+**Situaciones administrativas**: describen en qué estado está la relación del funcionario con la Administración en cada momento.
+- **Servicio activo**: la situación normal, prestando servicios.
+- **Servicios especiales**: cuando el funcionario pasa a ocupar ciertos cargos (por ejemplo, miembro del Gobierno o parlamentario) y conserva su plaza para cuando vuelva.
+- **Servicio en otras Administraciones Públicas**, por ejemplo al ser transferido a una comunidad autónoma.
+- **Excedencia**: el funcionario deja de prestar servicios y de cobrar durante un tiempo. Las modalidades son la **voluntaria por interés particular**, la **voluntaria por agrupación familiar** (para irse a vivir donde trabaja el cónyuge), la de **cuidado de familiares**, la de **violencia de género o violencia sexual** y la de **violencia terrorista**.
+- **Suspensión de funciones**: el funcionario queda privado temporalmente del ejercicio de sus funciones, como consecuencia de una sanción disciplinaria o de un procedimiento penal.
+
+**Deberes**: el TREBEP incluye un **código de conducta** formado por **principios éticos** y **principios de conducta** (arts. 52-54), como la objetividad, la neutralidad, la confidencialidad o la dedicación al servicio público.
+
+**Régimen disciplinario**: las faltas se clasifican en **muy graves, graves y leves**. Hay que distinguir dos plazos de prescripción, que el examen pregunta mucho:
+- Las **faltas** (el tiempo que tiene la Administración para perseguir la conducta) prescriben a los **3 años** las muy graves, a los **2 años** las graves y a los **6 meses** las leves.
+- Las **sanciones** (el tiempo para ejecutar la sanción ya impuesta) prescriben a los **3 años**, a los **2 años** y al **año**, respectivamente.
+
+La **separación del servicio**, que supone perder la condición de funcionario, solo puede imponerse por una **falta muy grave**.
+
+**Incompatibilidades**: las regula la **Ley 53/1984**. Como regla general, **no se pueden ocupar dos puestos en el sector público** a la vez, y para ejercer una **actividad privada** hace falta que la Administración reconozca antes que es compatible. Todas las resoluciones de compatibilidad se inscriben en los **Registros de Personal** correspondientes (art. 18).
 
 ## Ley 19/2013 de transparencia
-- Tres ejes: **publicidad activa** (lo que se publica de oficio en el Portal de Transparencia), **derecho de acceso** a la información pública y **buen gobierno**.
-- **Solicitud de acceso**: se dirige al titular del órgano que tiene la información, por cualquier medio que deje constancia de la identidad del solicitante, la información pedida, una **dirección de contacto (preferentemente electrónica)** y, en su caso, la modalidad de acceso preferida (art. 17.2). **No hace falta motivarla** (art. 17.3) y puede presentarse en cualquiera de las lenguas cooficiales del territorio donde esté la Administración (art. 17.4).
-- **Plazo para resolver**: 1 mes, ampliable 1 mes más. El **silencio es desestimatorio**.
-- Contra la resolución cabe **reclamación** potestativa ante el **Consejo de Transparencia y Buen Gobierno** (CTBG), en **1 mes**. El CTBG tiene **3 meses** para resolverla; si no lo hace, se entiende **desestimada** (art. 24). En su **Comisión** se sientan, además del Presidente, un diputado, un senador y representantes del Tribunal de Cuentas, el **Defensor del Pueblo**, la AEPD, la **Secretaría de Estado de Administraciones Públicas** y la AIReF (art. 36.2).
+Esta ley busca que los ciudadanos puedan conocer cómo se toman las decisiones públicas y cómo se gasta el dinero. Se apoya en tres ejes:
+- **Publicidad activa**: la información que las Administraciones deben publicar **de oficio** (sin que nadie la pida), por ejemplo en el **Portal de la Transparencia**: organigramas, contratos, subvenciones, presupuestos, retribuciones de altos cargos…
+- **Derecho de acceso a la información pública**: cualquier persona puede **pedir** información que tenga la Administración.
+- **Buen gobierno**: los principios éticos que deben respetar los altos cargos y las infracciones y sanciones si no lo hacen.
+
+**Solicitud de acceso**: se dirige al titular del órgano que tiene la información. Puede presentarse por cualquier medio que deje constancia de cuatro cosas (art. 17.2): la **identidad** del solicitante, la **información que se pide**, una **dirección de contacto (preferentemente electrónica)** y, en su caso, la **modalidad de acceso** preferida (por ejemplo, copia en papel o electrónica). **No hace falta motivarla**, es decir, explicar para qué se quiere (art. 17.3), y puede presentarse en cualquiera de las **lenguas cooficiales** del territorio donde esté la Administración (art. 17.4).
+
+**Plazo para resolver**: **1 mes**, ampliable **otro mes** si la información es muy voluminosa o compleja. Si la Administración no contesta, el **silencio es desestimatorio**: la falta de respuesta equivale a una denegación, lo que permite al solicitante reclamar.
+
+**Reclamación ante el CTBG**: contra la resolución (expresa o por silencio) cabe una **reclamación potestativa** (voluntaria: se puede ir directamente a los tribunales) ante el **Consejo de Transparencia y Buen Gobierno** (CTBG), en el plazo de **1 mes**. El CTBG tiene **3 meses** para resolverla; si no lo hace, también se entiende **desestimada** (art. 24).
+
+En la **Comisión de Transparencia y Buen Gobierno** se sientan, además del Presidente, un **diputado**, un **senador** y representantes del **Tribunal de Cuentas**, el **Defensor del Pueblo**, la **AEPD** (Agencia Española de Protección de Datos), la **Secretaría de Estado de Administraciones Públicas** y la **AIReF** (Autoridad Independiente de Responsabilidad Fiscal) (art. 36.2).
 
 ## Agenda 2030
-- Aprobada por la ONU en **septiembre de 2015**: **17 ODS** y **169 metas**.
-- ODS 1 **Fin de la pobreza**, 2 Hambre cero, 3 Salud y bienestar, 4 Educación de calidad, 5 Igualdad de género, 6 Agua limpia, 7 Energía asequible, 8 Trabajo decente, 9 Industria e innovación, 10 Reducción de las desigualdades, 11 Ciudades sostenibles, 12 Producción y consumo responsables, 13 Acción por el clima, 14 Vida submarina, 15 Ecosistemas terrestres, 16 Paz y justicia, 17 Alianzas.`,
+Es el plan de acción aprobado por la **Asamblea General de la ONU en septiembre de 2015** para acabar con la pobreza, proteger el planeta y asegurar la prosperidad. Se concreta en **17 Objetivos de Desarrollo Sostenible (ODS)**, desglosados en **169 metas** más concretas.
+
+Los 17 ODS, por su número (a veces se pregunta cuál es el de un número dado):
+1. **Fin de la pobreza**.
+2. Hambre cero.
+3. Salud y bienestar.
+4. Educación de calidad.
+5. Igualdad de género.
+6. Agua limpia y saneamiento.
+7. Energía asequible y no contaminante.
+8. Trabajo decente y crecimiento económico.
+9. Industria, innovación e infraestructura.
+10. Reducción de las desigualdades.
+11. Ciudades y comunidades sostenibles.
+12. Producción y consumo responsables.
+13. Acción por el clima.
+14. Vida submarina.
+15. Vida de ecosistemas terrestres.
+16. Paz, justicia e instituciones sólidas.
+17. Alianzas para lograr los objetivos.`,
     quiz: [
       {
         q: '¿Cuánto tarda en prescribir una falta grave?',
@@ -201,23 +331,58 @@ export const bloque1 = [
     title:
       'Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.',
     lessons: ['lg-test-empleo', 'lg-repaso'],
-    body: `## Normas clave
-- **LO 3/2007**, para la igualdad efectiva de mujeres y hombres: discriminación directa e indirecta, acoso sexual y por razón de sexo, acciones positivas, **planes de igualdad** (obligatorios en empresas de 50 o más trabajadores) y **composición equilibrada** (cada sexo, ni más del 60 % ni menos del 40 %).
-- LO 3/2007, artículos que caen: el trato desfavorable por **embarazo o maternidad** es discriminación **directa** (art. 8); las represalias por reclamar la igualdad son también **discriminación por razón de sexo** (art. 9, indemnidad); y para los planes de igualdad **voluntarios** el Gobierno establece **medidas de fomento** dirigidas sobre todo a las **pequeñas y medianas empresas** (art. 49).
-- **LO 1/2004**, de Medidas de Protección Integral contra la Violencia de Género. En educación (art. 4), cada etapa tiene su objetivo: Infantil, la resolución pacífica de conflictos; Primaria, comprender y respetar la igualdad entre sexos; ESO, relacionarse de forma pacífica y conocer la igualdad de oportunidades; Bachillerato y FP, valorar críticamente las desigualdades; y las **Universidades** incluyen la igualdad de género **de forma transversal** en la docencia y la investigación.
-- **Ley 15/2022**, integral para la igualdad de trato y la no discriminación.
-- **Ley 4/2023**, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos LGTBI. Su régimen sancionador distingue infracciones leves, graves y muy graves (en el examen de 2025 se consideró grave la obstrucción o negativa absoluta a la actuación inspectora).
+    body: `## Igualdad entre mujeres y hombres: LO 3/2007
+La **Ley Orgánica 3/2007**, para la igualdad efectiva de mujeres y hombres, define los conceptos básicos que luego usan el resto de normas:
+- **Discriminación directa**: tratar a una persona de forma menos favorable que a otra por razón de su sexo.
+- **Discriminación indirecta**: una norma o práctica aparentemente **neutra** que, en la práctica, pone en desventaja a las personas de un sexo (por ejemplo, un requisito de altura que no es necesario para el puesto).
+- **Acoso sexual**: cualquier comportamiento de **naturaleza sexual** que atenta contra la dignidad de una persona. **Acoso por razón de sexo**: el comportamiento que se dirige contra una persona **por ser mujer u hombre**, aunque no tenga contenido sexual.
+- **Acciones positivas**: medidas específicas a favor de las mujeres para corregir situaciones de desigualdad de hecho, mientras esas situaciones existan.
+- **Planes de igualdad**: conjunto ordenado de medidas para alcanzar la igualdad en una empresa. Son **obligatorios en las empresas de 50 o más trabajadores**.
+- **Composición equilibrada**: la presencia de mujeres y hombres en la que ningún sexo supera el **60 %** ni baja del **40 %** (disposición adicional primera).
+
+Artículos concretos que han caído en el examen:
+- El trato desfavorable por **embarazo o maternidad** es discriminación **directa** por razón de sexo (art. 8).
+- Las **represalias** contra quien reclama la igualdad también son **discriminación por razón de sexo** (art. 9). Es la llamada **garantía de indemnidad**: nadie puede ser perjudicado por defender sus derechos.
+- Para los planes de igualdad **voluntarios** (los de las empresas que no están obligadas), el Gobierno establece **medidas de fomento**, dirigidas sobre todo a las **pequeñas y medianas empresas** (art. 49).
+
+## Violencia de género: LO 1/2004
+La **Ley Orgánica 1/2004**, de Medidas de Protección Integral contra la Violencia de Género, aborda la violencia que se ejerce sobre las mujeres por parte de quienes son o han sido sus parejas. Es *integral* porque actúa en muchos ámbitos a la vez: educación, sanidad, publicidad, ayudas sociales, laboral y judicial.
+
+En **educación (art. 4)** fija un objetivo para cada etapa:
+- **Infantil**: aprender a resolver los conflictos de forma pacífica.
+- **Primaria**: comprender y respetar la igualdad entre sexos.
+- **ESO**: relacionarse de forma pacífica y conocer y valorar la igualdad de oportunidades.
+- **Bachillerato y FP**: desarrollar la capacidad de analizar y valorar críticamente las desigualdades.
+- **Universidades**: incluir la igualdad de género **de forma transversal** (en todas las disciplinas, no como asignatura aparte) en la docencia y la investigación.
+
+## Igualdad de trato y personas LGTBI
+- **Ley 15/2022**, integral para la igualdad de trato y la no discriminación: protege frente a la discriminación por cualquier motivo (origen racial o étnico, sexo, religión, discapacidad, edad, orientación sexual, enfermedad…) y en cualquier ámbito, público o privado.
+- **Ley 4/2023**, para la igualdad real y efectiva de las personas **trans** y para la garantía de los derechos de las personas **LGTBI** (lesbianas, gais, trans, bisexuales e intersexuales). Su régimen sancionador distingue infracciones **leves, graves y muy graves**. En el examen de 2025 se preguntó por la **obstrucción o negativa absoluta a la actuación inspectora**, que es una infracción **grave**.
 
 ## Discapacidad
-- **RDL 1/2013**, Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.
-- Se considera persona con discapacidad a quien tiene reconocido un grado **igual o superior al 33 %**. También se equiparan los pensionistas de incapacidad permanente total, absoluta o gran invalidez, entre otros.
-- Principios: vida independiente, **accesibilidad universal**, **diseño universal** o diseño para todas las personas, ajustes razonables, normalización y diálogo civil.
-- En el empleo público se reserva un cupo de **no menos del 7 %** de las vacantes (y al menos el 2 % para discapacidad intelectual).
+La norma básica es el **RDL 1/2013**, Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.
+
+Se considera persona con discapacidad, a efectos legales, a quien tiene reconocido un **grado de discapacidad igual o superior al 33 %**. Se equiparan a ellos, entre otros, los pensionistas de **incapacidad permanente** en grado total, absoluta o gran invalidez.
+
+Sus principios se preguntan por el nombre, así que conviene saber qué significa cada uno:
+- **Vida independiente**: que la persona decida sobre su propia vida.
+- **Accesibilidad universal**: que los entornos, productos y servicios puedan usarlos **todas las personas** con seguridad y de la forma más autónoma posible.
+- **Diseño universal** o diseño para todas las personas: concebir desde el principio los entornos y productos para que los use todo el mundo, sin necesidad de adaptarlos después.
+- **Ajustes razonables**: las adaptaciones concretas que se hacen en un caso particular cuando lo anterior no basta, siempre que no supongan una carga desproporcionada.
+- **Normalización**: que las personas con discapacidad puedan llevar una vida en igualdad de condiciones que las demás.
+- **Diálogo civil**: que sus organizaciones participen en la elaboración de las políticas que les afectan.
+
+En el **empleo público** se reserva un cupo de **no menos del 7 %** de las vacantes para personas con discapacidad, y dentro de él **al menos el 2 %** para personas con **discapacidad intelectual**.
 
 ## Dependencia
-- **Ley 39/2006**, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, que crea el SAAD.
-- Tres grados: **I moderada**, **II severa** y **III gran dependencia** (art. 26).
-- El grado es **revisable** a instancia del interesado, de sus representantes o de oficio por las Administraciones competentes (art. 30).`,
+La **Ley 39/2006**, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, crea el **SAAD** (Sistema para la Autonomía y Atención a la Dependencia), que coordina las prestaciones y servicios de todas las Administraciones.
+
+La dependencia es la necesidad de ayuda de otra persona para realizar las actividades básicas de la vida diaria (asearse, vestirse, comer, moverse por casa…). La ley distingue **tres grados** (art. 26):
+- **Grado I, dependencia moderada**: necesita ayuda **al menos una vez al día**.
+- **Grado II, dependencia severa**: necesita ayuda **dos o tres veces al día**, pero no el apoyo permanente de un cuidador.
+- **Grado III, gran dependencia**: necesita ayuda **varias veces al día** y el apoyo indispensable y continuo de otra persona.
+
+El grado es **revisable** (art. 30): puede pedirlo el propio interesado o sus representantes, o hacerlo **de oficio** (por iniciativa propia) las Administraciones competentes.`,
     quiz: [
       {
         q: '¿Desde qué grado de discapacidad reconocido se tiene esa consideración?',
@@ -246,32 +411,58 @@ export const bloque1 = [
       'La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.',
     lessons: ['lg-test-digital', 'lg-repaso'],
     body: `## Normas que hay que reconocer
-- **LSSI, Ley 34/2002**, de servicios de la sociedad de la información y comercio electrónico: obligaciones de información de los prestadores, responsabilidad de los intermediarios, comunicaciones comerciales y contratación electrónica.
-- **Ley 56/2007**, de Medidas de Impulso de la Sociedad de la Información: entre otras cosas, la factura electrónica, cuyos formatos estructurados permiten visualizarla y emitirla en las distintas lenguas oficiales.
-- **Reglamento eIDAS (UE) 910/2014**, actualizado por el Reglamento (UE) 2024/1183 (eIDAS 2, la cartera europea de identidad digital), y la **Ley 6/2020**, reguladora de determinados aspectos de los servicios electrónicos de confianza.
+- **LSSI, Ley 34/2002**, de servicios de la sociedad de la información y comercio electrónico. Se aplica a quien presta servicios a través de internet (tiendas en línea, webs con publicidad, buscadores, proveedores de alojamiento…). Regula sus **obligaciones de información** (identificarse en la web), la **responsabilidad de los intermediarios** (quien da acceso o aloja contenidos ajenos no responde de ellos salvo que conozca que son ilícitos y no actúe), las **comunicaciones comerciales** (el correo publicitario necesita consentimiento previo) y la **contratación electrónica**.
+- **Ley 56/2007**, de Medidas de Impulso de la Sociedad de la Información. Entre otras cosas regula la **factura electrónica**, cuyos formatos estructurados permiten visualizarla y emitirla en las distintas lenguas oficiales.
+- **Reglamento eIDAS, (UE) 910/2014**, sobre identificación electrónica y **servicios de confianza** (firma, sello, sello de tiempo, entrega electrónica certificada y autenticación de sitios web). Lo actualizó el **Reglamento (UE) 2024/1183** (eIDAS 2), que crea la **cartera europea de identidad digital**, una app en la que el ciudadano guarda su identidad y otros documentos para usarlos en toda la UE.
+- **Ley 6/2020**, reguladora de determinados aspectos de los servicios electrónicos de confianza. Completa eIDAS en lo que el Reglamento deja a cada país.
+
+Como eIDAS es un *reglamento* europeo, se aplica directamente en España sin necesidad de una ley que lo transponga; la Ley 6/2020 solo lo complementa.
 
 ## Firma electrónica (eIDAS)
-- **Simple**: datos electrónicos usados para firmar.
-- **Avanzada**: vinculada de forma única al firmante, que permite identificarlo y detectar cualquier cambio posterior.
-- **Cualificada**: avanzada, creada con un dispositivo cualificado y basada en un **certificado cualificado**. Equivale jurídicamente a la firma manuscrita.
-- El **sello electrónico** es el equivalente para las personas jurídicas; su certificado cualificado incluye el nombre del creador del sello y, cuando proceda, el número de registro.
-- Ley 6/2020: los certificados cualificados duran **como máximo 5 años**. Se admite el **seudónimo**, pero el prestador debe revelar la identidad real si se la piden los jueces u otras autoridades.
+Una **firma electrónica** son datos en formato electrónico que se asocian a otros datos y que el firmante usa para firmar. eIDAS distingue tres niveles, de menos a más seguro:
+- **Simple**: cualquier dato electrónico usado para firmar (por ejemplo, escribir el nombre al final de un correo o marcar una casilla).
+- **Avanzada**: está **vinculada de forma única al firmante**, permite **identificarlo**, se crea con medios que el firmante controla en exclusiva y permite **detectar cualquier cambio posterior** de los datos firmados.
+- **Cualificada**: es una firma avanzada que además se crea con un **dispositivo cualificado de creación de firma** (por ejemplo, el chip del DNIe o una tarjeta criptográfica) y se basa en un **certificado cualificado**. Es la única que **equivale jurídicamente a la firma manuscrita** en toda la UE.
+
+Un **certificado electrónico** es un documento electrónico, emitido por un **prestador de servicios de confianza** (como la FNMT), que vincula unos datos de verificación de firma con una persona y confirma su identidad. Es *cualificado* cuando lo emite un prestador cualificado y cumple los requisitos de eIDAS.
+
+El **sello electrónico** es el equivalente de la firma para las **personas jurídicas** (empresas, organismos): garantiza el origen y la integridad de un documento, pero no expresa la voluntad de una persona física. Su certificado cualificado incluye el **nombre del creador del sello** y, cuando proceda, su **número de registro**.
+
+La **Ley 6/2020** añade dos reglas que se preguntan:
+- Los certificados cualificados tienen una vigencia **máxima de 5 años**.
+- Se admite que el certificado lleve un **seudónimo** en lugar del nombre real, pero el prestador debe **revelar la identidad real** si se la piden los jueces u otras autoridades en el ejercicio de sus funciones.
 
 ## Formatos de firma
-- **CAdES** (binario, CMS): sirve para cualquier fichero y es adecuado para ficheros grandes.
-- **XAdES** (XML): genera XML, por lo que no es adecuado para ficheros muy grandes.
-- **PAdES**: firma incrustada en un **PDF**.
-- Además: firma attached (implícita, con el documento dentro) o detached (separada del documento).
+Además del nivel de la firma, importa el **formato** en que se guarda. Los tres formatos «AdES» (*Advanced Electronic Signatures*) son estándares europeos:
+- **CAdES** (*CMS Advanced Electronic Signatures*): firma en formato **binario**, basada en CMS (*Cryptographic Message Syntax*). Sirve para firmar **cualquier tipo de fichero** y es la adecuada para **ficheros grandes**.
+- **XAdES** (*XML Advanced Electronic Signatures*): la firma se expresa en **XML**. Como el XML es texto y ocupa mucho, **no es adecuada para ficheros muy grandes**.
+- **PAdES** (*PDF Advanced Electronic Signatures*): la firma va **incrustada dentro de un PDF**, de modo que cualquier lector de PDF la muestra.
+
+Según dónde quede el documento respecto a la firma:
+- **Attached** (implícita): la firma contiene el documento dentro.
+- **Detached** (explícita o separada): la firma se guarda en un fichero aparte y el documento queda intacto.
 
 ## DNI (RD 255/2025)
-- Desde el **2 de abril de 2025** el DNI lo regula el **RD 255/2025**, que deroga el RD 1553/2005 y regula también el **DNI digital** (la app MiDNI), con la misma eficacia para identificarse; solo se genera si el DNI físico está vigente.
-- **Validez del DNI** (art. 7): 2 años antes de los 5 de edad; 5 años de los 5 a los 30; 10 años de los 30 a los 70; y desde los 70, **más de diez años, con una fecha** concreta (con el RD 1553/2005 era «permanente»).
-- El chip lleva **certificados cualificados** para identificarse (autenticación) y para firmar. Su validez es de **2 años** (art. 11.3); con la norma anterior, hasta 5. Ojo con los exámenes antiguos, que preguntan por el régimen derogado.
-- **El chip (art. 11.2)** guarda, por separado, los certificados cualificados y la fotografía, los datos personales y las dos huellas dactilares. En su **zona de seguridad**, que el ciudadano puede leer en los Puntos de Actualización, están los datos de filiación, la **imagen de la fotografía** y la de la firma manuscrita (examen de 2025).
-- El DNIe 3.0 y 4.0 incorporan **NFC** para usarlo con el móvil.
+Desde el **2 de abril de 2025**, el DNI lo regula el **Real Decreto 255/2025**, que **deroga el RD 1553/2005**. La nueva norma regula también el **DNI digital**, que se lleva en la app **MiDNI** y tiene la **misma eficacia** que el físico para identificarse. Solo se puede generar si el DNI físico está **vigente**.
+
+**Validez del DNI** según la edad del titular (art. 7):
+- Antes de los **5 años**: **2 años**.
+- De los **5 a los 30**: **5 años**.
+- De los **30 a los 70**: **10 años**.
+- Desde los **70**: **más de diez años**, con una **fecha de caducidad concreta**. Con el RD 1553/2005 era **permanente**.
+
+**Certificados del chip**: el DNI lleva **certificados cualificados** para dos usos: **identificarse** (el certificado de **autenticación**, para entrar en webs de la Administración) y **firmar** (el de **firma**, también llamado de no repudio, porque el firmante no puede negar después que firmó). Su validez es ahora de **2 años** (art. 11.3); con la norma anterior podía llegar a 5. Cuidado con los exámenes antiguos, que preguntan por el régimen derogado.
+
+**Contenido del chip (art. 11.2)**: guarda, por separado, los **certificados cualificados**, y la **fotografía**, los **datos personales** y las **dos huellas dactilares**. En su **zona de seguridad**, que el ciudadano puede leer en los **Puntos de Actualización** de las comisarías, están los **datos de filiación**, la **imagen de la fotografía** y la de la **firma manuscrita** (pregunta del examen de 2025).
+
+El **DNIe 3.0** y el **4.0** incorporan **NFC** (*Near Field Communication*), una tecnología inalámbrica de muy corto alcance, la misma de los pagos con el móvil. Gracias a ella el DNI se puede leer acercándolo a un teléfono, sin necesidad de lector de tarjetas.
 
 ## Agenda digital
-- **España Digital 2025** se articulaba en **10 ejes**. **España Digital 2026** es su versión actualizada, organizada en ejes de infraestructuras, economía y personas. Planes conectados: Estrategia de IA (con el proyecto ALIA), Estrategia de Tecnologías Cuánticas y el Plan de Impulso de los Espacios de Datos.`,
+La Agenda Digital es la estrategia del Gobierno para impulsar la transformación digital del país.
+- **España Digital 2025** se articulaba en **10 ejes** (conectividad, 5G, competencias digitales, ciberseguridad, transformación de las Administraciones, de las empresas, economía del dato e IA, etc.).
+- **España Digital 2026** es su versión actualizada y se organiza en ejes de **infraestructuras**, **economía** y **personas**.
+
+Planes conectados con ella: la **Estrategia de Inteligencia Artificial** (con el proyecto **ALIA**, una familia de modelos de lenguaje públicos entrenados en castellano y en las lenguas cooficiales), la **Estrategia de Tecnologías Cuánticas** y el **Plan de Impulso de los Espacios de Datos** (entornos en los que varias organizaciones comparten datos con reglas comunes).`,
     quiz: [
       {
         q: '¿Qué formato de firma es el propio de los documentos PDF?',
@@ -300,55 +491,107 @@ export const bloque1 = [
       'La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.',
     lessons: ['lg-test-digital', 'lg-repaso'],
     body: `## Normas
-- **RGPD**, Reglamento (UE) 2016/679, aplicable desde el 25 de mayo de 2018.
-- **LOPDGDD**, Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.
+La protección de datos personales es un derecho fundamental (deriva del art. 18.4 de la Constitución). Hoy la regulan dos normas que se aplican juntas:
+- El **RGPD**, Reglamento (UE) **2016/679**, Reglamento General de Protección de Datos, aplicable desde el **25 de mayo de 2018**. Al ser un reglamento europeo, rige directamente en toda la UE.
+- La **LOPDGDD**, **Ley Orgánica 3/2018**, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. Adapta el RGPD a España en lo que este deja a cada país y añade los derechos digitales.
+
+Algunos términos básicos que usan las dos normas:
+- **Dato personal**: cualquier información sobre una persona física identificada o identificable (nombre, DNI, correo, dirección IP, una fotografía…).
+- **Tratamiento**: cualquier operación con datos personales: recogerlos, guardarlos, consultarlos, comunicarlos, borrarlos…
+- **Responsable del tratamiento**: quien decide para qué y cómo se tratan los datos (por ejemplo, un ministerio). **Encargado del tratamiento**: quien trata los datos por cuenta del responsable (por ejemplo, la empresa que le gestiona las nóminas).
+- **Interesado**: la persona cuyos datos se tratan.
 
 ## Principios (art. 5 RGPD)
-1. **Licitud, lealtad y transparencia**.
-2. **Limitación de la finalidad**: fines determinados, explícitos y legítimos.
-3. **Minimización de datos**: adecuados, pertinentes y limitados a lo necesario.
-4. **Exactitud**: datos exactos y actualizados.
-5. **Limitación del plazo de conservación**.
-6. **Integridad y confidencialidad**: seguridad.
-7. **Responsabilidad proactiva**: el responsable debe cumplir y poder demostrarlo.
+Son las reglas generales que debe cumplir cualquier tratamiento. Se preguntan mucho por su definición:
+1. **Licitud, lealtad y transparencia**: tratar los datos con una base legal, de buena fe y explicando al interesado qué se hace con ellos.
+2. **Limitación de la finalidad**: recogerlos para **fines determinados, explícitos y legítimos**, y no usarlos después para otros incompatibles.
+3. **Minimización de datos**: que sean **adecuados, pertinentes y limitados a lo necesario** para ese fin. No se piden más datos de los que hacen falta.
+4. **Exactitud**: que sean **exactos** y, si es necesario, estén **actualizados**.
+5. **Limitación del plazo de conservación**: guardarlos solo el tiempo necesario para el fin.
+6. **Integridad y confidencialidad**: protegerlos con medidas de **seguridad** adecuadas frente a accesos no autorizados, pérdidas o daños.
+7. **Responsabilidad proactiva** (*accountability*): el responsable no solo debe cumplir, sino **poder demostrar** que cumple.
 
 ## Bases de licitud (art. 6)
-Consentimiento, contrato, obligación legal, intereses vitales, misión de interés público y interés legítimo. En España, el menor puede consentir por sí mismo **desde los 14 años** (art. 7 LOPDGDD).
+Todo tratamiento necesita al menos una base que lo legitime. Son seis:
+- El **consentimiento** del interesado.
+- La ejecución de un **contrato** en el que es parte.
+- El cumplimiento de una **obligación legal** del responsable.
+- La protección de **intereses vitales** (por ejemplo, una urgencia médica).
+- El cumplimiento de una **misión de interés público** o el ejercicio de poderes públicos. Es la base habitual de las Administraciones.
+- El **interés legítimo** del responsable, siempre que no prevalezcan los derechos del interesado.
+
+En España, un menor puede dar su consentimiento por sí mismo **desde los 14 años** (art. 7 LOPDGDD); por debajo de esa edad lo dan sus padres o tutores.
 
 ## Derechos de las personas
-Acceso, rectificación, **supresión** («derecho al olvido»), limitación del tratamiento, **portabilidad**, oposición y no ser objeto de decisiones automatizadas. El responsable debe contestar en **1 mes**, prorrogable 2 meses más.
+El interesado puede ejercer ante el responsable estos derechos:
+- **Acceso**: saber si se tratan sus datos y obtener una copia.
+- **Rectificación**: corregir los datos inexactos.
+- **Supresión**, también llamado **derecho al olvido**: que se borren cuando ya no son necesarios o se trataron ilícitamente.
+- **Limitación del tratamiento**: que se «congelen» los datos (se conservan, pero no se usan), por ejemplo mientras se comprueba su exactitud.
+- **Portabilidad**: recibir sus datos en un formato estructurado y legible por máquina, y llevarlos a otro responsable.
+- **Oposición**: oponerse a que se traten sus datos por motivos relacionados con su situación particular, o en todo caso para publicidad.
+- **No ser objeto de decisiones automatizadas**: que no se tome sobre él una decisión con efectos jurídicos basada **solo** en un tratamiento automático, como la elaboración de perfiles.
+
+El responsable debe contestar en **1 mes**, prorrogable **2 meses más** si la solicitud es compleja o hay muchas.
 
 ## Obligaciones
-- **Registro de actividades** de tratamiento, **protección de datos desde el diseño y por defecto**, y **evaluación de impacto** si el riesgo es alto.
-- **Brecha de seguridad**: se notifica a la autoridad de control (la **AEPD**) en un plazo de **72 horas**.
-- **Delegado de Protección de Datos** (DPD): obligatorio en las AAPP. Su designación, nombramiento y cese se comunican a la AEPD en **10 días** (art. 34.3 LOPDGDD).
-- Multas de hasta **20 millones de euros o el 4 %** de la facturación anual mundial.
-- **Prescripción** (LOPDGDD): las infracciones muy graves a los 3 años, las graves a los 2 y las leves al año (arts. 72-74). Las sanciones de hasta 40.000 € al año, de 40.001 a 300.000 € a los 2 años y las de más de 300.000 € a los 3 (art. 78).
+- **Registro de actividades de tratamiento**: un inventario de los tratamientos que se hacen (qué datos, con qué fin, a quién se comunican, cuánto tiempo se guardan…).
+- **Protección de datos desde el diseño y por defecto**: pensar en la privacidad **al diseñar** un sistema y configurarlo para que, **por defecto**, solo trate los datos imprescindibles.
+- **Evaluación de impacto** relativa a la protección de datos (EIPD): un análisis previo obligatorio cuando el tratamiento puede suponer un **alto riesgo** para los derechos de las personas.
+- **Brecha de seguridad**: cualquier incidente que destruye, pierde, altera o expone datos personales. Debe notificarse a la autoridad de control, que en España es la **AEPD** (Agencia Española de Protección de Datos), **sin dilación y como máximo en 72 horas**. Si el riesgo para las personas es alto, también hay que comunicarlo a los afectados.
+- **Delegado de Protección de Datos** (DPD): la persona que asesora al responsable y supervisa el cumplimiento. Es **obligatorio en las Administraciones Públicas**. Su designación, nombramiento y cese se comunican a la AEPD en **10 días** (art. 34.3 LOPDGDD).
+- **Multas**: hasta **20 millones de euros o el 4 %** de la facturación anual mundial, la cantidad que sea mayor.
+- **Prescripción** (LOPDGDD). Igual que en el régimen disciplinario, se distinguen dos plazos:
+  - Las **infracciones**: las muy graves a los **3 años**, las graves a los **2** y las leves **al año** (arts. 72-74).
+  - Las **sanciones**: las de hasta **40.000 €** al año, las de **40.001 a 300.000 €** a los **2 años** y las de **más de 300.000 €** a los **3** (art. 78).
 
 ## Derechos digitales (Título X LOPDGDD, arts. 79-97)
-- Art. 79: los derechos y libertades constitucionales son **plenamente aplicables en Internet**, con la colaboración de los prestadores de servicios.
-- Otros: neutralidad de la red, acceso universal, seguridad digital, educación digital, rectificación en Internet, desconexión digital en el trabajo, intimidad frente a la videovigilancia y la geolocalización, derecho al olvido en buscadores y redes sociales…
-- **Testamento digital (art. 96)**: el acceso a los contenidos de personas fallecidas gestionados por prestadores de servicios de la sociedad de la información.
+Es la parte de la LOPDGDD que no viene del RGPD: una lista de derechos pensados para la vida en internet.
+- **Art. 79**: los derechos y libertades de la Constitución son **plenamente aplicables en Internet**, y los prestadores de servicios deben colaborar para garantizarlos.
+- Otros derechos del Título X: la **neutralidad de la red** (que los operadores traten igual todo el tráfico, sin favorecer unos contenidos sobre otros), el **acceso universal** a internet, la **seguridad digital**, la **educación digital**, la **rectificación en Internet**, la **desconexión digital** en el trabajo (no tener que responder fuera del horario), la **intimidad frente a la videovigilancia y la geolocalización** en el trabajo y el **derecho al olvido en buscadores y redes sociales**.
+- **Testamento digital (art. 96)**: regula quién puede acceder a los contenidos de las **personas fallecidas** que gestionan los prestadores de servicios de la sociedad de la información (cuentas de correo, redes sociales…) y darles instrucciones sobre ellos.
 
 ## Reglamento europeo de IA (RIA)
-- **Reglamento (UE) 2024/1689**, de 13 de junio de 2024, de inteligencia artificial (en inglés, *AI Act*). Es un reglamento: se aplica directamente en toda la UE, sin necesidad de transponerlo. Entró en vigor el **1 de agosto de 2024**.
-- Su enfoque se **basa en el riesgo**, con cuatro niveles:
-  - **Riesgo inaceptable**: prácticas **prohibidas** (art. 5), como la manipulación subliminal, aprovecharse de la vulnerabilidad de las personas, la **puntuación social**, predecir delitos solo a partir de perfiles, crear bases de reconocimiento facial extrayendo imágenes de forma indiscriminada de internet, reconocer emociones en el trabajo o en los centros educativos (salvo por motivos médicos o de seguridad), la **categorización biométrica** para deducir la raza, las opiniones políticas, la afiliación sindical, las creencias o la orientación sexual, y la identificación biométrica remota «en tiempo real» en espacios públicos con fines policiales (salvo excepciones tasadas). El Ómnibus de 2026 añade la prohibición de los sistemas que generan **material íntimo sin consentimiento** o de abuso sexual infantil.
-  - **Alto riesgo** (art. 6): los productos regulados del **anexo I** y los ámbitos del **anexo III** (biometría, infraestructuras críticas, educación, **empleo**, acceso a servicios esenciales y prestaciones públicas, aplicación de la ley, migración, justicia y procesos democráticos). Exigen gestión de riesgos, gobernanza de los datos, documentación técnica, registros, transparencia, **supervisión humana**, precisión, solidez y ciberseguridad, además de evaluación de la conformidad, marcado CE y registro en la base de datos de la UE. Antes de desplegarlos, los **organismos de Derecho público** y las entidades privadas que prestan servicios públicos (y quien los use para evaluar la solvencia de las personas o fijar el precio de seguros de vida y salud) deben hacer una **evaluación de impacto en los derechos fundamentales** (art. 27).
-  - **Riesgo limitado**: obligaciones de **transparencia** (art. 50). El **proveedor** debe avisar de que se está hablando con una IA y marcar los contenidos sintéticos en un formato legible por máquina. Quien despliega una **ultrasuplantación** (*deepfake*) debe hacer público que es un contenido generado o manipulado artificialmente.
-  - **Riesgo mínimo**: no hay obligaciones; como mucho, códigos de conducta voluntarios.
-- **Modelos de IA de uso general**: obligaciones propias (documentación técnica, política de derechos de autor y un resumen de los datos de entrenamiento), que son más estrictas si el modelo tiene **riesgo sistémico**.
-- **Actores**: **proveedor** (quien lo desarrolla y lo comercializa con su nombre), **responsable del despliegue** (quien lo usa en su actividad, como una Administración), importador y distribuidor.
-- **Alfabetización en IA (art. 4)**: proveedores y responsables del despliegue deben formar a su personal. El Ómnibus de 2026 lo suavizó: ahora «adoptarán medidas para apoyar» esa alfabetización, sin exigir un nivel concreto.
-- **Gobernanza**: la **Oficina de IA** (dentro de la Comisión) y el **Comité Europeo de IA**. En cada país, autoridades de vigilancia del mercado.
-- **Multas** (art. 99): hasta **35 millones de euros o el 7 %** del volumen de negocios mundial por usar prácticas prohibidas, hasta 15 millones o el 3 % por incumplir otras obligaciones (incluidas las de transparencia) y hasta 7,5 millones o el 1 % por dar información incorrecta. Se aplica la cantidad mayor, salvo a las pymes, a las que se aplica la menor.
-- **Calendario**: el **2 de febrero de 2025** empezaron a aplicarse las prohibiciones y la alfabetización; el **2 de agosto de 2025**, los modelos de uso general, la gobernanza y las sanciones; el **2 de agosto de 2026**, el resto con carácter general. Las prohibiciones añadidas por el Ómnibus se aplican desde el **2 de diciembre de 2026**.
-- **Ómnibus digital sobre IA**, **Reglamento (UE) 2026/1744**, de 8 de julio de 2026 (en vigor desde el 27 de julio de 2026): simplifica el RIA y **retrasa las obligaciones del alto riesgo** (art. 113): el **2 de diciembre de 2027** para los del anexo III y el **2 de agosto de 2028** para los del anexo I. Con el texto original eran el 2 de agosto de 2026 y de 2027.
+El **Reglamento (UE) 2024/1689**, de 13 de junio de 2024, de inteligencia artificial (en inglés, *AI Act*), es la primera ley general sobre IA del mundo. Como es un reglamento, se aplica **directamente en toda la UE**, sin necesidad de transponerlo. Entró en vigor el **1 de agosto de 2024**, pero sus obligaciones se aplican de forma escalonada.
+
+Un **sistema de IA**, para el RIA, es un sistema basado en máquinas que funciona con cierta autonomía y que, a partir de los datos que recibe, **infiere** cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales.
+
+Su enfoque se **basa en el riesgo**: cuanto más daño puede causar un uso de la IA, más obligaciones tiene. Hay cuatro niveles:
+- **Riesgo inaceptable**: son las **prácticas prohibidas** (art. 5). Entre ellas: la **manipulación subliminal** (técnicas que actúan por debajo de la conciencia para alterar el comportamiento), **aprovecharse de la vulnerabilidad** de las personas por su edad, discapacidad o situación social, la **puntuación social** (clasificar a la gente según su comportamiento para tratarla peor), predecir que alguien va a cometer un delito **solo a partir de su perfil**, crear bases de **reconocimiento facial** extrayendo imágenes de forma indiscriminada de internet o de cámaras, **reconocer emociones en el trabajo o en los centros educativos** (salvo por motivos médicos o de seguridad), la **categorización biométrica** para deducir la raza, las opiniones políticas, la afiliación sindical, las creencias o la orientación sexual, y la **identificación biométrica remota «en tiempo real»** en espacios públicos con fines policiales (salvo excepciones tasadas, como buscar a víctimas de secuestro). El **Ómnibus de 2026** añade la prohibición de los sistemas que generan **material íntimo sin consentimiento** o de abuso sexual infantil.
+- **Alto riesgo** (art. 6): son los sistemas que pueden afectar seriamente a la salud, la seguridad o los derechos. Hay dos grupos: los que forman parte de **productos regulados** por la UE, del **anexo I** (juguetes, máquinas, productos sanitarios…), y los que se usan en los ámbitos del **anexo III**: biometría, infraestructuras críticas, educación, **empleo** (por ejemplo, para filtrar currículos), acceso a servicios esenciales y prestaciones públicas, aplicación de la ley, migración, justicia y procesos democráticos.
+  - Exigen **gestión de riesgos**, **gobernanza de los datos** (datos de entrenamiento de calidad y sin sesgos), **documentación técnica**, **registros** automáticos de su funcionamiento, **transparencia**, **supervisión humana** (que una persona pueda vigilarlos e intervenir), **precisión, solidez y ciberseguridad**. Además deben pasar una **evaluación de la conformidad**, llevar el **marcado CE** (el distintivo que indica que un producto cumple la normativa europea) y registrarse en la **base de datos de la UE**.
+  - Antes de desplegarlos, los **organismos de Derecho público** y las entidades privadas que prestan servicios públicos (y quien los use para evaluar la **solvencia** de las personas o fijar el precio de **seguros de vida y salud**) deben hacer una **evaluación de impacto en los derechos fundamentales** (art. 27).
+- **Riesgo limitado**: solo tienen obligaciones de **transparencia** (art. 50). El **proveedor** debe avisar a las personas de que están **interactuando con una IA** (un chatbot, por ejemplo) y marcar los **contenidos sintéticos** (generados por IA) en un formato legible por máquina. Quien despliega una **ultrasuplantación** (*deepfake*: imagen, audio o vídeo falso que parece real) debe hacer público que es un contenido generado o manipulado artificialmente.
+- **Riesgo mínimo**: la mayoría de los sistemas (filtros de spam, videojuegos…). No tienen obligaciones; como mucho, **códigos de conducta voluntarios**.
+
+**Modelos de IA de uso general**: son los modelos grandes que sirven para muchas tareas distintas (como los modelos de lenguaje en los que se basan los asistentes conversacionales). Tienen obligaciones propias: **documentación técnica**, una **política de respeto a los derechos de autor** y un **resumen de los datos de entrenamiento**. Si el modelo tiene **riesgo sistémico** (por su enorme capacidad, que puede tener efectos a gran escala), las obligaciones son más estrictas.
+
+**Actores** que define el RIA:
+- **Proveedor**: quien **desarrolla** el sistema y lo comercializa o pone en servicio **con su nombre o marca**.
+- **Responsable del despliegue**: quien **usa** el sistema bajo su autoridad en su actividad profesional, como una Administración que lo emplea para tramitar expedientes.
+- **Importador** (quien lo trae a la UE desde fuera) y **distribuidor** (quien lo comercializa sin ser proveedor ni importador).
+
+**Alfabetización en IA (art. 4)**: proveedores y responsables del despliegue deben procurar que su personal sepa lo suficiente de IA para usarla con criterio. El **Ómnibus de 2026** lo suavizó: ahora «adoptarán medidas para apoyar» esa alfabetización, sin exigir un nivel concreto.
+
+**Gobernanza**: a nivel europeo están la **Oficina de IA** (dentro de la Comisión Europea, que supervisa sobre todo los modelos de uso general) y el **Comité Europeo de IA** (con representantes de los Estados). En cada país actúan **autoridades de vigilancia del mercado**.
+
+**Multas** (art. 99). Son tres escalones, y se aplica la **cantidad mayor** de cada par, salvo a las **pymes**, a las que se aplica la **menor**:
+- Hasta **35 millones de euros o el 7 %** del volumen de negocios mundial por usar **prácticas prohibidas**.
+- Hasta **15 millones o el 3 %** por incumplir otras obligaciones (incluidas las de transparencia).
+- Hasta **7,5 millones o el 1 %** por dar **información incorrecta** a las autoridades.
+
+**Calendario de aplicación**:
+- **2 de febrero de 2025**: prohibiciones y alfabetización.
+- **2 de agosto de 2025**: modelos de uso general, gobernanza y sanciones.
+- **2 de agosto de 2026**: el resto, con carácter general.
+- **2 de diciembre de 2026**: las prohibiciones añadidas por el Ómnibus.
+
+**Ómnibus digital sobre IA**: es el **Reglamento (UE) 2026/1744**, de 8 de julio de 2026, en vigor desde el **27 de julio de 2026**. Simplifica el RIA y **retrasa las obligaciones del alto riesgo** (art. 113): al **2 de diciembre de 2027** para los sistemas del **anexo III** y al **2 de agosto de 2028** para los del **anexo I**. Con el texto original eran el 2 de agosto de 2026 y el 2 de agosto de 2027, respectivamente.
 
 ## Adaptación española
-- **AESIA**, la Agencia Española de Supervisión de la Inteligencia Artificial: tiene su sede en **A Coruña** y su Estatuto se aprobó por el **RD 729/2023**, de 22 de agosto.
-- **RD 817/2023**, de 8 de noviembre: un **entorno controlado de pruebas** (*sandbox*) para probar sistemas de IA frente a los requisitos del RIA.
-- El **proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA**, que debía fijar las autoridades y el régimen sancionador, lo aprobó el Consejo de Ministros el 26 de mayo de 2026, pero **caducó** al disolverse las Cortes en octubre de 2026. Hoy no hay ley española de IA: rige directamente el Reglamento europeo.`,
+- **AESIA**, la **Agencia Española de Supervisión de la Inteligencia Artificial**: es la autoridad española encargada de vigilar el cumplimiento del RIA. Tiene su sede en **A Coruña** y su Estatuto se aprobó por el **RD 729/2023**, de 22 de agosto.
+- **RD 817/2023**, de 8 de noviembre: crea un **entorno controlado de pruebas** (*sandbox*), un espacio supervisado en el que las empresas pueden probar sistemas de IA frente a los requisitos del RIA antes de lanzarlos.
+- El **proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA**, que debía fijar las autoridades y el régimen sancionador en España, lo aprobó el Consejo de Ministros el **26 de mayo de 2026**, pero **caducó** al disolverse las Cortes en **octubre de 2026** (los proyectos de ley que no se han aprobado decaen con la disolución). Hoy no hay ley española de IA: rige directamente el Reglamento europeo.`,
     quiz: [
       {
         q: '¿Qué principio exige que los datos sean adecuados, pertinentes y limitados a lo necesario?',
@@ -389,41 +632,87 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
       'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.',
     lessons: ['lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn'],
     body: `## Normas
-- **Ley 39/2015**, del Procedimiento Administrativo Común de las AAPP (la relación con los ciudadanos), y **Ley 40/2015**, de Régimen Jurídico del Sector Público (la organización y relación entre Administraciones).
-- **RD 203/2021**, Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Entre sus principios está el de **personalización y proactividad**: servicios precumplimentados y anticiparse a las necesidades del ciudadano.
+El procedimiento administrativo electrónico se apoya en dos leyes de 2015 que se reparten el terreno:
+- **Ley 39/2015**, del **Procedimiento Administrativo Común** de las Administraciones Públicas: regula la relación **hacia fuera**, entre la Administración y los ciudadanos (cómo se presentan solicitudes, plazos, notificaciones, recursos…).
+- **Ley 40/2015**, de **Régimen Jurídico del Sector Público**: regula la relación **hacia dentro**, la organización de las Administraciones y sus relaciones entre sí. En ella se apoyan el ENS y el ENI.
+
+Las desarrolla el **RD 203/2021**, Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Entre sus principios está el de **personalización y proactividad**: la Administración debe ofrecer servicios **precumplimentados** (con los datos que ya tiene) y **anticiparse** a las necesidades del ciudadano, en lugar de esperar a que lo pida todo.
 
 ## Ley 39/2015: lo que más cae
-- **Obligados a relacionarse electrónicamente (art. 14.2)**: las personas jurídicas, las entidades sin personalidad, los profesionales colegiados en su actividad, quienes los representen y los empleados públicos en sus trámites como tales. Las personas físicas pueden elegir.
-- **Firma obligatoria (art. 11)** solo para: formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para lo demás basta con identificarse.
-- **Registros (art. 16)**: cada Administración tiene un registro electrónico general. Funcionan las 24 horas, todos los días; lo que se presenta en día inhábil se entiende presentado a la primera hora del siguiente hábil.
-- **Plazos**: los días son hábiles salvo que se diga otra cosa; se excluyen sábados, domingos y festivos, y se cuentan **desde el día siguiente** a la notificación o publicación (art. 30).
-- **Notificaciones**: preferentemente electrónicas. Deben cursarse en **10 días** desde que se dicta el acto. La electrónica se entiende **rechazada** si pasan **10 días naturales** sin acceder. En papel puede recogerla en el domicilio cualquier persona **mayor de 14 años** que se identifique. Si el interesado es desconocido o no se puede notificar, se publica un **anuncio en el BOE**.
+**Obligados a relacionarse electrónicamente (art. 14.2)**. Las personas físicas pueden **elegir** si se relacionan en papel o por medios electrónicos, pero están obligados a hacerlo electrónicamente:
+- Las **personas jurídicas** (empresas, asociaciones…).
+- Las **entidades sin personalidad jurídica** (por ejemplo, una comunidad de bienes).
+- Los **profesionales colegiados** en los trámites de su actividad profesional (abogados, arquitectos…).
+- Quienes **representen** a un obligado.
+- Los **empleados públicos** en los trámites que hagan **como tales**.
+
+**Identificación y firma (art. 11)**. Hay que distinguir: **identificarse** es acreditar quién eres; **firmar** es además expresar tu voluntad y conformidad con lo que presentas. Como regla general basta con identificarse, y la **firma solo es obligatoria** para:
+- Formular **solicitudes**.
+- Presentar **declaraciones responsables** o **comunicaciones**.
+- Interponer **recursos**.
+- **Desistir** de acciones y **renunciar** a derechos.
+
+**Registros (art. 16)**: cada Administración tiene un **registro electrónico general**, donde se anota la entrada y salida de documentos. Funciona **las 24 horas, todos los días del año**. Lo que se presenta en un día inhábil se entiende presentado a la **primera hora del primer día hábil siguiente**.
+
+**Plazos (art. 30)**: cuando un plazo se fija en días, se entiende que son **hábiles** salvo que la norma diga otra cosa. Se excluyen los **sábados, domingos y festivos**. Se empiezan a contar **desde el día siguiente** a la notificación o publicación del acto.
+
+**Notificaciones**: se harán **preferentemente por medios electrónicos**.
+- Deben cursarse en el plazo de **10 días** desde que se dicta el acto.
+- La notificación electrónica se entiende **rechazada** si pasan **10 días naturales** desde que se pone a disposición del interesado sin que acceda a ella. Rechazarla no la anula: se considera practicada y el procedimiento sigue.
+- En **papel**, si el interesado no está en su domicilio, puede recogerla **cualquier persona mayor de 14 años** que esté allí y se identifique.
+- Si el interesado es **desconocido**, se ignora dónde está o no se ha podido notificar, se publica un **anuncio en el BOE** (el Tablón Edictal Único).
 
 ## Esquema Nacional de Seguridad (RD 311/2022)
-- **Categorías** de los sistemas: **BÁSICA, MEDIA y ALTA**.
-- **Dimensiones** de la seguridad: **confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad** (C-I-T-A-D).
-- **Roles**: el responsable de la información y el del servicio (fijan los requisitos), el **responsable de la seguridad** (determina las decisiones de seguridad) y el **responsable del sistema** (desarrolla la forma concreta de implementar la seguridad y supervisa la operación diaria).
-- **Medidas (anexo II)**: marco organizativo (org), marco operacional (op, por ejemplo la protección frente a código dañino) y medidas de protección (mp, como la protección del correo o de los equipos portátiles).
-- Glosario: el **compromiso de la seguridad** es el incidente en el que una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado.
+El **ENS** fija los principios y requisitos de seguridad que deben cumplir los sistemas de información del sector público (y de las empresas que les prestan servicios). Su objetivo es que los ciudadanos puedan confiar en los servicios electrónicos.
+
+**Categorías de los sistemas**: **BÁSICA, MEDIA y ALTA**. Para asignarla, primero se valora cada **dimensión** de la seguridad en un nivel (bajo, medio o alto) según el daño que causaría un incidente; la categoría la marca **el nivel más alto** que alcance cualquiera de ellas. Cuanto más alta la categoría, más medidas de seguridad hay que aplicar.
+
+**Dimensiones de la seguridad**, que se recuerdan con las siglas **C-I-T-A-D**:
+- **Confidencialidad**: que la información solo la conozcan las personas autorizadas.
+- **Integridad**: que no se haya alterado de forma no autorizada.
+- **Trazabilidad**: poder saber **quién hizo qué y cuándo**.
+- **Autenticidad**: que quien accede o la información misma sean **quien dicen ser**.
+- **Disponibilidad**: que la información y los servicios estén accesibles cuando se necesitan.
+
+**Roles**. El ENS separa quién decide qué proteger de quién decide cómo hacerlo:
+- El **responsable de la información** y el **responsable del servicio**: fijan los **requisitos** de seguridad de la información que manejan y de los servicios que prestan.
+- El **responsable de la seguridad**: **determina las decisiones** para satisfacer esos requisitos.
+- El **responsable del sistema**: **desarrolla la forma concreta de implementar** la seguridad en el sistema y **supervisa su operación diaria**.
+
+**Medidas de seguridad (anexo II)**. Se agrupan en tres marcos, con un prefijo que aparece en las preguntas:
+- **Marco organizativo (org)**: política de seguridad, normativa y procedimientos.
+- **Marco operacional (op)**: cómo se opera el sistema día a día; por ejemplo, la **protección frente a código dañino** (malware).
+- **Medidas de protección (mp)**: protección de activos concretos, como el **correo electrónico** o los **equipos portátiles**.
+
+Un término del glosario que se ha preguntado: el **compromiso de la seguridad** es el incidente en el que una información o un servicio quedan **expuestos, o potencialmente expuestos**, a un acceso no autorizado.
 
 ## Esquema Nacional de Interoperabilidad (RD 4/2010)
-- Dimensiones de la interoperabilidad: organizativa, semántica y técnica (además de la temporal).
-- La **guía de auditoría del ENI** agrupa sus controles en marco organizativo, marco operacional y medidas técnicas.
-- NTI de **Digitalización**: resolución mínima de **200 ppp** tanto en blanco y negro como en color o escala de grises.
-- **Normas Técnicas de Interoperabilidad (NTI)**: documento electrónico, expediente electrónico, digitalización, copiado auténtico, política de firma, **reutilización de activos**, protocolos de intermediación de datos, relación de modelos de datos, política de gestión de documentos, **requisitos de conexión a la Red SARA**, modelo de datos para el intercambio de asientos registrales, **plan de direccionamiento**, catálogo de estándares, **sistema de referencia de documentos y repositorios de confianza**… No existe una NTI de «plan de seguridad».
+La **interoperabilidad** es la capacidad de los sistemas y de las organizaciones de **intercambiar información y usarla**. El ENI fija los criterios para que las Administraciones puedan entenderse entre sí sin pedir al ciudadano papeles que otra ya tiene.
+
+Sus **dimensiones** son:
+- **Organizativa**: que las organizaciones se pongan de acuerdo en los procesos y en quién hace qué.
+- **Semántica**: que la información intercambiada **signifique lo mismo** para todos (mismos modelos de datos y vocabularios).
+- **Técnica**: que los sistemas se puedan conectar (formatos, protocolos, interfaces).
+- Además, la **temporal**: que la información siga siendo accesible y utilizable con el paso del tiempo.
+
+La **guía de auditoría del ENI** agrupa sus controles en **marco organizativo**, **marco operacional** y **medidas técnicas**.
+
+**Normas Técnicas de Interoperabilidad (NTI)**: desarrollan aspectos concretos del ENI. Las que hay que reconocer son: **documento electrónico**, **expediente electrónico**, **digitalización** (que exige una resolución mínima de **200 ppp**, puntos por pulgada, tanto en blanco y negro como en color o escala de grises), **copiado auténtico** y conversión, **política de firma**, **reutilización de activos**, **protocolos de intermediación de datos**, **relación de modelos de datos**, **política de gestión de documentos**, **requisitos de conexión a la Red SARA**, **modelo de datos para el intercambio de asientos registrales**, **plan de direccionamiento** e interconexión de redes, **catálogo de estándares** y **sistema de referencia de documentos y repositorios de confianza**. Una trampa habitual: **no existe** una NTI de «plan de seguridad».
 
 ## Guías CCN-STIC 800
-- El **Centro Criptológico Nacional** (CCN, adscrito al CNI) publica las guías CCN-STIC. La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo, pero no es una norma obligatoria por sí misma.
-- **800**: glosario de términos y abreviaturas del ENS.
-- **801**: responsabilidades y funciones (los roles del ENS).
-- **802**: **auditoría** del ENS. Según el art. 31 del RD 311/2022, los sistemas se auditan **al menos cada 2 años** (y siempre que cambien de forma sustancial). Los de categoría **BÁSICA** pueden limitarse a una **autoevaluación** (anexo III).
-- **803**: **valoración** de los sistemas (cómo asignar el nivel de cada dimensión y, con él, la categoría).
-- **804**: **medidas de implantación**, es decir, cómo aplicar las medidas del anexo II.
-- **805**: política de seguridad de la información. **806**: plan de adecuación al ENS.
-- **808**: verificación del cumplimiento. **809**: declaración y certificación de conformidad con el ENS.
-- **815**: métricas e indicadores. **817**: **gestión de ciberincidentes**. **818**: herramientas de seguridad.
-- **821**: normas de seguridad. **822**: procedimientos de seguridad. **823**: uso de servicios en la nube.
-- **824**: el **Informe del Estado de la Seguridad** (que se hace con la herramienta **INES**). **825**: relación entre el ENS y la ISO 27001. **830**: ámbito de aplicación del ENS.`,
+El **Centro Criptológico Nacional** (CCN), adscrito al **CNI** (Centro Nacional de Inteligencia), es el organismo responsable de la seguridad de las tecnologías de la información en la Administración. Publica las **guías CCN-STIC** (*Seguridad de las Tecnologías de la Información y las Comunicaciones*), organizadas en series por número.
+
+La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo en la práctica, pero no es una norma obligatoria por sí misma (lo obligatorio es el RD 311/2022). Las guías que conviene asociar con su número son:
+- **800**: **glosario** de términos y abreviaturas del ENS.
+- **801**: **responsabilidades y funciones**, es decir, los roles del ENS.
+- **802**: **auditoría** del ENS. Según el art. 31 del RD 311/2022, los sistemas se auditan **al menos cada 2 años** y, además, siempre que tengan **cambios sustanciales**. Los de categoría **BÁSICA** pueden limitarse a una **autoevaluación** (anexo III), sin auditor externo.
+- **803**: **valoración** de los sistemas: cómo asignar el nivel de cada dimensión y, con él, la categoría.
+- **804**: **medidas de implantación**, o sea, cómo aplicar en la práctica las medidas del anexo II.
+- **805**: **política de seguridad** de la información. **806**: **plan de adecuación** al ENS.
+- **808**: **verificación del cumplimiento**. **809**: **declaración y certificación de conformidad** con el ENS.
+- **815**: **métricas e indicadores**. **817**: **gestión de ciberincidentes**. **818**: **herramientas** de seguridad.
+- **821**: **normas** de seguridad. **822**: **procedimientos** de seguridad. **823**: uso de **servicios en la nube**.
+- **824**: el **Informe del Estado de la Seguridad**, que se elabora con la herramienta **INES**. **825**: relación entre el ENS y la norma **ISO 27001**. **830**: **ámbito de aplicación** del ENS.`,
     quiz: [
       {
         q: 'Una notificación electrónica se entiende rechazada si pasan sin acceder…',
@@ -458,25 +747,51 @@ Acceso, rectificación, **supresión** («derecho al olvido»), limitación del 
       'Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.',
     lessons: ['lg-test-electronica', 'lg-repaso'],
     body: `## Sede electrónica y puntos de acceso
-- La **sede electrónica** es la dirección electrónica cuya titularidad corresponde a una Administración, con la que el ciudadano realiza trámites con garantías (certificado de sede). El RD 203/2021 fija su contenido mínimo; entre otras cosas, la normativa reguladora del Registro accesible desde ella, la fecha y hora oficial y los días inhábiles.
-- **PAGe**, el Punto de Acceso General electrónico (administracion.gob.es): la entrada a la información y los trámites de la AGE, con la **Carpeta Ciudadana**.
-- **Canales de asistencia (art. 4 RD 203/2021)**: presencial, portales de internet y sedes electrónicas, redes sociales, telefónico (060), correo electrónico y cualquier otro que se establezca. La cita previa no es un canal.
-- La **Carpeta Ciudadana** se accede desde la sede del PAGe. El **Registro de Funcionarios Habilitados** de la AGE debe ser interoperable con los de las comunidades autónomas y las entidades locales.
+La **sede electrónica** es la **dirección electrónica** (una web) cuya titularidad corresponde a una Administración y a través de la cual el ciudadano realiza trámites **con garantías jurídicas**. Se distingue de un portal informativo normal en que la Administración responde de la integridad y veracidad de lo que publica en ella, y en que se identifica con un **certificado de sede** (un certificado electrónico que acredita que la web es realmente de esa Administración).
+
+El **RD 203/2021** fija su **contenido mínimo**. Entre otras cosas, debe incluir la **normativa reguladora del Registro** accesible desde ella, la **fecha y hora oficial** y el calendario de **días inhábiles**.
+
+El **PAGe**, Punto de Acceso General electrónico (**administracion.gob.es**), es la puerta de entrada a la información y los trámites de la Administración General del Estado (AGE). Desde su sede se accede a la **Carpeta Ciudadana**, donde cada ciudadano puede consultar sus expedientes, sus registros, sus notificaciones y los datos que de él tienen las Administraciones.
+
+**Canales de asistencia (art. 4 RD 203/2021)**: son las vías por las que la Administración atiende al ciudadano para el acceso a los servicios electrónicos:
+- **Presencial**, en las oficinas.
+- **Portales de internet y sedes electrónicas**.
+- **Redes sociales**.
+- **Telefónico** (el **060** es el teléfono de información de la AGE).
+- **Correo electrónico**.
+- Cualquier otro canal que se establezca.
+
+La **cita previa no es un canal**: es una forma de organizar la atención presencial. Es una trampa habitual.
+
+El **Registro de Funcionarios Habilitados** de la AGE (los funcionarios que pueden hacer trámites en nombre de un ciudadano que no tiene medios electrónicos) debe ser **interoperable** con los de las comunidades autónomas y las entidades locales.
 
 ## Identificación y firma
-- **Cl@ve**: sistema común para identificarse con claves concertadas y con certificado o DNIe. Las claves concertadas eran **Cl@ve PIN** (un código de un solo uso, de validez muy corta) y **Cl@ve Permanente** (usuario y contraseña). Desde 2025, Cl@ve PIN se ha integrado en **Cl@ve Móvil** (la app Cl@ve: se confirma el acceso en el móvil o leyendo un QR). Tiene dos niveles de registro (básico y avanzado) e incluye **Cl@ve Firma**, que firma con certificados centralizados en la nube. Los exámenes anteriores a 2025 preguntan por Cl@ve PIN.
-- **Nodo eIDAS español**: reconoce las identidades electrónicas de otros países de la UE. Intercambia los mensajes con **SAML 2.0**, y las AAPP se integran con él a través de Cl@ve.
-- **@firma**: la plataforma de validación de certificados y firmas.
+**Cl@ve** es el sistema común de la Administración para que el ciudadano se identifique en los servicios electrónicos. Admite dos tipos de credenciales:
+- **Claves concertadas**: usuario y contraseñas acordadas previamente con la Administración, sin necesidad de certificado. Tradicionalmente eran dos:
+  - **Cl@ve PIN**: un código de un solo uso, de **validez muy corta**, que se recibía en el móvil.
+  - **Cl@ve Permanente**: un usuario y una contraseña de larga duración.
+- **Certificado electrónico o DNIe**.
+
+Desde 2025, Cl@ve PIN se ha integrado en **Cl@ve Móvil**, la app Cl@ve: el acceso se confirma en el propio móvil o leyendo un **código QR**. Los exámenes anteriores a 2025 preguntan todavía por Cl@ve PIN.
+
+Cl@ve tiene **dos niveles de registro**: **básico** (por internet, con menos garantías) y **avanzado** (con verificación de identidad más fuerte, por ejemplo presencial o con certificado). Incluye además **Cl@ve Firma**, que permite **firmar con certificados centralizados**: el certificado del ciudadano está guardado en la **nube** de la Administración en lugar de en su ordenador o en una tarjeta.
+
+El **nodo eIDAS español** es la pasarela que permite **reconocer las identidades electrónicas de otros países de la UE** (y que los españoles se identifiquen con Cl@ve en servicios de otros países). Intercambia los mensajes con **SAML 2.0** (*Security Assertion Markup Language*), un estándar basado en XML para transmitir datos de autenticación entre sistemas. Las Administraciones españolas se integran con él **a través de Cl@ve**.
+
+**@firma** es la plataforma de la AGE para **validar certificados y firmas electrónicas**: comprueba que un certificado es válido y no está revocado y que una firma es correcta.
 
 ## Infraestructuras y servicios comunes (Catálogo de Servicios de Administración Digital)
-- **Red SARA**: la red privada que interconecta las Administraciones y conecta con la red europea (TESTA/sTESTA).
-- **Hora oficial**: la marca el **Real Instituto y Observatorio de la Armada (ROA)**.
-- **PID** (Plataforma de Intermediación de Datos): sustituye la aportación de certificados en papel; por ejemplo, consulta de identidad, residencia, situación de prestaciones por desempleo o títulos. Usa el protocolo **SCSP** (Sustitución de Certificados en Soporte Papel), hoy en su versión 3.
-- **SIR, GEISER y ORVE**: el intercambio de asientos registrales entre Administraciones y la gestión de las oficinas de registro.
-- **Notific@ y DEHú** (Dirección Electrónica Habilitada única): las notificaciones.
-- **FACe**: el punto general de entrada de facturas electrónicas.
-- **NEDAES**: la nómina de los empleados públicos. **eVisor**: copias auténticas en papel de documentos con firma electrónica. **CIRCABC**: trabajo colaborativo e intercambio de documentos.
-- Otros: **Inside** (expediente y documento electrónico), **Archive** (archivo electrónico), **Port@firmas**, **Autofirm@** y **Cl@ve**.`,
+Son servicios que la Secretaría General de Administración Digital pone a disposición de todas las Administraciones para que no tenga que desarrollarlos cada una por su cuenta. Los que más caen:
+- **Red SARA**: la **red privada** de comunicaciones que interconecta las Administraciones españolas y las conecta con la red de las instituciones europeas (**TESTA/sTESTA**). Por ella viajan los intercambios de datos entre organismos.
+- **Hora oficial**: la marca el **Real Instituto y Observatorio de la Armada (ROA)**, en San Fernando (Cádiz). Es importante para los sellos de tiempo y el cómputo de plazos.
+- **PID** (Plataforma de Intermediación de Datos): permite a una Administración **consultar directamente** a otra los datos que antes el ciudadano tenía que aportar en papel; por ejemplo, la **identidad**, la **residencia**, la **situación de prestaciones por desempleo** o los **títulos** académicos. Usa el protocolo **SCSP** (Sustitución de Certificados en Soporte Papel), hoy en su **versión 3**.
+- **SIR, GEISER y ORVE**: el intercambio de **asientos registrales** (las anotaciones del registro) entre Administraciones y la gestión de las **oficinas de registro**. Gracias al SIR, un documento presentado en cualquier registro llega electrónicamente al organismo destinatario.
+- **Notific@** y **DEHú** (Dirección Electrónica Habilitada única): las **notificaciones** electrónicas. La DEHú es el buzón único en el que el ciudadano recibe las notificaciones de todas las Administraciones.
+- **FACe**: el **punto general de entrada de facturas electrónicas** de la AGE, donde los proveedores presentan sus facturas.
+- **NEDAES**: la aplicación de **nómina** de los empleados públicos.
+- **eVisor**: genera **copias auténticas en papel** (versiones imprimibles) de documentos con firma electrónica.
+- **CIRCABC**: herramienta de **trabajo colaborativo** e intercambio de documentos entre grupos.
+- Otros: **Inside** (gestión del **expediente y el documento electrónico** según las NTI), **Archive** (archivo electrónico definitivo), **Port@firmas** (para que los responsables firmen documentos electrónicamente desde una bandeja), **Autofirm@** (la aplicación de escritorio para firmar con certificado) y el propio **Cl@ve**.`,
     quiz: [
       {
         q: '¿Qué estándar usa el nodo eIDAS español para intercambiar mensajes?',
