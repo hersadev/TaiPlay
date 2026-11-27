@@ -14,6 +14,7 @@ import { programacion } from './programacion.js';
 import { git } from './git.js';
 import { web } from './web.js';
 import { servicios } from './servicios.js';
+import { ia } from './ia.js';
 import { legislacion } from './legislacion.js';
 
 export const TRACKS = [
@@ -97,6 +98,15 @@ export const TRACKS = [
     lessons: servicios,
     topics: ['desarrollo-web', 'redes'],
     temas: ['B3T06', 'B4T08'],
+  },
+  {
+    id: 'ia',
+    title: 'IA y análisis de datos',
+    icon: '◇',
+    description: 'Qué es la IA y cómo aprende una máquina, los tipos de aprendizaje, las herramientas que caen en el examen (TensorFlow, Keras, Machine Learning Services), la IA generativa y su uso responsable, y la inteligencia de negocio con OLAP en SQL de verdad sobre un almacén en estrella.',
+    lessons: ia,
+    topics: ['ia'],
+    temas: ['B2T06'],
   },
   {
     id: 'git',

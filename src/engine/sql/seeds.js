@@ -2,6 +2,8 @@
 // reales del examen:
 //   - becas: supuesto I de 2024 (concesión de becas para opositores)
 //   - educa: supuesto I de 2025 (EDUCA-DATA 2030)
+//   - olap: un almacén de datos en estrella de las becas (tema B2T06), para
+//     practicar roll-up, drill-down, slice, dice y pivot
 // Los datos son inventados, pero pensados para que las consultas de las
 // lecciones den resultados con sentido (alumnos sin matrícula, ficheros que
 // no son PDF, etc.).
@@ -139,4 +141,61 @@ INSERT INTO INDICADOR VALUES
   (4, NULL, 3, NULL, 0.74, '2026-03-31');
 `;
 
-export const SEEDS = { becas: BECAS, educa: EDUCA };
+// Almacén de datos de las becas, en estrella: una tabla de hechos con las
+// medidas (solicitudes, concedidas e importe) por trimestre, provincia y tipo
+// de beca, y una tabla por dimensión. Las cifras se generan con una fórmula
+// fija para que salgan siempre iguales (los tests comparan resultados).
+const PROVINCIAS = [
+  [1, 'Andalucía', 'Sevilla', 60],
+  [2, 'Andalucía', 'Málaga', 45],
+  [3, 'Galicia', 'A Coruña', 30],
+  [4, 'Madrid', 'Madrid', 80],
+];
+const BECAS_TIPO = [
+  [1, 'General', 1.0, 1500],
+  [2, 'Movilidad', 0.4, 2500],
+  [3, 'Excelencia', 0.2, 4000],
+];
+const TIEMPO = [2024, 2025].flatMap((anio, a) => [1, 2, 3, 4].map((tr) => [a * 4 + tr, anio, tr]));
+const TRIMESTRE = [1.3, 0.7, 1.5, 0.5]; // más solicitudes en enero-marzo y julio-septiembre
+const HECHOS = TIEMPO.flatMap(([idT, anio, tr]) =>
+  PROVINCIAS.flatMap(([idP, , , base]) =>
+    BECAS_TIPO.map(([idB, , peso, euros]) => {
+      const solicitudes = Math.round(base * peso * TRIMESTRE[tr - 1] * (anio === 2025 ? 1.1 : 1) + ((idP * 7 + idB * 3 + tr) % 5));
+      const concedidas = Math.round(solicitudes * (0.55 + ((idP + idB + tr) % 3) * 0.05));
+      return `(${idT}, ${idP}, ${idB}, ${solicitudes}, ${concedidas}, ${concedidas * euros})`;
+    }),
+  ),
+);
+
+export const OLAP = `
+CREATE TABLE DIM_TIEMPO (
+  id_tiempo INTEGER PRIMARY KEY,
+  anio INTEGER NOT NULL,
+  trimestre INTEGER NOT NULL CHECK (trimestre BETWEEN 1 AND 4)
+);
+CREATE TABLE DIM_TERRITORIO (
+  id_territorio INTEGER PRIMARY KEY,
+  comunidad VARCHAR(40) NOT NULL,
+  provincia VARCHAR(40) NOT NULL
+);
+CREATE TABLE DIM_BECA (
+  id_beca INTEGER PRIMARY KEY,
+  tipo VARCHAR(20) NOT NULL
+);
+CREATE TABLE HECHOS_SOLICITUD (
+  id_tiempo INTEGER NOT NULL REFERENCES DIM_TIEMPO (id_tiempo),
+  id_territorio INTEGER NOT NULL REFERENCES DIM_TERRITORIO (id_territorio),
+  id_beca INTEGER NOT NULL REFERENCES DIM_BECA (id_beca),
+  solicitudes INTEGER NOT NULL,
+  concedidas INTEGER NOT NULL,
+  importe INTEGER NOT NULL,
+  PRIMARY KEY (id_tiempo, id_territorio, id_beca)
+);
+INSERT INTO DIM_TIEMPO VALUES ${TIEMPO.map(([id, anio, tr]) => `(${id}, ${anio}, ${tr})`).join(', ')};
+INSERT INTO DIM_TERRITORIO VALUES ${PROVINCIAS.map(([id, c, p]) => `(${id}, '${c}', '${p}')`).join(', ')};
+INSERT INTO DIM_BECA VALUES ${BECAS_TIPO.map(([id, t]) => `(${id}, '${t}')`).join(', ')};
+INSERT INTO HECHOS_SOLICITUD VALUES ${HECHOS.join(',\n  ')};
+`;
+
+export const SEEDS = { becas: BECAS, educa: EDUCA, olap: OLAP };

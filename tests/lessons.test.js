@@ -254,6 +254,16 @@ const SQL_SOLUTIONS = {
   ],
 };
 
+// La práctica OLAP: roll-up, drill-down, slice, dice y pivot, escritos de
+// formas distintas a las consultas de referencia (USING, alias, orden).
+SQL_SOLUTIONS['ia-olap'] = [
+  'SELECT anio, SUM(solicitudes) AS total FROM HECHOS_SOLICITUD JOIN DIM_TIEMPO USING (id_tiempo) GROUP BY anio;',
+  'SELECT anio, trimestre, SUM(solicitudes) FROM HECHOS_SOLICITUD JOIN DIM_TIEMPO USING (id_tiempo) GROUP BY anio, trimestre ORDER BY anio, trimestre;',
+  'SELECT comunidad, SUM(solicitudes) FROM HECHOS_SOLICITUD JOIN DIM_TIEMPO USING (id_tiempo) JOIN DIM_TERRITORIO USING (id_territorio) WHERE anio = 2025 GROUP BY comunidad;',
+  "SELECT provincia, SUM(importe) FROM HECHOS_SOLICITUD JOIN DIM_TIEMPO USING (id_tiempo) JOIN DIM_TERRITORIO USING (id_territorio) JOIN DIM_BECA USING (id_beca) WHERE anio = 2025 AND comunidad = 'Andalucía' AND tipo IN ('Movilidad', 'Excelencia') GROUP BY provincia;",
+  'SELECT comunidad, SUM(CASE WHEN anio = 2024 THEN solicitudes ELSE 0 END) AS "2024", SUM(CASE WHEN anio = 2025 THEN solicitudes ELSE 0 END) AS "2025" FROM HECHOS_SOLICITUD JOIN DIM_TIEMPO USING (id_tiempo) JOIN DIM_TERRITORIO USING (id_territorio) GROUP BY comunidad;',
+];
+
 const IOS_SOLUTIONS = {
   'rd-ios-vlan': ['en', 'conf t', 'vlan 10', 'name ALUMNOS', 'vlan 20', 'name PROFESORES', 'int gi1/0/5', 'sw mo acc', 'sw acc vl 10', 'int range gi1/0/11 - 12', 'switchport mode access', 'switchport access vlan 20', 'do sh vlan br'],
   'rd-ios-svi': [

@@ -517,7 +517,7 @@ Por eso muchas NoSQL ofrecen el modelo **BASE** (*Basically Available, Soft stat
     short: 'Inteligencia artificial, BI y OLAP',
     title:
       'Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.',
-    lessons: [],
+    lessons: ['ia-que-es', 'ia-aprendizaje', 'ia-herramientas', 'ia-generativa', 'ia-bi', 'ia-olap'],
     body: `## Qué es la IA
 La **inteligencia artificial** es la disciplina que construye sistemas capaces de hacer tareas que asociamos a la inteligencia humana: **reconocer** (caras, voces), **razonar**, **predecir**, **decidir** o **generar contenido**.
 

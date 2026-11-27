@@ -405,6 +405,37 @@
       ]
     },
     {
+      "id": "ia",
+      "title": "IA y análisis de datos",
+      "icon": "◇",
+      "lecciones": [
+        {
+          "id": "ia-que-es",
+          "title": "Qué es la IA y cómo aprende una máquina"
+        },
+        {
+          "id": "ia-aprendizaje",
+          "title": "Tipos de aprendizaje: ¿qué problema es este?"
+        },
+        {
+          "id": "ia-herramientas",
+          "title": "Herramientas de IA: Python y SQL Server"
+        },
+        {
+          "id": "ia-generativa",
+          "title": "IA generativa y uso responsable"
+        },
+        {
+          "id": "ia-bi",
+          "title": "Inteligencia de negocio: almacenes, ETL y cuadros de mando"
+        },
+        {
+          "id": "ia-olap",
+          "title": "OLAP con SQL: roll-up, drill-down, slice, dice y pivot"
+        }
+      ]
+    },
+    {
       "id": "git",
       "title": "Git y control de versiones",
       "icon": "⎇",

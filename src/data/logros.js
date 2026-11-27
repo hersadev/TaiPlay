@@ -113,6 +113,7 @@ export const LOGROS = [
   { id: 'ruta-web', cat: 'aprende', icon: '🧱', name: 'Maquetador', desc: 'Completa la ruta de Desarrollo web: HTML, CSS y XML.', ...fromProgress(trackProgress('web')) },
   { id: 'git-conflicto', cat: 'aprende', icon: '🔀', name: 'Sin miedo a los conflictos', desc: 'Resuelve a mano un conflicto de fusión en Git.', check: (c) => done(c, 'git-conflictos') },
   { id: 'ruta-git', cat: 'aprende', icon: '🌳', name: 'Guardián del historial', desc: 'Completa la ruta de Git y control de versiones.', ...fromProgress(trackProgress('git')) },
+  { id: 'ruta-ia', cat: 'aprende', icon: '🤖', name: 'Pensamiento artificial', desc: 'Completa la ruta de IA y análisis de datos.', ...fromProgress(trackProgress('ia')) },
   { id: 'ruta-legislacion', cat: 'aprende', icon: '⚖️', name: 'Jurista de guardia', desc: 'Completa la ruta de Legislación y Administración.', ...fromProgress(trackProgress('legislacion')) },
   { id: 'memoria-30', cat: 'aprende', icon: '🐘', name: 'Memoria de elefante', desc: 'Domina 30 tarjetas del repaso espaciado (caja 4 o más).', ...counter((c) => Object.values(c.cards ?? {}).filter((x) => x.box >= 4).length, 30) },
 
