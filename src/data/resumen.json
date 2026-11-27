@@ -362,6 +362,49 @@
       ]
     },
     {
+      "id": "servicios",
+      "title": "Servicios web, HTTP y TLS",
+      "icon": "⇌",
+      "lecciones": [
+        {
+          "id": "sw-arquitectura",
+          "title": "Cliente/servidor, capas y servicios"
+        },
+        {
+          "id": "sw-http",
+          "title": "HTTP con curl: peticiones y respuestas"
+        },
+        {
+          "id": "sw-rest",
+          "title": "Una API REST: métodos, JSON, tokens y permisos"
+        },
+        {
+          "id": "sw-codigos",
+          "title": "Practica: códigos de estado y métodos"
+        },
+        {
+          "id": "sw-cabeceras",
+          "title": "Cabeceras: caché, cookies, CORS y límites"
+        },
+        {
+          "id": "sw-soap",
+          "title": "SOAP y WSDL"
+        },
+        {
+          "id": "sw-tls",
+          "title": "HTTPS y TLS: handshake, certificados y versiones"
+        },
+        {
+          "id": "sw-dns",
+          "title": "DNS: registros y consultas con dig"
+        },
+        {
+          "id": "sw-internet",
+          "title": "Internet: organismos, servicios y protocolos"
+        }
+      ]
+    },
+    {
       "id": "git",
       "title": "Git y control de versiones",
       "icon": "⎇",

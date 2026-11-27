@@ -797,7 +797,8 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B3T06",
-     "explanation": "La escalabilidad es una de las características clave de los sistemas distribuidos: se añaden máquinas para ganar capacidad."
+     "explanation": "La escalabilidad es una de las características clave de los sistemas distribuidos: se añaden máquinas para ganar capacidad.",
+     "learn": "sw-arquitectura"
     },
     {
      "id": "tai2024A-P47",
@@ -814,7 +815,8 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "REST es sin estado (stateless): cada petición lleva todo lo necesario y el servidor no guarda el estado del cliente entre peticiones."
+     "explanation": "REST es sin estado (stateless): cada petición lleva todo lo necesario y el servidor no guarda el estado del cliente entre peticiones.",
+     "learn": "sw-rest"
     },
     {
      "id": "tai2024A-P48",
@@ -1304,7 +1306,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B4T08",
-     "explanation": "403 Forbidden: el servidor sabe quién eres, pero no tienes permiso. 401 significa que falta autenticarse."
+     "explanation": "403 Forbidden: el servidor sabe quién eres, pero no tienes permiso. 401 significa que falta autenticarse.",
+     "learn": "sw-rest"
     },
     {
      "id": "tai2024A-P76",
@@ -1321,7 +1324,8 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "El IETF es el organismo que elabora los estándares de Internet (los RFC). DNS e IP los gestiona IANA/ICANN, y el Foro de Gobernanza es el IGF."
+     "explanation": "El IETF es el organismo que elabora los estándares de Internet (los RFC). DNS e IP los gestiona IANA/ICANN, y el Foro de Gobernanza es el IGF.",
+     "learn": "sw-internet"
     },
     {
      "id": "tai2024A-P77",
@@ -1338,7 +1342,8 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "El modo ASCII de FTP es para texto plano. Para imágenes, ejecutables, etc. se usa el modo binario."
+     "explanation": "El modo ASCII de FTP es para texto plano. Para imágenes, ejecutables, etc. se usa el modo binario.",
+     "learn": "sw-internet"
     },
     {
      "id": "tai2024A-P78",
@@ -1619,7 +1624,8 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T06",
-     "explanation": "Apache CXF es un framework Java para crear y consumir servicios web SOAP y REST, y genera clientes a partir del WSDL."
+     "explanation": "Apache CXF es un framework Java para crear y consumir servicios web SOAP y REST, y genera clientes a partir del WSDL.",
+     "learn": "sw-soap"
     },
     {
      "id": "tai2024A-S1-9",
@@ -1687,7 +1693,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "REST es un estilo de arquitectura, no un lenguaje para documentar. RAML, WSDL y OpenAPI/Swagger sí lo son."
+     "explanation": "REST es un estilo de arquitectura, no un lenguaje para documentar. RAML, WSDL y OpenAPI/Swagger sí lo son.",
+     "learn": "sw-arquitectura"
     },
     {
      "id": "tai2024A-S1-13",
@@ -1738,7 +1745,8 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B3T06",
-     "explanation": "WS-Security es el estándar para firmar y cifrar mensajes SOAP."
+     "explanation": "WS-Security es el estándar para firmar y cifrar mensajes SOAP.",
+     "learn": "sw-soap"
     },
     {
      "id": "tai2024A-S1-16",
@@ -1806,7 +1814,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T06",
-     "explanation": "Los componentes de SOA son el servicio, el proveedor, el consumidor y el registro de servicios (donde se publican y se descubren)."
+     "explanation": "Los componentes de SOA son el servicio, el proveedor, el consumidor y el registro de servicios (donde se publican y se descubren).",
+     "learn": "sw-arquitectura"
     },
     {
      "id": "tai2024A-S1-20",
@@ -2156,7 +2165,8 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "FTP es un protocolo de usuario (lo usa directamente la persona) y DNS es de soporte (lo usan otros protocolos por debajo)."
+     "explanation": "FTP es un protocolo de usuario (lo usa directamente la persona) y DNS es de soporte (lo usan otros protocolos por debajo).",
+     "learn": "sw-internet"
     },
     {
      "id": "tai2024A-S2-7",
@@ -2483,7 +2493,8 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "El CCN fija TLS 1.2 como versión mínima aceptable y recomienda TLS 1.3."
+     "explanation": "El CCN fija TLS 1.2 como versión mínima aceptable y recomienda TLS 1.3.",
+     "learn": "sw-tls"
     }
    ],
    "context": [

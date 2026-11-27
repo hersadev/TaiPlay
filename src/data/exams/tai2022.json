@@ -888,7 +888,8 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "**WS-SecureConversation** (OASIS) establece y comparte contextos de seguridad y deriva claves de ellos para varios mensajes. WS-Addressing direcciona mensajes y WS-Policy expresa políticas."
+     "explanation": "**WS-SecureConversation** (OASIS) establece y comparte contextos de seguridad y deriva claves de ellos para varios mensajes. WS-Addressing direcciona mensajes y WS-Policy expresa políticas.",
+     "learn": "sw-soap"
     },
     {
      "id": "tai2022-P52",
@@ -905,7 +906,8 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "**WSIL** (WS-Inspection Language) es un método de descubrimiento de servicios web **alternativo a UDDI**, más sencillo y descentralizado. La c) describe UDDI y la d) WS-I."
+     "explanation": "**WSIL** (WS-Inspection Language) es un método de descubrimiento de servicios web **alternativo a UDDI**, más sencillo y descentralizado. La c) describe UDDI y la d) WS-I.",
+     "learn": "sw-soap"
     },
     {
      "id": "tai2022-P53",
@@ -939,7 +941,8 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "Según la plantilla, el término de la especificación XOP es **XOP Package** (el paquete que contiene el documento XML optimizado y las partes binarias)."
+     "explanation": "Según la plantilla, el término de la especificación XOP es **XOP Package** (el paquete que contiene el documento XML optimizado y las partes binarias).",
+     "learn": "sw-soap"
     },
     {
      "id": "tai2022-P55",
@@ -1319,7 +1322,8 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "Según la plantilla, el navegador necesita la **clave pública** del certificado del sitio. (En la práctica sirve para verificar la identidad del servidor y acordar la clave de sesión; la clave privada nunca sale del servidor.)"
+     "explanation": "Según la plantilla, el navegador necesita la **clave pública** del certificado del sitio. (En la práctica sirve para verificar la identidad del servidor y acordar la clave de sesión; la clave privada nunca sale del servidor.)",
+     "learn": "sw-tls"
     },
     {
      "id": "tai2022-P77",
@@ -1839,7 +1843,8 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "Las notificaciones **push** móviles (APNs en iOS, FCM en Android) permiten recibir avisos nativos en el teléfono."
+     "explanation": "Las notificaciones **push** móviles (APNs en iOS, FCM en Android) permiten recibir avisos nativos en el teléfono.",
+     "learn": "sw-arquitectura"
     },
     {
      "id": "tai2022-S1-17",
@@ -1944,7 +1949,8 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "El atributo **SameSite** hace que el navegador solo envíe la cookie en peticiones del mismo sitio; es una defensa contra CSRF."
+     "explanation": "El atributo **SameSite** hace que el navegador solo envíe la cookie en peticiones del mismo sitio; es una defensa contra CSRF.",
+     "learn": "sw-cabeceras"
     },
     {
      "id": "tai2022-S1R3",
@@ -2162,7 +2168,8 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "**Squid** es un proxy-caché para HTTP, HTTPS y FTP. InfluxDB es una base de datos de series temporales, Grafana es visualización y Check_MK es monitorización."
+     "explanation": "**Squid** es un proxy-caché para HTTP, HTTPS y FTP. InfluxDB es una base de datos de series temporales, Grafana es visualización y Check_MK es monitorización.",
+     "learn": "sw-internet"
     },
     {
      "id": "tai2022-S2-9",

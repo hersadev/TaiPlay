@@ -395,7 +395,7 @@ FTP 20/21 · **SSH/SFTP 22** · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67/68 · 
     id: 'B4T08',
     short: 'Internet, HTTP y TLS',
     title: 'Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.',
-    lessons: ['rd-protocolos', 'rd-puertos-ipv6', 'lx-red'],
+    lessons: ['sw-internet', 'sw-http', 'sw-codigos', 'sw-tls', 'sw-dns', 'rd-protocolos'],
     body: `## Arquitectura y gobierno de Internet
 - Nació con **ARPANET** (1969); en 1983 adoptó **TCP/IP**, y en 1989-1991 llegó la **WWW** (Tim Berners-Lee, en el CERN).
 - La red está formada por sistemas autónomos (AS) que se conectan entre sí con **BGP**, y por puntos neutros (IXP; en España, **Espanix**).

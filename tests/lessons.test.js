@@ -123,6 +123,64 @@ const SOLUTIONS = {
     sh.log = [];
     return ['cat .git/HEAD', 'ls .git/refs/heads', 'cat .git/refs/heads/main', 'git cat-file -p HEAD', `git cat-file -p ${tree}`, 'git cat-file -t HEAD', 'git ls-files'];
   },
+  'sw-http': [
+    'curl https://api.becas.example/v1/solicitudes/2',
+    'curl -i https://api.becas.example/v1/solicitudes/2',
+    'curl -i https://api.becas.example/v1/solicitudes/99',
+    'curl -I http://api.becas.example/v1/solicitudes',
+    'curl -L http://api.becas.example/v1/solicitudes',
+    'curl -i https://api.becas.example/v1/informes',
+    'curl -v https://api.becas.example/v1/solicitudes/1',
+  ],
+  'sw-rest': (sh) => {
+    const API = 'https://api.becas.example';
+    const token = (u) => {
+      sh.run(`curl -s -u ${u} -X POST ${API}/v1/token`);
+      return JSON.parse(sh.log.at(-1).out).access_token;
+    };
+    const gestor = token('gestor:Becas2026');
+    const consulta = token('consulta:consulta');
+    const alta = `'{"dni":"44556677C","nombre":"Marta Ruiz","beca":"general"}'`;
+    return [
+      `curl -X POST ${API}/v1/solicitudes --json ${alta}`,
+      `curl -u gestor:Becas2026 -X POST ${API}/v1/token`,
+      `curl -X POST ${API}/v1/solicitudes -H "Authorization: Bearer ${gestor}" -H "Content-Type: application/json" -d ${alta}`,
+      `curl -X PATCH ${API}/v1/solicitudes/4 -H "Authorization: Bearer ${gestor}" --json '{"estado":"CONCEDIDA"}'`,
+      `curl -i -X DELETE ${API}/v1/solicitudes/4 -H "Authorization: Bearer ${gestor}"`,
+      `curl -i -X DELETE ${API}/v1/solicitudes`,
+      `curl -X DELETE ${API}/v1/solicitudes/1 -H "Authorization: Bearer ${consulta}"`,
+    ];
+  },
+  'sw-cabeceras': (sh) => {
+    const API = 'https://api.becas.example';
+    sh.run(`curl -i ${API}/v1/solicitudes`);
+    const etag = /^etag: (.*)$/m.exec(sh.log.at(-1).out)[1];
+    return [
+      `curl -i ${API}/v1/solicitudes`,
+      `curl -i ${API}/v1/solicitudes -H 'If-None-Match: ${etag}'`,
+      `curl -i -u consulta:consulta -X POST ${API}/v1/token`,
+      `curl -i -X OPTIONS ${API}/v1/solicitudes -H "Origin: https://www.becas.example" -H "Access-Control-Request-Method: POST"`,
+      `curl -i -X OPTIONS ${API}/v1/solicitudes -H "Origin: https://malo.example"`,
+      ...Array(4).fill(`curl -i ${API}/v1/estadisticas`),
+      `curl -o openapi.yaml ${API}/v1/openapi.yaml`,
+    ];
+  },
+  'sw-soap': [
+    'curl https://soap.notifica.example/ws?wsdl',
+    'curl -s https://soap.notifica.example/ws?wsdl | grep operation',
+    'cat peticion.xml',
+    'curl -H "Content-Type: application/soap+xml" -d @peticion.xml https://soap.notifica.example/ws',
+    'curl -H "Content-Type: application/soap+xml" -d @sin-seguridad.xml https://soap.notifica.example/ws',
+  ],
+  'sw-tls': [
+    'curl -v https://api.becas.example/',
+    'openssl s_client -connect api.becas.example:443',
+    'openssl s_client -connect api.becas.example:443 | openssl x509 -noout -issuer -dates',
+    'curl https://antiguo.becas.example/',
+    'openssl x509 -in antiguo.pem -noout -dates',
+    'curl --tls-max 1.1 https://api.becas.example/',
+  ],
+  'sw-dns': ['dig api.becas.example', 'dig api.becas.example AAAA', 'dig becas.example MX', 'dig becas.example SOA', 'dig becas.example NS', 'dig becas.example TXT', 'dig portal.becas.example'],
   'dk-exec': [
     'docker exec web ls /usr/share/nginx/html',
     'docker exec -it web bash',

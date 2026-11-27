@@ -23,6 +23,8 @@ import {
 import { makeSecurityCommands, SECURITY_MANUAL } from './security.js';
 import { makeSysadminCommands, SYSADMIN_MANUAL, journalAdd, nodeSize } from './sysadmin.js';
 import { makeGitCommands, GIT_MANUAL } from './git.js';
+import { httpCurl, HTTP_MANUAL } from './http.js';
+import { makeTlsCommands, TLS_MANUAL } from './tls.js';
 
 const ok = (out = '') => ({ out, err: '', code: 0 });
 const fail = (err, code = 1, out = '') => ({ out, err, code });
@@ -765,3 +767,9 @@ Object.assign(MANUAL, SYSADMIN_MANUAL);
 Object.assign(commands, makeSysadminCommands({ ok, fail, abs, isRoot, readFile, joinLines, lines, routeFor, getopts, writeFile }));
 Object.assign(MANUAL, GIT_MANUAL);
 Object.assign(commands, makeGitCommands());
+Object.assign(MANUAL, HTTP_MANUAL, TLS_MANUAL);
+Object.assign(commands, makeTlsCommands({ ok, fail, readFile }));
+// curl habla con los servicios web simulados (http.js) y, para cualquier
+// otro host, sigue siendo el de los contenedores y servicios locales.
+const localCurl = commands.curl;
+commands.curl = (sh, ctx, argv, stdin) => httpCurl(sh, ctx, argv, readFile, writeFile) ?? localCurl(sh, ctx, argv, stdin);

@@ -13,6 +13,7 @@ import { seguridad } from './seguridad.js';
 import { programacion } from './programacion.js';
 import { git } from './git.js';
 import { web } from './web.js';
+import { servicios } from './servicios.js';
 import { legislacion } from './legislacion.js';
 
 export const TRACKS = [
@@ -87,6 +88,15 @@ export const TRACKS = [
     lessons: web,
     topics: ['desarrollo-web'],
     temas: ['B3T07'],
+  },
+  {
+    id: 'servicios',
+    title: 'Servicios web, HTTP y TLS',
+    icon: '⇌',
+    description: 'Arquitecturas cliente/servidor y SOA, y con curl contra servicios simulados: HTTP y sus códigos, una API REST con JSON y tokens, cabeceras (caché, cookies, CORS), SOAP y WSDL, HTTPS y certificados con openssl, y el DNS con dig.',
+    lessons: servicios,
+    topics: ['desarrollo-web', 'redes'],
+    temas: ['B3T06', 'B4T08'],
   },
   {
     id: 'git',

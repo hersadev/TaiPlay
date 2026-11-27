@@ -853,7 +853,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "UDDI pertenece a los servicios web **SOAP**, no a REST. REST usa los métodos HTTP de forma explícita, es sin estado y admite XML y JSON."
+     "explanation": "UDDI pertenece a los servicios web **SOAP**, no a REST. REST usa los métodos HTTP de forma explícita, es sin estado y admite XML y JSON.",
+     "learn": "sw-rest"
     },
     {
      "id": "tai2019-P50",
@@ -1182,7 +1183,8 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "La última versión de TLS es la **1.3** (RFC 8446, 2018). TLS 1.4 no existe y SSL 3.0 está obsoleto."
+     "explanation": "La última versión de TLS es la **1.3** (RFC 8446, 2018). TLS 1.4 no existe y SSL 3.0 está obsoleto.",
+     "learn": "sw-tls"
     },
     {
      "id": "tai2019-P69",
@@ -1284,7 +1286,8 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B4T08",
-     "explanation": "**503 Service Unavailable**: el servicio no está disponible. 500 es error interno, 501 no implementado y 502 Bad Gateway."
+     "explanation": "**503 Service Unavailable**: el servicio no está disponible. 500 es error interno, 501 no implementado y 502 Bad Gateway.",
+     "learn": "sw-http"
     },
     {
      "id": "tai2019-P75",
@@ -1301,7 +1304,8 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "El registro **SOA** (Start of Authority) da los datos básicos de la zona: servidor primario, responsable, número de serie y tiempos. AAAA es una IPv6, PTR la resolución inversa y MX el correo."
+     "explanation": "El registro **SOA** (Start of Authority) da los datos básicos de la zona: servidor primario, responsable, número de serie y tiempos. AAAA es una IPv6, PTR la resolución inversa y MX el correo.",
+     "learn": "sw-dns"
     },
     {
      "id": "tai2019-P76",

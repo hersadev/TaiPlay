@@ -261,7 +261,7 @@ Autenticación y autorización basadas en roles (Jakarta Security y JAAS; ASP.NE
     short: 'Cliente/servidor y servicios web',
     title:
       'Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación. Arquitecturas de servicios web y protocolos asociados.',
-    lessons: ['rd-protocolos', 'pg-js-async'],
+    lessons: ['sw-arquitectura', 'sw-http', 'sw-rest', 'sw-codigos', 'sw-cabeceras', 'sw-soap', 'pg-js-async'],
     body: `## Cliente/servidor y capas
 - **Dos capas**: el cliente y el servidor de datos. **Tres capas**: presentación, lógica de negocio y datos. **N capas** o microservicios.
 - Los **sistemas distribuidos** se caracterizan por la escalabilidad, la transparencia, la concurrencia y la tolerancia a fallos.

@@ -68,6 +68,13 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     uno y lo que marca el tuyo, y ejercicios al azar de especificidad y cascada. Y
     XML: arreglar un documento mal formado, escribir su DTD hasta que sea válido,
     XSD y consultas XPath con el resultado al instante.
+  - *Servicios web, HTTP y TLS*: con `curl` contra servicios simulados. Una API REST
+    de becas (GET, POST, PUT, PATCH y DELETE con JSON, token JWT, y sus 201, 204,
+    401, 403, 404, 405, 415 y 429), cabeceras (ETag y 304, cookies HttpOnly y
+    SameSite, CORS y OpenAPI), un servicio SOAP con su WSDL, WS-Security y SOAP
+    Fault, HTTPS con el handshake de TLS 1.3, certificados con `openssl s_client` y
+    `x509` (y uno caducado), y el DNS con `dig`. Más ejercicios al azar de códigos de
+    estado y métodos, y la teoría de arquitecturas, SOA e Internet.
   - *Git y control de versiones*: un Git simulado en la terminal, con los mensajes de
     Git en castellano: `init`, `add`, `commit`, `status`, `diff`, `restore` y
     `.gitignore`; ramas con `switch` y `merge` (avance rápido y commit de fusión) y
@@ -105,7 +112,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   Hay dos caminos con su propio avance: el **seguro**, en el que cada tramo pregunta por
   sus temas, y el **alocado**, con los mismos tramos pero con las 10 preguntas de cada
   tirada sacadas de todo el temario.
-- **Logros**: 65 logros en siete categorías (incluidos los del Road), niveles por puntos,
+- **Logros**: 67 logros en siete categorías (incluidos los del Road), niveles por puntos,
   racha de días de estudio y de aciertos seguidos, con aviso al desbloquear cada uno.
 - **Editor**: un editor libre de JavaScript con consola, ejemplos y una API de alumnos
   simulada, para practicar lo que quieras. El código se guarda en el navegador.
@@ -164,6 +171,8 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
   ficheros en memoria), `parse.js` (comillas, `|`, `>`, `>>`, `&&`), `commands.js`
   (las órdenes de Linux), `security.js` (hashes, chown, firewalld, nc, sysctl),
   `sysadmin.js` (discos y LVM, red, procesos, journalctl, crontab y paquetes),
+  `http.js` (los servicios web simulados y su `curl`), `tls.js` (certificados,
+  `openssl`, y `dig` y `host` con una zona DNS de ejemplo),
   `docker.js` (incluido `docker build`), `compose.js` con su `yaml.js`, `git.js` (Git, con
   `gitcore.js`: diferencias, fusión de tres vías, revisiones e historia) y `shell.js`,
   que lo une todo. No depende del navegador.
