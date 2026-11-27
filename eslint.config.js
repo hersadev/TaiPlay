@@ -47,7 +47,7 @@ export default [
   },
   // Los ficheros de configuración se ejecutan en Node (process, etc.).
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ]

@@ -1,11 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
+import AccessGate from './components/ui/AccessGate.jsx';
 import './styles/globals.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <AccessGate>
+      <App />
+    </AccessGate>
   </React.StrictMode>,
 );
 

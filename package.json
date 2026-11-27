@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "node --test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "codigo": "node scripts/codigo.js"
   },
   "dependencies": {
     "react": "^18.3.1",
