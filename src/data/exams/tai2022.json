@@ -763,7 +763,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "**GRASP** (General Responsibility Assignment Software Patterns) son patrones para asignar responsabilidades en diseño OO: experto, creador, controlador, bajo acoplamiento, alta cohesión…"
+     "explanation": "**GRASP** (General Responsibility Assignment Software Patterns) son patrones para asignar responsabilidades en diseño OO: experto, creador, controlador, bajo acoplamiento, alta cohesión…",
+     "learn": "pg-principios"
     },
     {
      "id": "tai2022-P45",
@@ -798,7 +799,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "En Métrica v3, el **diagrama de interacción** (secuencia o colaboración) describe en detalle un escenario de un caso de uso."
+     "explanation": "En Métrica v3, el **diagrama de interacción** (secuencia o colaboración) describe en detalle un escenario de un caso de uso.",
+     "learn": "pg-uml-diagramas"
     },
     {
      "id": "tai2022-P47",
@@ -1572,7 +1574,8 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Cada solicitud de representación es para **un** trámite y cada trámite puede tener **cualquier número** de solicitudes. La multiplicidad se escribe junto a la clase que se cuenta: junto a Solicitud Representación («SR>T») va **0..N** y junto a Trámite («T>SR») va **1**."
+     "explanation": "Cada solicitud de representación es para **un** trámite y cada trámite puede tener **cualquier número** de solicitudes. La multiplicidad se escribe junto a la clase que se cuenta: junto a Solicitud Representación («SR>T») va **0..N** y junto a Trámite («T>SR») va **1**.",
+     "learn": "pg-uml-relaciones"
     },
     {
      "id": "tai2022-S1-2",
@@ -1661,7 +1664,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El patrón **Adaptador** (Adapter) permite reutilizar una clase existente, como una librería compilada que no se puede modificar, adaptando su interfaz a la que espera el sistema."
+     "explanation": "El patrón **Adaptador** (Adapter) permite reutilizar una clase existente, como una librería compilada que no se puede modificar, adaptando su interfaz a la que espera el sistema.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2022-S1-7",
@@ -1678,7 +1682,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "De las opciones, la versión más reciente es **UML 2.5** (la 2.5.1 es de 2017). UML 3.0 no existe."
+     "explanation": "De las opciones, la versión más reciente es **UML 2.5** (la 2.5.1 es de 2017). UML 3.0 no existe.",
+     "learn": "pg-uml-diagramas"
     },
     {
      "id": "tai2022-S1-8",
@@ -1695,7 +1700,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El **diagrama de componentes** muestra cómo se divide el sistema en componentes y las dependencias entre ellos. La a) es el de clases, la c) el de despliegue y la d) el de objetos."
+     "explanation": "El **diagrama de componentes** muestra cómo se divide el sistema en componentes y las dependencias entre ellos. La a) es el de clases, la c) el de despliegue y la d) el de objetos.",
+     "learn": "pg-uml-diagramas"
     },
     {
      "id": "tai2022-S1-9",

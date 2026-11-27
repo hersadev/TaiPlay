@@ -6,7 +6,7 @@ export const bloque3 = [
     short: 'Modelado de datos y normalización',
     title:
       'Modelado de datos, metodologías y reglas. Entidades, atributos y relaciones. Diseño de bases de datos. Diseño lógico y físico. El modelo lógico relacional. Normalización.',
-    lessons: ['bd-modelo', 'sql-crear'],
+    lessons: ['bd-modelo', 'bd-normalizacion', 'sql-crear'],
     body: `## Fases del diseño
 1. **Conceptual**: el modelo **Entidad/Relación** (Chen), independiente del SGBD.
 2. **Lógico**: el paso al modelo **relacional** (tablas, claves), ya normalizado.
@@ -162,7 +162,7 @@ PRIMARY KEY, **FOREIGN KEY … REFERENCES**, **UNIQUE** (que además crea un ín
     short: 'Orientación a objetos, UML y patrones',
     title:
       'Diseño y programación orientada a objetos. Elementos y componentes software: objetos, clases, herencia, métodos, sobrecarga. Ventajas e inconvenientes. Patrones de diseño y lenguaje de modelado unificado (UML).',
-    lessons: [],
+    lessons: ['pg-java', 'pg-uml-diagramas', 'pg-uml-relaciones', 'pg-patrones', 'pg-principios'],
     body: `## Conceptos
 - **Clase** (la plantilla) y **objeto** (una instancia). Principios: **encapsulación**, **abstracción**, **herencia** y **polimorfismo**.
 - **Sobrecarga** (*overloading*): mismo nombre de método con **distintos parámetros**. **Sobrescritura** (*overriding*): la subclase **redefine** un método con la **misma firma**.

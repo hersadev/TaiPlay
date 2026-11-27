@@ -620,7 +620,8 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "**3FN**: está en 2FN y no hay **dependencias transitivas** de atributos no clave respecto de las claves. La c) describe la 5FN."
+     "explanation": "**3FN**: está en 2FN y no hay **dependencias transitivas** de atributos no clave respecto de las claves. La c) describe la 5FN.",
+     "learn": "bd-normalizacion"
     },
     {
      "id": "tai2019-P37",
@@ -637,7 +638,8 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "**Dependencia funcional**: Y depende funcionalmente de X si a cada valor de X le corresponde **un único valor** de Y. La a) describe la dependencia completa y la c) la transitiva."
+     "explanation": "**Dependencia funcional**: Y depende funcionalmente de X si a cada valor de X le corresponde **un único valor** de Y. La a) describe la dependencia completa y la c) la transitiva.",
+     "learn": "bd-normalizacion"
     },
     {
      "id": "tai2019-P38",
@@ -762,7 +764,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "**Decorator** añade funcionalidad a un objeto de forma dinámica. La b) es Facade, la c) Proxy y la d) Iterator."
+     "explanation": "**Decorator** añade funcionalidad a un objeto de forma dinámica. La b) es Facade, la c) Proxy y la d) Iterator.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2019-P45",
@@ -779,7 +782,8 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "La c) no es de UML: la «dispersión» no es un tipo de asociación. Sí lo son la agregación y la composición."
+     "explanation": "La c) no es de UML: la «dispersión» no es un tipo de asociación. Sí lo son la agregación y la composición.",
+     "learn": "pg-uml-relaciones"
     },
     {
      "id": "tai2019-P46",
@@ -1831,7 +1835,8 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "El campo **Telefonos** guarda varios valores en una sola celda (no es atómico), así que la tabla **no está ni en 1FN**."
+     "explanation": "El campo **Telefonos** guarda varios valores en una sola celda (no es atómico), así que la tabla **no está ni en 1FN**.",
+     "learn": "bd-normalizacion"
     },
     {
      "id": "tai2019-S1-16",

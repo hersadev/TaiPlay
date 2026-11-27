@@ -38,7 +38,9 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   - *Bases de datos y SQL*: SQL de verdad en el navegador (SQLite compilado a
     WebAssembly) sobre las tablas de los supuestos del examen: consultas, filtros,
     INSERT/UPDATE/DELETE, CREATE TABLE con claves, JOIN, GROUP BY/HAVING,
-    subconsultas, transacciones y disparadores.
+    subconsultas, transacciones y disparadores. Y normalización con ejercicios al
+    azar: cierres de atributos, claves candidatas y la forma normal (de ninguna a
+    FNBC) de relaciones generadas al momento o de tablas como las de los supuestos.
   - *Redes y comunicaciones*: ejercicios de subnetting generados al azar (máscaras,
     hosts, red y broadcast, misma red, dividir en subredes, máscara para N subredes o N
     hosts) con la solución explicada, y un switch Cisco IOS simulado: modos de la CLI,
@@ -56,6 +58,9 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     para señalar la línea del error y decir si es de compilación o de ejecución. Cada
     lección acaba con retos de programar: en JavaScript escribes una función y se
     corrige con pruebas automáticas; en Java y C#, completas el código que falta.
+    Al final, el diseño orientado a objetos para emparejar: los diagramas de UML, sus
+    relaciones y su notación, los patrones GoF y los principios SOLID, GRASP,
+    acoplamiento y cohesión.
   - *Desarrollo web*: escribes HTML y CSS y la vista previa se actualiza al momento:
     la estructura de una página HTML5 y sus etiquetas semánticas, tablas y
     formularios (`required`, `maxlength`, `label`), Flexbox, el modelo de caja y
@@ -100,7 +105,7 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   Hay dos caminos con su propio avance: el **seguro**, en el que cada tramo pregunta por
   sus temas, y el **alocado**, con los mismos tramos pero con las 10 preguntas de cada
   tirada sacadas de todo el temario.
-- **Logros**: 63 logros en siete categorías (incluidos los del Road), niveles por puntos,
+- **Logros**: 65 logros en siete categorías (incluidos los del Road), niveles por puntos,
   racha de días de estudio y de aciertos seguidos, con aviso al desbloquear cada uno.
 - **Editor**: un editor libre de JavaScript con consola, ejemplos y una API de alumnos
   simulada, para practicar lo que quieras. El código se guarda en el navegador.
@@ -168,8 +173,9 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
 - [src/engine/ios/](src/engine/ios/): el switch Cisco IOS simulado (modos, abreviaturas,
   VLAN, SVI, troncales, port-security). Misma interfaz que la shell, sin navegador.
 - [src/engine/drills/](src/engine/drills/): los generadores de ejercicios al azar
-  (subnetting, permisos, cambios de base y bits, unidades y RAID, IPv6, puertos y
-  crontab) con su corrección y explicación.
+  (subnetting, permisos, cambios de base y bits, unidades y RAID, IPv6, puertos,
+  crontab, especificidad y cascada de CSS, XML bien formado y normalización) con su
+  corrección y explicación.
 - [src/engine/js/](src/engine/js/): ejecución de JavaScript en un Web Worker, con
   consola capturada, fetch simulado y límites de tiempo y de salida.
 - [src/engine/repaso/](src/engine/repaso/): la repetición espaciada (de las tarjetas y

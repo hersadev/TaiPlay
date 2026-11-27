@@ -4,6 +4,7 @@ import { makeExercise, checkExercise, DRILL_KINDS } from '../src/engine/drills/i
 import { seeded } from '../src/engine/drills/random.js';
 import { parsePrefix, networkOf, broadcastOf, hostsOf } from '../src/engine/drills/subnet.js';
 import { toSymbolic } from '../src/engine/drills/permisos.js';
+import { closure, candidateKeys, normalForm, ESCENARIOS } from '../src/engine/drills/normalizacion.js';
 
 test('subnet: cálculos de referencia (los del examen)', () => {
   assert.equal(hostsOf(20), 4094);
@@ -147,4 +148,52 @@ test('RAID y unidades: cifras de referencia', () => {
     assert.ok(Number.isInteger(makeExercise('unidades', rng).fields[0].answer));
     assert.ok(Number.isInteger(makeExercise('velocidad', rng).fields[0].answer));
   }
+});
+
+// ── Normalización ──────────────────────────────────────────────────────
+
+const fds = (s) => s.split(',').map((d) => {
+  const [l, r] = d.split('>');
+  return { l: l.trim().split(''), r: r.trim().split('') };
+});
+
+test('normalización: cierre y claves candidatas', () => {
+  const R = 'ABCDE'.split('');
+  const F = fds('A>B, B>C, CD>E');
+  assert.deepEqual(closure(['A'], F).set, ['A', 'B', 'C']);
+  assert.deepEqual(closure(['A', 'D'], F).set, R);
+  assert.deepEqual(candidateKeys(R, F), [['A', 'D']]);
+  // Dos claves: AB → C y C → B
+  assert.deepEqual(candidateKeys(['A', 'B', 'C'], fds('AB>C, C>B')).map((k) => k.join('')), ['AB', 'AC']);
+});
+
+test('normalización: formas normales de libro', () => {
+  const nf = (R, F) => normalForm(R.split(''), fds(F)).nf;
+  assert.equal(nf('ABCD', 'AB>C, A>D'), '1FN'); // D depende de una parte de la clave AB
+  assert.equal(nf('ABC', 'A>B, B>C'), '2FN'); // A → B → C es transitiva
+  assert.equal(nf('ABC', 'AB>C, C>B'), '3FN'); // C no es superclave, pero B es primo
+  assert.equal(nf('ABC', 'A>BC'), 'FNBC');
+  const byName = Object.fromEntries(ESCENARIOS.map((e) => [e.name, normalForm(e.R, e.F, e).nf]));
+  assert.deepEqual(byName, { MATRICULA: '1FN', EMPLEADO: '2FN', RESERVA: '3FN', SOLICITUD: 'FNBC', OPOSITOR: '2FN', PERSONA: 'ninguna', EXAMEN: '2FN', NOTA: '1FN' });
+});
+
+test('normalización: las claves son superclaves mínimas (comprobado a la fuerza)', () => {
+  const rng = seeded(9);
+  for (let i = 0; i < 60; i++) {
+    const ex = makeExercise('claves', rng);
+    const R = /R\(([^)]*)\)/.exec(ex.prompt)[1].split(', ');
+    const F = fds(/F = \{ (.*) \}/.exec(ex.prompt)[1].replaceAll(' → ', '>').replaceAll(';  ', ','));
+    const keys = ex.fields[0].answer.split(', ');
+    for (const k of keys) {
+      assert.equal(closure(k.split(''), F).set.length, R.length, `${k} no es superclave`);
+      for (const a of k) assert.ok(closure(k.replace(a, '').split(''), F).set.length < R.length, `${k} no es mínima`);
+    }
+  }
+});
+
+test('normalización: las respuestas se aceptan escritas de otra forma', () => {
+  const ex = makeExercise('cierre', seeded(4));
+  assert.ok(checkExercise(ex, { cierre: [...ex.fields[0].answer].reverse().join(', ').toLowerCase() }).ok);
+  const k = makeExercise('claves', seeded(4));
+  assert.ok(checkExercise(k, { claves: k.fields[0].answer.split(', ').reverse().join(' y ') }).ok);
 });

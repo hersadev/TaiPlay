@@ -777,7 +777,8 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "El patrón Observer notifica a sus suscriptores cuando cambia el estado del sujeto, con bajo acoplamiento."
+     "explanation": "El patrón Observer notifica a sus suscriptores cuando cambia el estado del sujeto, con bajo acoplamiento.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2025A-P46",
@@ -794,7 +795,8 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "Sobrescritura (overriding): la subclase redefine un método con la misma firma. La sobrecarga son métodos con el mismo nombre y distintos parámetros."
+     "explanation": "Sobrescritura (overriding): la subclase redefine un método con la misma firma. La sobrecarga son métodos con el mismo nombre y distintos parámetros.",
+     "learn": "pg-uml-relaciones"
     },
     {
      "id": "tai2025A-P47",

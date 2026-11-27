@@ -5,6 +5,7 @@
 // de la base de datos (ver _sqlHelpers.js).
 
 import { ranSql, returnsSame, dbHas, count, tableHas, hasForeignKey, allSql } from './_sqlHelpers.js';
+import { bdNormalizacion } from './_diseno.js';
 
 const SQLITE_NOTE =
   'El motor es SQLite: el SQL estándar que pide el examen funciona igual. Las diferencias (por ejemplo, Oracle usa VARCHAR2 o ALTER TABLE … ADD CONSTRAINT) se indican en cada lección.';
@@ -68,6 +69,7 @@ En las siguientes lecciones escribirás SQL de verdad sobre las tablas de los su
     ],
     exam: ['tai2025A-P38', 'tai2024A-P28', 'tai2024A-S1-4', 'tai2024A-P37', 'tai2025X-P33', 'tai2025X-P37'],
   },
+  bdNormalizacion,
   {
     id: 'sql-select',
     type: 'sql',

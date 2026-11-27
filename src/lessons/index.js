@@ -74,7 +74,7 @@ export const TRACKS = [
     id: 'programacion',
     title: 'Programación',
     icon: '{}',
-    description: 'Leer código como en el examen: predice qué imprime JavaScript y compruébalo ejecutándolo, y encuentra los errores en Java y C#.',
+    description: 'Leer código como en el examen: predice qué imprime JavaScript y compruébalo ejecutándolo, encuentra los errores en Java y C#, y el diseño orientado a objetos: diagramas y relaciones de UML, patrones GoF y principios SOLID.',
     lessons: programacion,
     topics: ['programacion', 'datos', 'desarrollo-web', 'ing-software'],
     temas: ['B2T03', 'B3T02', 'B3T04', 'B3T05', 'B3T06', 'B3T07', 'B3T09'],

@@ -714,7 +714,8 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El **acoplamiento común** se da cuando varios módulos comparten datos globales. En el de datos se pasan parámetros simples, en el de control se pasa un indicador que decide qué hace el otro módulo y en el de contenido un módulo accede al interior de otro."
+     "explanation": "El **acoplamiento común** se da cuando varios módulos comparten datos globales. En el de datos se pasan parámetros simples, en el de control se pasa un indicador que decide qué hace el otro módulo y en el de contenido un módulo accede al interior de otro.",
+     "learn": "pg-principios"
     },
     {
      "id": "tai2025X-P42",
@@ -731,7 +732,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Visibilidad en UML: `+` public, `-` **private**, `#` protected y `~` package."
+     "explanation": "Visibilidad en UML: `+` public, `-` **private**, `#` protected y `~` package.",
+     "learn": "pg-uml-relaciones"
     },
     {
      "id": "tai2025X-P43",
@@ -748,7 +750,8 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Es el principio de **inversión de dependencias (DIP)**, la D de SOLID: los módulos de alto y de bajo nivel dependen de abstracciones, no unos de otros."
+     "explanation": "Es el principio de **inversión de dependencias (DIP)**, la D de SOLID: los módulos de alto y de bajo nivel dependen de abstracciones, no unos de otros.",
+     "learn": "pg-principios"
     },
     {
      "id": "tai2025X-P44",
@@ -765,7 +768,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Los dos son patrones **creacionales**. Factory Method delega en subclases la creación de un producto; Abstract Factory crea **familias** de objetos relacionados sin indicar sus clases concretas."
+     "explanation": "Los dos son patrones **creacionales**. Factory Method delega en subclases la creación de un producto; Abstract Factory crea **familias** de objetos relacionados sin indicar sus clases concretas.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2025X-P45",
@@ -1476,7 +1480,8 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El **diagrama de secuencia** muestra la interacción entre objetos con los mensajes que se intercambian, ordenados en el tiempo."
+     "explanation": "El **diagrama de secuencia** muestra la interacción entre objetos con los mensajes que se intercambian, ordenados en el tiempo.",
+     "learn": "pg-uml-diagramas"
     }
    ]
   },
@@ -1763,7 +1768,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Según la plantilla, es **Builder**: el objeto complejo (el expediente) se construye paso a paso (carpetas, documentos e índice) con un método que dirige el proceso."
+     "explanation": "Según la plantilla, es **Builder**: el objeto complejo (el expediente) se construye paso a paso (carpetas, documentos e índice) con un método que dirige el proceso.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2025X-S1-16",

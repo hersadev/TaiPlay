@@ -553,7 +553,8 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "2FN = estar en 1FN y que todo atributo no clave dependa de la clave COMPLETA, no solo de una parte de ella."
+     "explanation": "2FN = estar en 1FN y que todo atributo no clave dependa de la clave COMPLETA, no solo de una parte de ella.",
+     "learn": "bd-normalizacion"
     },
     {
      "id": "tai2024A-P33",
@@ -691,7 +692,8 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "La generalización (herencia) hace que la subclase herede propiedades, comportamiento y relaciones de la superclase, y que pueda añadir lo suyo."
+     "explanation": "La generalización (herencia) hace que la subclase herede propiedades, comportamiento y relaciones de la superclase, y que pueda añadir lo suyo.",
+     "learn": "pg-uml-relaciones"
     },
     {
      "id": "tai2024A-P41",
@@ -708,7 +710,8 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "UML modela tanto la parte estática (clases, componentes) como la dinámica (secuencia, actividad, estados)."
+     "explanation": "UML modela tanto la parte estática (clases, componentes) como la dinámica (secuencia, actividad, estados).",
+     "learn": "pg-uml-diagramas"
     },
     {
      "id": "tai2024A-P42",
@@ -725,7 +728,8 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "Añadir responsabilidades a objetos de forma dinámica es el patrón Decorator, no Composite."
+     "explanation": "Añadir responsabilidades a objetos de forma dinámica es el patrón Decorator, no Composite.",
+     "learn": "pg-patrones"
     },
     {
      "id": "tai2024A-P43",
@@ -1597,7 +1601,8 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El diagrama de secuencia muestra el orden de los mensajes entre participantes en un flujo."
+     "explanation": "El diagrama de secuencia muestra el orden de los mensajes entre participantes en un flujo.",
+     "learn": "pg-uml-diagramas"
     },
     {
      "id": "tai2024A-S1-8",

@@ -226,6 +226,10 @@
           "title": "¿Qué es una base de datos relacional?"
         },
         {
+          "id": "bd-normalizacion",
+          "title": "Practica: dependencias, claves y formas normales"
+        },
+        {
           "id": "sql-select",
           "title": "Tu primera consulta: SELECT"
         },
@@ -287,6 +291,22 @@
         {
           "id": "pg-csharp",
           "title": "C# y .NET: leer código y encontrar el error"
+        },
+        {
+          "id": "pg-uml-diagramas",
+          "title": "UML: los diagramas"
+        },
+        {
+          "id": "pg-uml-relaciones",
+          "title": "UML: relaciones, visibilidad y multiplicidad"
+        },
+        {
+          "id": "pg-patrones",
+          "title": "Patrones de diseño GoF"
+        },
+        {
+          "id": "pg-principios",
+          "title": "Principios de diseño: SOLID, GRASP, acoplamiento y cohesión"
         }
       ]
     },
