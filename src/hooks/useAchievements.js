@@ -46,7 +46,17 @@ export function useAchievements() {
       useProgress.getState().grantBadges(earned.map((l) => l.id));
       setQueue((q) =>
         earned.length > 3
-          ? [...q, { id: `grupo-${Date.now()}`, icon: '🏆', name: `¡${earned.length} logros desbloqueados!`, desc: 'Míralos todos en Logros.' }]
+          ? [
+              ...q,
+              {
+                id: `grupo-${Date.now()}`,
+                grupo: true,
+                icon: '🏆',
+                name: `¡${earned.length} logros de golpe!`,
+                desc: 'Míralos todos en Logros.',
+                xp: earned.length * 10,
+              },
+            ]
           : [...q, ...earned],
       );
     };
