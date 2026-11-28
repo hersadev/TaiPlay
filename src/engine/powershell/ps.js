@@ -9,7 +9,10 @@
 //   - roles: Get/Install-WindowsFeature, Install-ADDSDomainController,
 //     Install-ADDSForest; servicios: Get/Start/Stop-Service.
 //   - red y cortafuegos: netsh advfirewall, New-NetFirewallRule,
-//     Test-NetConnection, ipconfig, ping, tracert.
+//     Test-NetConnection, ipconfig (con /displaydns y /flushdns),
+//     Get-DnsClientCache, Clear-DnsClientCache, ping, tracert.
+//   - cuentas: net accounts (la política de contraseñas, y cambiarla
+//     como administrador), net user y net localgroup.
 //   - diagnóstico: repadmin, dcdiag, netdom, nltest, sfc y DISM.
 //
 // Misma interfaz que la shell de Linux (run, prompt, screen, history, log)
@@ -164,6 +167,12 @@ export function createPowerShell(setup = {}) {
     ad: { domain: 'tai.local', role: 'member', dcs: ['SRV-DC01'], replication: { broken: false, synced: false } },
     sfc: { corrupt: [], storeCorrupt: false, repaired: false },
     net: { ip: server ? '10.30.20.12' : '10.30.16.45', mask: server ? '255.255.255.0' : '255.255.240.0', gw: server ? '10.30.20.1' : '10.30.16.1', dns: server ? '10.30.20.10' : '10.30.20.10' },
+    // Caché del cliente DNS: { name, data, ttl }. resolveHost la mira antes
+    // que al servidor DNS, como Windows.
+    dnsCache: structuredClone(setup.dnsCache ?? []),
+    // Política de cuentas local (net accounts).
+    accounts: { forceLogoff: 'Nunca', minAge: 0, maxAge: 42, minLen: 0, history: 'Ninguna', lockout: 'Nunca', lockDuration: 30, lockWindow: 30, ...(setup.accounts ?? {}) },
+    users: setup.users ?? (server ? ['Administrador', 'DefaultAccount', 'Invitado', 'krbtgt'] : ['Administrador', 'alumno', 'DefaultAccount', 'Invitado', 'WDAGUtilityAccount']),
     remote: {
       '10.30.20.10': { name: 'SRV-DC01', ports: [53, 88, 135, 389, 445, 3389] },
       '10.30.20.30': { name: 'db01', ports: [22, 3306] },
@@ -340,12 +349,14 @@ const CMDLETS = {
   'Remove-NetFirewallRule': { params: [['DisplayName', 's', 0], ['Name', 's']], aliases: [], synopsis: 'Borra reglas del cortafuegos.' },
   'Test-NetConnection': { params: [['ComputerName', 's', 0], ['Port', 's', 1], ['TraceRoute', 'b'], ['InformationLevel', 's']], aliases: ['tnc'], synopsis: 'Prueba la conectividad con un equipo: ping o, con -Port, si un puerto TCP acepta conexiones.' },
   'Get-NetIPAddress': { params: [['AddressFamily', 's']], aliases: [], synopsis: 'Muestra las direcciones IP del equipo.' },
+  'Get-DnsClientCache': { params: [['Entry', 's', 0], ['Name', 's']], aliases: [], synopsis: 'Muestra la caché del cliente DNS: los nombres ya resueltos que Windows recuerda (como ipconfig /displaydns).' },
+  'Clear-DnsClientCache': { params: [], aliases: [], synopsis: 'Vacía la caché del cliente DNS (como ipconfig /flushdns).' },
   'Start-Process': { params: [['FilePath', 's', 0], ['ArgumentList', 'l', 1], ['Verb', 's'], ['Wait', 'b']], aliases: ['start', 'saps'], synopsis: 'Arranca un programa. Con -Verb RunAs lo abre como administrador (elevado).' },
   'Get-ComputerInfo': { params: [['Property', 'l', 0]], aliases: [], synopsis: 'Información del sistema operativo y del equipo.' },
   'Restart-Computer': { params: [['Force', 'b']], aliases: [], synopsis: 'Reinicia el equipo.' },
 };
 
-const NATIVE = ['netsh', 'repadmin', 'dcdiag', 'netdom', 'nltest', 'sfc', 'dism', 'ipconfig', 'ping', 'tracert', 'whoami', 'hostname', 'chkdsk', 'gpupdate', 'robocopy', 'xcopy'];
+const NATIVE = ['netsh', 'repadmin', 'dcdiag', 'netdom', 'nltest', 'sfc', 'dism', 'ipconfig', 'ping', 'tracert', 'whoami', 'hostname', 'chkdsk', 'gpupdate', 'robocopy', 'xcopy', 'net'];
 
 const ALIASES = {};
 for (const [name, def] of Object.entries(CMDLETS)) for (const a of def.aliases) ALIASES[a.toLowerCase()] = name;
@@ -853,6 +864,19 @@ const cmdlets = {
     return ok(lines([...out, '']));
   },
 
+  'Get-DnsClientCache': (st, p) => {
+    const want = (p.Entry ?? p.Name)?.toLowerCase();
+    const rows = st.dnsCache.filter((e) => !want || e.name.toLowerCase() === want || e.name.toLowerCase() === `${want}.tai.local`);
+    if (want && !rows.length) return { out: '', err: `Get-DnsClientCache : No MSFT_DNSClientCache objects found with property 'Entry' equal to '${p.Entry ?? p.Name}'.  Verify the value of the property and retry.`, code: 1 };
+    if (!rows.length) return ok();
+    return ok(lines(['', 'Entry                     RecordName                Record Status    Section TimeTo Data L Data', '                                                    Type                     Live   ength', '-----                     ----------                ------ ------    ------- ------ ------ ----', ...rows.map((e) => `${e.name.padEnd(26)}${e.name.padEnd(26)}A      Success   Answer  ${String(e.ttl).padStart(6)}      4 ${e.data}`), '']));
+  },
+
+  'Clear-DnsClientCache': (st) => {
+    st.dnsCache = [];
+    return ok();
+  },
+
   'Get-NetIPAddress': (st) => ok(lines(['', `IPAddress         : ${st.net.ip}`, 'InterfaceAlias    : Ethernet', 'AddressFamily     : IPv4', `PrefixLength      : ${st.net.mask === '255.255.255.0' ? 24 : 20}`, 'PrefixOrigin      : Manual', '', 'IPAddress         : 127.0.0.1', 'InterfaceAlias    : Loopback Pseudo-Interface 1', 'AddressFamily     : IPv4', 'PrefixLength      : 8', ''])),
 
   'Start-Process': (st, p, line) => {
@@ -886,6 +910,8 @@ const MODULE = {
   'Remove-NetFirewallRule': 'NetSecurity',
   'Test-NetConnection': 'NetTCPIP',
   'Get-NetIPAddress': 'NetTCPIP',
+  'Get-DnsClientCache': 'DnsClient',
+  'Clear-DnsClientCache': 'DnsClient',
 };
 
 const HELP_EXAMPLES = {
@@ -902,6 +928,8 @@ const HELP_EXAMPLES = {
   'New-NetFirewallRule': [['New-NetFirewallRule -DisplayName "Puerto8443" -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow', 'Permite conexiones TCP entrantes al puerto 8443.']],
   'Test-NetConnection': [['Test-NetConnection db01 -Port 3306', 'Comprueba si el puerto 3306 de db01 acepta conexiones TCP (como «nc -vz» en Linux).']],
   'Start-Process': [['Start-Process powershell -Verb RunAs', 'Abre una consola de PowerShell como administrador.']],
+  'Get-DnsClientCache': [['Get-DnsClientCache -Entry correo.tai.local', 'Muestra qué IP recuerda Windows para correo.tai.local.']],
+  'Clear-DnsClientCache': [['Clear-DnsClientCache', 'Vacía la caché DNS: la próxima vez se vuelve a preguntar al servidor DNS.']],
   'Get-Service': [['Get-Service -Name DNS, NTDS', 'Muestra el estado de esos dos servicios.']],
 };
 
@@ -1022,19 +1050,107 @@ const hexId = () => Array.from({ length: 8 }, (_, i) => '0123456789abcdef'[(i * 
 
 function resolveHost(st, h) {
   if (/^\d+\.\d+\.\d+\.\d+$/.test(h)) return h;
+  const fqdn = h.toLowerCase().includes('.') ? h.toLowerCase() : `${h.toLowerCase()}.tai.local`;
+  const cached = st.dnsCache.find((e) => e.name.toLowerCase() === fqdn);
+  if (cached) return cached.data;
   const lower = h.toLowerCase().replace(/\.tai\.local$/, '');
-  return Object.entries(st.remote).find(([, r]) => r.name.toLowerCase() === lower)?.[0] ?? null;
+  // Lo que se resuelve preguntando al servidor DNS se queda en la caché.
+  const ip = Object.entries(st.remote).find(([, r]) => r.name.toLowerCase() === lower)?.[0] ?? null;
+  if (ip) st.dnsCache.push({ name: fqdn, data: ip, ttl: 3600 });
+  return ip;
 }
 
 // ── Programas nativos (.exe) ────────────────────────────────────────────
+
+// net accounts | user | localgroup. Cambiar la política exige elevación.
+function netExe(st, argv) {
+  const [sub = '', ...rest] = argv;
+  const done = 'Se ha completado el comando correctamente.';
+  const denied = { out: '', err: 'Error de sistema 5.\n\nAcceso denegado.\n(Hace falta una consola de administrador: Start-Process powershell -Verb RunAs)', code: 2 };
+  const pad = (k, v) => `${k.padEnd(55)}${v}`;
+  switch (sub.toLowerCase()) {
+    case 'accounts': {
+      const a = st.accounts;
+      if (rest.length) {
+        if (!st.elevated) return denied;
+        for (const opt of rest) {
+          const m = /^\/(minpwlen|maxpwage|minpwage|uniquepw|forcelogoff):(\w+)$/i.exec(opt);
+          if (!m) return { out: '', err: `La sintaxis de este comando es:\n\nNET ACCOUNTS\n[/FORCELOGOFF:{minutos | NO}] [/MINPWLEN:longitud]\n[/MAXPWAGE:{días | UNLIMITED}] [/MINPWAGE:días]\n[/UNIQUEPW:número] [/DOMAIN]\n\n(«${opt}» no es una opción válida.)`, code: 1 };
+          const [k, v] = [m[1].toLowerCase(), m[2]];
+          const n = Number(v);
+          if (k === 'maxpwage' && /^unlimited$/i.test(v)) a.maxAge = 'Ilimitado';
+          else if (k === 'forcelogoff' && /^no$/i.test(v)) a.forceLogoff = 'Nunca';
+          else if (!Number.isInteger(n) || n < 0) return { out: '', err: `Este comando no admite el valor «${v}» para /${k.toUpperCase()}.`, code: 1 };
+          else if (k === 'minpwlen') {
+            if (n > 14) return { out: '', err: 'Este valor está fuera del intervalo permitido: /MINPWLEN admite de 0 a 14.', code: 1 };
+            a.minLen = n;
+          } else if (k === 'maxpwage') a.maxAge = n;
+          else if (k === 'minpwage') a.minAge = n;
+          else if (k === 'uniquepw') a.history = n;
+          else a.forceLogoff = n;
+        }
+        return ok(`${done}\n\n`);
+      }
+      return ok(lines([
+        pad('Tiempo antes del cierre forzado:', a.forceLogoff),
+        pad('Duración mínima de la contraseña (días):', a.minAge),
+        pad('Duración máxima de la contraseña (días):', a.maxAge),
+        pad('Longitud mínima de la contraseña:', a.minLen),
+        pad('Duración del historial de contraseñas mantenido:', a.history),
+        pad('Umbral de bloqueo:', a.lockout),
+        pad('Duración de bloqueo (minutos):', a.lockDuration),
+        pad('Ventana de observación de bloqueo (minutos):', a.lockWindow),
+        pad('Rol del equipo:', st.server ? 'SERVIDOR' : 'ESTACIÓN DE TRABAJO'),
+        done,
+        '',
+      ]));
+    }
+    case 'user': {
+      if (rest[0]) {
+        const u = st.users.find((x) => x.toLowerCase() === rest[0].toLowerCase());
+        if (!u) return { out: '', err: 'No se encuentra el nombre de usuario.\n\nPuede obtener más ayuda escribiendo NET HELPMSG 2221.', code: 2 };
+        return ok(lines([pad('Nombre de usuario', u), pad('Cuenta activa', /invitado|defaultaccount|wdag/i.test(u) ? 'No' : 'Sí'), pad('La contraseña caduca', st.accounts.maxAge === 'Ilimitado' ? 'Nunca' : 'Sí'), pad('Miembros del grupo local', /administrador/i.test(u) ? '*Administradores' : '*Usuarios'), done, '']));
+      }
+      const cols = [];
+      for (let i = 0; i < st.users.length; i += 3) cols.push(st.users.slice(i, i + 3).map((x) => x.padEnd(25)).join('').trimEnd());
+      return ok(lines(['', `Cuentas de usuario de \\\\${st.host}`, '', '-'.repeat(79), ...cols, done, '']));
+    }
+    case 'localgroup':
+      if (rest[0]) return ok(lines([`Nombre de alias     ${rest[0]}`, '', 'Miembros', '', '-'.repeat(79), 'Administrador', `${st.domain}\\Admins. del dominio`, done, '']));
+      return ok(lines(['', `Alias para \\\\${st.host}`, '', '-'.repeat(79), '*Administradores', '*Invitados', '*Usuarios', '*Usuarios de escritorio remoto', done, '']));
+    default:
+      return { out: '', err: 'La sintaxis de este comando es:\n\nNET\n    [ ACCOUNTS | COMPUTER | CONFIG | CONTINUE | FILE | GROUP | HELP |\n      HELPMSG | LOCALGROUP | PAUSE | SESSION | SHARE | START |\n      STATISTICS | STOP | TIME | USE | USER | VIEW ]\n\n(En el simulador: net accounts, net user y net localgroup.)', code: 1 };
+  }
+}
 
 const needAdminExe = (msg) => ({ out: '', err: msg, code: 1 });
 
 const natives = {
   whoami: (st) => ok(`${st.domain.toLowerCase()}\\${st.user.toLowerCase()}\n`),
+  net: (st, argv) => netExe(st, argv),
   hostname: (st) => ok(`${st.host}\n`),
 
   ipconfig: (st, argv) => {
+    const opt = argv.find((a) => /^[/-]/.test(a))?.toLowerCase().replace(/^-/, '/');
+    if (opt === '/flushdns') {
+      st.dnsCache = [];
+      return ok(lines(['', 'Configuración IP de Windows', '', 'Se vació correctamente la caché de resolución de DNS.']));
+    }
+    if (opt === '/displaydns') {
+      if (!st.dnsCache.length) return ok(lines(['', 'Configuración IP de Windows', '', 'No se pudo mostrar la caché de resolución de DNS (está vacía).']));
+      return ok(lines(['', 'Configuración IP de Windows', '', ...st.dnsCache.flatMap((e) => [
+        `    ${e.name}`,
+        '    ----------------------------------------',
+        `    Nombre de registro . . . . . : ${e.name}`,
+        '    Tipo de registro . . . . . . : 1',
+        `    Tiempo de vida . . . . . . . : ${e.ttl}`,
+        '    Longitud de datos  . . . . . : 4',
+        '    Sección  . . . . . . . . . . : respuesta',
+        `    Un registro (host) . . . . . : ${e.data}`,
+        '',
+      ])]));
+    }
+    if (opt && opt !== '/all') return { out: lines(['', `Error: no se reconoce la opción ${argv.find((a) => /^[/-]/.test(a))}.`, '', 'USO: ipconfig [/all | /displaydns | /flushdns | /release | /renew]', '   /all          Muestra toda la información de configuración.', '   /displaydns   Muestra el contenido de la caché de resolución de DNS.', '   /flushdns     Purga la caché de resolución de DNS.']), err: '', code: 1 };
     const all = argv.some((a) => a.toLowerCase() === '/all');
     return ok(lines([
       '',

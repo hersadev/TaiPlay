@@ -121,6 +121,10 @@
           "title": "El Firewall de Windows: netsh y New-NetFirewallRule"
         },
         {
+          "id": "win-red",
+          "title": "El puesto de usuario: caché DNS y política de contraseñas"
+        },
+        {
           "id": "win-ad",
           "title": "Active Directory en lo esencial"
         },

@@ -27,8 +27,10 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     (abreviables, y con el error real si escribes `-Recursive`), alias y `Get-Help`:
     `Copy-Item -Recurse`, `netsh advfirewall` y `New-NetFirewallRule` con elevación,
     `Install-WindowsFeature` y la promoción a controlador de dominio, `repadmin` y
-    `dcdiag` para arreglar la replicación, y `sfc /scannow` con `DISM`. Más la teoría
-    de Active Directory (OU, GPO, PSO, FSMO).
+    `dcdiag` para arreglar la replicación, y `sfc /scannow` con `DISM`. En el puesto de
+    usuario, la caché DNS (`ipconfig /displaydns` y `/flushdns`, `Clear-DnsClientCache`)
+    y la política de contraseñas con `net accounts`. Más la teoría de Active Directory
+    (OU, GPO, PSO, FSMO).
   - *Docker y contenedores*: un Docker simulado con el ciclo de vida completo (`pull`,
     `run -d -p --name`, `ps -a`, `logs`, `exec -it`, `stop`/`kill`, `rm`, `rmi`, IDs
     abreviados…), `docker build` con un Dockerfile de verdad (cada `RUN` se ejecuta

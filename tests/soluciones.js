@@ -325,6 +325,16 @@ export const POWERSHELL = {
     'Get-Service NTDS, DNS',
   ],
   'win-replicacion': ['repadmin /replsummary', 'dcdiag /q', 'Get-Service DNS', '!repadmin /syncall /AdeP', 'Start-Service DNS', 'repadmin /syncall /AdeP', 'repadmin /replsummary'],
+  'win-red': [
+    'ipconfig /displaydns',
+    'Test-NetConnection correo.tai.local -Port 993',
+    'ipconfig /flushdns',
+    'Test-NetConnection correo.tai.local -Port 993',
+    'net accounts',
+    '!net accounts /minpwlen:12',
+    'Start-Process powershell -Verb RunAs',
+    'net accounts /minpwlen:12 /maxpwage:90',
+  ],
   'win-sfc': ['sfc /scannow', 'DISM /Online /Cleanup-Image /RestoreHealth', 'sfc /scannow'],
 };
 

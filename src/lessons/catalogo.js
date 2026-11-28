@@ -157,6 +157,12 @@ export const CATALOGO = {
       "type": "powershell"
     },
     {
+      "id": "win-red",
+      "title": "El puesto de usuario: caché DNS y política de contraseñas",
+      "summary": "ipconfig /displaydns y /flushdns (o Clear-DnsClientCache) y net accounts para ver y cambiar la política de cuentas local.",
+      "type": "powershell"
+    },
+    {
       "id": "win-ad",
       "title": "Active Directory en lo esencial",
       "summary": "Dominio, controlador de dominio, OU, GPO, PSO, FSMO y las consolas que hay que reconocer.",

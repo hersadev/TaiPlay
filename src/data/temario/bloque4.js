@@ -272,7 +272,7 @@ En el **sector público**, los servicios en la nube deben cumplir el **ENS**: el
     id: 'B4T04',
     short: 'Administración de redes locales',
     title: 'Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.',
-    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan', 'rd-ios-svi', 'lx-red', 'rd-monitor', 'rd-snmp', 'rd-gestion', 'win-ad'],
+    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan', 'rd-ios-svi', 'lx-red', 'rd-monitor', 'rd-snmp', 'rd-gestion', 'win-ad', 'win-red'],
     body: `## Usuarios: Active Directory
 **Active Directory** (AD) es el **servicio de directorio** de Microsoft: una base de datos central con los usuarios, los equipos, los grupos y las impresoras de la organización, que permite iniciar sesión con la misma cuenta en cualquier equipo y gestionarlo todo desde un sitio. Los servidores que la guardan son los **controladores de dominio**.
 

@@ -234,6 +234,62 @@ Es lo mismo con nombres más claros: **-Direction** Inbound (entrante) u Outboun
     exam: ['tai2025A-S2R3', 'tai2025X-S2-4', 'tai2025X-S2-5', 'tai2019-S2-17', 'tai2019-S2R1'],
   },
   {
+    id: 'win-red',
+    type: 'powershell',
+    title: 'El puesto de usuario: caché DNS y política de contraseñas',
+    summary: 'ipconfig /displaydns y /flushdns (o Clear-DnsClientCache) y net accounts para ver y cambiar la política de cuentas local.',
+    body: `Dos tareas de soporte al puesto que caen en los supuestos: arreglar un equipo que sigue buscando un servidor en su IP antigua y revisar la política de contraseñas de una máquina local. Estás en **PC-TAI-07**, un Windows 11 donde el cliente de correo no conecta desde que el servidor **correo.tai.local** se migró a otra máquina.
+
+## La caché DNS del cliente
+Cada vez que Windows traduce un nombre a una IP preguntando al servidor **DNS**, guarda la respuesta en su **caché de resolución** durante el tiempo de vida (**TTL**) que indica el registro. Así no tiene que volver a preguntar en cada conexión. El problema llega cuando el servidor cambia de IP: el equipo sigue usando la dirección vieja que tiene guardada hasta que caduca.
+\`\`\`
+ipconfig /displaydns          # lo que hay en la caché
+ipconfig /flushdns            # vaciarla
+\`\`\`
+\`ipconfig /flushdns\` **vacía (purga) la caché de resolución DNS**, de modo que la próxima conexión vuelve a preguntar al servidor y obtiene la IP nueva. Es la respuesta de dos supuestos (2019 y 2022): \`ifconfig\` es de Unix, y \`/cleardns\` o \`/dnsflush\` no existen. En PowerShell, los cmdlets equivalentes son:
+\`\`\`
+Get-DnsClientCache            # como /displaydns
+Clear-DnsClientCache          # como /flushdns
+\`\`\`
+Para comprobar si llegas al servicio, \`Test-NetConnection correo.tai.local -Port 993\` prueba el puerto de IMAPS (el correo entrante cifrado) y dice **TcpTestSucceeded: True** si responde.
+
+## La política de cuentas: net accounts
+La **política de cuentas** fija cómo tienen que ser las contraseñas de las cuentas locales del equipo y qué pasa si alguien se equivoca muchas veces. La orden clásica **\`net accounts\`** la muestra entera: longitud mínima de la contraseña, cuántos días dura como mínimo y como máximo, cuántas anteriores se recuerdan para no repetirlas, y el umbral y la duración del **bloqueo** de la cuenta (supuesto de 2019). Sus compañeras de la familia \`net\` hacen otras cosas: \`net user\` lista las cuentas, \`net localgroup\` los grupos, \`net config\` la configuración del servicio de estación de trabajo o servidor y \`net computer\` añade o quita equipos del dominio. Ninguna de ellas muestra la política de contraseñas.
+
+Ver la política lo puede hacer cualquiera; **cambiarla exige una consola de administrador** (si no, «Error de sistema 5. Acceso denegado»):
+\`\`\`
+net accounts /minpwlen:12 /maxpwage:90
+\`\`\`
+\`/minpwlen\` es la longitud mínima (de 0 a 14), \`/maxpwage\` los días hasta que caduca la contraseña (o UNLIMITED), \`/minpwage\` los días que hay que esperar para volver a cambiarla y \`/uniquepw\` cuántas contraseñas anteriores se recuerdan. En un equipo unido al dominio manda la política que llega por **GPO** (directiva de grupo) desde Active Directory, que se impone a la local: \`net accounts\` sirve para ver lo que se está aplicando y para los equipos que no están en el dominio.`,
+    setup: {
+      os: 'win11',
+      dnsCache: [
+        { name: 'correo.tai.local', data: '10.30.20.99', ttl: 2711 },
+        { name: 'srv-dc01.tai.local', data: '10.30.20.10', ttl: 3240 },
+      ],
+      setup: (st) => {
+        st.remote['10.30.20.25'] = { name: 'correo', ports: [25, 443, 587, 993] };
+      },
+    },
+    objectives: [
+      { label: 'Mira qué tiene guardado la caché DNS del equipo', check: any(psRan('ipconfig', (c) => args(c).includes('/displaydns')), psRan('Get-DnsClientCache')) },
+      { label: 'Comprueba con Test-NetConnection que el puerto 993 de correo.tai.local no responde', check: (ps) => ps.log.some((e) => e.cmds.some((c) => c.name === 'Test-NetConnection' && /correo/i.test(c.params?.ComputerName ?? '') && c.params?.Port === '993') && /TcpTestSucceeded : False/.test(e.out)) },
+      { label: 'Vacía la caché DNS', check: all(any(psRan('ipconfig', (c) => args(c).includes('/flushdns')), psRan('Clear-DnsClientCache')), (ps) => !ps.state.dnsCache.some((e) => e.data === '10.30.20.99')) },
+      { label: 'Comprueba que ahora sí llegas al 993 de correo.tai.local', check: (ps) => ps.log.some((e) => e.cmds.some((c) => c.name === 'Test-NetConnection' && /correo/i.test(c.params?.ComputerName ?? '') && c.params?.Port === '993') && /TcpTestSucceeded : True/.test(e.out)) },
+      { label: 'Consulta la política de cuentas y contraseñas del equipo', check: psRan('net', (c) => /^accounts$/i.test(c.args?.[0] ?? '') && c.args.length === 1) },
+      { label: 'Como administrador, exige contraseñas de al menos 12 caracteres', check: (ps) => ps.state.accounts.minLen >= 12 },
+      { label: 'Y haz que caduquen a los 90 días', check: (ps) => ps.state.accounts.maxAge === 90 },
+    ],
+    hints: [
+      'ipconfig /displaydns (o Get-DnsClientCache)',
+      'Test-NetConnection correo.tai.local -Port 993',
+      'ipconfig /flushdns (o Clear-DnsClientCache) y vuelve a probar el 993',
+      'net accounts · Start-Process powershell -Verb RunAs · net accounts /minpwlen:12 /maxpwage:90',
+    ],
+    curiosity: 'La caché también guarda las respuestas negativas («ese nombre no existe») durante unos minutos: por eso, tras dar de alta un registro DNS nuevo, a veces un equipo sigue sin encontrarlo hasta que se hace /flushdns.',
+    exam: ['tai2019-S2-11', 'tai2019-S2-20', 'tai2022-S2-1'],
+  },
+  {
     id: 'win-ad',
     type: 'concept',
     title: 'Active Directory en lo esencial',
