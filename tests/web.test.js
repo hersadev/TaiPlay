@@ -9,6 +9,7 @@ import { cargarTodas } from '../src/lessons/index.js';
 import { XML_ERROR_CASES } from '../src/engine/drills/web.js';
 import { makeExercise, checkExercise } from '../src/engine/drills/index.js';
 import { seeded } from '../src/engine/drills/random.js';
+import { WEB } from './soluciones.js';
 
 // Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
 const ALL_LESSONS = await cargarTodas();
@@ -114,79 +115,12 @@ test('DTD: modelos de contenido y atributos', () => {
   assert.match(parseDtd('<!ELEMENT o (a, b | c)>').errors[0], /mezclar/);
 });
 
-// Solución de referencia de cada práctica web: lo que el alumno acabaría
-// escribiendo. Para selectores y XPath, una lista de intentos.
-const SOLUTIONS = {
-  'web-estructura': {
-    html: `<!DOCTYPE html>
-<html lang="es">
-<head><meta charset="UTF-8"><title>Becas</title></head>
-<body>
-  <header><h1>Becas de estudio</h1></header>
-  <nav><a href="/">Inicio</a> <a href="/solicitud">Solicitud</a></nav>
-  <main>
-    <p>El plazo termina el 30 de junio.</p>
-    <ul><li>Estar matriculado</li><li>No superar el umbral de renta</li><li>Tener aprobado el curso anterior</li></ul>
-    <img src="logo.png" alt="Logotipo del Ministerio">
-  </main>
-  <footer>Ministerio de Educación</footer>
-</body>
-</html>`,
-  },
-  'web-formularios': {
-    html: `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>x</title></head><body>
-<table><thead><tr><th>Proceso</th><th>Plazas</th></tr></thead><tbody><tr><td>TAI libre</td><td>420</td></tr><tr><td>TAI interna</td><td>80</td></tr></tbody></table>
-<form action="/inscripcion" method="post">
-  <label for="nombre">Nombre</label> <input type="text" id="nombre" name="nombre" required>
-  <input type="email" name="email" maxlength="100">
-  <select name="provincia"><option>Madrid</option><option>Sevilla</option><option>Valencia</option></select>
-  <button type="submit">Enviar</button>
-</form></body></html>`,
-  },
-  'web-css': {
-    css: `#principal { display: flex; gap: 1rem; }
-li > a { color: green; }
-.tarjeta { padding: 1rem; border: 1px solid #ccc; border-radius: 8px; }
-input:required { border: 2px solid red; }
-footer { text-align: center; }
-@media (max-width: 600px) { #principal { flex-direction: column; } }`,
-  },
-  'web-xml': {
-    xml: `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Listado de alumnos -->
-<alumnos>
-  <alumno id="10"><nombre>Juan Pérez</nombre><centro>IES Cervantes</centro><nota>8.5</nota></alumno>
-  <alumno id="11"><nombre>Ana García</nombre><centro>Colegio Sol &amp; Luna</centro><nota>9</nota></alumno>
-</alumnos>`,
-  },
-  'web-dtd': {
-    dtd: `<!ELEMENT convocatoria (opositor+)>
-<!ELEMENT opositor (nombre, nota*)>
-<!ATTLIST opositor id ID #REQUIRED turno (libre|interna) "libre">
-<!ELEMENT nombre (#PCDATA)>
-<!ELEMENT nota (#PCDATA)>
-<!ATTLIST nota ejercicio CDATA #REQUIRED>`,
-    xml2: (x) => x.replace('</convocatoria>', '  <opositor id="o3"><nombre>Eva Sanz</nombre></opositor>\n</convocatoria>'),
-  },
-  'web-selectores': ['li > a', '#principal', '.aviso', '[required]', 'tbody tr:nth-child(odd)', 'h2 + p', 'a[href$=".pdf"]', '#menu > li:not(.activo)'],
-  'web-xpath': [
-    '/convocatoria/opositor/nombre',
-    "//opositor[@turno='interna']",
-    '//opositor[last()]/@id',
-    'count(//opositor)',
-    "//opositor[nota[@ejercicio='1'] > 7]/nombre",
-    '//opositor[not(nota)]/nombre',
-    "sum(//opositor[@id='o1']/nota)",
-    '//opositor[2]/nombre/text()',
-  ],
-};
-
 for (const lesson of ALL_LESSONS.filter((l) => l.type === 'web')) {
   test(`práctica web ${lesson.id} se puede completar`, () => {
     const start = webState(lesson, initialInput(lesson));
     assert.deepEqual(lesson.objectives.filter((o) => o.check(start)).map((o) => o.label), [], 'ningún objetivo debería cumplirse al empezar');
-    const sol = SOLUTIONS[lesson.id];
-    assert.ok(sol, 'falta la solución de referencia en el test');
+    const sol = WEB[lesson.id];
+    assert.ok(sol, 'falta la solución de referencia en tests/soluciones.js');
     const done = lesson.objectives.map(() => false);
     const states = [];
     const cache = {};

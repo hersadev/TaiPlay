@@ -228,9 +228,16 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
   avance) en [src/engine/road.js](src/engine/road.js).
 
 Pruebas (`npm test`): el motor de la terminal, la corrección, los logros y, sobre todo,
-que **cada lección práctica (terminal o SQL) se puede completar** con su solución de referencia y que ningún
-objetivo se cumple sin hacer nada. Si añades una lección, añade su solución a
-[tests/lessons.test.js](tests/lessons.test.js). También hay lint (`npm run lint`).
+que **cada lección práctica (terminal, PowerShell, IOS, SQL o web) se puede completar** con su
+solución de referencia y que ningún objetivo se cumple sin hacer nada. Si añades una lección,
+añade su solución a [tests/soluciones.js](tests/soluciones.js). También hay lint (`npm run lint`).
+
+Prueba en Chrome (`npm run e2e`, unos dos minutos): compila, sirve `dist/` y abre un Chrome de
+verdad, sin dependencias, desde [scripts/e2e.mjs](scripts/e2e.mjs). En modo noche y día, y en
+escritorio y móvil, recorre todas las páginas (fichas, supuestos y lecciones), completa cada
+práctica tecleando esas mismas soluciones en la interfaz y avisa de errores en la consola, de lo
+que se sale a lo ancho y del texto con poco contraste. Para acotar:
+`node scripts/e2e.mjs --rutas web,ia --modos dia --pantallas movil` (`--ayuda` explica el resto).
 
 La portada no importa las lecciones ni los exámenes (se descargan al entrar en
 cada apartado): pinta los títulos y recuentos de

@@ -10,6 +10,7 @@
     "prebuild": "node scripts/resumen.js",
     "lint": "eslint .",
     "test": "node --test",
+    "e2e": "npm run build && node scripts/e2e.mjs",
     "preview": "vite preview",
     "codigo": "node scripts/codigo.js",
     "resumen": "node scripts/resumen.js"
