@@ -10,23 +10,37 @@ export const bdNormalizacion = {
   title: 'Practica: dependencias, claves y formas normales',
   summary: 'Cierres de atributos, claves candidatas y la forma normal de relaciones al azar, con la explicación.',
   exam: ['tai2019-P36', 'tai2019-P37', 'tai2024A-P32', 'tai2019-S1-15'],
-  body: `La **normalización** reparte los datos en tablas para que no haya redundancia ni anomalías al insertar, borrar o modificar. Se apoya en las **dependencias funcionales**.
+  body: `Una tabla mal diseñada repite datos: si en cada matrícula se copia el nombre y la dirección del alumno, cambiar la dirección obliga a tocar muchas filas, y si se olvida una, la base de datos se contradice. La **normalización** es el procedimiento para repartir los datos en tablas de forma que **no haya redundancia** ni **anomalías** al insertar, borrar o modificar. La metodología oficial de la Administración, **Métrica v3**, la define con los conceptos de esta lección, y el examen copia sus definiciones.
 
-**Dependencia funcional** X → Y: a cada valor de X le corresponde **un único** valor de Y (DNI → Nombre: con el DNI se sabe el nombre). X es el **determinante**.
+## Dependencia funcional
+Todo se apoya en las **dependencias funcionales**. Se dice que Y **depende funcionalmente** de X (se escribe X → Y) si, y solo si, **a cada valor de X le corresponde un único valor de Y**. Por ejemplo, DNI → Nombre: conocido el DNI, el nombre queda determinado. X se llama **determinante**.
 
-**Cierre** de un conjunto de atributos, X⁺: todo lo que X determina. Se empieza con X y se aplica cada dependencia cuyo lado izquierdo ya esté dentro, hasta que no se añada nada. Con F = { A → B, B → C }: {A}⁺ = {A, B, C}.
+Dos tipos que se preguntan:
+- **Dependencia funcional completa**: Y depende de X **entero**, y no de una parte de X. Solo tiene sentido cuando X es compuesto: si la clave es (DNI, Asignatura), la Nota depende de las dos, pero el Nombre depende solo del DNI (dependencia **parcial**).
+- **Dependencia transitiva**: X → Y e Y → Z, de modo que Z depende de X **a través de** Y. Por ejemplo, DNI → CodProvincia → NombreProvincia.
 
-**Superclave**: un conjunto cuyo cierre es toda la relación. **Clave candidata**: una superclave **mínima** (si le quitas un atributo, deja de serlo). Puede haber varias; la que se elige es la **primaria**. Un atributo es **primo** si forma parte de alguna clave candidata. Truco: los atributos que nunca aparecen a la derecha de una dependencia están en **todas** las claves.
+## Cierre, superclaves y claves candidatas
+El **cierre** de un conjunto de atributos, X⁺, es todo lo que X determina. Se calcula empezando con X y aplicando cada dependencia cuyo lado izquierdo ya esté dentro, hasta que no se añada nada nuevo. Con F = { A → B, B → C }: empiezas con {A}, añades B por A → B, añades C por B → C. **{A}⁺ = {A, B, C}**.
+- Una **superclave** es un conjunto de atributos cuyo cierre es **toda la relación**: determina todo lo demás.
+- Una **clave candidata** es una superclave **mínima**: si le quitas cualquier atributo, deja de serlo. Puede haber varias; la que se elige para identificar las filas es la **clave primaria**.
+- Un atributo es **primo** (o principal) si forma parte de **alguna** clave candidata; si no, es **no primo**.
 
-Las **formas normales**, cada una exige la anterior:
-- **1FN**: valores **atómicos**, sin grupos repetitivos (un campo «Teléfonos» con dos números no vale).
-- **2FN**: además, todo atributo no primo depende de la clave **completa**, no de una parte (**dependencia funcional completa**). Solo puede fallar si alguna clave es compuesta.
-- **3FN**: además, **sin dependencias transitivas**: ningún atributo no primo depende de otro no clave (DNI → CodProvincia → Provincia rompe la 3FN).
-- **FNBC** (Boyce-Codd): todo **determinante** es superclave. Es más estricta que la 3FN: la 3FN tolera X → A si A es primo; la FNBC, no.
+Truco para encontrar las claves: los atributos que **nunca aparecen a la derecha** de una dependencia no los determina nadie, así que están en **todas** las claves candidatas. Empieza por ellos y calcula su cierre.
 
-Más allá, la 4FN quita las dependencias multivaluadas y la 5FN, las de reunión. En el diseño físico a veces se **desnormaliza** a propósito (redundancia controlada) para reducir accesos.
+## Las formas normales
+Cada forma normal exige cumplir la anterior y añade una condición:
+- **1FN** (primera forma normal): todos los valores son **atómicos** (indivisibles) y no hay grupos repetitivos. En el supuesto de 2019, una tabla tenía un campo \`Telefonos\` con el valor \`916666666;917777777\`: dos números en una celda. Por eso **no estaba en ninguna forma normal**, ni siquiera en la 1FN.
+- **2FN**: está en 1FN y **todo atributo no primo depende de forma completa** de cada clave candidata, no de una parte de ella. Solo puede fallar si alguna clave es **compuesta**.
+- **3FN**: está en 2FN y **no hay dependencias transitivas** de atributos no primos respecto de las claves; es decir, ningún atributo no clave depende de otro atributo no clave. DNI → CodProvincia → Provincia rompe la 3FN: la solución es sacar las provincias a su propia tabla.
+- **FNBC** (forma normal de Boyce-Codd): **todo determinante es superclave**. Es más estricta que la 3FN: la 3FN tolera una dependencia X → A cuando A es primo; la FNBC, no.
 
-Los ejercicios usan letras (R(A, B, C…) y F, el conjunto de dependencias) o tablas con nombres como las de los supuestos.`,
+Más allá, la **4FN** elimina las dependencias **multivaluadas** (un atributo que determina un conjunto de valores independiente de otro) y la **5FN**, las dependencias de **reunión** (que la tabla solo pueda reconstruirse uniendo tres o más trozos). En el examen de 2019, una de las opciones falsas de la 3FN describía en realidad la 5FN.
+
+## Desnormalizar
+En el diseño físico, a veces se **desnormaliza** a propósito: se admite cierta redundancia controlada para que las consultas más frecuentes necesiten menos uniones de tablas y vayan más rápido. Se hace sabiendo lo que se pierde.
+
+## Los ejercicios
+Usan letras (R(A, B, C…) es la relación y F, el conjunto de dependencias) o tablas con nombres como las de los supuestos. Practicarás tres cosas: calcular cierres, encontrar las claves candidatas y decir en qué forma normal está una relación.`,
   objectives: [drillGoal('cierre', 3, 'Calcula 3 cierres'), drillGoal('claves', 3, 'Encuentra las claves candidatas de 3 relaciones'), drillGoal('forma-normal', 5, 'Acierta la forma normal de 5 relaciones')],
   hints: [
     'Cierre: apunta X y repasa las dependencias una y otra vez; cada vez que el lado izquierdo esté dentro, añade el derecho.',
@@ -41,13 +55,24 @@ export const pgUmlDiagramas = {
   title: 'UML: los diagramas',
   summary: 'Los catorce diagramas de UML 2.5 en dos familias: estructura y comportamiento. Empareja cada uno con lo que cuenta.',
   exam: ['tai2022-S1-7', 'tai2022-S1-8', 'tai2024A-P41', 'tai2024A-S1-7', 'tai2025X-PR5', 'tai2022-P46'],
-  body: `**UML** (*Unified Modeling Language*) es el lenguaje estándar para dibujar sistemas de software, del OMG. La versión vigente es la **2.5** (2.5.1, de 2017). No es una metodología, sino una notación, y modela tanto lo **estático** como lo **dinámico**.
+  body: `**UML** (*Unified Modeling Language*, lenguaje unificado de modelado) es el lenguaje gráfico estándar para describir sistemas de software con diagramas: igual que un arquitecto dibuja planos antes de construir, un analista dibuja diagramas UML antes de programar. Lo mantiene el **OMG** (*Object Management Group*), y su versión vigente es la **2.5** (la 2.5.1, de 2017). UML 3.0 no existe.
 
-Sus 14 diagramas se agrupan en dos familias:
-- **De estructura** (cómo está hecho): clases, objetos, componentes, despliegue, paquetes, estructura compuesta y perfiles.
-- **De comportamiento** (qué hace): casos de uso, actividad, máquina de estados y los cuatro **de interacción**: secuencia, comunicación, tiempos y visión global de la interacción.
+Dos ideas que el examen pregunta:
+- UML **no es una metodología** (no dice qué pasos seguir para hacer un proyecto), sino una **notación**: una forma de dibujar.
+- Modela tanto la parte **estática** del sistema (cómo está hecho) como la **dinámica** (cómo se comporta). En el examen de 2024, la afirmación incorrecta era que UML muestra «únicamente el modelado estático».
 
-Los que más caen: el **de secuencia** muestra los mensajes entre objetos **ordenados en el tiempo** (líneas de vida verticales), y es el que describe en detalle un escenario de un caso de uso. El **de componentes** muestra cómo se divide el sistema en piezas y sus interfaces, y el **de despliegue**, en qué máquinas (nodos) se ejecuta cada pieza.`,
+## Las dos familias de diagramas
+UML tiene 14 diagramas, agrupados en dos familias:
+- **De estructura** (la parte estática): **clases** (las clases con sus atributos, métodos y relaciones), **objetos** (instancias concretas en un momento dado), **componentes**, **despliegue**, **paquetes** (cómo se agrupan los elementos), estructura compuesta y perfiles.
+- **De comportamiento** (la parte dinámica): **casos de uso** (qué hace el sistema para cada usuario, visto desde fuera), **actividad** (un flujo de trabajo con decisiones y tareas en paralelo, parecido a un diagrama de flujo), **máquina de estados** (los estados por los que pasa un objeto y los eventos que lo hacen cambiar) y los cuatro **de interacción**: secuencia, comunicación, tiempos y visión global de la interacción.
+
+## Los que más caen
+- **Secuencia**: muestra los **mensajes que se intercambian** los objetos o participantes, **ordenados en el tiempo**. Cada participante tiene una **línea de vida** vertical, y los mensajes son flechas horizontales de arriba abajo. Es el diagrama para representar un flujo como el del supuesto de 2024: autenticarse, firmar, guardar en la base de datos, generar el asiento registral y el justificante.
+- **Comunicación** (antes llamado de colaboración): los mismos mensajes, pero **numerados** y dibujados sobre los enlaces entre objetos, destacando quién se relaciona con quién en vez del orden temporal.
+- **Componentes**: cómo se **divide el sistema en componentes** (piezas de software reemplazables) y las **dependencias** entre ellos, con las interfaces que cada uno ofrece y usa.
+- **Despliegue**: en qué **nodos** de hardware (servidores, dispositivos) se ejecuta cada pieza.
+
+**Métrica v3**, la metodología de la Administración, llama **diagrama de interacción** (que incluye el de secuencia y el de colaboración) al que **describe en detalle un escenario de un caso de uso**. Un caso de uso dice qué se hace; su diagrama de interacción, cómo colaboran los objetos para hacerlo.`,
   leftTitle: 'Diagrama',
   rightTitle: 'Qué muestra',
   pairs: [
@@ -70,17 +95,38 @@ export const pgUmlRelaciones = {
   title: 'UML: relaciones, visibilidad y multiplicidad',
   summary: 'Asociación, agregación, composición, generalización, realización y dependencia; y los símbolos + - # ~.',
   exam: ['tai2019-P45', 'tai2024A-P40', 'tai2025X-P42', 'tai2022-S1-1', 'tai2025A-P46'],
-  body: `En un **diagrama de clases**, cada clase es una caja con tres partes: nombre, atributos y métodos. Delante de cada miembro, su **visibilidad**: \`+\` pública, \`-\` **privada**, \`#\` protegida y \`~\` de paquete.
+  body: `El **diagrama de clases** es el diagrama UML más usado: describe las clases de un sistema y cómo se relacionan. Cada clase se dibuja como una caja dividida en tres partes: el **nombre**, los **atributos** (los datos que guarda) y los **métodos** (lo que sabe hacer).
 
-**Relaciones** entre clases:
-- **Asociación**: una línea continua. Dos clases se conocen (un Opositor se inscribe en una Convocatoria). En cada extremo, la **multiplicidad**: \`1\`, \`0..1\`, \`*\` o \`0..*\` (cero o más), \`1..*\` (al menos uno).
-- **Agregación**: rombo **blanco** en el lado del todo. Relación todo-parte **débil**: las partes pueden existir solas (un Departamento y sus Empleados).
-- **Composición**: rombo **negro**. Todo-parte **fuerte**: la parte no existe sin el todo y muere con él (una Solicitud y sus Líneas).
-- **Generalización**: flecha con triángulo **hueco** hacia la superclase. Es la **herencia**: la subclase hereda propiedades, comportamiento y relaciones, y puede añadir o redefinir.
-- **Realización**: como la anterior pero con línea **discontinua**: una clase **implementa** una interfaz.
-- **Dependencia**: flecha **discontinua** con punta abierta: una clase **usa** a otra de forma temporal (como parámetro, por ejemplo).
+## Visibilidad
+Delante de cada atributo o método va un símbolo que indica su **visibilidad**, es decir, quién puede usarlo:
+- \`+\` **pública**: cualquier clase.
+- \`-\` **privada**: solo la propia clase. Es la respuesta de la pregunta de 2025 extraordinario.
+- \`#\` **protegida**: la clase y sus subclases.
+- \`~\` **de paquete**: las clases del mismo paquete.
 
-Y dos conceptos de la orientación a objetos que se confunden: **sobrecarga** (*overloading*), varios métodos con el mismo nombre y **distintos parámetros** en la misma clase, y **sobrescritura** (*overriding*), una subclase **redefine** un método heredado con la **misma** firma.`,
+## Relaciones entre clases
+- **Asociación**: una línea continua. Dos clases se conocen y se relacionan (un Opositor se inscribe en una Convocatoria).
+- **Agregación**: una asociación con un rombo **blanco** (hueco) en el lado del «todo». Es una relación todo-parte **débil**: las partes pueden existir por su cuenta (un Departamento y sus Empleados: si desaparece el departamento, los empleados siguen existiendo).
+- **Composición**: rombo **negro** (relleno). Todo-parte **fuerte**: la parte no existe sin el todo y desaparece con él (una Solicitud y sus Líneas).
+- **Generalización**: línea continua con un triángulo **hueco** que apunta a la superclase. Es la **herencia**: la subclase **hereda las propiedades, el comportamiento y las relaciones** de la superclase, y además **puede añadir** los suyos propios o redefinirlos.
+- **Realización**: como la anterior, pero con línea **discontinua**: una clase **implementa** una interfaz.
+- **Dependencia**: flecha **discontinua** con la punta abierta: una clase **usa** a otra de forma temporal (por ejemplo, la recibe como parámetro de un método).
+
+Agregación y composición son tipos de asociación. **Trampa del examen de 2019**: la «dispersión» **no** es un tipo de asociación de UML.
+
+## Multiplicidad
+En cada extremo de una asociación se indica la **multiplicidad**: cuántos objetos de esa clase pueden relacionarse con **uno** de la otra.
+- \`1\`: exactamente uno.
+- \`0..1\`: ninguno o uno.
+- \`*\`, \`0..*\` o \`0..N\`: cero o más.
+- \`1..*\`: al menos uno.
+
+**Dónde se escribe**: la multiplicidad va **junto a la clase que se cuenta**. En el supuesto de 2022, cada solicitud de representación es para **un** trámite y cada trámite puede tener **cualquier número** de solicitudes: junto a Solicitud Representación va **0..N** (un trámite tiene de 0 a N solicitudes) y junto a Trámite va **1** (una solicitud tiene un trámite).
+
+## Sobrecarga y sobrescritura
+Dos conceptos de la orientación a objetos que se confunden:
+- **Sobrecarga** (*overloading*): varios métodos con el **mismo nombre** y **distintos parámetros** en la misma clase. \`sumar(int, int)\` y \`sumar(double, double)\`.
+- **Sobrescritura** (*overriding*): una subclase **redefine** un método heredado de su superclase con la **misma firma** (mismo nombre y mismos parámetros) para especializar su comportamiento. Es la respuesta del examen de 2025.`,
   leftTitle: 'Concepto',
   rightTitle: 'Qué es',
   pairs: [
@@ -104,17 +150,34 @@ export const pgPatrones = {
   title: 'Patrones de diseño GoF',
   summary: 'Los patrones de creación, estructura y comportamiento del «Gang of Four» que caen en el examen.',
   exam: ['tai2019-P44', 'tai2022-S1-6', 'tai2024A-P42', 'tai2025A-P45', 'tai2025X-P44', 'tai2025X-S1-15'],
-  body: `Un **patrón de diseño** es una solución probada a un problema que se repite al diseñar software. Los 23 clásicos los recogieron en 1994 Gamma, Helm, Johnson y Vlissides, la **«banda de los cuatro»** (*Gang of Four*, GoF), en tres familias:
+  body: `Un **patrón de diseño** es una solución probada a un problema que se repite una y otra vez al diseñar software, con un nombre que todo el mundo reconoce. En vez de explicar «hice una clase intermedia que traduce la interfaz de la librería vieja a la que usa mi programa», basta con decir «usé un Adapter».
 
-- **De creación** (cómo se crean los objetos): Singleton, Factory Method, Abstract Factory, Builder y Prototype.
-- **Estructurales** (cómo se combinan clases y objetos): Adapter, Bridge, Composite, Decorator, Facade, Flyweight y Proxy.
-- **De comportamiento** (cómo se reparten las responsabilidades y se comunican): Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method y Visitor.
+Los 23 patrones clásicos los recogieron en 1994 Gamma, Helm, Johnson y Vlissides, la **«banda de los cuatro»** (*Gang of Four*, **GoF**), y se agrupan en tres familias según el problema que resuelven.
 
-Parejas que se confunden:
-- **Factory Method** crea objetos de **un** tipo dejando que las subclases decidan la clase concreta; **Abstract Factory** crea **familias** de objetos relacionados.
-- **Adapter** cambia la interfaz de algo que ya existe para que encaje (una librería heredada); **Decorator** mantiene la interfaz y **añade** responsabilidades en tiempo de ejecución; **Facade** ofrece una interfaz **simplificada** a un subsistema; **Proxy** pone un intermediario que controla el acceso.
-- **Composite** trata igual a un objeto y a un **árbol** de objetos (una carpeta y un fichero).
-- **Builder** construye un objeto complejo **paso a paso** (crearCarpetas(), crearDocumentos(), …).`,
+## De creación: cómo se crean los objetos
+- **Singleton**: garantiza que una clase tenga **una única instancia**, con un punto de acceso global (por ejemplo, la configuración de la aplicación).
+- **Factory Method** (método fábrica): define un método para crear un objeto de **un** tipo, pero deja que las **subclases** decidan qué clase concreta se crea.
+- **Abstract Factory** (fábrica abstracta): crea **familias** de objetos relacionados (botones, menús y ventanas de un mismo estilo) sin nombrar sus clases concretas. La diferencia con el anterior es la pregunta de 2025 extraordinario: Factory Method crea objetos de un tipo; Abstract Factory, objetos de una misma **familia**.
+- **Builder** (constructor): construye un objeto complejo **paso a paso**. En el supuesto de 2025 extraordinario, un método \`crearExpediente()\` que llama a \`crearCarpetas()\`, \`crearDocumentos()\` y \`crearIndice()\` es un Builder.
+- **Prototype**: crea objetos copiando uno existente.
+
+## Estructurales: cómo se combinan clases y objetos
+- **Adapter** (adaptador): convierte la interfaz de una clase **que ya existe** en la que espera el cliente, para poder reutilizarla sin modificarla. Es la respuesta del supuesto de 2022: reutilizar una **librería compilada heredada** de Cl@ve PIN.
+- **Decorator** (decorador): mantiene la misma interfaz y **añade responsabilidades** a un objeto **dinámicamente**, en tiempo de ejecución, sin tocar su clase ni afectar a otros objetos. Como envolver un regalo en varias capas.
+- **Composite** (compuesto): permite tratar igual a un objeto suelto y a una **estructura en árbol** de objetos (una carpeta y un fichero se manejan igual, aunque la carpeta contenga otros). **Trampa del examen de 2024**: «añadir responsabilidades de forma dinámica» es Decorator, no Composite.
+- **Facade** (fachada): ofrece una interfaz **única y simplificada** a un subsistema complejo.
+- **Proxy** (apoderado): pone un **sustituto** que controla el acceso al objeto real (para comprobar permisos o cargarlo solo cuando haga falta).
+- Bridge y Flyweight completan la familia.
+
+## De comportamiento: cómo se reparten las tareas y se comunican
+- **Observer** (observador): cuando cambia el estado de un objeto (el sujeto), **avisa automáticamente** a todos los que se han suscrito, sin que el sujeto necesite conocerlos (**acoplamiento débil**). Respuesta del examen de 2025.
+- **Strategy** (estrategia): encapsula varios algoritmos intercambiables y permite elegir uno en tiempo de ejecución.
+- **Template Method** (método plantilla): fija el esqueleto de un algoritmo y deja que las subclases rellenen algunos pasos.
+- **Command** (orden): convierte una petición en un objeto, para poder encolarla, registrarla o deshacerla.
+- **Iterator** (iterador): recorre una colección sin exponer cómo está hecha por dentro.
+- Chain of Responsibility, Interpreter, Mediator, Memento, State y Visitor completan la familia.
+
+En el examen de 2019 había que reconocer la definición de **Decorator** («agregar una nueva funcionalidad a un objeto dinámicamente») entre las de Facade, Proxy e Iterator. Con las definiciones de arriba, cada una se distingue por su verbo: añadir (Decorator), simplificar (Facade), controlar el acceso (Proxy), recorrer (Iterator).`,
   leftTitle: 'Patrón',
   rightTitle: 'Qué resuelve',
   pairs: [
@@ -141,20 +204,39 @@ export const pgPrincipios = {
   title: 'Principios de diseño: SOLID, GRASP, acoplamiento y cohesión',
   summary: 'Los cinco principios SOLID, GRASP y los tipos de acoplamiento y cohesión del diseño modular.',
   exam: ['tai2025X-P43', 'tai2022-P44', 'tai2025X-P41'],
-  body: `Un buen diseño tiene **bajo acoplamiento** (los módulos dependen poco unos de otros) y **alta cohesión** (cada módulo hace una sola cosa bien).
+  body: `Un programa grande se divide en **módulos** (clases, componentes) y lo que distingue un buen diseño de uno malo es cómo se reparten las tareas entre ellos. Dos medidas lo resumen:
+- **Acoplamiento**: cuánto depende un módulo de otros. Se busca **bajo** acoplamiento, para que cambiar uno no obligue a cambiar los demás.
+- **Cohesión**: cuánto tienen que ver entre sí las tareas de un mismo módulo. Se busca **alta** cohesión: cada módulo hace una sola cosa, y la hace entera.
 
-**SOLID**, los cinco principios de Robert C. Martin:
-- **S**: responsabilidad única (*Single Responsibility*). Una clase, un motivo para cambiar.
-- **O**: abierto/cerrado (*Open/Closed*). Abierto a la extensión, cerrado a la modificación.
-- **L**: sustitución de Liskov. Una subclase tiene que poder usarse donde se espera la superclase.
-- **I**: segregación de interfaces. Mejor varias interfaces pequeñas que una enorme.
-- **D**: inversión de dependencias. Los módulos de alto nivel no dependen de los de bajo nivel: los dos dependen de **abstracciones**.
+## SOLID
+Son cinco principios de diseño orientado a objetos popularizados por Robert C. Martin. Cada letra es uno:
+- **S**, responsabilidad única (*Single Responsibility*): una clase debe tener **un solo motivo para cambiar**. Si una clase calcula nóminas y además las imprime, tiene dos.
+- **O**, abierto/cerrado (*Open/Closed*): una clase debe estar **abierta a la extensión** (poder añadirle comportamiento) y **cerrada a la modificación** (sin tocar su código ya probado), por ejemplo mediante herencia o interfaces.
+- **L**, sustitución de Liskov: una subclase tiene que poder usarse **en cualquier sitio donde se espera su superclase** sin que nada falle.
+- **I**, segregación de interfaces: mejor **varias interfaces pequeñas** y específicas que una enorme que obligue a implementar métodos que no se usan.
+- **D**, inversión de dependencias (*Dependency Inversion Principle*, DIP): los módulos de **alto nivel** (la lógica del negocio) no deben depender de los de **bajo nivel** (el acceso a la base de datos); **los dos deben depender de abstracciones** (interfaces). Es la respuesta del examen de 2025 extraordinario.
 
-**GRASP** (Craig Larman): patrones generales para **asignar responsabilidades** en el diseño orientado a objetos: Experto en información, Creador, Controlador, Bajo acoplamiento, Alta cohesión, Polimorfismo, Fabricación pura, Indirección y Variaciones protegidas.
+## GRASP
+**GRASP** (*General Responsibility Assignment Software Patterns*, de Craig Larman) son patrones generales para **asignar responsabilidades** a las clases en el diseño orientado a objetos: a quién le toca hacer cada cosa. Los nueve son: **Experto en información** (lo hace quien tiene los datos), **Creador** (crea un objeto quien lo contiene o lo usa de cerca), **Controlador** (una clase recibe los eventos del sistema y los reparte), **Bajo acoplamiento**, **Alta cohesión**, Polimorfismo, Fabricación pura, Indirección y Variaciones protegidas. Fue la respuesta del examen de 2022.
 
-**Acoplamiento**, de mejor a peor: de **datos** (se pasan solo los datos necesarios), de **marca** o estampado (se pasa una estructura entera), de **control** (se pasa un indicador que dirige la lógica del otro), **externo**, **común** (varios módulos comparten datos **globales**) y de **contenido** (un módulo toca las tripas de otro).
+## Tipos de acoplamiento
+Ordenados de **mejor** (más débil) a **peor** (más fuerte):
+1. **De datos**: los módulos solo se pasan, como parámetros, los datos simples que necesitan. Es el más deseable.
+2. **De marca** (o estampado): se pasa una estructura de datos entera, aunque solo se use una parte.
+3. **De control**: un módulo le pasa a otro un indicador (*flag*) que decide qué hace el otro por dentro.
+4. **Externo**: los módulos dependen de un formato o dispositivo externo común.
+5. **Común**: varios módulos comparten una **estructura global de datos**. Si uno la cambia, afecta a todos. Respuesta del examen de 2025 extraordinario.
+6. **De contenido**: un módulo modifica o usa directamente el interior de otro. Es el peor.
 
-**Cohesión**, de mejor a peor: **funcional** (todo contribuye a una única función), secuencial, comunicacional, procedimental, temporal, lógica y **casual** o coincidental (cosas que no tienen nada que ver).`,
+## Tipos de cohesión
+Ordenados de **mejor** a **peor**:
+1. **Funcional**: todo el módulo contribuye a **una única tarea** bien definida. Es la mejor.
+2. **Secuencial**: la salida de una parte es la entrada de la siguiente.
+3. **Comunicacional**: las partes trabajan sobre los mismos datos.
+4. **Procedimental**: las partes siguen un orden de ejecución, pero hacen cosas distintas.
+5. **Temporal**: las partes se agrupan porque se ejecutan en el mismo momento (todo lo que se hace al arrancar).
+6. **Lógica**: se agrupan cosas parecidas, y un parámetro elige cuál hacer.
+7. **Casual** o coincidental: las partes no tienen nada que ver entre sí. Es la peor.`,
   leftTitle: 'Principio',
   rightTitle: 'Qué dice',
   pairs: [

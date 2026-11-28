@@ -22,7 +22,7 @@ import Flashcards from '../components/repaso/Flashcards';
 import TemaTest from '../components/repaso/TemaTest';
 import WebLab from '../components/web/WebLab';
 import { TARJETAS } from '../data/legislacion/tarjetas.js';
-import { NotFound } from './LearnPage';
+import { NotFound, TemasDeLaRuta } from './LearnPage';
 
 export default function LessonPage({ trackId, lessonId }) {
   const lesson = findLesson(lessonId);
@@ -357,6 +357,7 @@ function TestLesson({ lesson, track, next, prev }) {
   const onPass = useCallback(() => completeLesson(lesson.id), [completeLesson, lesson.id]);
   return (
     <ReadingLayout {...{ lesson, track, next, prev }} done={Boolean(saved?.done)}>
+      <TemasDeLaRuta ids={lesson.temas} title="Lo que se pregunta está en estas fichas" />
       {saved?.done && <p className="rounded-lg bg-green-900/40 p-2 text-sm text-green-200">✓ Ya lo superaste. Puedes seguir haciendo rondas para repasar.</p>}
       <TemaTest temas={lesson.temas} done={Boolean(saved?.done)} onPass={onPass} />
     </ReadingLayout>

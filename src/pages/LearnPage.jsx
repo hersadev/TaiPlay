@@ -113,13 +113,13 @@ export function TrackPage({ trackId }) {
   );
 }
 
-function TemasDeLaRuta({ ids = [] }) {
+export function TemasDeLaRuta({ ids = [], title = 'Fichas del temario oficial' }) {
   const lessons = useProgress((s) => s.lessons);
   const temas = ids.map(findTema).filter(Boolean);
   if (!temas.length) return null;
   return (
     <div className="mt-4 rounded-xl border border-gray-800 p-3">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Fichas del temario oficial</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</p>
       <div className="flex flex-wrap gap-2">
         {temas.map((t) => (
           <a key={t.id} href={href(`temario/${t.id}`)} className="rounded-full bg-gray-800 px-3 py-1 text-sm text-gray-200 hover:bg-gray-700">

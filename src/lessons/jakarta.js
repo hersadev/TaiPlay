@@ -262,31 +262,33 @@ const lecciones = [
     title: 'Dos plataformas: Java/Jakarta EE y .NET',
     summary: 'JVM y CLR, bytecode e IL, el JIT, los ensamblados y las especificaciones de Jakarta EE, contados en paralelo.',
     exam: ['tai2025A-P47', 'tai2025A-P48', 'tai2025A-P49', 'tai2022-P48', 'tai2025X-P45', 'tai2024A-P43', 'tai2024A-P44', 'tai2022-S1-9', 'tai2022-S1-12'],
-    body: `Casi todas las aplicaciones de la Administración se construyen sobre una de estas dos plataformas. Se parecen mucho, y el examen pregunta justo por sus piezas.
+    body: `Casi todas las aplicaciones de la Administración se construyen sobre una de estas dos plataformas: **Java** (con Jakarta EE o Spring) o **.NET** de Microsoft. Una **plataforma de desarrollo** es mucho más que un lenguaje: incluye el entorno que ejecuta los programas, una enorme biblioteca de piezas ya hechas y las herramientas para construirlos. Las dos se parecen mucho, y el examen pregunta justo por sus piezas.
 
 ## Cómo se ejecuta el código
-Ninguna de las dos compila directamente a código máquina:
-- En **Java**, el compilador \`javac\` genera **bytecode** (ficheros \`.class\`, que se empaquetan en un \`.jar\`). Lo ejecuta la **JVM** (máquina virtual de Java).
-- En **.NET**, el compilador de C# genera **código intermedio** (**IL** o **MSIL**), que va dentro de un **ensamblado** (\`.dll\` o \`.exe\`). Lo ejecuta el **CLR** (*Common Language Runtime*).
+Ninguna de las dos compila directamente a **código máquina** (las instrucciones binarias de un procesador concreto). Las dos pasan por un **código intermedio**, que funciona en cualquier sistema donde esté instalado su entorno de ejecución:
+- En **Java**, el compilador \`javac\` genera **bytecode** (ficheros \`.class\`, que se empaquetan en un \`.jar\`). Lo ejecuta la **JVM** (*Java Virtual Machine*, máquina virtual de Java).
+- En **.NET**, el compilador de C# (llamado Roslyn) genera **código intermedio** (**IL** o **MSIL**, *Microsoft Intermediate Language*), que va dentro de un **ensamblado** (\`.dll\` o \`.exe\`). Lo ejecuta el **CLR** (*Common Language Runtime*).
 
-En las dos, un compilador **JIT** (*Just-In-Time*) traduce ese código intermedio a **código máquina mientras el programa se ejecuta**, y un **recolector de basura** libera la memoria de los objetos que ya no se usan. En .NET, el CLR es el que se encarga además de las **excepciones** y de la seguridad de tipos.
+En las dos, un compilador **JIT** (*Just-In-Time*, «justo a tiempo») traduce ese código intermedio a **código máquina en tiempo de ejecución**, a medida que el programa lo va necesitando. Es la respuesta del examen de 2025 para Java/Jakarta EE. Y en las dos, un **recolector de basura** (*garbage collector*) libera automáticamente la memoria de los objetos que ya no se usan, para que el programador no tenga que hacerlo. En .NET, el CLR se encarga además del **manejo de excepciones** y de la seguridad de tipos.
 
-Los **ensamblados** son la unidad de despliegue y de versionado de .NET: contienen el IL y sus metadatos, y **solo se cargan en memoria cuando hacen falta**.
+## Los ensamblados de .NET
+Un **ensamblado** es la unidad de **despliegue** y de **versionado** de .NET: un fichero \`.dll\` o \`.exe\` que contiene el IL y sus **metadatos** (la descripción de los tipos que contiene y de qué otros ensamblados depende). Su característica más preguntada: **solo se cargan en memoria cuando hacen falta**; si un programa nunca usa un ensamblado, no se carga. Los ensamblados que comparten muchas aplicaciones en un mismo equipo se guardaban en la **GAC** (*Global Assembly Cache*). En el examen aparecía una falsa «GAP» como distractor.
 
 ## Java SE, Jakarta EE y Spring
-- **Java SE** es el lenguaje y su biblioteca básica (colecciones, ficheros, JDBC para bases de datos…).
-- **Jakarta EE** (antes Java EE, ahora en la Fundación Eclipse) es un conjunto de **especificaciones** para aplicaciones empresariales: **Servlet** (atender peticiones HTTP), **Persistence** (JPA, el ORM), **RESTful Web Services** (JAX-RS), **Faces** (JSF), **CDI** (inyección de dependencias), **Bean Validation**… Desde Jakarta EE 9 sus paquetes se llaman \`jakarta.*\` en lugar de \`javax.*\`. Cada especificación la implementan productos concretos: JPA la implementa **Hibernate**, por ejemplo, y las ejecutan servidores como **WildFly**, **GlassFish** o **Payara** (**Tomcat** solo implementa la parte web).
-- **MicroProfile** es otra especificación, alineada con el **Core Profile** de Jakarta EE, pensada para **microservicios**.
-- **Spring** (y **Spring Boot**) es la alternativa más usada: no es una especificación, sino un framework que usa muchas de ellas (JPA, Servlet, Bean Validation) y trae el servidor incluido.
+- **Java SE** (*Standard Edition*) es el lenguaje y su biblioteca básica: colecciones, ficheros, fechas, JDBC para bases de datos…
+- **Jakarta EE** (antes Java EE; ahora la gestiona la **Fundación Eclipse**) es un **conjunto de especificaciones** para aplicaciones empresariales. Una **especificación** es un documento que define cómo debe funcionar una pieza, sin ser el programa en sí. Las principales: **Servlet** (atender peticiones HTTP), **Persistence** (JPA, el ORM que guarda objetos en tablas), **RESTful Web Services** (JAX-RS, servicios REST), **Faces** (JSF, interfaces web), **CDI** (inyección de dependencias) y **Bean Validation** (validar datos). Desde Jakarta EE 9 sus paquetes se llaman \`jakarta.*\` en lugar de \`javax.*\`.
+- Cada especificación la **implementan** productos concretos: JPA la implementa **Hibernate**, por ejemplo. Y las aplicaciones se ejecutan en **servidores de aplicaciones** como **WildFly**, **GlassFish** o **Payara**, que implementan todas. **Tomcat** solo implementa la parte web (es un contenedor de servlets).
+- **MicroProfile** es otra especificación de la comunidad Eclipse, **alineada con el Core Profile de Jakarta EE**, pensada para **microservicios** (aplicaciones pequeñas e independientes). Es la respuesta del supuesto de 2022.
+- **Spring** (y **Spring Boot**) es la alternativa más usada: no es una especificación, sino un **framework** (un armazón de código sobre el que se construye la aplicación) que usa muchas de esas especificaciones (JPA, Servlet, Bean Validation) y trae el servidor incluido.
 
 ## .NET
-- **.NET** es **de código abierto** y **multiplataforma** (Windows, Linux y macOS). Sus aplicaciones se escriben en **C#**, **F#** o **Visual Basic**; todos compilan al mismo IL.
-- **ASP.NET Core** es su framework web: API web (con controladores o con **API mínimas**), **MVC**, **Razor Pages** y **Blazor**. **Razor** es la sintaxis de plantillas en la que \`@\` pasa de HTML a C#. Su servidor web integrado es **Kestrel**.
+- **.NET** es **de código abierto** (licencia MIT, gestionado por la .NET Foundation), de **Microsoft**, y **multiplataforma**: funciona en Windows, Linux y macOS. Sus aplicaciones se escriben en **C#**, **F#** o **Visual Basic**; todos compilan al mismo IL. Java, R o PHP no son lenguajes de .NET.
+- **ASP.NET Core** es su framework **web**: API web (con controladores o con **API mínimas**, sin clases), **MVC**, **Razor Pages** y **Blazor**. **Razor** es la **sintaxis de plantillas** con la que se crean vistas dinámicas: HTML con trozos de C#, donde el símbolo \`@\` **pasa de HTML a C#** (no al revés). Su servidor web integrado es **Kestrel**.
 - **Entity Framework Core** es su ORM.
-- **.NET MAUI** crea aplicaciones **nativas multiplataforma** (Android, iOS, macOS y Windows) con C# y XAML.
-- **NuGet** es su **gestor de paquetes** (el equivalente de Maven Central).
+- **.NET MAUI** (*Multi-platform App UI*, sucesor de Xamarin.Forms) es el marco para crear aplicaciones **nativas multiplataforma**, **móviles y de escritorio** (Android, iOS, macOS y Windows), con C# y **XAML** (el lenguaje de Microsoft para describir interfaces). Es la respuesta cuando preguntan por aplicaciones de escritorio nativas en .NET; **JavaFX** es la alternativa del mundo Java.
+- **NuGet** es su **gestor de paquetes**, el equivalente de Maven Central.
 
-## Herramientas
+## Herramientas de construcción
 - En Java, **Maven** (con su fichero \`pom.xml\`) o **Gradle** construyen el proyecto: descargan las dependencias, compilan, pasan las pruebas y empaquetan.
 - En .NET, la **CLI \`dotnet\`** hace todo eso a partir del fichero de proyecto \`.csproj\`.
 
@@ -330,24 +332,27 @@ En las dos prácticas siguientes usarás cada una.`,
     title: 'Cada pieza de Java y su homóloga en .NET',
     summary: 'JPA y Entity Framework Core, JVM y CLR, pom.xml y .csproj, Maven y NuGet, JUnit y xUnit… Empareja cada una.',
     exam: ['tai2025X-P46', 'tai2024A-S1-2', 'tai2019-P33', 'tai2024A-P45'],
-    body: `Las dos plataformas resuelven los mismos problemas con piezas equivalentes. El examen lo aprovecha: «¿qué especificación de Jakarta EE es la homóloga de Entity Framework Core?» (Jakarta Persistence).
+    body: `Las dos plataformas resuelven los mismos problemas con piezas equivalentes, y el examen lo aprovecha: «¿qué especificación de Jakarta EE es la homóloga de Entity Framework Core?» (Jakarta Persistence). En esta lección tienes cada pieza y su pareja; después, en el ejercicio, tendrás que emparejarlas.
 
 ## Persistencia: el ORM
-Un **ORM** (*Object-Relational Mapping*) permite trabajar con **objetos** y se encarga de guardarlos en **tablas**, sin escribir SQL a mano.
-- En Java, la especificación es **Jakarta Persistence** (**JPA**), y su implementación más conocida, **Hibernate**. Una **entidad** es una clase marcada con \`@Entity\` que representa una tabla; cada instancia es una fila, y la clave primaria se marca con \`@Id\`.
-- En .NET es **Entity Framework Core**: la clase \`DbContext\` representa la sesión con la base de datos y cada \`DbSet<T>\`, una tabla.
+Las aplicaciones trabajan con **objetos** (un Alumno con su nombre y su lista de matrículas), pero las bases de datos relacionales guardan **tablas**. Un **ORM** (*Object-Relational Mapping*, mapeo objeto-relacional) traduce entre los dos mundos: tú guardas y recuperas objetos y él escribe el SQL.
+- En Java, la especificación es **Jakarta Persistence** (**JPA**). Como es una especificación, necesita un **proveedor** que la implemente: el más conocido es **Hibernate**, y otro es EclipseLink.
+- En JPA, una **entidad** es una clase marcada con \`@Entity\` que normalmente **representa una tabla**, y **cada instancia** de la entidad **corresponde a una fila**. La clave primaria se marca con \`@Id\`. JPA admite relaciones entre entidades (uno a muchos, muchos a uno…) y tiene su propio lenguaje de consultas, **JPQL**.
+- En .NET, el ORM es **Entity Framework Core**: la clase \`DbContext\` representa la sesión con la base de datos y cada \`DbSet<T>\`, una tabla.
 
-Por debajo de los ORM está el acceso directo a la base de datos: **JDBC** en Java y **ADO.NET** en .NET.
+Así, en el supuesto de 2024, el ORM según la plataforma era **Entity Framework en .NET e Hibernate en Java**. Otros ORM: **NHibernate** (Hibernate para .NET) y, en Ruby, ActiveRecord. «**Ruby Hibernation**» **no existe**: era el intruso del examen de 2019.
+
+Por debajo de los ORM está el acceso directo a la base de datos, escribiendo SQL: **JDBC** en Java y **ADO.NET** en .NET.
 
 ## Lo demás
-- **Ejecución**: la **JVM** y el **CLR**; el **bytecode** y el **IL**; los **.jar** y los **ensamblados**.
-- **Construcción y dependencias**: **Maven** con su \`pom.xml\` y su repositorio **Maven Central**, frente a la CLI \`dotnet\` con el \`.csproj\` y **NuGet**.
-- **Web**: un **servlet** o un controlador de **Jakarta REST** / **Spring MVC**, frente a un controlador o una API mínima de **ASP.NET Core**. Las vistas con **Jakarta Faces** frente a **Razor Pages** o **Blazor**.
+- **Ejecución**: la **JVM** frente al **CLR**; el **bytecode** (\`.class\`) frente al **IL** (MSIL); los **.jar** frente a los **ensamblados**.
+- **Construcción y dependencias**: **Maven** con su \`pom.xml\` y su repositorio **Maven Central**, frente a la CLI \`dotnet\` con el \`.csproj\` y **NuGet** (nuget.org).
+- **Web**: un **servlet** o un controlador de **Jakarta REST** / **Spring MVC**, frente a un controlador o una API mínima de **ASP.NET Core**. Las vistas con **Jakarta Faces** (JSF) frente a **Razor Pages** o **Blazor**.
 - **Servidor**: **Tomcat** (contenedor de servlets) frente a **Kestrel**.
-- **Inyección de dependencias**: **CDI** (o el contenedor de Spring) frente a la **inyección de dependencias integrada** de ASP.NET Core.
-- **Validación**: **Bean Validation** (\`@NotNull\`, \`@Size\`) frente a los atributos **DataAnnotations** (\`[Required]\`, \`[StringLength]\`).
-- **Pruebas**: **JUnit** frente a **xUnit**, **NUnit** o **MSTest**.
-- **Trazas**: **SLF4J** con Logback frente a **ILogger**.`,
+- **Inyección de dependencias** (el mecanismo por el que el framework crea los objetos y se los entrega a quien los necesita): **CDI** (o el contenedor de Spring) frente a la **inyección de dependencias integrada** de ASP.NET Core.
+- **Validación**: **Bean Validation** (anotaciones como \`@NotNull\`, \`@Size\`) frente a los atributos **DataAnnotations** (\`[Required]\`, \`[StringLength]\`).
+- **Pruebas unitarias**: **JUnit** frente a **xUnit**, **NUnit** o **MSTest**.
+- **Trazas** (*logs*): **SLF4J** con Logback frente a **ILogger**.`,
     leftTitle: 'En Java',
     rightTitle: 'Su homóloga en .NET',
     pairs: [
@@ -370,12 +375,15 @@ Por debajo de los ORM está el acceso directo a la base de datos: **JDBC** en Ja
     title: 'Maven y Spring Boot: probar, versionar, empaquetar y arrancar',
     summary: 'Una API de becas con Spring Boot y JPA: arregla la entidad que rompe las pruebas, sube la versión en el pom.xml, genera el .jar y pruébala con curl.',
     exam: ['tai2025X-S1R5', 'tai2024A-P45', 'tai2025A-S1-4'],
-    body: `En la carpeta \`becas-api\` tienes una API REST de becas hecha con **Spring Boot** y **JPA**. Se construye con **Maven**, que lee todo del fichero **\`pom.xml\`**:
-- Las **coordenadas** del proyecto: \`groupId\` (la organización), \`artifactId\` (el nombre) y **\`version\`**. Para cambiar la versión de la aplicación se toca **el \`pom.xml\`** (examen de 2025).
-- Las **dependencias** (el arranque web de Spring, JPA, la base de datos H2…), que Maven descarga solo.
+    body: `En la carpeta \`becas-api\` tienes una API REST de becas hecha con **Spring Boot** y **JPA**. Se construye con **Maven**, la herramienta de construcción más usada en Java: a partir de un fichero de configuración, descarga las bibliotecas que necesita el proyecto, compila, pasa las pruebas y empaqueta el resultado.
+
+## El pom.xml
+Maven lee todo del fichero **\`pom.xml\`** (*Project Object Model*), un XML en la raíz del proyecto:
+- Las **coordenadas** del proyecto, que lo identifican: \`groupId\` (la organización, como \`es.taiplay\`), \`artifactId\` (el nombre del proyecto) y **\`version\`**. Para cambiar la versión de la aplicación se toca la etiqueta \`<version>\` **del \`pom.xml\`**: es la respuesta del supuesto de 2025 extraordinario. (\`package.json\` es el equivalente de npm, en JavaScript, y \`.csproj\` el de .NET.)
+- Las **dependencias**: las bibliotecas que usa el proyecto (el arranque web de Spring, JPA, la base de datos H2…), cada una con sus coordenadas. Maven las **descarga solo** de Maven Central.
 
 ## El ciclo de vida de Maven
-Maven trabaja por **fases**, y cada una ejecuta antes todas las anteriores:
+Maven trabaja por **fases**, y cada fase ejecuta antes **todas las anteriores**:
 
 | Fase | Qué hace |
 |---|---|
@@ -384,16 +392,26 @@ Maven trabaja por **fases**, y cada una ejecuta antes todas las anteriores:
 | \`package\` | Empaqueta: \`target/artifactId-version.jar\` |
 | \`install\` | Copia el .jar al repositorio local (\`~/.m2\`) |
 
-Así, \`mvn package\` compila, pasa las pruebas y, solo si todas van bien, genera el \`.jar\`. \`mvn clean\` borra \`target/\`. Además están \`mvn -v\` (versiones de Maven y de Java) y \`mvn spring-boot:run\`, que arranca la aplicación sin empaquetarla.
+Así, \`mvn package\` compila, pasa las pruebas y, **solo si todas van bien**, genera el \`.jar\`. \`mvn clean\` borra la carpeta \`target/\`, donde va todo lo generado. Además están \`mvn -v\` (versiones de Maven y de Java) y \`mvn spring-boot:run\`, que arranca la aplicación sin empaquetarla. Un \`.jar\` de Spring Boot se arranca con \`java -jar fichero.jar\`.
 
 ## La entidad JPA
-\`Alumno.java\` es una **entidad**: con \`@Entity\` le dices a JPA que representa una tabla. **Toda entidad necesita una clave primaria marcada con \`@Id\`**; si falta, Hibernate se niega a arrancar. Un compañero la ha comentado sin querer.
+\`Alumno.java\` es una **entidad**: con \`@Entity\` le dices a JPA que esa clase representa una tabla y cada objeto, una fila. **Toda entidad necesita una clave primaria marcada con \`@Id\`**; si falta, Hibernate se niega a arrancar. Un compañero la ha comentado sin querer.
+
+## El controlador REST
+\`AlumnoController\` es la clase que atiende las peticiones web. Está marcada con \`@RestController\`, que convierte en **JSON** lo que devuelven sus métodos, y su método está marcado con \`@GetMapping("/alumnos")\`, que lo asocia a las peticiones **GET** a esa ruta. Es exactamente la implementación que pedía el supuesto de 2025:
+\`\`\`
+@RestController
+public class AlumnoController {
+    @GetMapping("/alumnos")
+    public List<Alumno> obtenerAlumnos() { return repository.findAll(); }
+}
+\`\`\`
 
 ## Editar ficheros con sed
-En esta terminal se corrige con \`sed\`, que sustituye texto: \`sed -i 's/viejo/nuevo/' fichero\` (\`-i\` modifica el fichero; sin él, solo enseña el resultado). Si el texto tiene barras, usa otro separador, como \`#\`: \`sed -i 's#// @Id#@Id#' fichero\`.
+En esta terminal se corrige con \`sed\`, que sustituye texto: \`sed -i 's/viejo/nuevo/' fichero\`. \`-i\` modifica el fichero; sin él, solo enseña el resultado. Si el texto tiene barras, usa otro separador, como \`#\`: \`sed -i 's#// @Id#@Id#' fichero\`.
 
 ## Qué tienes que hacer
-Entra con \`cd becas-api\` y mira el \`pom.xml\` y los ficheros de \`src/\` (con \`find src\` y \`cat\`). Lanza las pruebas, arregla lo que falla, sube la versión a **1.1.0**, empaqueta y arranca la API. Una vez arrancada, prueba \`curl localhost:8080/alumnos\`: el controlador \`AlumnoController\` (\`@RestController\` y \`@GetMapping("/alumnos")\`) te devolverá los alumnos en JSON.`,
+Entra con \`cd becas-api\` y mira el \`pom.xml\` y los ficheros de \`src/\` (con \`find src\` y \`cat\`). Lanza las pruebas, arregla lo que falla, sube la versión a **1.1.0**, empaqueta y arranca la API. Una vez arrancada, prueba \`curl localhost:8080/alumnos\`: el controlador te devolverá los alumnos en JSON.`,
     setup: { files: JAVA_FILES },
     objectives: [
       { label: 'Comprueba las versiones de Maven y de Java (mvn -v)', check: ranCmd('mvn', (a) => a.includes('-v') || a.includes('--version')) },
@@ -420,15 +438,15 @@ Entra con \`cd becas-api\` y mira el \`pom.xml\` y los ficheros de \`src/\` (con
     title: '.NET con la CLI: paquetes NuGet, compilar, ejecutar y publicar',
     summary: 'Una API de ASP.NET Core con Entity Framework Core: añade los paquetes que faltan, compílala, arráncala, pruébala con curl y publícala.',
     exam: ['tai2025X-S1-5', 'tai2024A-S1-16', 'tai2019-P47', 'tai2025A-P49'],
-    body: `En la carpeta \`Becas.Api\` tienes una API de becas hecha con **ASP.NET Core** (API mínimas) y **Entity Framework Core**. Todo se hace con la **CLI \`dotnet\`**, que lee el fichero de proyecto **\`Becas.Api.csproj\`**.
+    body: `En la carpeta \`Becas.Api\` tienes una API de becas hecha con **ASP.NET Core** (con API mínimas, en las que cada ruta se define con una línea en \`Program.cs\`) y **Entity Framework Core**. Todo se hace con la **CLI \`dotnet\`**, la herramienta de línea de órdenes de .NET, que lee el fichero de proyecto **\`Becas.Api.csproj\`**.
 
 ## El fichero de proyecto
-El \`.csproj\` es XML y dice para qué versión de .NET se compila (\`<TargetFramework>net10.0</TargetFramework>\`) y qué **paquetes NuGet** usa, cada uno en una línea \`<PackageReference Include="Nombre" Version="x.y.z" />\`. No se suele editar a mano: lo actualiza la CLI.
+El \`.csproj\` es un XML que dice para qué versión de .NET se compila (\`<TargetFramework>net10.0</TargetFramework>\`) y qué **paquetes NuGet** usa, cada uno en una línea \`<PackageReference Include="Nombre" Version="x.y.z" />\`. Un **paquete NuGet** es una biblioteca empaquetada y publicada en nuget.org, el repositorio de **NuGet**, el **administrador de paquetes** de .NET. El \`.csproj\` no se suele editar a mano: lo actualiza la CLI.
 
 ## Las órdenes de la CLI
 | Orden | Qué hace |
 |---|---|
-| \`dotnet --version\` | Versión del SDK |
+| \`dotnet --version\` | Versión del SDK (el kit de desarrollo) |
 | \`dotnet new webapi -n Nombre\` | Crea un proyecto a partir de una plantilla |
 | \`dotnet add package Nombre\` | Añade un paquete NuGet al .csproj |
 | \`dotnet package add Nombre\` | Lo mismo, con la sintaxis nueva de **.NET 10** |
@@ -437,13 +455,15 @@ El \`.csproj\` es XML y dice para qué versión de .NET se compila (\`<TargetFra
 | \`dotnet run\` | Compila y arranca la aplicación |
 | \`dotnet publish -c Release\` | Prepara la versión para desplegar en \`bin/Release/…/publish/\` |
 
-Las dos formas de añadir paquetes son válidas: \`dotnet add package\` es la de siempre y \`dotnet package add\` (sustantivo primero) es la que introdujo .NET 10 y la que daba como correcta el examen extraordinario de 2025.
+Las dos formas de añadir paquetes son válidas. \`dotnet add package\` es la de siempre: el supuesto de 2024 pedía instalar la biblioteca iText para generar PDF con \`dotnet add package iText\`. \`dotnet package add\` (primero el sustantivo y después el verbo) es la que introdujo .NET 10, y la que daba como correcta el examen extraordinario de 2025 para instalar Entity Framework: \`dotnet package add Microsoft.EntityFrameworkCore\`.
+
+\`dotnet build\` compila en modo **Debug** (con información para depurar); \`publish -c Release\` compila en modo **Release** (optimizado) y deja en una carpeta todo lo necesario para llevarlo al servidor.
 
 ## Entity Framework Core
-EF Core es el ORM de .NET. El código usa \`DbContext\` y \`DbSet<Alumno>\`, que vienen en el paquete **\`Microsoft.EntityFrameworkCore\`**. Pero EF Core no habla con ninguna base de datos por sí solo: necesita además un **proveedor** (SQL Server, SQLite, PostgreSQL…), y cada uno es otro paquete. Aquí se usa una base de datos **en memoria**, cuyo proveedor es \`Microsoft.EntityFrameworkCore.InMemory\`.
+EF Core es el ORM de .NET. El código usa \`DbContext\` y \`DbSet<Alumno>\`, que vienen en el paquete **\`Microsoft.EntityFrameworkCore\`**. Pero EF Core no habla con ninguna base de datos por sí solo: necesita además un **proveedor** (SQL Server, SQLite, PostgreSQL…), y cada proveedor es otro paquete. Aquí se usa una base de datos **en memoria**, cuyo proveedor es \`Microsoft.EntityFrameworkCore.InMemory\`.
 
 ## Qué tienes que hacer
-Entra con \`cd Becas.Api\`, mira \`cat Becas.Api.csproj\` y \`cat Program.cs\`, e intenta compilar. Los errores de C# llevan un código (\`CS0234\`, \`CS1061\`…) y el fichero y la línea: léelos, añade lo que falta y repite hasta que compile. Luego arranca la API, pide \`curl localhost:5080/alumnos\` y publícala en modo Release.`,
+Entra con \`cd Becas.Api\`, mira \`cat Becas.Api.csproj\` y \`cat Program.cs\`, e intenta compilar. Los errores de C# llevan un código (\`CS0234\`, \`CS1061\`…) y el fichero y la línea donde están: léelos, añade lo que falta y repite hasta que compile. Luego arranca la API, pide \`curl localhost:5080/alumnos\` y publícala en modo Release.`,
     setup: { files: DOTNET_FILES },
     objectives: [
       { label: 'Comprueba la versión del SDK de .NET', check: ranCmd('dotnet', (a) => ['--version', '--info', '--list-sdks'].includes(a[1])) },
@@ -469,26 +489,43 @@ Entra con \`cd Becas.Api\`, mira \`cat Becas.Api.csproj\` y \`cat Program.cs\`, 
     title: 'Jakarta EE y Spring en código',
     summary: 'Controladores REST, entidades y relaciones de JPA, JPQL, streams, JDBC con PreparedStatement, JNDI y el ciclo de vida de una aplicación web.',
     exam: ['tai2025A-S1-4', 'tai2025X-S1-7', 'tai2019-PR3', 'tai2022-S1-11', 'tai2019-S1-11', 'tai2022-P41'],
-    body: `En los supuestos te enseñan fragmentos de una aplicación Java empresarial y preguntan qué falta o qué hacen. Estas son las piezas que más se repiten:
+    body: `En los supuestos te enseñan fragmentos de una aplicación Java empresarial y preguntan qué falta o qué hacen. Una aplicación así tiene capas: un **controlador** recibe las peticiones web, un **servicio** aplica las reglas del negocio y un **repositorio** habla con la base de datos. Estas son las piezas que más se repiten.
+
+## Las anotaciones
+En Java, una **anotación** es una marca que empieza por \`@\` y se pone delante de una clase, un método o un atributo para darle información extra al framework. No cambian el código: le dicen a Spring o a JPA qué hacer con él.
 
 ## Spring: controladores REST
-- \`@RestController\` marca la clase como controlador **REST**: lo que devuelven sus métodos se convierte en **JSON** automáticamente.
-- \`@GetMapping("/alumnos")\`, \`@PostMapping\`, \`@PutMapping\`, \`@DeleteMapping\` asocian cada método con una ruta y un método HTTP.
-- \`@PathVariable\` toma un trozo de la ruta (\`/alumnos/{id}\`) y \`@RequestBody\` convierte el JSON del cuerpo en un objeto.
-- Las dependencias (como el repositorio) llegan por el **constructor**: es la **inyección de dependencias**.
+- \`@RestController\` marca la clase como **controlador REST**: lo que devuelven sus métodos se convierte en **JSON** automáticamente. Equivale a \`@Controller\` (la clase atiende peticiones web) más \`@ResponseBody\` (lo que devuelve es el cuerpo de la respuesta, no el nombre de una vista).
+- \`@GetMapping("/alumnos")\`, \`@PostMapping\`, \`@PutMapping\` y \`@DeleteMapping\` asocian cada método con una **ruta** y un **método HTTP**.
+- \`@PathVariable\` toma un trozo de la ruta (el \`id\` de \`/alumnos/{id}\`) y \`@RequestBody\` convierte el JSON del cuerpo de la petición en un objeto Java.
+- Las dependencias, como el repositorio, llegan por el **constructor** del controlador: el framework crea el repositorio y se lo pasa. Es la **inyección de dependencias**.
 
 ## JPA: entidades y consultas
-- \`@Entity\` marca la clase; \`@Id\` (y \`@GeneratedValue\`) la clave primaria; \`@Column\` y \`@Table\` cambian nombres.
-- Relaciones: \`@ManyToOne\` (muchas matrículas de un alumno), \`@OneToMany\`, \`@OneToOne\` y \`@ManyToMany\`.
-- **JPQL** se parece a SQL pero trabaja con **entidades y atributos**, no con tablas y columnas: \`SELECT a FROM Alumno a WHERE a.nombre LIKE :texto\`.
+- \`@Entity\` marca la clase como entidad; \`@Id\` señala la clave primaria (obligatoria) y \`@GeneratedValue\` hace que la base de datos le dé valor sola; \`@Column\` y \`@Table\` cambian el nombre de la columna o de la tabla (si no se ponen, se usan los de la clase).
+- **Relaciones**: \`@ManyToOne\`, \`@OneToMany\`, \`@OneToOne\` y \`@ManyToMany\`. Se leen **desde la clase en la que estás**: en la entidad Matricula, el atributo \`alumno\` es \`@ManyToOne\`, porque **muchas** matrículas pertenecen a **un** alumno.
+- **JPQL** (*Jakarta Persistence Query Language*) se parece a SQL, pero trabaja con **entidades y atributos**, no con tablas y columnas: en \`SELECT a FROM Alumno a WHERE a.nombre LIKE :texto\`, **Alumno** es el nombre de la **clase** y \`a.nombre\`, su atributo. \`:texto\` es un parámetro con nombre, que se rellena con \`setParameter\`.
 
-## JDBC y JNDI
-- \`PreparedStatement\` es una sentencia SQL **precompilada** con huecos \`?\` que se rellenan con \`setString\`, \`setInt\`…: se puede ejecutar muchas veces con valores distintos y **evita la inyección SQL**.
-- En un servidor de aplicaciones, la conexión se pide por **JNDI**: \`new InitialContext().lookup("java:comp/env/jdbc/becas")\` devuelve un \`DataSource\` (paquetes \`javax.naming\` y \`javax.sql\`).
-- \`try (Connection c = …)\` (*try-with-resources*) **cierra** el recurso automáticamente al terminar, como el \`using\` de C#.
+## JDBC: acceso directo a la base de datos
+**JDBC** (*Java Database Connectivity*) es la API de bajo nivel para ejecutar SQL desde Java.
+- \`PreparedStatement\` es una sentencia SQL **precompilada** con huecos \`?\`, que se rellenan con \`setString\`, \`setInt\`… (los huecos se numeran **desde 1**). Se puede **ejecutar muchas veces** con valores distintos (examen de 2019) y **evita la inyección SQL**, porque el valor nunca se interpreta como parte del SQL.
+- **Tipos de drivers JDBC** (el controlador que habla con cada SGBD), una pregunta de 2022: el **tipo 1** es un puente JDBC-ODBC; el **tipo 2** usa la API nativa del SGBD; el **tipo 3** usa un **protocolo de red y un middleware** (un servidor intermedio) para comunicarse con la base de datos; y el **tipo 4** está escrito en Java puro y habla directamente el protocolo del SGBD (el habitual hoy). Hay cuatro tipos.
 
-## Streams
-\`lista.stream().filter(…).map(…).count()\` procesa colecciones de forma declarativa: \`filter\` se queda con los que cumplen la condición, \`map\` transforma y \`count\` cuenta (devuelve un \`long\`).`,
+## JNDI y DataSource
+En un servidor de aplicaciones, la aplicación no escribe la dirección ni la contraseña de la base de datos: el administrador configura en el servidor un **DataSource** (un origen de conexiones, que además las reutiliza) y le da un nombre. La aplicación lo busca por ese nombre con **JNDI** (*Java Naming and Directory Interface*, el directorio de nombres del servidor):
+\`\`\`
+DataSource ds = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/becas");
+\`\`\`
+Por eso los paquetes para conectarse así son **\`javax.naming\`** (JNDI) y **\`javax.sql\`** (DataSource).
+
+\`try (Connection c = ds.getConnection()) { … }\` es un **try-with-resources** (desde Java 7): **cierra** automáticamente al terminar todo recurso declarado en el paréntesis, haya error o no. Es el equivalente del \`using\` de C#.
+
+## El ciclo de vida de una aplicación web
+Un \`ServletContextListener\` (marcado con \`@WebListener\`) recibe dos avisos del contenedor (Tomcat, por ejemplo): \`contextInitialized\`, cuando la aplicación **arranca**, y \`contextDestroyed\`, cuando se va a **detener**. El código de limpieza va en el segundo.
+
+## Streams y genéricos
+- \`lista.stream().filter(…).map(…).count()\` procesa colecciones de forma declarativa: \`filter\` se queda con los que cumplen la condición, \`map\` transforma cada elemento y \`count\` cuenta (devuelve un \`long\`). Para el supuesto de 2025 extraordinario: \`asientos.stream().filter(n -> n.getAñoPresentacion() == 2026).count()\`.
+- Los **genéricos** (\`List<T>\`) solo admiten **clases**, no tipos primitivos: \`List<int>\` **no compila**; se escribe \`List<Integer>\`. Integer es la clase «envoltorio» de int, y Java convierte entre los dos automáticamente.
+- Recuerda de la lección de Java: para concatenar muchas cadenas en un bucle, \`StringBuilder\`.`,
     exercises: [
       {
         lang: 'java',
@@ -654,23 +691,26 @@ public class Notas {
     title: 'ASP.NET Core y Entity Framework Core en código',
     summary: 'Consultas LINQ con EF Core, inyección de dependencias, ILogger, using, records, anulables y Razor.',
     exam: ['tai2025X-S1-6', 'tai2025A-S1-8', 'tai2019-S1-13', 'tai2022-P49', 'tai2019-S1-14'],
-    body: `Las preguntas de .NET de los supuestos enseñan un fragmento de la API y piden completarlo o decir qué hace.
+    body: `Las preguntas de .NET de los supuestos enseñan un fragmento de una API hecha con ASP.NET Core y Entity Framework Core y piden completarlo o decir qué hace. Estas son las piezas que hay que reconocer.
 
 ## Entity Framework Core y LINQ
-- El **\`DbContext\`** es la sesión con la base de datos y cada **\`DbSet<T>\`** (\`context.Usuarios\`) es una tabla.
-- Las consultas se escriben con **LINQ**: \`Where\` filtra, \`Select\` transforma, \`OrderBy\` ordena, \`First\`/\`FirstOrDefault\` toman el primero y \`Count\` cuenta. EF Core las traduce a SQL.
-- Las versiones **asíncronas** (\`ToListAsync\`, \`FirstOrDefaultAsync\`, \`SaveChangesAsync\`) devuelven un \`Task\` y se esperan con **\`await\`**, para no bloquear el hilo mientras responde la base de datos. Ejemplo del examen: \`await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();\`
+- El **\`DbContext\`** es la sesión de trabajo con la base de datos y cada **\`DbSet<T>\`** (\`context.Usuarios\`) representa una tabla.
+- Las consultas se escriben con **LINQ** (*Language Integrated Query*), encadenando métodos: \`Where\` filtra, \`Select\` transforma, \`OrderBy\` ordena, \`Count\` cuenta (con una condición, solo los que la cumplen), y \`First\` o \`FirstOrDefault\` toman el primero. EF Core traduce la cadena entera a una sola sentencia SQL.
+- **First frente a FirstOrDefault**: \`First\` exige que haya al menos un resultado y, si no lo hay, **lanza una excepción**. \`FirstOrDefault\` devuelve el valor por defecto (null, para una clase), y es lo habitual cuando el dato puede no existir.
+- \`Contains(texto)\` sobre un texto se traduce a \`LIKE '%texto%'\`.
+- Las versiones **asíncronas** (\`ToListAsync\`, \`FirstOrDefaultAsync\`, \`SaveChangesAsync\`) devuelven una tarea (\`Task\`) y se esperan con **\`await\`**: mientras la base de datos responde, el hilo queda libre para atender otras peticiones. El ejemplo del examen: \`await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();\` (\`string\` no tiene un método \`Like\`, y \`context.Usuarios\` no se llama como una función).
 
 ## ASP.NET Core
-- **Inyección de dependencias**: los servicios se registran en \`builder.Services\` (\`AddDbContext\`, \`AddScoped\`…) y ASP.NET Core los **entrega** a quien los pide en su constructor o como parámetro.
-- **Trazas** con \`ILogger\`: un método por nivel, \`LogTrace\`, \`LogDebug\`, \`LogInformation\`, \`LogWarning\`, \`LogError\` y \`LogCritical\`.
-- **Razor**: en una vista, \`@\` pasa de HTML a C# (\`@Model.Nombre\`), y lo que escribe se **codifica en HTML** para evitar XSS.
+- **Inyección de dependencias**: los servicios se **registran** al arrancar, en \`builder.Services\` (\`AddDbContext\`, \`AddScoped\`…), y ASP.NET Core los **crea y los entrega** a quien los pide en su constructor o como parámetro. Por eso nadie escribe \`new BecasContext(...)\`: lo crea el framework.
+- **Trazas** con \`ILogger\`: hay un método por **nivel de gravedad**, de menos a más: \`LogTrace\`, \`LogDebug\`, \`LogInformation\`, \`LogWarning\`, \`LogError\` y \`LogCritical\`. Para un mensaje informativo, \`logger.LogInformation("…")\`, como pedía el supuesto de 2025; para un aviso que no es un error, \`LogWarning\`. *LogWarn* o *Error* no existen, y \`Log()\` a secas necesita que le pases el nivel.
+- **Razor**: en una vista, \`@\` pasa de HTML a C# (\`@Model.Nombre\` escribe el nombre). Lo que escribe se **codifica en HTML** (\`<\` pasa a \`&lt;\`), así que si el nombre trae etiquetas, se ven como texto y no se interpretan: es la protección de Razor frente a **XSS** (inyección de código en la página).
 
 ## C# que conviene recordar
-- La instrucción **\`using (var x = …) { … }\`** (o la declaración \`using var x = …;\`) llama a **\`Dispose()\`** al salir, para liberar conexiones o ficheros.
-- Un **POCO** (*Plain Old CLR Object*) es una clase sencilla, solo con propiedades, sin depender de ningún framework: así son las entidades de EF Core.
-- Un **\`record\`** compara por **valor**: dos records con los mismos datos son iguales.
-- **\`int?\`** es un entero anulable; para pasarlo a \`int\` hay que decir qué hacer con el null (\`?? 0\`) o hacer un cast.`,
+- **\`using\`** libera recursos: la instrucción \`using (SqlConnection conn = new SqlConnection(connString)) { conn.Open(); }\` llama a **\`Dispose()\`** al salir de las llaves, aunque haya una excepción (supuesto de 2019). La declaración sin llaves, \`using var con = …;\` (desde C# 8), lo llama al terminar el método.
+- Un **POCO** (*Plain Old CLR Object*) es una clase sencilla de datos, solo con propiedades y campos, sin heredar ni implementar nada de ningún framework. Así son las entidades de EF Core. Según la plantilla del examen de 2022, que contenga eventos y delegados no es propio de un POCO.
+- Un **\`record\`** es un tipo pensado para datos que compara **por valor**: dos records con los mismos datos son iguales (\`a == b\` es True). Con una \`class\` normal, \`==\` compararía si son el mismo objeto y daría False.
+- **\`int?\`** es un entero anulable. No se puede asignar directamente a un \`int\` (error CS0266), porque podría ser null: hay que decir qué hacer en ese caso (\`nota ?? 0\`) o hacer una conversión explícita.
+- **Arrays**: \`int[] arrayEnteros = new[] {1, 2, 3};\`, con los corchetes tras el tipo.`,
     exercises: [
       {
         lang: 'csharp',

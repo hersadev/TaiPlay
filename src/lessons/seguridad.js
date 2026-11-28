@@ -47,43 +47,49 @@ export const seguridad = [
     type: 'concept',
     title: 'Dimensiones de la seguridad y tipos de ataque',
     summary: 'Las cinco dimensiones del ENS, los ataques con nombre propio y las defensas que caen.',
-    body: `## Las dimensiones de la seguridad
-El **ENS** (Real Decreto 311/2022) valora cada sistema en cinco dimensiones:
-- **Confidencialidad**: solo accede quien debe.
-- **Integridad**: la información no se altera sin autorización.
-- **Disponibilidad**: está accesible cuando se necesita.
-- **Autenticidad**: se puede confiar en quién es quién.
-- **Trazabilidad**: se sabe quién hizo qué y cuándo.
+    body: `La seguridad de la información no es un producto que se instala, sino un conjunto de propiedades que hay que proteger. Esta lección da el vocabulario básico: qué se protege (las dimensiones), de qué (los ataques) y con qué (las defensas). Es la base de muchas preguntas sueltas y de los supuestos de sistemas.
 
-Así se razona un caso del examen: si la base de datos se **corrompe** (integridad) y los usuarios **no pueden entrar** (disponibilidad), pero se sabe quién lo causó y cómo, la trazabilidad no está afectada.
+## Las dimensiones de la seguridad
+El **ENS** (Esquema Nacional de Seguridad, regulado por el Real Decreto 311/2022), que obliga a todas las administraciones públicas, valora cada sistema en cinco **dimensiones**:
+- **Confidencialidad**: la información solo la conoce quien está autorizado.
+- **Integridad**: la información no se altera sin autorización (ni por un atacante ni por un fallo).
+- **Disponibilidad**: la información y los servicios están accesibles cuando se necesitan.
+- **Autenticidad**: se puede confiar en que cada uno es quien dice ser, y en el origen de los datos.
+- **Trazabilidad**: se puede saber quién hizo qué y cuándo.
+
+Así se razona el caso del supuesto de 2024: la base de datos se ha **corrompido** (está alterada: **integridad**) y los usuarios **no pueden acceder** (**disponibilidad**). Pero como se sabe quién lo causó, cómo y por qué, la **trazabilidad no** está afectada.
 
 ## Ataques con nombre propio
 | Nombre | Qué es |
 |---|---|
-| Phishing | Engaño por correo para robar credenciales |
-| **Vishing** | Lo mismo por **teléfono** (voz) |
+| Phishing | Engaño por correo, haciéndose pasar por una entidad de confianza, para robar credenciales |
+| **Vishing** | Lo mismo por **teléfono** (de *voice phishing*) |
 | Smishing | Lo mismo por SMS |
-| Whaling | Phishing dirigido a altos cargos |
-| **Pharming** | Altera la **resolución de nombres** (fichero hosts o DNS) para llevarte a una web falsa aunque escribas bien la dirección |
-| Spoofing | Falsear el origen (IP, MAC, correo) |
-| Sniffing | Capturar el tráfico de la red |
-| **Escaneo de puertos** | Averiguar qué servicios ofrece un sistema |
-| DoS / DDoS | Saturar un servicio (DDoS: desde muchos equipos) |
-| Ransomware | Cifra tus ficheros y pide rescate |
-| **APT** | Según el CCN, ataque **selectivo** de ciberespionaje o cibersabotaje, patrocinado por un Estado u organización, con fines que van más allá de lo económico |
-| **Tailgating** o *piggybacking* | Colarse detrás de una persona autorizada |
-| XSS | Inyectar código JavaScript en una web. OWASP recomienda **codificar (escapar) la salida** |
-| Inyección SQL | Meter SQL en un campo de entrada. Se evita con consultas parametrizadas |
+| Whaling | Phishing dirigido a altos cargos (las «ballenas») |
+| **Pharming** | Altera la **resolución de nombres** (el fichero hosts o la caché DNS) para llevarte a una web falsa **aunque escribas bien la dirección** |
+| Spoofing | Falsear el origen de algo: una IP, una MAC, un remitente de correo |
+| Sniffing | Capturar y leer el tráfico de la red |
+| **Escaneo de puertos** | Probar los puertos de un sistema para averiguar **qué servicios ofrece** y detalles técnicos suyos, como paso previo a atacarlo |
+| DoS / DDoS | Saturar un servicio para dejarlo inaccesible (DDoS: desde **muchos** equipos a la vez) |
+| Ransomware | Cifra tus ficheros y pide un rescate para devolverlos |
+| **APT** | Amenaza persistente avanzada (ver abajo) |
+| **Tailgating** o *piggybacking* | Colarse en una zona protegida pasando detrás de una persona autorizada |
+| XSS | Inyectar código JavaScript en una web para que se ejecute en el navegador de otros. OWASP recomienda **codificar (escapar) la salida** |
+| Inyección SQL | Meter SQL en un campo de entrada para que la base de datos lo ejecute. Se evita con consultas parametrizadas |
+
+Una **APT** (*Advanced Persistent Threat*), según la define el CCN, es un ataque **selectivo** de **ciberespionaje o cibersabotaje**, llevado a cabo bajo el auspicio o la dirección de un **país u organización adversaria**, por razones que **van más allá de las meramente financieras**, delictivas o de protesta política. Son ataques largos y silenciosos: el atacante entra y se queda meses moviéndose por la red (**movimiento lateral**).
+
+El **tailgating** es un ejemplo de **ingeniería social**: atacar a las personas en vez de a las máquinas, aprovechando la cortesía, la confianza o el descuido. En el supuesto de 2024, alguien esperó agazapado junto a la puerta del CPD (que se abría con tarjeta y PIN) y entró detrás de un operador.
 
 ## Defensas que caen
-- **Honeypot**: un señuelo atractivo para atraer a los atacantes y estudiar sus técnicas.
-- **DMZ**: zona entre cortafuegos donde van los servidores expuestos a Internet, para que una intrusión en ellos no alcance la red interna.
-- **IDS** detecta intrusiones; **IPS** además las bloquea.
-- **MFA**: combinar factores de **categorías distintas**: algo que sabes (contraseña), que tienes (móvil, tarjeta) y que eres (huella). Iris más huella no es MFA: los dos son «algo que eres».
-- **Contraseñas** según el CCN-CERT: largas, mejor **frases sin sentido**, y nunca con datos personales.
-- **Copias 3-2-1**: **3** copias de los datos, en **2** soportes distintos, con **1** fuera de la sede. Un **snapshot** es la foto del estado en un instante y depende del almacenamiento original; un **backup** es una copia independiente.
-- **TLS**: el CCN fija la **1.2 como mínima** y **recomienda la 1.3**, que negocia la conexión en un solo viaje de ida y vuelta (1-RTT).
-- Vulnerabilidades: se identifican con un **CVE** y se consultan en bases como la **NVD** del NIST.`,
+- **Honeypot** («tarro de miel»): un **señuelo** atractivo, un sistema que parece valioso y vulnerable, para **atraer a los atacantes y estudiar sus técnicas** y así poder defenderse en el futuro.
+- **DMZ** (zona desmilitarizada): una zona de la red, **separada con cortafuegos**, donde se colocan los servidores que dan servicio al exterior (la web, el correo). Si un atacante compromete uno, sigue sin llegar a la red interna.
+- **IDS** (sistema de detección de intrusiones) **detecta** y avisa; **IPS** (de prevención) además las **bloquea**.
+- **MFA** (autenticación multifactor): combinar factores de **categorías distintas**: algo que **sabes** (una contraseña, un PIN), algo que **tienes** (el móvil, una tarjeta) y algo que **eres** (la huella, el iris). **Trampa del examen de 2025**: iris más huella **no es** MFA, porque los dos son «algo que eres».
+- **Contraseñas** según el CCN-CERT: largas, y mejor **frases sin sentido** («caballo-lápiz-nube-rojo»), fáciles de recordar y difíciles de adivinar; nunca con datos personales.
+- **Copias de seguridad, regla 3-2-1**: **3** copias de los datos, en **2** soportes distintos, con **1** de ellas fuera de la sede. Recuerda la diferencia: un **snapshot** es la foto del estado en un instante y depende del almacenamiento original; un **backup** es una copia independiente para restaurar.
+- **TLS**: el CCN fija la **1.2 como mínima** y **recomienda la 1.3**.
+- **Vulnerabilidades**: cada una se identifica con un código **CVE** (*Common Vulnerabilities and Exposures*, como CVE-2024-3094) y se consultan en bases de datos como la **NVD** (*National Vulnerability Database*), del NIST estadounidense.`,
     quiz: [
       { q: 'Suplantar a una entidad legítima mediante llamadas telefónicas es…', options: ['Smishing', 'Vishing', 'Pharming', 'Whaling'], answer: 1, why: 'Vishing = voice phishing.' },
       { q: 'Un señuelo para atraer atacantes y estudiar sus técnicas es un…', options: ['IDS', 'Honeypot', 'Proxy', 'Bastión'], answer: 1, why: 'Honeypot, el «tarro de miel».' },
@@ -100,14 +106,22 @@ Así se razona un caso del examen: si la base de datos se **corrompe** (integrid
     title: 'Permisos de Linux: octal, rwx y umask',
     summary: 'Ejercicios al azar para traducir permisos de memoria.',
     exam: ['tai2025X-S2-1', 'tai2019-P32'],
-    body: `Los permisos de Linux salen en el examen y en cada servidor que toques. Cada fichero tiene **tres tríos** de permisos: **propietario**, **grupo** y **otros**. Cada trío tiene **r** (leer), **w** (escribir) y **x** (ejecutar o, en una carpeta, entrar en ella).
+    body: `Los permisos de Linux salen en el examen y en cada servidor que toques. Aquí vas a practicar a convertirlos entre sus dos notaciones y a calcular la umask, con ejercicios generados al azar.
+
+## Los tres tríos
+Cada fichero tiene **tres tríos** de permisos: los del **propietario** (*user*, u), los del **grupo** (g) y los de los **otros** (o, todos los demás). Cada trío tiene tres permisos:
+- **r** (*read*): leer el fichero, o listar el contenido de una carpeta;
+- **w** (*write*): modificarlo, o crear y borrar ficheros dentro de una carpeta;
+- **x** (*execute*): ejecutarlo como programa o, en una carpeta, **entrar** en ella.
 
 ## De rwx a número
-Cada letra vale un número y se suman por trío:
+Cada letra vale un número, y se suman los de cada trío:
 - **r = 4**, **w = 2**, **x = 1**.
 - \`rwx\` = 7, \`rw-\` = 6, \`r-x\` = 5, \`r--\` = 4, \`---\` = 0.
 
-Así, \`-rwxr-x---\` es **750**: el propietario lo hace todo, el grupo lee y ejecuta, y el resto nada. El primer carácter no cuenta: es el tipo (\`-\` fichero, \`d\` directorio).
+Así, \`-rwxr-x---\` es **750**: el propietario lo hace todo, el grupo lee y ejecuta, y el resto nada. El primer carácter no cuenta para el número: es el tipo (\`-\` fichero, \`d\` directorio).
+
+Y al revés, cada cifra se descompone: \`chmod 640\` da 6 (rw-) al propietario, 4 (r--) al grupo y 0 (---) al resto. Es decir, **lectura y escritura al propietario, lectura al grupo y nada a los demás** (examen de 2019).
 
 ## Los que hay que reconocer
 | Modo | rwx | Para qué |
@@ -119,8 +133,20 @@ Así, \`-rwxr-x---\` es **750**: el propietario lo hace todo, el grupo lee y eje
 | 640 | rw-r----- | Configuración que lee un grupo |
 | 777 | rwxrwxrwx | **Nunca**: cualquiera puede modificarlo |
 
+## La notación simbólica
+Además de los números, \`chmod\` admite letras, que cambian **solo** lo que indicas y dejan el resto como estaba:
+- **a quién**: \`u\` (propietario), \`g\` (grupo), \`o\` (otros) o \`a\` (todos);
+- **qué operación**: \`+\` (añadir), \`-\` (quitar) o \`=\` (fijar exactamente);
+- **qué permiso**: \`r\`, \`w\` o \`x\`.
+
+En el supuesto de 2025 extraordinario, \`script.sh\` tenía \`-rw-r--r--\` y había que hacerlo ejecutable **solo para el propietario**, sin tocar el grupo ni los otros: \`chmod u+x script.sh\`, que deja \`-rwxr--r--\`. Las trampas: \`chmod +x\` y \`chmod a+x\` añaden la ejecución a **todos**, y \`chmod 755\` cambia también los permisos del grupo y de los otros (a r-x).
+
 ## umask
-La **umask** dice qué permisos se **quitan** a lo que se crea. Los ficheros parten de 666 (nunca nacen ejecutables) y las carpetas de 777. Con la umask típica, **022**, un fichero nace con 644 y una carpeta con 755. Con **027**, 640 y 750.`,
+La **umask** dice qué permisos se **quitan** a todo lo que se crea nuevo. Se parte de un máximo: los ficheros nacen como mucho con **666** (nunca nacen ejecutables, por seguridad) y las carpetas con **777**. A eso se le quitan los bits de la umask.
+- Con la umask típica, **022** (quitar la escritura a grupo y otros), un fichero nace con **644** y una carpeta con **755**.
+- Con **027** (quitar la escritura al grupo y todo a los otros), un fichero nace con **640** y una carpeta con **750**.
+
+Cuidado: no es una resta cifra a cifra en todos los casos, sino «quitar bits». Con umask 033, un fichero queda en 644 (666 sin los bits de 033: a 6 = rw- quitarle 3 = -wx deja r--, es decir 4).`,
     objectives: [
       drillGoal('octal', 4, 'Pasa 4 permisos de rwx a octal'),
       drillGoal('simbolico', 4, 'Pasa 4 permisos de octal a rwx'),
@@ -135,28 +161,31 @@ La **umask** dice qué permisos se **quitan** a lo que se crea. Los ficheros par
     title: 'Bastionar ficheros: find -perm, chmod y chown',
     summary: 'Encuentra lo que cualquiera puede modificar, protege secretos y ajusta propietarios.',
     exam: ['tai2019-S2-7'],
-    body: `Una auditoría ha encontrado problemas en la aplicación web de **web01**. Vamos a corregirlos.
+    body: `**Bastionar** (del inglés *hardening*) un sistema es reducir su superficie de ataque: quitar lo que sobra, cerrar lo que no hace falta y dejar cada permiso en el mínimo imprescindible. Una auditoría ha encontrado problemas de permisos en la aplicación web de **web01**, y vas a corregirlos.
 
 ## 1. Buscar lo peligroso
-Un fichero que **cualquiera puede modificar** (escritura para «otros») es una puerta abierta. \`find\` los encuentra:
+Un fichero que **cualquiera puede modificar** (con escritura para «otros») es una puerta abierta: cualquier usuario, o un servicio comprometido, podría cambiarlo. \`find\` los encuentra todos:
 \`\`\`
 find /srv -perm -o+w
 \`\`\`
-\`-perm -o+w\` (o \`-perm -002\`) significa «que tenga **al menos** el bit de escritura para otros». Sin guion, \`-perm 777\` busca el modo exacto.
+\`-perm -o+w\` (o su equivalente numérico \`-perm -002\`) significa «que tenga **al menos** el bit de escritura para otros», tenga lo que tenga en los demás. Sin el guion, \`-perm 777\` busca ese modo **exacto**.
 
 ## 2. Quitar ese permiso
-\`chmod o-w fichero\` quita la escritura a otros sin tocar el resto. Los ficheros de root solo los cambia root: usa \`sudo\`.
+\`chmod o-w fichero\` quita la escritura a los otros sin tocar el resto (es la notación simbólica de la lección anterior). Los ficheros de root solo los cambia root: usa \`sudo\`.
 
 ## 3. Proteger los secretos
-- Un fichero con contraseñas debe ser **600**: solo su propietario lee y escribe.
-- La **clave privada SSH** (\`~/.ssh/id_rsa\`) también **600**. Si otros pueden leerla, el propio SSH se niega a usarla.
+- Un fichero con contraseñas, como la configuración de la base de datos, debe ser **600**: solo su propietario lee y escribe.
+- La **clave privada SSH** (\`~/.ssh/id_rsa\`) también **600**. Si otros pueden leerla, el propio SSH se niega a usarla («UNPROTECTED PRIVATE KEY FILE»).
+
+## Dónde guarda Linux las contraseñas
+Las contraseñas de los usuarios no se guardan tal cual, sino como **hash** (una huella de la que no se puede sacar la contraseña; lo verás en la lección siguiente), y están en **/etc/shadow**, un fichero que **solo puede leer root**. Es la respuesta del supuesto de 2019. El fichero **/etc/passwd** tiene la lista de usuarios (nombre, identificador, carpeta personal…) y todos pueden leerlo, así que hace mucho que ya no contiene las contraseñas: en su lugar pone una \`x\`.
 
 ## 4. El propietario correcto
-El servidor web se ejecuta con el usuario **nginx**, así que la carpeta que sirve debe ser suya:
+El servidor web se ejecuta con el usuario **nginx**, así que la carpeta que sirve debe pertenecerle:
 \`\`\`
 sudo chown -R nginx:nginx /srv/app/public
 \`\`\`
-\`usuario:grupo\` cambia los dos a la vez y \`-R\` lo aplica a todo el contenido. Solo root puede cambiar el propietario de un fichero.
+\`chown\` (*change owner*) cambia el propietario. \`usuario:grupo\` cambia los dos a la vez y \`-R\` (recursivo) lo aplica a todo el contenido de la carpeta. Solo root puede cambiar el propietario de un fichero.
 
 Comprueba cada paso con \`ls -l\`.`,
     setup: {
@@ -190,26 +219,29 @@ Comprueba cada paso con \`ls -l\`.`,
     type: 'terminal',
     title: 'Comprobar descargas con hashes',
     summary: 'sha256sum, sha256sum -c y por qué un hash garantiza la integridad.',
-    body: `Has descargado dos herramientas de la web del CCN-CERT a \`~/descargas\`. Junto a cada descarga, la web publica su **hash** (huella) en el fichero \`SHA256SUMS\`.
+    body: `Has descargado dos herramientas de la web del CCN-CERT a \`~/descargas\`. Junto a cada descarga, la web publica su **hash** (su huella) en el fichero \`SHA256SUMS\`. ¿Para qué sirve? Para comprobar que lo que has descargado es exactamente lo que el CCN publicó.
 
 ## Qué es un hash
-Una **función hash** convierte cualquier fichero en una huella de tamaño fijo:
+Una **función hash** convierte cualquier contenido, sea un texto de tres letras o un fichero de varios gigas, en una **huella** de tamaño fijo (un número largo, escrito en hexadecimal). Tiene tres propiedades:
 - **Siempre da lo mismo** para el mismo contenido.
-- **Cambiar un solo bit** cambia la huella por completo (efecto avalancha).
-- No se puede volver atrás: de la huella no se saca el fichero.
+- **Cambiar un solo bit** del contenido cambia la huella por completo: es el **efecto avalancha**.
+- **No se puede volver atrás**: de la huella no se puede sacar el contenido original (por eso se usan para guardar contraseñas).
 
-Por eso el hash publicado sirve para comprobar la **integridad**: si la huella que calculas **no coincide** con la publicada, el fichero se ha alterado (o se ha corrompido al descargarlo) y no debe usarse. Ojo: el hash **no limpia** el fichero ni prueba quién lo hizo; para eso están las **firmas digitales**.
+## Para qué sirve aquí: integridad
+El hash publicado es una medida para asegurar la **integridad** del fichero descargado. Si la huella que calculas tú **coincide** con la publicada, el fichero es idéntico al original. Si **no coincide**, se ha alterado (un atacante lo ha modificado, o se ha corrompido al descargarlo) y **no debe usarse**. Es la respuesta del supuesto de 2024.
+
+Ojo con lo que el hash **no** hace: no limpia el fichero de virus ni prueba quién lo hizo. Si un atacante cambiara a la vez el fichero y el hash de la web, no lo notarías. Para garantizar el **autor** están las **firmas digitales**.
 
 ## Las órdenes
 \`\`\`
 sha256sum microclaudia.zip
 sha256sum -c SHA256SUMS
 \`\`\`
-La segunda lee la lista y comprueba cada fichero: «La suma coincide» o «FALLÓ».
+La primera calcula la huella de un fichero. La segunda (\`-c\`, *check*) lee la lista de huellas publicada y comprueba cada fichero: «La suma coincide» o «FALLÓ».
 
 ## Algoritmos
-- **MD5** (128 bits) y **SHA-1** (160 bits) están **rotos**: se pueden fabricar dos ficheros distintos con la misma huella (una colisión).
-- **SHA-256** y **SHA-512** (familia SHA-2) y **SHA-3** son los recomendados.
+- **MD5** (128 bits) y **SHA-1** (160 bits) están **rotos**: se pueden fabricar dos ficheros distintos con la misma huella (una **colisión**), así que un atacante podría colar un fichero falso con el hash del bueno. No deben usarse para seguridad.
+- **SHA-256** y **SHA-512** (de la familia **SHA-2**) y **SHA-3** son los recomendados.
 
 Prueba también el efecto avalancha: \`echo hola | sha256sum\` y luego \`echo Hola | sha256sum\`.`,
     setup: {
@@ -239,11 +271,12 @@ Prueba también el efecto avalancha: \`echo hola | sha256sum\` y luego \`echo Ho
     type: 'terminal',
     title: 'El cortafuegos de RHEL: firewall-cmd',
     summary: 'Zonas y servicios, --permanent y --reload, nc -vz y rp_filter contra el spoofing.',
-    body: `**web01** sirve la aplicación por HTTPS. Su cortafuegos, **firewalld**, tiene abierto un servicio que no debería y le falta lo que sí necesita.
+    body: `**web01** sirve la aplicación por HTTPS. Su cortafuegos, **firewalld**, tiene abierto un servicio que no debería (telnet, que envía todo sin cifrar) y le falta lo que sí necesita. Vas a dejarlo bien, y de paso verás dos preguntas de los supuestos sobre seguridad de red.
 
 ## firewalld en dos ideas
-1. Las reglas se agrupan en **zonas**. La interfaz eth0 está en la zona **public**, y en ella se abren **servicios** (ssh, https…) o **puertos** (8080/tcp).
-2. Hay **dos configuraciones**: la que está **en marcha** (*runtime*) y la **guardada** (*permanent*). Sin \`--permanent\`, el cambio se pierde al reiniciar; con \`--permanent\`, no se aplica hasta hacer \`--reload\`.
+Un **cortafuegos** (*firewall*) decide qué conexiones de red se dejan pasar. En RHEL es **firewalld**, y se maneja con \`firewall-cmd\`. Funciona así:
+1. Las reglas se agrupan en **zonas**, cada una con un nivel de confianza. La interfaz de red eth0 está en la zona **public**, y en ella se abren **servicios** con nombre (ssh, https…) o **puertos** sueltos (8080/tcp).
+2. Hay **dos configuraciones**: la que está **en marcha** (*runtime*) y la **guardada** (*permanent*). Sin \`--permanent\`, el cambio se aplica al momento pero se pierde al reiniciar; con \`--permanent\`, se guarda pero **no se aplica** hasta hacer \`--reload\`.
 
 \`\`\`
 firewall-cmd --list-all
@@ -253,21 +286,24 @@ sudo firewall-cmd --reload
 \`\`\`
 
 ## ¿Y el puerto 80?
-El CCN recomienda **mantener el 80 abierto** solo para que el servidor web **redirija automáticamente a HTTPS**. Así quien escriba la dirección sin «https» no se queda sin servicio.
+Si la web es HTTPS (puerto 443), ¿hay que cerrar el 80? El CCN recomienda **mantener el puerto TCP/80 abierto**, pero solo para que el servidor web **redirija automáticamente a HTTPS**. Así, quien escriba la dirección sin «https» no se queda sin servicio y acaba en la conexión cifrada (supuesto de 2024).
 
 ## Probar un puerto remoto sin cliente
-Para saber si llegas a la base de datos de **db01** (10.30.20.30, puerto 3306) sin instalar el cliente de MySQL:
+Para saber si llegas a la base de datos de **db01** (10.30.20.30, puerto 3306) sin instalar el cliente de MySQL, se hace una prueba de **capa 4** (transporte) con netcat:
 \`\`\`
 nc -vz 10.30.20.30 3306
 \`\`\`
-\`-z\` solo comprueba si el puerto TCP acepta la conexión y \`-v\` lo cuenta.
+\`-z\` solo comprueba si el puerto TCP acepta la conexión, sin enviar datos, y \`-v\` cuenta el resultado.
 
 ## Contra la suplantación de IP
-El **filtrado de ruta inversa** descarta los paquetes cuyo origen no podría llegar por esa interfaz, típico del IP *spoofing*:
+En un ataque de **IP spoofing**, el atacante envía paquetes con una dirección de origen falsa. El **filtrado de ruta inversa** (*reverse path filtering*) lo frena: el kernel descarta los paquetes cuyo origen **no podría llegar por la interfaz** por la que han entrado (si llega por la interfaz de Internet un paquete que dice venir de la red interna, es falso). Se activa con un parámetro del kernel (supuesto de 2025):
 \`\`\`
 sudo sysctl -w net.ipv4.conf.all.rp_filter=1
 \`\`\`
-Para que dure tras reiniciar, se escribe en un fichero de \`/etc/sysctl.d/\`.`,
+\`sysctl\` lee y cambia los parámetros del kernel en caliente. Para que el cambio dure tras reiniciar, se escribe en un fichero de \`/etc/sysctl.d/\`.
+
+## Recuerda: la DMZ
+El cortafuegos también sirve para segmentar la red: los servidores expuestos a Internet, como web01, se colocan en una **DMZ** (zona desmilitarizada), separada de la red interna por cortafuegos, para que una intrusión en ellos no comprometa directamente el resto.`,
     setup: {
       services: { nginx: { description: 'The nginx HTTP and reverse proxy server', active: true, enabled: true, port: 443 } },
       setup: (sh) => {
@@ -296,17 +332,43 @@ Para que dure tras reiniciar, se escribe en un fichero de \`/etc/sysctl.d/\`.`,
     type: 'match',
     title: 'Las herramientas del CCN-CERT',
     summary: 'LUCIA, EMMA, CLAUDIA, PILAR, INES… Empareja cada nombre con su función.',
-    body: `El **Centro Criptológico Nacional** (CCN, adscrito al CNI) vela por la seguridad de las TIC de la Administración. Su equipo de respuesta a incidentes, el **CCN-CERT**, ofrece a los organismos del ENS un catálogo de herramientas, casi todas con nombre de mujer. El examen pregunta cuál es cuál.
+    body: `El **Centro Criptológico Nacional** (**CCN**, adscrito al CNI) vela por la seguridad de las tecnologías de la información en la Administración. Su equipo de respuesta a incidentes, el **CCN-CERT**, ofrece a los organismos del ENS un catálogo de herramientas, casi todas con nombre de mujer. El examen pregunta cuál es cuál, así que conviene saber qué hace cada una.
 
-Agrúpalas así para recordarlas:
-- **Gestionar**: LUCIA (incidentes), INES (estado del ENS), PILAR (riesgos).
-- **Vigilar la red**: EMMA (quién se conecta) y CARMEN (amenazas en el tráfico).
-- **Proteger el puesto**: CLAUDIA y microCLAUDIA.
-- **Analizar**: GLORIA (logs), MARTA (ficheros sospechosos; hoy integrada en **ADA**, la plataforma de análisis de malware), REYES (compartir amenazas).
-- **Auditar**: ANA, CLARA y ROCÍO.
-- **Otras**: ATENEA (retos para formarse) y OLVIDO (borrado seguro).
+## Gestionar la seguridad
+- **LUCIA**: la herramienta de **gestión de ciberincidentes** (*ticketing*: abrir, seguir y cerrar cada incidente) de los organismos del ENS. Respuesta del examen de 2024.
+- **INES**: el **informe del estado de la seguridad**: cada organismo declara cómo cumple el ENS.
+- **PILAR**: **análisis y gestión de riesgos**, siguiendo la metodología **MAGERIT**.
 
-Además, el CCN-CERT tiene los **SAT** (sistemas de alerta temprana): **SAT-INET** para el tráfico hacia Internet y **SAT-SARA** para la red SARA que une a las administraciones.`,
+## Vigilar la red
+- **EMMA**: **visibilidad y control** de los dispositivos conectados a la red: quién se conecta y si debe. Respuesta del examen de 2024.
+- **CARMEN**: detección de amenazas avanzadas **analizando el tráfico de red**.
+- Los **SAT** (sistemas de alerta temprana): **SAT-INET** vigila el tráfico hacia Internet y **SAT-SARA**, la red SARA que une a las administraciones. En SAT-INET, la **sonda** instalada en el organismo **inicia un túnel cifrado hacia el sistema central** del CCN-CERT y le envía los eventos (supuesto de 2025 extraordinario). Que la conexión salga de la sonda evita abrir puertos de entrada en el organismo.
+
+## Proteger el puesto de usuario
+- **CLAUDIA**: detección de **amenazas complejas (APT)** y de su movimiento lateral en los puestos de usuario. Una **APT** es, según el CCN, un **ataque selectivo de ciberespionaje o cibersabotaje** llevado a cabo **bajo el auspicio o la dirección de un país u organización adversaria**, por razones que van más allá de las financieras o delictivas (supuesto de 2024).
+- **microCLAUDIA**: **vacunas contra el ransomware** en el puesto de usuario.
+
+## Analizar
+- **GLORIA**: gestión y correlación de **logs** y eventos: un **SIEM** (*Security Information and Event Management*), que junta los registros de muchos sistemas para detectar patrones de ataque.
+- **MARTA**: análisis automático de **ficheros sospechosos** en varios entornos aislados a la vez (*multi-sandbox*, «cajas de arena» donde se ejecuta el fichero sin riesgo).
+- **ADA**: la **plataforma de análisis avanzado de malware**, que integra a MARTA. Respuesta del supuesto de 2022.
+- **MARIA**: **análisis estático** de código dañino con **múltiples motores antivirus** y antimalware, para Windows y Linux (examen de 2019). «Estático» significa que examina el fichero sin ejecutarlo.
+- **REYES**: **intercambio de información** sobre ciberamenazas (ciberinteligencia).
+
+## Auditar
+- **ANA**: automatización y normalización de **auditorías**.
+- **CLARA**: auditoría del **cumplimiento técnico del ENS** en los equipos Windows y Linux.
+- **ROCÍO**: auditoría de la configuración de **routers y switches**.
+
+## Otras
+- **ATENEA**: plataforma de **retos de ciberseguridad** para formarse.
+- **ELENA**: **simulador de técnicas de cibervigilancia** (supuesto de 2022).
+- **OLVIDO**: **borrado seguro** de ficheros y de sus metadatos.
+
+## VPN según el CCN-CERT
+Una **VPN** (red privada virtual) crea un **túnel** cifrado a través de una red insegura, como Internet. El CCN-CERT recomienda tecnologías concretas, y el examen de 2025 extraordinario preguntó por **WireGuard**: un túnel seguro que opera en la **capa de red** y que en Linux se implementa como una **interfaz de red virtual dentro del kernel**. No confundir con **MACsec** (cifra en la capa 2, entre equipos de la misma red local), **IKEv2** (el protocolo que negocia las claves de IPsec) y **EAPoL** (transporta la autenticación 802.1X en la red local).
+
+Para recordar el catálogo, agrúpalo por función: gestionar (LUCIA, INES, PILAR), vigilar la red (EMMA, CARMEN, SAT), proteger el puesto (CLAUDIA, microCLAUDIA), analizar (GLORIA, MARTA, ADA, MARIA, REYES), auditar (ANA, CLARA, ROCÍO) y otras (ATENEA, ELENA, OLVIDO).`,
     leftTitle: 'Herramienta',
     rightTitle: 'Para qué sirve',
     pairs: [

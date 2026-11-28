@@ -44,16 +44,25 @@ export const linux = [
     type: 'terminal',
     title: 'Tu primera terminal',
     summary: 'Qué es la terminal y tus tres primeras órdenes: whoami, pwd y ls.',
-    body: `La **terminal** (o consola) es una forma de manejar el ordenador **escribiendo órdenes** en vez de pulsar con el ratón. En los servidores Linux de la Administración casi nunca hay ventanas ni iconos: todo se hace así, y por eso el examen pregunta tantas órdenes.
+    body: `La **terminal** (también llamada consola o línea de órdenes) es una forma de manejar el ordenador **escribiendo órdenes** en lugar de pulsar con el ratón sobre ventanas e iconos. Detrás de la terminal hay un programa, el **intérprete de órdenes** o **shell** (en Linux casi siempre **bash**), que lee lo que escribes, lo ejecuta y te enseña el resultado.
 
-La línea que ves en la terminal, \`alumno@web01:~$\`, es el **prompt**: te dice **quién** eres (alumno), en qué **máquina** estás (web01) y en qué **carpeta** (\`~\` significa «tu carpeta personal»). El \`$\` indica que eres un usuario normal; si fueras administrador (root) verías \`#\`.
+¿Por qué importa tanto? Porque en los servidores Linux de la Administración casi nunca hay entorno gráfico: se administran a distancia, escribiendo órdenes. Por eso el examen, sobre todo en los supuestos prácticos, pregunta tantas órdenes concretas.
 
-Escribe cada orden y pulsa **Intro**:
-- \`whoami\`: ¿quién soy?
-- \`pwd\`: ¿dónde estoy? (*print working directory*)
-- \`ls\`: ¿qué hay aquí? (*list*). Las carpetas aparecen con una \`/\` al final.
+## El prompt
+La línea que ves al empezar, \`alumno@web01:~$\`, es el **prompt** (el «indicador»): la terminal te dice que está lista para recibir una orden, y de paso te da tres datos:
+- **quién** eres: el usuario \`alumno\`;
+- en qué **máquina** estás: \`web01\` (el nombre del servidor);
+- en qué **carpeta** estás: \`~\`, que es la abreviatura de **tu carpeta personal** (\`/home/alumno\`).
 
-Si la pantalla se llena, \`clear\` la limpia. Con las flechas ↑ y ↓ recuperas órdenes anteriores.`,
+El símbolo final también informa: \`$\` indica que eres un **usuario normal**; si fueras el administrador del sistema, que en Linux se llama **root**, verías \`#\`.
+
+## Tus tres primeras órdenes
+Una orden es una palabra (a veces seguida de más datos) que se escribe y se ejecuta pulsando **Intro**. Empieza por estas tres, que responden a las preguntas básicas de cualquiera que entra en una máquina:
+- \`whoami\` («¿quién soy?») muestra el usuario con el que estás conectado.
+- \`pwd\` (*print working directory*, «muestra el directorio de trabajo») dice **en qué carpeta estás**, con su ruta completa.
+- \`ls\` (*list*) **lista lo que hay** en la carpeta actual. Aquí, las carpetas aparecen con una \`/\` al final para distinguirlas de los ficheros.
+
+Dos trucos que usarás todo el rato: \`clear\` limpia la pantalla cuando se llena, y las flechas **↑** y **↓** recuperan las órdenes que ya escribiste, para no teclearlas otra vez.`,
     setup: {
       files: {
         [`${H}/notas.txt`]: 'Recordatorio: el examen TAI tiene una primera parte de 80 preguntas y un supuesto práctico.\n',
@@ -74,15 +83,29 @@ Si la pantalla se llena, \`clear\` la limpia. Con las flechas ↑ y ↓ recupera
     title: 'Moverse por las carpetas',
     summary: 'cd, rutas absolutas y relativas, .. y los ficheros ocultos.',
     exam: ['tai2025X-P29', 'tai2019-P31'],
-    body: `Para cambiar de carpeta se usa \`cd\` (*change directory*):
-- \`cd documentos\` entra en la carpeta documentos (ruta **relativa**: desde donde estás).
-- \`cd ..\` sube un nivel, a la carpeta padre.
-- \`cd /var/log\` va directo a esa carpeta (ruta **absoluta**: empieza por \`/\`, la raíz del sistema).
-- \`cd\` a secas, o \`cd ~\`, vuelve a tu carpeta personal (\`/home/alumno\`).
+    body: `Moverse por las carpetas es lo primero que se hace en cualquier servidor. Antes de ver la orden, conviene saber cómo está organizado el disco de un Linux, porque el examen pregunta para qué sirve cada carpeta del sistema.
 
-En Linux, los ficheros cuyo nombre empieza por punto (\`.bashrc\`, \`.config\`) están **ocultos**: \`ls\` no los muestra. Para verlos usa \`ls -a\` (*all*). Las letras que van tras un guion son **opciones**, y cambian el comportamiento de la orden.
+## El árbol de directorios
+En Linux no hay letras de unidad como \`C:\`: todo cuelga de un único punto de partida, la **raíz**, que se escribe \`/\`. Debajo hay unas carpetas con nombres y funciones fijas, iguales en casi todas las distribuciones (lo marca una norma llamada FHS, *Filesystem Hierarchy Standard*):
+- \`/etc\` guarda los **ficheros de configuración**: los del propio sistema operativo y los de los programas que se instalan después (\`/etc/hosts\`, \`/etc/nginx/\`, \`/etc/fstab\`…). Es la respuesta más preguntada.
+- \`/home\` contiene las **carpetas personales** de los usuarios: \`/home/alumno\`, \`/home/ana\`…
+- \`/root\` es la carpeta personal del **superusuario** root (no confundir con la raíz \`/\`).
+- \`/bin\` y \`/usr/bin\` guardan los **programas** (binarios) que usan todos los usuarios, como \`ls\` o \`cp\`; \`/sbin\` y \`/usr/sbin\`, los de administración.
+- \`/var\` guarda datos **variables**, que crecen con el uso. Dentro está \`/var/log\`, la carpeta estándar donde el sistema y los servicios escriben sus **registros** (*logs*).
+- \`/dev\` contiene los **dispositivos** representados como ficheros: el primer disco es \`/dev/sda\`, y su octava partición, \`/dev/sda8\`.
+- \`/tmp\` es para ficheros temporales, que se borran al reiniciar.
 
-Un detalle: \`/var/log\` es la carpeta estándar donde el sistema guarda sus **registros** (logs).`,
+## Cambiar de carpeta con cd
+La orden \`cd\` (*change directory*) te lleva a otra carpeta. Se le indica el destino con una ruta:
+- \`cd documentos\` entra en la carpeta documentos que hay **dentro de la actual**. Es una ruta **relativa**: se interpreta desde donde estás.
+- \`cd ..\` sube un nivel, a la carpeta **padre**. Los dos puntos siempre significan «la carpeta de arriba».
+- \`cd /var/log\` va directo a esa carpeta, estés donde estés. Es una ruta **absoluta**: empieza por \`/\`, la raíz.
+- \`cd\` a secas, o \`cd ~\`, te devuelve a tu carpeta personal (\`/home/alumno\`).
+
+## Ficheros ocultos y opciones
+En Linux, los ficheros cuyo nombre empieza por un punto (\`.bashrc\`, \`.config\`) están **ocultos**: \`ls\` no los muestra, para no llenar la pantalla de ficheros de configuración. Para verlos se usa \`ls -a\` (*all*, todos).
+
+Ese \`-a\` es una **opción**: una letra precedida de un guion que modifica lo que hace la orden. Casi todas las órdenes tienen opciones, y se pueden combinar: \`ls -la\` lista todo (\`-a\`) en formato largo (\`-l\`).`,
     setup: {
       dirs: [`${H}/documentos/oposicion`, `${H}/.config`],
       files: {
@@ -108,12 +131,18 @@ Un detalle: \`/var/log\` es la carpeta estándar donde el sistema guarda sus **r
     title: 'Crear y borrar',
     summary: 'mkdir, touch, rm y rmdir. Y por qué en Linux no hay papelera.',
     exam: ['tai2025X-S2-2'],
-    body: `- \`mkdir nombre\` crea una carpeta (*make directory*). Con \`-p\` crea también las intermedias que falten: \`mkdir -p a/b/c\`.
-- \`touch fichero\` crea un fichero vacío.
-- \`rm fichero\` borra un fichero (*remove*). **Cuidado: no hay papelera**, lo borrado desaparece.
-- \`rmdir carpeta\` borra una carpeta, pero **solo si está vacía**. Para borrar una carpeta con todo su contenido se usa \`rm -r carpeta\` (*recursivo*).
+    body: `Ahora vas a preparar la estructura de carpetas de un proyecto web. Necesitas cuatro órdenes, dos para crear y dos para borrar. Antes de empezar, mira con \`ls\` qué hay en tu carpeta.
 
-Vas a preparar la estructura de un proyecto web. Mira primero qué hay con \`ls\`.`,
+## Crear
+- \`mkdir nombre\` crea una carpeta (*make directory*). Si escribes \`mkdir a/b/c\` y no existen \`a\` ni \`b\`, falla. Con la opción \`-p\` (*parents*, padres) crea también todas las carpetas intermedias que falten: \`mkdir -p proyecto/web/css\` crea las tres de una vez.
+- \`touch fichero\` crea un **fichero vacío** (si ya existía, solo le cambia la fecha de modificación, que es para lo que se inventó).
+
+**Trampa del examen**: para crear un directorio en Linux la orden es \`mkdir\`. \`md\` es su equivalente en el **cmd de Windows**, y \`touch\` crea ficheros, no carpetas.
+
+## Borrar
+- \`rm fichero\` borra un fichero (*remove*). **Cuidado: en la terminal no hay papelera**; lo borrado desaparece y no se puede recuperar.
+- \`rmdir carpeta\` borra una carpeta, pero **solo si está vacía**. Es una protección: así no te llevas nada por delante sin querer.
+- Para borrar una carpeta **con todo lo que tiene dentro** se usa \`rm -r carpeta\`. La \`-r\` significa *recursivo*: entra en cada subcarpeta y lo borra todo.`,
     setup: {
       files: { [`${H}/basura.txt`]: 'esto sobra\n' },
       dirs: [`${H}/vacia`],
@@ -137,13 +166,18 @@ Vas a preparar la estructura de un proyecto web. Mira primero qué hay con \`ls\
     type: 'terminal',
     title: 'Leer ficheros y vigilar logs',
     summary: 'cat, head, tail y tail -f (pregunta del examen 2025).',
-    body: `Para ver el contenido de un fichero de texto:
-- \`cat fichero\` lo muestra entero.
-- \`head fichero\` muestra las **primeras** 10 líneas; \`head -n 5 fichero\`, las 5 primeras.
-- \`tail fichero\` muestra las **últimas** 10; \`tail -n 3 fichero\`, las 3 últimas.
-- \`tail -f fichero\` (*follow*) muestra el final y **se queda esperando**: cada línea nueva que se escriba aparece en pantalla. Es la forma clásica de **vigilar un log en tiempo real**. Se sale con Ctrl+C.
+    body: `Leer ficheros de texto es la tarea más habitual de un administrador: configuraciones, informes y, sobre todo, **logs**, los ficheros donde las aplicaciones van apuntando lo que hacen y los errores que encuentran. En tu carpeta hay un \`app.log\` con los registros de una aplicación de becas.
 
-En tu carpeta hay un \`app.log\` con los registros de una aplicación de becas.`,
+## Ver un fichero entero o solo un trozo
+- \`cat fichero\` muestra el fichero **entero** de una vez (el nombre viene de *concatenate*, porque también sirve para juntar varios).
+- \`head fichero\` muestra solo las **primeras 10 líneas** (la «cabeza»). Con \`-n\` eliges cuántas: \`head -n 5 fichero\`.
+- \`tail fichero\` muestra las **últimas 10 líneas** (la «cola»). \`tail -n 3 fichero\`, las tres últimas. En un log, lo último es lo más reciente, así que \`tail\` es lo que más se usa.
+
+## Vigilar un log en tiempo real
+\`tail -f fichero\` (*follow*, seguir) muestra el final del fichero y **se queda esperando**: cada línea nueva que la aplicación escriba aparece en pantalla en el momento. Es la forma clásica de **vigilar un log en directo** mientras reproduces un fallo, y es la respuesta cuando el examen pregunta cómo ver un registro «a medida que crece». Para salir, **Ctrl+C**.
+
+## Qué versión de Linux tengo
+Muchas distribuciones guardan su nombre y versión en un fichero de texto dentro de \`/etc\`. En Red Hat (RHEL) es \`/etc/redhat-release\`, así que \`cat /etc/redhat-release\` responde «Red Hat Enterprise Linux release 8.8». En casi todas las distribuciones modernas existe también \`/etc/os-release\`, con más detalle. El supuesto de 2019 preguntó justo esto, y entre las opciones había una que **borraba** el fichero: lee siempre la orden entera antes de elegirla.`,
     setup: {
       files: {
         [`${H}/app.log`]: APP_LOG,
@@ -166,14 +200,18 @@ En tu carpeta hay un \`app.log\` con los registros de una aplicación de becas.`
     title: 'Copiar, mover y escribir en ficheros',
     summary: 'cp, mv y las redirecciones > y >>.',
     exam: ['tai2025X-P30'],
-    body: `- \`cp origen destino\` **copia**. Para copiar una carpeta entera: \`cp -r\`.
-- \`mv origen destino\` **mueve**, y también **renombra**: \`mv viejo.txt nuevo.txt\`.
+    body: `Para organizar ficheros hacen falta dos órdenes, copiar y mover, y una idea nueva: mandar el resultado de una orden a un fichero en vez de a la pantalla.
 
-Las **redirecciones** mandan la salida de una orden a un fichero en vez de a la pantalla:
-- \`echo "hola" > fichero.txt\` escribe «hola» en el fichero y **sobrescribe** lo que hubiera.
-- \`echo "adiós" >> fichero.txt\` **añade** al final, sin borrar.
+## Copiar y mover
+- \`cp origen destino\` **copia** un fichero (*copy*). Si el destino es una carpeta, la copia se deja dentro con el mismo nombre. Para copiar una carpeta entera, con todo lo que contiene, hace falta \`-r\` (recursivo): \`cp -r web web_copia\`.
+- \`mv origen destino\` **mueve** un fichero (*move*). Y como mover un fichero a la misma carpeta con otro nombre es cambiarle el nombre, \`mv\` es también la orden para **renombrar**: \`mv PAGOS RECIBOS\` deja el fichero PAGOS con el nombre RECIBOS. En Linux no existe una orden «rename» de uso habitual: se renombra con \`mv\`.
 
-Confundir \`>\` con \`>>\` es la forma más rápida de perder un fichero de configuración.`,
+## Redirecciones
+Normalmente, lo que imprime una orden sale en la pantalla. Una **redirección** lo manda a un fichero:
+- \`echo "hola" > fichero.txt\` escribe «hola» en el fichero. Si el fichero no existía, lo crea; si existía, **lo sobrescribe** y se pierde lo que hubiera.
+- \`echo "adiós" >> fichero.txt\` **añade** la línea al final, sin borrar nada.
+
+\`echo\` simplemente imprime el texto que le das; combinado con una redirección, sirve para escribir en ficheros. Confundir \`>\` con \`>>\` es la forma más rápida de perder un fichero de configuración: si dudas, \`>>\`.`,
     setup: {
       files: {
         [`${H}/config.txt`]: 'puerto=8080\nbbdd=db01\n',
@@ -199,13 +237,25 @@ Confundir \`>\` con \`>>\` es la forma más rápida de perder un fichero de conf
     type: 'terminal',
     title: 'Buscar: grep, find y tuberías',
     summary: 'Encontrar texto dentro de ficheros y ficheros dentro de carpetas.',
-    body: `- \`grep patrón fichero\` muestra las **líneas que contienen** el patrón. Opciones útiles: \`-i\` (ignora mayúsculas), \`-n\` (numera las líneas), \`-c\` (solo las cuenta) y \`-v\` (las que NO lo contienen).
-- \`find ruta -name "*.conf"\` busca **ficheros por nombre** recorriendo carpetas. El \`*\` es un comodín: «cualquier cosa».
+    body: `Cuando un log tiene miles de líneas, no se lee entero: se busca. Esta lección enseña a buscar **dentro** de los ficheros, a buscar **ficheros** por su nombre, y a encadenar órdenes, que es lo que hace realmente potente la terminal.
 
-La **tubería** \`|\` conecta la salida de una orden con la entrada de la siguiente. Es lo que hace potente la terminal:
-\`grep ERROR app.log | wc -l\` → \`wc -l\` cuenta las líneas que le llegan; en total, «cuántos errores hay».
+## Buscar texto: grep
+\`grep patrón fichero\` muestra solo las **líneas que contienen** el patrón (el texto buscado). \`grep ERROR app.log\` enseña únicamente las líneas con la palabra ERROR. Sus opciones más útiles:
+- \`-i\` ignora mayúsculas y minúsculas (encuentra «error», «Error» y «ERROR»);
+- \`-n\` numera las líneas, para saber dónde están;
+- \`-c\` no las muestra, solo **las cuenta**;
+- \`-v\` invierte la búsqueda: muestra las líneas que **no** contienen el patrón;
+- \`-r\` busca en todos los ficheros de una carpeta y sus subcarpetas.
 
-Y puedes combinarlo con las redirecciones: \`grep ERROR app.log > errores.txt\`.`,
+## Buscar ficheros: find
+\`find ruta -name "patrón"\` recorre la carpeta indicada y todas las que tiene dentro, y lista los ficheros cuyo nombre encaja. El asterisco \`*\` es un **comodín** que significa «cualquier cosa»: \`find /etc -name "*.conf"\` encuentra todos los ficheros acabados en .conf. Las comillas evitan que la shell intente expandir el asterisco antes de tiempo.
+
+## Tuberías
+La **tubería** (*pipe*), el símbolo \`|\`, conecta la salida de una orden con la entrada de la siguiente, de modo que el resultado de una pasa a ser el material de trabajo de la otra. Así se construyen operaciones complejas con piezas sencillas:
+
+\`grep ERROR app.log | wc -l\` → \`grep\` saca las líneas de error y \`wc -l\` (*word count*, contar líneas) cuenta las que le llegan. En total: «cuántos errores hay».
+
+Y se combina con las redirecciones de la lección anterior: \`grep ERROR app.log > errores.txt\` guarda solo las líneas de error en un fichero nuevo.`,
     setup: {
       files: {
         [`${H}/app.log`]: APP_LOG,
@@ -231,18 +281,34 @@ Y puedes combinarlo con las redirecciones: \`grep ERROR app.log > errores.txt\`.
     type: 'terminal',
     title: 'Permisos, chmod y sudo',
     summary: 'Leer rwxr-xr-x, cambiar permisos y actuar como administrador.',
-    body: `\`ls -l\` muestra los ficheros en formato largo. La primera columna son los **permisos**, por ejemplo \`-rwxr-xr--\`:
-- El primer carácter indica el tipo: \`-\` fichero, \`d\` directorio.
-- Luego van tres grupos de tres: **dueño**, **grupo** y **otros**.
-- **r** = leer (vale 4), **w** = escribir (vale 2), **x** = ejecutar (vale 1).
+    body: `En Linux cada fichero tiene un **dueño**, un **grupo** y unos **permisos** que dicen quién puede hacer qué con él. Es la primera línea de defensa del sistema: impide que un usuario lea los datos de otro o que cualquiera modifique la configuración.
 
-Por eso se escriben con números: \`rwx\` = 4+2+1 = **7**, \`r-x\` = 4+1 = **5**, \`r--\` = **4**. Así, \`755\` = rwxr-xr-x y \`644\` = rw-r--r--.
+## Leer los permisos
+\`ls -l\` muestra los ficheros en **formato largo**, con una línea por fichero. La primera columna son los permisos, por ejemplo \`-rwxr-xr--\`. Se leen así:
+- El **primer carácter** indica el tipo: \`-\` es un fichero normal y \`d\` un directorio.
+- Los nueve siguientes son **tres grupos de tres letras**: los permisos del **dueño**, los del **grupo** y los de **todos los demás** (*otros*).
+- En cada grupo, **r** (*read*) es leer, **w** (*write*) es escribir y **x** (*execute*) es ejecutar. Un guion en su lugar significa que ese permiso falta.
 
-\`chmod\` cambia permisos: \`chmod 600 fichero\` (solo el dueño lee y escribe) o, en forma simbólica, \`chmod +x script.sh\` (añade ejecución).
+En el ejemplo, el dueño puede todo (\`rwx\`), el grupo puede leer y ejecutar (\`r-x\`) y los demás solo leer (\`r--\`).
 
-Un **script** es un fichero con órdenes. Para lanzarlo se escribe \`./script.sh\`, y necesita permiso de ejecución.
+## Los permisos en números
+Cada permiso tiene un valor: **r vale 4, w vale 2 y x vale 1**. Sumando los de cada grupo sale una cifra del 0 al 7:
+- \`rwx\` = 4 + 2 + 1 = **7**;
+- \`r-x\` = 4 + 1 = **5**;
+- \`rw-\` = 4 + 2 = **6**;
+- \`r--\` = **4**.
 
-Por último, hay carpetas del sistema, como \`/etc\`, donde solo puede escribir **root**, el administrador. Para ejecutar una orden como root se antepone \`sudo\`.`,
+Con tres cifras, una por grupo, se describen todos los permisos: \`755\` es \`rwxr-xr-x\` (lo típico de un programa) y \`644\` es \`rw-r--r--\` (lo típico de un fichero de texto). Esa notación de una cifra por cada trío de bits es **octal**.
+
+## Cambiarlos: chmod
+\`chmod\` (*change mode*) cambia los permisos. Admite dos formas:
+- **numérica**: \`chmod 600 claves.txt\` deja \`rw-------\`: solo el dueño lee y escribe, y nadie más puede ni mirarlo;
+- **simbólica**: \`chmod +x script.sh\` añade el permiso de ejecución, \`chmod g-w fichero\` quita la escritura al grupo, \`chmod o=r fichero\` deja a los demás solo lectura.
+
+Un **script** es un fichero de texto con una lista de órdenes. Para lanzarlo se escribe su ruta, \`./script.sh\` (el \`./\` significa «el que está en esta carpeta»), y para eso necesita **permiso de ejecución**.
+
+## El administrador: root y sudo
+Hay carpetas del sistema, como \`/etc\`, donde solo puede escribir **root**, el superusuario, que tiene permiso para todo. Trabajar siempre como root es peligroso (un error borra el sistema), así que se trabaja como usuario normal y, cuando hace falta, se antepone \`sudo\` a la orden: \`sudo touch /etc/taiplay.conf\` la ejecuta con los privilegios de root, tras pedir tu contraseña.`,
     setup: {
       files: {
         [`${H}/backup.sh`]: '#!/bin/bash\necho "Copiando ficheros de configuración..."\nmkdir -p /tmp/backup\ncp config.txt /tmp/backup/\necho "Copia terminada"\n',
@@ -269,16 +335,33 @@ Por último, hay carpetas del sistema, como \`/etc\`, donde solo puede escribir 
     type: 'terminal',
     title: 'Administrar el servidor web01',
     summary: 'Exactamente lo que preguntan los supuestos: uname, systemctl, ss, ip route y tar.',
-    body: `Eres el técnico de sistemas del **supuesto II de 2025**: el servidor **web01** (RHEL 8.8, en la DMZ) tiene que servir la web con **nginx**. Sigue los objetivos; cada uno corresponde a una pregunta real del examen.
+    body: `Eres el técnico de sistemas del **supuesto II de 2025**: el servidor **web01** (con RHEL 8.8, Red Hat Enterprise Linux, y situado en la **DMZ**, la zona de la red que da servicio hacia fuera) tiene que servir la web con **nginx**, un servidor web. Cada objetivo de esta práctica corresponde a una pregunta real de aquel examen.
 
-- \`uname -r\` muestra la versión del **kernel** (útil cuando avisan de una vulnerabilidad).
-- \`systemctl\` gestiona los **servicios** de systemd:
-  - \`systemctl status nginx\` muestra su estado.
-  - \`systemctl start nginx\` lo arranca **ahora**.
-  - \`systemctl enable nginx\` hace que arranque **solo al encender** el servidor. start y enable son cosas distintas.
-- \`ss -ltn\` lista los puertos **TCP** en **escucha** (*listening*), en formato **numérico**.
-- \`ip route show\` muestra la tabla de rutas, e \`ip route get IP\` dice qué camino usaría el kernel para llegar a esa IP.
-- \`tar -czf copia.tar.gz carpeta/\` crea una copia comprimida: **c**rear, g**z**ip, **f**ichero.`,
+## La versión del kernel: uname
+Cuando se publica una vulnerabilidad que afecta a cierta versión del kernel de Linux, lo primero es saber cuál tiene tu servidor. \`uname\` muestra información del sistema, y su opción \`-r\` (*release*) muestra **la versión del kernel**: \`uname -r\` → \`4.18.0-477.el8.x86_64\`. Otras opciones: \`-o\` muestra el nombre del sistema operativo y \`-a\`, todo junto.
+
+## Los servicios: systemctl
+Un **servicio** (o demonio) es un programa que funciona en segundo plano, sin ventana, esperando peticiones: el servidor web, la base de datos, el SSH. En las distribuciones actuales los gestiona **systemd**, y se manejan con la orden \`systemctl\` seguida de una acción y del nombre del servicio:
+- \`systemctl status nginx\` muestra si está activo, desde cuándo y sus últimos mensajes.
+- \`systemctl start nginx\` lo **arranca ahora**; \`stop\` lo para.
+- \`systemctl restart nginx\` lo **reinicia** (lo para y lo vuelve a arrancar), por ejemplo tras cambiar su configuración. Si el servicio se llama \`tomcat9.service\`, se reinicia con \`systemctl restart tomcat9\`: el sufijo \`.service\` es opcional.
+- \`systemctl enable nginx\` hace que **arranque automáticamente al encender** el servidor; \`disable\` lo quita del arranque.
+
+**Trampa típica**: \`start\` y \`enable\` son cosas distintas. \`start\` lo arranca ahora, pero tras reiniciar el servidor no volverá; \`enable\` lo deja configurado para el arranque, pero no lo arranca en ese momento. Para las dos cosas a la vez existe \`systemctl enable --now nginx\`.
+
+## Los puertos en escucha: ss
+Un servicio de red **escucha** en un puerto (el 80 para la web) a la espera de conexiones. \`ss\` (*socket statistics*) lista las conexiones y puertos del sistema. Con \`ss -ltn\` pides los que están en escucha (**l**, *listening*), solo **TCP** (**t**) y en formato **numérico** (**n**: el puerto como 80 y no como «http»). Es la forma rápida de comprobar si nginx está atendiendo. (La orden antigua equivalente era \`netstat -ltn\`.)
+
+## La tabla de rutas: ip route
+La **tabla de rutas** dice por dónde debe salir cada paquete según su destino. En Linux moderno se consulta con \`ip route show\` (o \`ip route\` a secas). Y \`ip route get 10.30.20.30\` va más allá: dice qué ruta **efectiva** usaría el kernel para llegar a esa IP concreta, con la **interfaz** de red y el **siguiente salto** (el router al que se entrega). **Trampa**: \`route print\` y \`tracert\` son órdenes de **Windows**.
+
+## Copias comprimidas: tar
+\`tar\` empaqueta muchos ficheros en uno solo, y puede además comprimirlo. Sus opciones se escriben juntas:
+- **c**: crear un paquete nuevo (para extraer se usa **x**);
+- **z**: comprimirlo con gzip, por eso el resultado acaba en \`.tar.gz\`;
+- **f**: el siguiente argumento es el nombre del fichero que se crea.
+
+\`tar -czf config_backup.tar.gz /srv/app/config/\` crea la copia de esa carpeta. Fíjate en el orden: **primero el fichero destino** y después lo que se copia.`,
     setup: {
       cwd: H,
       files: {
@@ -308,26 +391,36 @@ Por último, hay carpetas del sistema, como \`/etc\`, donde solo puede escribir 
     title: 'Procesos, journalctl y kill',
     summary: 'Por qué no arranca un servicio: el diario de systemd, quién ocupa el puerto y cómo terminar un proceso.',
     exam: ['tai2025X-S2-14'],
-    body: `La aplicación de becas de **web01** es el servicio \`becas\` y escucha en el puerto **8080**. Esta mañana no arranca, y además el servidor va lentísimo.
+    body: `La aplicación de becas de **web01** es el servicio \`becas\` y escucha en el puerto **8080**. Esta mañana no arranca, y además el servidor va lentísimo. Vas a resolver los dos problemas con las herramientas que se usan en cualquier servidor real.
 
-## Cuando un servicio no arranca
-\`systemctl start\` solo te dirá «Job for becas.service failed». El **porqué** está en el **diario de systemd**:
+## Cuando un servicio no arranca: journalctl
+\`systemctl start becas\` solo te dirá algo como «Job for becas.service failed»: que ha fallado, pero no por qué. El **porqué** está en el **diario** (*journal*) de systemd, el registro centralizado donde todos los servicios dejan sus mensajes. Se consulta con \`journalctl\`, y sus opciones sirven para filtrar:
 \`\`\`
-journalctl -u becas          # solo las entradas de ese servicio
+journalctl -u becas          # solo las entradas de esa unidad (servicio)
+journalctl -u nginx -n 50    # las 50 últimas líneas de nginx
 journalctl -xeu becas        # salta al final (-e) y añade explicaciones (-x)
-journalctl -p err            # solo errores, de todo el sistema
+journalctl -p err            # solo los errores, de todo el sistema
 journalctl -f                # en directo, como tail -f
 \`\`\`
-\`systemctl status becas\` también enseña las últimas líneas del diario.
+- \`-u\` (*unit*) elige el servicio.
+- \`-n\` dice **cuántas líneas** del final mostrar. El examen preguntó cómo ver las 50 últimas de nginx: \`journalctl -u nginx -n 50\`.
+
+\`systemctl status becas\` también enseña las últimas líneas del diario de ese servicio, y suele bastar para ver el error.
 
 ## Quién ocupa un puerto
-\`ss -ltnp\` añade la columna **Process**: el programa y su **PID** (identificador de proceso) que escucha en cada puerto. Sin sudo solo verás los procesos que son tuyos.
+Dos programas no pueden escuchar a la vez en el mismo puerto. Si otro proceso ya tiene el 8080, \`becas\` no puede arrancar. \`ss -ltnp\` añade a la lista de puertos en escucha la columna **Process**: qué programa los ocupa y su **PID**. Sin \`sudo\` solo verás los procesos que son tuyos.
 
-## Procesos
-- \`ps aux\` lista **todos** los procesos con su usuario, PID, %CPU y %MEM (\`ps -ef\` es la variante de estilo System V).
-- \`ps aux --sort=-%cpu\` los ordena por consumo de CPU, de más a menos; \`top\` hace lo mismo en directo.
-- \`kill PID\` manda **SIGTERM** (15): le pide al proceso que termine ordenadamente. \`kill -9 PID\` manda **SIGKILL**: lo mata en seco, sin que pueda guardar ni limpiar nada. Úsalo solo si el primero no funciona.
-- Solo puedes matar tus procesos; los de otros usuarios necesitan \`sudo\`.`,
+## Procesos: ps y top
+Un **proceso** es un programa en ejecución, y cada uno tiene un número único, el **PID** (*process identifier*).
+- \`ps aux\` lista **todos** los procesos, con su usuario, PID, porcentaje de CPU (%CPU) y de memoria (%MEM). \`ps -ef\` es una variante con otro formato (el estilo de los Unix System V).
+- \`ps aux --sort=-%cpu\` los ordena por consumo de CPU, de más a menos (el \`-\` significa descendente). \`top\` muestra lo mismo en directo, refrescándose cada pocos segundos.
+
+## Terminar un proceso: kill
+\`kill\` envía una **señal** a un proceso, un aviso que le dice qué hacer:
+- \`kill PID\` envía **SIGTERM** (la señal 15): le **pide** que termine de forma ordenada, cerrando ficheros y guardando lo que tenga pendiente.
+- \`kill -9 PID\` envía **SIGKILL**: el kernel lo **mata en seco**, sin darle opción a limpiar nada. Úsalo solo si el primero no funciona.
+
+Solo puedes terminar tus propios procesos; los de otros usuarios necesitan \`sudo\`.`,
     setup: {
       services: { becas: { description: 'Aplicación de becas', active: false, enabled: true, port: 8080, cmd: '/usr/bin/java -jar /srv/becas/becas.jar' } },
       procs: [
@@ -358,28 +451,37 @@ journalctl -f                # en directo, como tail -f
     type: 'terminal',
     title: 'Diagnosticar la red y abrir el cortafuegos',
     summary: 'ping, traceroute, ss y firewall-cmd --add-port: de «no llega» a la causa.',
-    body: `Los usuarios de la red **10.30.16.0/20** dicen que no pueden abrir la nueva aplicación de **web01** (\`https://web01:8443\`). Vamos a diagnosticarlo **de abajo arriba**, capa a capa.
+    body: `Los usuarios de la red **10.30.16.0/20** dicen que no pueden abrir la nueva aplicación de **web01** (\`https://web01:8443\`). Vas a diagnosticarlo **de abajo arriba**, capa a capa, como se hace en la realidad: primero si hay red, luego por dónde va, después si el servicio escucha y, al final, si el cortafuegos lo deja pasar.
 
 ## 1. ¿Hay red? ping
-\`ping\` manda paquetes **ICMP** de eco y mide cuánto tardan en volver.
+\`ping\` envía paquetes **ICMP** de eco (ICMP es un protocolo de control que acompaña a IP; el «eco» es un mensaje que pide «devuélveme esto») y mide cuánto tardan en volver.
 \`\`\`
 ping -c 3 172.19.50.1       # la puerta de enlace
 ping -c 3 db01              # por nombre: comprueba también la resolución (/etc/hosts o DNS)
 \`\`\`
-En Linux, \`ping\` **no se para solo**: \`-c\` indica cuántos paquetes enviar (en Windows envía 4 y para; allí se usa \`-n\`). Ojo: que un equipo no responda al ping **no** demuestra que esté caído; muchos cortafuegos bloquean ICMP.
+En Linux, \`ping\` **no se para solo**: sigue hasta que pulsas Ctrl+C. Con \`-c\` (*count*) indicas cuántos paquetes enviar. (En Windows envía 4 y para, y el número se cambia con \`-n\`.)
+
+Ojo: que un equipo no responda al ping **no** demuestra que esté caído, porque muchos cortafuegos bloquean ICMP. Y hacer ping a un **nombre** comprueba dos cosas a la vez: que el nombre se traduce a IP y que esa IP responde.
 
 ## 2. ¿Por dónde va? traceroute
-\`traceroute 10.30.16.45\` lista los **routers** (saltos) que atraviesan los paquetes. Un salto con \`* * *\` no responde; si a partir de uno ya no contesta nadie, el problema está ahí. En Windows la orden se llama \`tracert\`.
+\`traceroute 10.30.16.45\` lista los **routers** (los saltos) que atraviesan los paquetes hasta el destino. Un salto con \`* * *\` no ha respondido; si a partir de uno ya no contesta nadie, el problema está ahí. En Windows la orden se llama \`tracert\`.
 
-## 3. ¿Escucha el servicio? ss
-\`ss -ltn\` muestra los puertos TCP en escucha. Si la aplicación no aparece, el problema es del servicio, no de la red.
+## 3. ¿Escucha el servicio? ss y nc
+\`ss -ltn\` muestra los puertos TCP en escucha en la propia máquina. Si la aplicación no aparece, el problema es del servicio, no de la red.
+
+Desde **otra** máquina se comprueba con **netcat** (\`nc\`), la navaja suiza de las conexiones: \`nc -vz 10.30.20.30 3306\` intenta abrir una conexión TCP a ese puerto y dice si lo ha conseguido, sin enviar datos (**-z**, modo de exploración) y explicando el resultado (**-v**, *verbose*). Es una prueba de **capa 4** (transporte): sirve para saber si llegas al puerto de MySQL sin tener instalado el cliente de MySQL. El supuesto de 2025 lo preguntó tal cual.
 
 ## 4. ¿Lo deja pasar el cortafuegos? firewall-cmd
-Si escucha pero desde fuera no llega, mira \`firewall-cmd --list-all\`. Para abrir un **puerto** (en lugar de un servicio con nombre):
+Si el servicio escucha pero desde fuera no se llega, el culpable suele ser el **cortafuegos** (*firewall*), el filtro que decide qué conexiones entran. En RHEL es **firewalld**, y se maneja con \`firewall-cmd\`:
+- \`firewall-cmd --list-all\` muestra lo que está permitido en la zona activa.
+- Para abrir un **puerto** concreto (en lugar de un servicio con nombre, como \`--add-service=https\`):
 \`\`\`
 sudo firewall-cmd --permanent --add-port=8443/tcp
 sudo firewall-cmd --reload
-\`\`\``,
+\`\`\`
+\`--permanent\` guarda la regla para que sobreviva a un reinicio, pero **no la aplica todavía**; \`--reload\` recarga la configuración y la pone en marcha. Hacen falta los dos pasos.
+
+Para la tabla de rutas, recuerda de la lección anterior: \`ip route show\` en Linux; \`route print\` es de Windows.`,
     setup: {
       services: { becas: { description: 'Aplicación de becas (HTTPS)', active: true, enabled: true, port: 8443 } },
       setup: (sh) => {
@@ -409,25 +511,28 @@ sudo firewall-cmd --reload
     type: 'terminal',
     title: 'Disco lleno y fsck',
     summary: 'df -h, du -sh, vaciar un log y reparar una partición con fsck -y (examen 2024).',
-    body: `Llegan dos avisos del servidor: **/var está casi lleno** y, tras un reinicio, **la partición de la web de profesores (/dev/sda8) no se ha montado** por errores.
+    body: `Llegan dos avisos del servidor: **/var está casi lleno** y, tras un reinicio, **la partición de la web de profesores (/dev/sda8) no se ha montado** por errores. Primero hay que liberar espacio y después reparar el disco.
 
-## Espacio: df y du
-- \`df -h\` (*disk free*) muestra cada sistema de ficheros montado: tamaño, usado, disponible y **% de uso**. \`-h\` = unidades legibles.
-- \`du -sh ruta\` (*disk usage*) dice **cuánto ocupa** una carpeta. Para encontrar al culpable: \`du -sh /var/log/*\`, y vas bajando.
+## Cuánto espacio queda: df
+\`df\` (*disk free*) muestra cada **sistema de ficheros montado** (cada disco o partición que está en uso) con su tamaño, lo usado, lo disponible y el **porcentaje de uso**. Con \`-h\` (*human*) las cifras salen en unidades legibles (G, M) en vez de en bloques.
 
-Para recuperar el espacio de un log enorme, lo más seguro es **vaciarlo** sin borrarlo:
+## Qué ocupa tanto: du
+\`du\` (*disk usage*) dice **cuánto ocupa** una carpeta. Con \`-s\` da el total de cada elemento en vez de listar cada fichero, y con \`-h\`, en unidades legibles. Para encontrar al culpable se va bajando: \`du -sh /var/*\`, luego \`du -sh /var/log/*\`, y así hasta dar con el fichero enorme.
+
+Para recuperar el espacio de un log gigante, lo más seguro es **vaciarlo** sin borrarlo:
 \`\`\`
 sudo truncate -s 0 /var/log/becas/debug.log
 \`\`\`
-Si lo borras con \`rm\` mientras el servicio lo tiene abierto, el espacio **no se libera** hasta que el servicio se reinicia.
+\`truncate -s 0\` deja el fichero con tamaño cero. ¿Por qué no \`rm\`? Porque si lo borras mientras el servicio lo tiene abierto, el espacio **no se libera** hasta que el servicio se reinicia: el fichero desaparece de la carpeta, pero el proceso lo sigue usando.
 
-## Reparar: fsck
-\`fsck\` (*file system check*) comprueba y repara un sistema de ficheros:
-- Debe estar **desmontado**: reparar algo en uso lo destrozaría.
-- Sin opciones, **pregunta** antes de cada reparación. \`-y\` responde «sí» a todo (lo que se usa al arrancar un servidor); \`-n\` solo mira.
-- Código de salida: **0** limpio, **1** errores corregidos, **4** quedan errores.
+## Reparar un sistema de ficheros: fsck
+Un apagado brusco puede dejar inconsistente la estructura interna de un sistema de ficheros, y entonces el sistema se niega a montarlo. \`fsck\` (*file system check*) lo **comprueba y lo repara**:
+- El sistema de ficheros debe estar **desmontado**: reparar algo que se está usando lo destrozaría.
+- Sin opciones, \`fsck\` **pregunta** antes de cada reparación. Con \`-y\` responde «sí» a todo y repara de forma **automática**, que es lo que se hace en un servidor (y lo que pidió el supuesto de 2024: \`fsck -y /dev/sda8\`). Con \`-n\` solo revisa, sin tocar nada.
+- Su **código de salida** (el número que devuelve al terminar) dice cómo ha ido: **0** estaba limpio, **1** había errores y se han corregido, **4** quedan errores sin corregir.
 
-Después se monta con \`mount\`. Si está en **/etc/fstab**, basta con \`mount /srv/profesores\` o \`mount -a\`.`,
+## Montarlo de nuevo: mount
+**Montar** es enganchar un sistema de ficheros a una carpeta del árbol, para que su contenido aparezca ahí. \`mount /dev/sda8 /srv/profesores\` lo monta en esa carpeta. Si la partición está declarada en **/etc/fstab** (el fichero que lista lo que se monta al arrancar), basta con \`mount /srv/profesores\` o con \`mount -a\`, que monta todo lo que falte de esa lista.`,
     setup: {
       dirs: ['/srv/profesores'],
       files: {
@@ -464,25 +569,27 @@ Después se monta con \`mount\`. Si está en **/etc/fstab**, basta con \`mount /
     type: 'terminal',
     title: 'Ampliar un volumen LVM en caliente',
     summary: 'pvs, vgs, lvs, lvextend y xfs_growfs: el supuesto de db01 (examen 2025).',
-    body: `Estás en **db01** (RHEL 8.8). \`/contenido\` está casi lleno y hay que ampliarlo a **600 GiB** sin parar el servicio, sin cambiar el punto de montaje y sin añadir discos.
+    body: `Estás en **db01** (RHEL 8.8). La carpeta \`/contenido\` está casi llena y hay que ampliarla a **600 GiB** sin parar el servicio, sin cambiar el punto de montaje y sin añadir discos. Con particiones normales sería casi imposible; con **LVM** es una tarea de dos órdenes.
 
-## LVM en tres capas
-1. **PV** (*physical volume*): un disco o partición que aporta espacio. \`pvs\`
-2. **VG** (*volume group*): un «saco» que junta el espacio de uno o varios PV. \`vgs\` muestra su tamaño y lo **libre** (VFree).
-3. **LV** (*logical volume*): lo que se reparte del VG y se formatea y monta como un disco. \`lvs\`
+## Qué es LVM
+**LVM** (*Logical Volume Manager*, gestor de volúmenes lógicos) es una capa entre los discos físicos y los sistemas de ficheros. En vez de formatear directamente una partición, se juntan los discos en un «saco» de espacio y de ahí se reparten volúmenes del tamaño que se quiera, que pueden **crecer** después sin tocar particiones. Tiene tres capas:
+1. **PV** (*physical volume*, volumen físico): un disco o una partición que aporta su espacio a LVM. Se listan con \`pvs\`.
+2. **VG** (*volume group*, grupo de volúmenes): el saco que junta el espacio de uno o varios PV. \`vgs\` muestra su tamaño y, en la columna **VFree**, el espacio **libre** todavía sin repartir.
+3. **LV** (*logical volume*, volumen lógico): un trozo del VG que se formatea y se monta como si fuera un disco. Se listan con \`lvs\`, y su ruta es \`/dev/<grupo>/<volumen>\`, por ejemplo \`/dev/vg_datos/lv_contenido\`.
 
-La gracia: un LV puede **crecer** mientras haya espacio libre en su VG, sin tocar particiones.
+La ventaja: un LV puede ampliarse **mientras haya espacio libre en su VG**, y si no lo hay, se añade otro disco al VG.
 
 ## Ampliar son DOS pasos
+Un volumen y el sistema de ficheros que lleva dentro son cosas distintas, como una caja y el mueble que has montado dentro de ella. Primero se agranda la caja y después el mueble:
 \`\`\`
-sudo lvextend -L 600G /dev/vg_datos/lv_contenido    # 1. el volumen
+sudo lvextend -L 600G /dev/vg_datos/lv_contenido    # 1. el volumen lógico
 sudo xfs_growfs /contenido                           # 2. el sistema de ficheros
 \`\`\`
-- \`-L 600G\` fija el tamaño final; \`-L +100G\` suma; \`-l +100%FREE\` usa todo lo libre.
-- Tras el paso 1, \`df\` **sigue diciendo 500G**: el sistema de ficheros no se entera hasta el paso 2. \`lvextend -r\` hace los dos a la vez.
-- **XFS** se amplía **montado** con \`xfs_growfs\` y **no se puede reducir**. Para ext4 se usa \`resize2fs\`.
+- En \`lvextend\`, \`-L 600G\` fija el **tamaño final**; \`-L +100G\` **suma** esa cantidad; \`-l +100%FREE\` usa todo lo libre del grupo.
+- Tras el paso 1, \`df\` **sigue diciendo 500G**: el sistema de ficheros no se entera de que tiene más sitio hasta el paso 2. Con \`lvextend -r\` se hacen los dos a la vez.
+- **XFS** (el sistema de ficheros por defecto de RHEL) se amplía **montado y en uso** con \`xfs_growfs\`, pero **no se puede reducir**. Para ext4 la herramienta es \`resize2fs\`.
 
-No hacen falta snapshots, ni fsck, ni desmontar: es una ampliación en línea.`,
+No hacen falta instantáneas (*snapshots*), ni \`fsck\`, ni desmontar: es una **ampliación en línea**. Esa es exactamente la secuencia que pedía la pregunta de reserva del supuesto de 2025: extender el volumen lógico y después ampliar en línea el XFS.`,
     setup: {
       dirs: ['/contenido'],
       setup: (sh) => {
@@ -517,9 +624,10 @@ No hacen falta snapshots, ni fsck, ni desmontar: es una ampliación en línea.`,
     type: 'concept',
     title: 'Tareas programadas con cron',
     summary: 'Leer una línea de crontab sin equivocarse (pregunta del examen 2025).',
-    body: `**cron** es el servicio de Linux que ejecuta tareas automáticamente en fechas y horas fijas: copias de seguridad nocturnas, limpieza de logs… Cada usuario edita sus tareas con \`crontab -e\` y las ve con \`crontab -l\`.
+    body: `**cron** es el servicio de Linux que ejecuta tareas automáticamente en fechas y horas fijas: copias de seguridad nocturnas, limpieza de logs, informes de cada lunes… Cada usuario tiene su propia lista de tareas, llamada **crontab** (tabla de cron). Se edita con \`crontab -e\` y se consulta con \`crontab -l\`.
 
-Cada línea tiene **5 campos de tiempo** y después la orden:
+## Los cinco campos
+Cada línea de la crontab es una tarea. Empieza con **5 campos de tiempo**, separados por espacios, y después va la orden que hay que ejecutar:
 
 \`\`\`
 ┌──────── minuto        (0-59)
@@ -531,15 +639,25 @@ Cada línea tiene **5 campos de tiempo** y después la orden:
 0 5 8 11 *  /usr/local/bin/backup.sh
 \`\`\`
 
-El \`*\` significa «cualquiera». La línea de arriba se lee: minuto 0, hora 5, día 8, mes 11 (noviembre), cualquier día de la semana. Es decir, **el 8 de noviembre a las 05:00**.
+La tarea se ejecuta cuando **todos** los campos coinciden con la fecha y hora actuales. Un asterisco \`*\` significa «cualquiera», es decir, ese campo no pone condiciones.
+
+La línea de arriba se lee campo a campo: minuto 0, hora 5, día 8, mes 11 (noviembre) y cualquier día de la semana. Es decir, **el 8 de noviembre a las 05:00**. Es exactamente la pregunta del examen de 2025.
+
+## Rangos, listas e intervalos
+Además de un número o un asterisco, cada campo admite:
+- un **rango** con guion: \`1-5\` en el día de la semana es de lunes a viernes;
+- una **lista** con comas: \`0,6\` es sábado y domingo;
+- un **intervalo** con barra: \`*/15\` en los minutos significa «cada 15 minutos» (en el 0, el 15, el 30 y el 45).
 
 Más ejemplos:
 - \`30 2 * * *\` → todos los días a las 02:30.
+- \`45 23 * * *\` → todos los días a las 23:45.
 - \`0 9 * * 1-5\` → de lunes a viernes a las 09:00.
-- \`*/15 * * * *\` → cada 15 minutos.
+- \`*/10 * * * *\` → cada 10 minutos.
 - \`0 0 1 * *\` → el día 1 de cada mes a medianoche.
 
-La trampa típica es leer «0 5» como 00:05. El primer campo son los **minutos**, no las horas.`,
+## La trampa
+Lo natural es leer la hora como «horas y minutos», pero cron lo pone al revés: **primero los minutos y después la hora**. \`0 5\` son las **05:00**, no las 00:05. Para escribir «a las 23:45» hay que poner \`45 23\`.`,
     quiz: [
       {
         q: '¿Cuándo se ejecuta «0 5 8 11 *»?',
@@ -569,27 +687,36 @@ La trampa típica es leer «0 5» como 00:05. El primer campo son los **minutos*
     title: 'Instalar software y programar tareas',
     summary: 'dnf (y su equivalente apt) y crontab: instala rsync y programa la copia nocturna.',
     exam: ['tai2019-P59'],
-    body: `Hay que dejar programada una copia de seguridad nocturna con \`backup.sh\`, que usa **rsync**.
+    body: `Hay que dejar programada una copia de seguridad nocturna con el script \`backup.sh\`, que usa **rsync** (un programa que copia carpetas transfiriendo solo lo que ha cambiado). Primero hay que comprobar si rsync está instalado e instalarlo si falta, y después programar la tarea.
 
-## Paquetes: depende de la familia
+## Paquetes y gestores de paquetes
+En Linux, el software no se instala descargando un instalador de una web: se instala en forma de **paquetes** (ficheros que contienen el programa, su configuración y la lista de otros paquetes que necesita, sus **dependencias**) desde unos **repositorios**, servidores oficiales de la distribución. Un **gestor de paquetes** se encarga de buscarlos, descargarlos con sus dependencias e instalarlos. Cuál se usa depende de la familia de la distribución:
+
 | | RHEL, Rocky, Fedora | Debian, Ubuntu |
 |---|---|---|
 | Gestor | \`dnf\` (antes \`yum\`) | \`apt\` (o \`apt-get\`) |
-| Paquetes | \`.rpm\` | \`.deb\` |
+| Formato de paquete | \`.rpm\` | \`.deb\` |
 | Instalar | \`dnf install -y x\` | \`apt update\` y \`apt install -y x\` |
 | Quitar | \`dnf remove x\` | \`apt remove x\` |
-| ¿Está? | \`dnf list installed x\` | \`apt list --installed x\` |
+| ¿Está instalado? | \`dnf list installed x\` | \`apt list --installed x\` |
 
-Instalar y quitar necesita **root**. \`-y\` contesta «sí» a la confirmación: imprescindible en scripts. En Debian/Ubuntu, \`apt update\` **no actualiza nada**: descarga la lista de paquetes disponibles (si no, \`apt install\` dice *Unable to locate package*).
+Instalar y quitar programas necesita **root**, así que se antepone \`sudo\`. La opción \`-y\` contesta «sí» a la pregunta de confirmación, imprescindible en scripts que no tienen a nadie delante.
 
-## Tareas: crontab
-Ya sabes leer una línea de cron (lección anterior). Para **instalarla**:
-- \`crontab -l\` muestra tu crontab; \`crontab -e\` la abre en el editor; \`crontab -r\` la borra.
-- Sin editor (como aquí o en un script), se instala desde un fichero o una tubería:
+## apt update frente a apt upgrade
+Es la confusión más preguntada en Debian/Ubuntu:
+- \`apt update\` **no actualiza ningún programa**: descarga de todas las fuentes configuradas (los repositorios) **la lista de paquetes disponibles** y sus versiones. Si no lo haces nunca, \`apt install\` puede responder *Unable to locate package*, porque no conoce el paquete.
+- \`apt upgrade\` **instala** las versiones nuevas de los paquetes que ya tienes, según esa lista.
+
+Por eso lo habitual es ejecutar los dos seguidos: \`apt update && apt upgrade\`.
+
+## Programar la tarea con crontab
+Ya sabes leer una línea de cron (lección anterior). Para manejar tu crontab:
+- \`crontab -l\` la muestra; \`crontab -e\` la abre en el editor de texto; \`crontab -r\` la **borra** entera.
+- Sin editor (como aquí, o dentro de un script), se instala desde una tubería: \`crontab -\` lee la tabla de lo que le llega por la entrada.
 \`\`\`
 echo "30 2 * * * /home/alumno/backup.sh" | crontab -
 \`\`\`
-Cuidado: eso **sustituye** la crontab entera.`,
+Cuidado: eso **sustituye** la crontab entera por esa única línea; si ya tenías otras tareas, se pierden.`,
     setup: {
       files: { [`${H}/backup.sh`]: { content: '#!/bin/bash\nrsync -a /srv/app/ /backup/app/\n', mode: '755' } },
     },
