@@ -5,7 +5,7 @@
 //
 // Una dependencia funcional es { l: ['A', 'B'], r: ['C'] }: AB → C.
 
-import { int, pick } from './random.js';
+import { int, pick, shuffle } from './random.js';
 
 const sortAttrs = (xs) => [...new Set(xs)].sort((a, b) => (a < b ? -1 : 1));
 const isLetters = (R) => R.every((a) => a.length === 1);
@@ -101,10 +101,10 @@ function randomRelation(rng) {
   const seen = new Set();
   for (let tries = 0; F.length < k && tries < 40; tries++) {
     const lsize = rng() < 0.65 ? 1 : 2;
-    const pool = [...R].sort(() => rng() - 0.5);
+    const pool = shuffle(R, rng);
     const l = sortAttrs(pool.slice(0, lsize));
     const rest = R.filter((a) => !l.includes(a));
-    const r = sortAttrs(rest.sort(() => rng() - 0.5).slice(0, rng() < 0.75 ? 1 : 2));
+    const r = sortAttrs(shuffle(rest, rng).slice(0, rng() < 0.75 ? 1 : 2));
     const id = `${l.join('')}>${r.join('')}`;
     if (seen.has(id)) continue;
     seen.add(id);
@@ -196,7 +196,7 @@ export const NORM_KINDS = {
     make(rng) {
       for (;;) {
         const { R, F } = randomRelation(rng);
-        const X = sortAttrs([...R].sort(() => rng() - 0.5).slice(0, rng() < 0.6 ? 1 : 2));
+        const X = sortAttrs(shuffle(R, rng).slice(0, rng() < 0.6 ? 1 : 2));
         const c = closure(X, F);
         if (c.set.length === X.length && rng() < 0.85) continue;
         const steps = c.steps.length
