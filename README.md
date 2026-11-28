@@ -232,11 +232,13 @@ que **cada lección práctica (terminal, PowerShell, IOS, SQL o web) se puede co
 solución de referencia y que ningún objetivo se cumple sin hacer nada. Si añades una lección,
 añade su solución a [tests/soluciones.js](tests/soluciones.js). También hay lint (`npm run lint`).
 
-Prueba en Chrome (`npm run e2e`, unos dos minutos): compila, sirve `dist/` y abre un Chrome de
+Prueba en Chrome (`npm run e2e`, unos tres minutos): compila, sirve `dist/` y abre un Chrome de
 verdad, sin dependencias, desde [scripts/e2e.mjs](scripts/e2e.mjs). En modo noche y día, y en
-escritorio y móvil, recorre todas las páginas (fichas, supuestos y lecciones), completa cada
-práctica tecleando esas mismas soluciones en la interfaz y avisa de errores en la consola, de lo
-que se sale a lo ancho y del texto con poco contraste. Para acotar:
+escritorio y móvil, recorre todas las páginas (fichas, supuestos y lecciones) y completa desde la
+interfaz cada lección y el test de cada ficha: las prácticas tecleando esas mismas soluciones, los
+tests, emparejar, el código y los retos con lo que trae la lección, y los ejercicios al azar
+reproduciéndolos en Node con los números que ha sacado la página. Avisa de errores en la consola,
+de lo que se sale a lo ancho y del texto con poco contraste. Para acotar:
 `node scripts/e2e.mjs --rutas web,ia --modos dia --pantallas movil` (`--ayuda` explica el resto).
 
 La portada no importa las lecciones ni los exámenes (se descargan al entrar en

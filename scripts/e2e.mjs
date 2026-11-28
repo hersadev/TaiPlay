@@ -6,8 +6,14 @@
 //   - la pantalla de acceso, la bienvenida y el botón de modo día;
 //   - abre todas las páginas: generales, cada ficha del temario, cada
 //     supuesto y cada lección de cada ruta;
-//   - completa las prácticas (terminal, PowerShell, IOS, SQL y web)
-//     tecleando las soluciones de referencia de tests/soluciones.js;
+//   - completa cada lección: las prácticas (terminal, PowerShell, IOS, SQL
+//     y web) tecleando las soluciones de referencia de tests/soluciones.js;
+//     los tests de lectura, emparejar, el código y los retos con lo que
+//     trae la propia lección; las tarjetas pasándolas todas; el test por
+//     temas reconociendo cada pregunta; y los ejercicios al azar
+//     reproduciendo en Node el mismo ejercicio (con los números que ha
+//     sacado Math.random en la página) para escribir su solución;
+//   - responde el test de cada ficha del temario;
 //   - y en cada página comprueba que no haya errores en la consola, que
 //     nada se salga a lo ancho y que el texto se lea (contraste mínimo).
 //
@@ -27,8 +33,12 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { TRACKS } from '../src/lessons/index.js';
+import { TRACKS, cargarTodas } from '../src/lessons/index.js';
 import { CODIGOS } from '../src/data/codigos.js';
+import { TEMAS } from '../src/data/temario/index.js';
+import { PROPIAS } from '../src/data/propias/preguntas.js';
+import { DRILL_KINDS, makeExercise } from '../src/engine/drills/index.js';
+import { buildPool } from '../src/engine/repaso/pool.js';
 import * as SOLUCIONES from '../tests/soluciones.js';
 
 const { values: opciones } = parseArgs({
@@ -72,6 +82,36 @@ const PRACTICAS = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Las lecciones completas (el catálogo de TRACKS solo trae los títulos), las
+// fichas y el banco de preguntas, para saber qué responder.
+const LECCIONES = new Map((await cargarTodas()).map((l) => [l.id, l]));
+const FICHAS = new Map(TEMAS.map((t) => [t.id, t]));
+const EXAMENES = new URL('../src/data/exams/', import.meta.url);
+const BANCO = [
+  ...readdirSync(EXAMENES)
+    .filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(new URL(f, EXAMENES))).parts.flatMap((part) => part.questions)),
+  ...PROPIAS,
+];
+const TIPO_DE_EJERCICIO = new Map(Object.entries(DRILL_KINDS).map(([kind, d]) => [d.label, kind]));
+
+// Para comparar textos de la página con los de los datos sin que importe
+// el formato (negritas, código, saltos de línea…).
+const normalizar = (s) => String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+// Se inyecta en cada página antes de que cargue: apunta los números que
+// devuelve Math.random (sin cambiarlos) para reproducir los ejercicios al azar.
+const APUNTAR_AZAR = `(() => {
+  const azar = Math.random;
+  const vistos = [];
+  Object.defineProperty(window, '__azar', { value: vistos });
+  Math.random = () => {
+    const v = azar();
+    vistos.push(v);
+    return v;
+  };
+})()`;
 
 function salir(mensaje) {
   console.error(mensaje);
@@ -199,6 +239,7 @@ async function abrirPestana(cdp, pantalla) {
     }
   });
   await send('Page.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: APUNTAR_AZAR });
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Emulation.setDeviceMetricsOverride', PANTALLA[pantalla]);
@@ -373,10 +414,13 @@ function salida() {
 
 // Enfoca un campo (por selector, o el input dentro de la etiqueta cuyo
 // texto case con el patrón) y selecciona lo que tenga, para escribir encima.
-function enfocar(selector, etiqueta) {
+// Con indice, el campo se busca dentro del elemento número indice de los
+// que casen con dentro (p. ej. el tercer <article>).
+function enfocar(selector, etiqueta, dentro, indice) {
+  const raiz = dentro ? document.querySelectorAll(dentro)[indice] : document;
   const el = etiqueta
-    ? [...document.querySelectorAll('main label')].find((l) => new RegExp(etiqueta).test(l.textContent))?.querySelector('input')
-    : document.querySelector(selector);
+    ? [...raiz.querySelectorAll('main label')].find((l) => new RegExp(etiqueta).test(l.textContent))?.querySelector('input')
+    : raiz?.querySelectorAll(selector)[0];
   if (!el) return false;
   el.focus();
   el.select?.();
@@ -385,9 +429,121 @@ function enfocar(selector, etiqueta) {
 
 const valorDe = (selector) => document.querySelector(selector)?.value ?? null;
 
+// Pulsa, dentro del elemento número indice de los que casen con dentro, el
+// botón cuyo texto sea exactamente texto (o cuyo texto o aria-label case
+// con el patrón).
+function pulsarEn(dentro, indice, { texto, patron }) {
+  const raiz = document.querySelectorAll(dentro)[indice];
+  const b = [...(raiz?.querySelectorAll('button') ?? [])].find((x) =>
+    texto != null ? x.textContent.trim() === String(texto).trim() : new RegExp(patron).test(x.getAttribute('aria-label') ?? '') || new RegExp(patron).test(x.textContent.trim()),
+  );
+  if (!b) return false;
+  b.click();
+  return true;
+}
+
+// Si la lección (o ficha) ya consta como completada en el progreso guardado.
+function completada(id) {
+  try {
+    return Boolean(JSON.parse(localStorage.getItem('taiplay:progress')).state.lessons[id]?.done);
+  } catch {
+    return false;
+  }
+}
+
+// Test de comprobación (lecciones de lectura y fichas): pulsa en cada
+// pregunta la opción con el texto de la correcta.
+async function responderQuiz(correctas) {
+  const tic = () => new Promise((r) => setTimeout(r, 0));
+  const caja = [...document.querySelectorAll('main h2')].find((h) => h.textContent === 'Comprueba que lo has entendido')?.closest('section');
+  if (!caja) return 'no encuentro el test';
+  const preguntas = caja.querySelectorAll('ol > li');
+  if (preguntas.length !== correctas.length) return `el test tiene ${preguntas.length} preguntas y la lección ${correctas.length}`;
+  for (const [i, texto] of correctas.entries()) {
+    const b = [...preguntas[i].querySelectorAll('button')].find((x) => x.textContent === texto);
+    if (!b) return `no encuentro la opción «${texto}»`;
+    b.click();
+    await tic();
+  }
+  return null;
+}
+
+// Emparejar: cada nombre de la izquierda con su función de la derecha.
+async function emparejar(parejas) {
+  const tic = () => new Promise((r) => setTimeout(r, 0));
+  const caja = [...document.querySelectorAll('main h2')].find((h) => h.textContent.startsWith('Empareja'))?.closest('section');
+  if (!caja) return 'no encuentro el juego';
+  const [izq, der] = [...caja.querySelectorAll('h3')].map((h) => h.nextElementSibling);
+  for (const { left, right } of parejas) {
+    const a = [...izq.querySelectorAll('button')].find((b) => b.textContent === left);
+    const b = [...der.querySelectorAll('button')].find((x) => x.textContent === right);
+    if (!a || !b) return `no encuentro la pareja «${left}»`;
+    a.click();
+    await tic();
+    b.click();
+    await tic();
+  }
+  return null;
+}
+
+// Tarjetas: las muestra y las da por sabidas hasta haberlas visto todas.
+async function repasarTarjetas(id) {
+  const tic = () => new Promise((r) => setTimeout(r, 0));
+  const hecha = () => JSON.parse(localStorage.getItem('taiplay:progress') ?? '{}').state?.lessons?.[id]?.done;
+  for (let n = 0; n < 3000 && !hecha(); n++) {
+    const b = [...document.querySelectorAll('main button')].find((x) => /^(Mostrar la respuesta|✓ La sabía|Empezar el repaso|Quiero \d+ nuevas más)/.test(x.textContent.trim()));
+    if (!b) return 'se queda sin tarjetas antes de completarla';
+    b.click();
+    await tic();
+  }
+  return hecha() ? null : 'no se completa';
+}
+
+// Test por temas: reconoce cada pregunta por su texto (correctas: texto
+// normalizado → textos normalizados de las respuestas buenas) y la acierta.
+async function hacerTest(id, correctas) {
+  const tic = () => new Promise((r) => setTimeout(r, 0));
+  const norm = (s) => String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const botones = () => [...document.querySelectorAll('main button')];
+  const hecha = () => JSON.parse(localStorage.getItem('taiplay:progress') ?? '{}').state?.lessons?.[id]?.done;
+  const desconocidas = [];
+  for (let ronda = 0; ronda < 3 && !hecha(); ronda++) {
+    for (let n = 0; n < 40; n++) {
+      const seguir = botones().find((b) => /^(Siguiente →|Ver el resultado)$/.test(b.textContent.trim()));
+      if (seguir) {
+        seguir.click();
+        await tic();
+        continue;
+      }
+      const caja = [...document.querySelectorAll('main section')].find((s) => /^Pregunta \d+ de \d+/.test(s.firstElementChild?.textContent ?? ''));
+      if (!caja) break;
+      const texto = caja.children[1].innerText;
+      const opciones = [...caja.children[2].querySelectorAll('button')];
+      const buenas = correctas[norm(texto)] ?? [];
+      const j = opciones.findIndex((b) => buenas.includes(norm(b.lastElementChild.textContent)));
+      if (j < 0) desconocidas.push(texto.slice(0, 60));
+      opciones[Math.max(j, 0)].click();
+      await tic();
+    }
+    if (!hecha()) botones().find((b) => b.textContent.trim() === 'Otra ronda')?.click();
+    await tic();
+  }
+  return hecha() ? null : `no lo supera${desconocidas.length ? `; no reconozco: ${desconocidas.map((t) => `«${t}…»`).join(', ')}` : ''}`;
+}
+
+// El ejercicio al azar que hay en pantalla: tipo (la pestaña activa),
+// enunciado y los números que ha sacado Math.random desde la última vez.
+function leerEjercicio() {
+  const tab = document.querySelector('main [aria-label="Tipo de ejercicio"] [aria-selected="true"]')?.textContent ?? '';
+  const enunciado = document.querySelector('main form > div')?.innerText ?? '';
+  const azar = [...window.__azar];
+  window.__azar.length = 0;
+  return { tipo: tab.replace(/^✓ /, '').slice(0, tab.replace(/^✓ /, '').lastIndexOf(' · ')), enunciado, azar };
+}
+
 // ── La prueba ───────────────────────────────────────────────────────────
 
-const total = { paginas: 0, practicas: 0, fallos: 0 };
+const total = { paginas: 0, lecciones: 0, fichas: 0, fallos: 0 };
 
 async function pasada(cdp, base, modo, pantalla) {
   console.log(`\n▸ ${modo === 'dia' ? 'modo día' : 'modo noche'} · ${pantalla === 'movil' ? 'móvil' : 'escritorio'}`);
@@ -415,7 +571,7 @@ async function pasada(cdp, base, modo, pantalla) {
     }
   };
   const ir = async (ruta, titulo) => {
-    await p.evaluar(`location.hash = ${JSON.stringify(`#/${ruta}`)}`);
+    await p.evaluar(`window.__azar.length = 0; location.hash = ${JSON.stringify(`#/${ruta}`)}`);
     const r = await p.llamar(listo, titulo ?? null);
     if (!r.ok) fallo(ruta || 'inicio', titulo ? `no sale la página «${titulo}» (h1: «${r.h1}»)` : 'la página no termina de cargar');
     return r.ok;
@@ -467,7 +623,15 @@ async function pasada(cdp, base, modo, pantalla) {
       await ir(seccion);
       const enlaces = await p.evaluar(`[...new Set([...document.querySelectorAll('main a[href^="${prefijo}"]')].map((a) => a.getAttribute('href').slice(2)))]`);
       if (!enlaces.length) fallo(seccion, 'no enlaza nada');
-      for (const ruta of enlaces) if (await ir(ruta)) await revisar(ruta);
+      for (const ruta of enlaces) {
+        if (!(await ir(ruta))) continue;
+        await revisar(ruta);
+        const ficha = FICHAS.get(ruta.split('/')[1]);
+        if (seccion !== 'temario' || !ficha) continue;
+        const error = await p.llamar(responderQuiz, ficha.quiz.map((q) => q.options[q.answer]));
+        if (error || !(await esperar(p, ficha.id))) fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
+        else total.fichas++;
+      }
       console.log(`  ${seccion}: ${enlaces.length} páginas`);
     }
   }
@@ -480,26 +644,18 @@ async function pasada(cdp, base, modo, pantalla) {
       const ruta = `aprende/${track.id}/${lesson.id}`;
       if (!(await ir(ruta, lesson.title))) continue;
       await revisar(ruta);
-      const soluciones = PRACTICAS[lesson.type];
-      if (!soluciones) continue;
-      if (!soluciones[lesson.id]) {
-        fallo(ruta, 'práctica sin solución de referencia en tests/soluciones.js');
-        continue;
-      }
       try {
-        await practicar(p, lesson, soluciones[lesson.id], pantalla);
+        const error = await completar(p, LECCIONES.get(lesson.id), pantalla);
+        if (error) fallo(ruta, error);
+        else hechas++;
       } catch (e) {
-        fallo(ruta, `la práctica se ha atascado: ${e.message}`);
+        fallo(ruta, `se ha atascado: ${e.message}`);
         continue;
       }
-      const faltan = await esperarCompletada(p);
-      if (faltan.length) fallo(ruta, `práctica sin completar; faltan: ${faltan.map((f) => `«${f}»`).join(', ')}`);
-      else hechas++;
-      await revisar(`${ruta} (práctica)`);
+      await revisar(`${ruta} (hecha)`);
     }
-    total.practicas += hechas;
-    const practicables = track.lessons.filter((l) => PRACTICAS[l.type]).length;
-    console.log(`  ${track.id}: ${track.lessons.length} lecciones${practicables ? `, ${hechas}/${practicables} prácticas completadas` : ''}`);
+    total.lecciones += hechas;
+    console.log(`  ${track.id}: ${hechas}/${track.lessons.length} lecciones completadas`);
   }
 
   for (const c of contraste.values()) {
@@ -508,6 +664,124 @@ async function pasada(cdp, base, modo, pantalla) {
   if (!fallos) console.log('  ✓ todo bien');
   total.fallos += fallos;
   await p.cerrar();
+}
+
+// Completa la lección como lo haría el alumno. Devuelve qué ha fallado, o
+// null si ha quedado completada.
+async function completar(p, lesson, pantalla) {
+  const sol = PRACTICAS[lesson.type];
+  if (sol) {
+    if (!sol[lesson.id]) return 'práctica sin solución de referencia en tests/soluciones.js';
+    await practicar(p, lesson, sol[lesson.id], pantalla);
+    const faltan = await esperarCompletada(p);
+    return faltan.length ? `práctica sin completar; faltan: ${faltan.map((f) => `«${f}»`).join(', ')}` : null;
+  }
+  let error = null;
+  if (lesson.type === 'drill') error = await ejercicios(p, lesson, pantalla);
+  else if (lesson.type === 'match') error = await p.llamar(emparejar, lesson.pairs);
+  else if (lesson.type === 'code') error = await codigo(p, lesson);
+  else if (lesson.type === 'flashcards') error = await p.llamar(repasarTarjetas, lesson.id);
+  else if (lesson.type === 'test') error = await p.llamar(hacerTest, lesson.id, respuestasDelTest(lesson.temas));
+  else error = await p.llamar(responderQuiz, lesson.quiz.map((q) => q.options[q.answer]));
+  if (error) return error;
+  return (await esperar(p, lesson.id)) ? null : 'no queda completada';
+}
+
+// Espera (hasta 5 s: los retos de JavaScript corren en un Worker) a que la
+// lección o ficha conste como completada.
+async function esperar(p, id) {
+  for (let i = 0; i < 50; i++) {
+    if (await p.llamar(completada, id)) return true;
+    await sleep(100);
+  }
+  return false;
+}
+
+// Para el test por temas: el texto de cada pregunta posible (de examen, de
+// las fichas y de las tarjetas) y el de sus respuestas buenas.
+function respuestasDelTest(temas) {
+  const pool = buildPool(temas, { questions: BANCO, temas: TEMAS });
+  const correctas = {};
+  for (const q of [...pool.exam, ...pool.ficha, ...pool.cards]) (correctas[normalizar(q.text)] ??= []).push(normalizar(q.options[q.answer]));
+  return correctas;
+}
+
+// Ejercicios al azar: el mismo ejercicio que la página se genera en Node con
+// los números que ha sacado allí Math.random. Por si algo más los ha usado
+// antes, se prueba a empezar en cada uno hasta que el enunciado coincide.
+function reproducir(kind, azar, enunciado) {
+  for (let k = 0; k < azar.length; k++) {
+    let i = k;
+    const rng = () => {
+      if (i >= azar.length) throw new Error('sin números');
+      return azar[i++];
+    };
+    try {
+      const ex = makeExercise(kind, rng);
+      // Las vallas de código (```xml) no se ven en la página.
+      if (normalizar(ex.prompt.replace(/```\w*/g, '')) === normalizar(enunciado)) return ex;
+    } catch {
+      // Con este comienzo no salen números suficientes: el siguiente.
+    }
+  }
+  return null;
+}
+
+async function ejercicios(p, lesson, pantalla) {
+  if (pantalla === 'movil' && !(await p.llamar(pulsar, '^Práctica$', 'main'))) return 'no encuentro la pestaña «Práctica»';
+  const necesarios = lesson.objectives.reduce((n, o) => n + o.need, 0);
+  for (let n = 0; n < necesarios + 5 && !(await p.llamar(completada, lesson.id)); n++) {
+    const { tipo, enunciado, azar } = await p.llamar(leerEjercicio);
+    const kind = TIPO_DE_EJERCICIO.get(tipo);
+    if (!kind) return `no sé qué tipo de ejercicio es «${tipo}»`;
+    const ex = reproducir(kind, azar, enunciado);
+    if (!ex) return `no he podido reproducir el ejercicio de ${kind}: «${enunciado.slice(0, 80)}»`;
+    if (ex.choices) {
+      if (!(await p.llamar(pulsarEn, 'main form', 0, { texto: String(ex.fields[0].answer) }))) return `no encuentro la opción «${ex.fields[0].answer}»`;
+    } else {
+      for (const [i, f] of ex.fields.entries()) {
+        if (!(await p.llamar(enfocar, 'input', null, 'main form label', i))) return `no encuentro el campo «${f.label}»`;
+        await p.send('Input.insertText', { text: String(f.answer) });
+      }
+      await p.llamar(pulsarEn, 'main form', 0, { patron: '^Comprobar$' });
+    }
+    await p.evaluar('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
+    if (!(await p.evaluar(`document.querySelector('main form').innerText.includes('✓ ¡Correcto!')`))) return `la respuesta del ejercicio de ${kind} no se da por buena`;
+    await p.evaluar('window.__azar.length = 0');
+    await p.llamar(pulsarEn, 'main form', 0, { patron: '^Siguiente ejercicio' });
+    await p.evaluar('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
+  }
+  return null;
+}
+
+// Código: cada ejercicio (la opción buena o la línea del error) y cada reto
+// (la solución en JavaScript, o lo que va en los huecos en Java y C#).
+async function codigo(p, lesson) {
+  const ejercicios = lesson.exercises.length;
+  for (const [i, ex] of lesson.exercises.entries()) {
+    const boton = ex.task === 'line' ? { patron: `^Línea ${[ex.answer].flat()[0]}:` } : { texto: ex.options[ex.answer] };
+    if (!(await p.llamar(pulsarEn, 'main article', i, boton))) return `no encuentro la respuesta del ejercicio ${i + 1}`;
+  }
+  for (const [i, c] of lesson.challenges.entries()) {
+    const k = ejercicios + i;
+    if (c.kind === 'js') {
+      if (!(await p.llamar(enfocar, 'textarea', null, 'main article', k))) return `no encuentro el editor del reto «${c.title}»`;
+      await p.send('Input.insertText', { text: c.solution });
+    } else {
+      for (const [g, gap] of c.gaps.entries()) {
+        if (!(await p.llamar(enfocar, `input[aria-label="Hueco ${g + 1}"]`, null, 'main article', k))) return `no encuentro el hueco ${g + 1} del reto «${c.title}»`;
+        await p.send('Input.insertText', { text: gap.accept[0] });
+      }
+    }
+    await p.llamar(pulsarEn, 'main article', k, { patron: 'Comprobar$' });
+    let superado = false;
+    for (let n = 0; n < 50 && !superado; n++) {
+      superado = await p.evaluar(`document.querySelectorAll('main article')[${k}].innerText.includes('¡Reto superado!')`);
+      if (!superado) await sleep(100);
+    }
+    if (!superado) return `el reto «${c.title}» no se supera con su solución`;
+  }
+  return null;
 }
 
 async function practicar(p, lesson, sol, pantalla) {
@@ -594,5 +868,5 @@ try {
   servidor.cerrar();
 }
 const segundos = Math.round((Date.now() - inicio) / 1000);
-console.log(`\n${total.fallos ? '✗' : '✓'} ${total.paginas} páginas revisadas, ${total.practicas} prácticas completadas, ${total.fallos} fallo(s) · ${segundos} s`);
+console.log(`\n${total.fallos ? '✗' : '✓'} ${total.paginas} páginas revisadas, ${total.lecciones} lecciones y ${total.fichas} fichas completadas, ${total.fallos} fallo(s) · ${segundos} s`);
 process.exit(total.fallos ? 1 : 0);
