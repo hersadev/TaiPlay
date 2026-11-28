@@ -658,7 +658,7 @@ Las desarrolla el **RD 203/2021**, Reglamento de actuación y funcionamiento del
 
 **Notificaciones**: se harán **preferentemente por medios electrónicos**.
 - Deben cursarse en el plazo de **10 días** desde que se dicta el acto.
-- La notificación electrónica se entiende **rechazada** si pasan **10 días naturales** desde que se pone a disposición del interesado sin que acceda a ella. Rechazarla no la anula: se considera practicada y el procedimiento sigue.
+- La notificación electrónica se entiende **rechazada** si pasan **10 días naturales** desde que se pone a disposición del interesado sin que acceda a ella (cuando la vía electrónica es obligatoria para él o la ha elegido expresamente). Rechazarla no la anula: se considera practicada y el procedimiento sigue.
 - En **papel**, si el interesado no está en su domicilio, puede recogerla **cualquier persona mayor de 14 años** que esté allí y se identifique.
 - Si el interesado es **desconocido**, se ignora dónde está o no se ha podido notificar, se publica un **anuncio en el BOE** (el Tablón Edictal Único).
 
@@ -710,7 +710,7 @@ La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo en la práctica,
 - **804**: **medidas de implantación**, o sea, cómo aplicar en la práctica las medidas del anexo II.
 - **805**: **política de seguridad** de la información. **806**: **plan de adecuación** al ENS.
 - **808**: **verificación del cumplimiento**. **809**: **declaración y certificación de conformidad** con el ENS.
-- **815**: **métricas e indicadores**. **817**: **gestión de ciberincidentes**. **818**: **herramientas** de seguridad.
+- **815**: **indicadores y métricas**. **817**: **gestión de ciberincidentes**. **818**: **herramientas** de seguridad.
 - **821**: **normas** de seguridad. **822**: **procedimientos** de seguridad. **823**: uso de **servicios en la nube**.
 - **824**: el **Informe del Estado de la Seguridad**, que se elabora con la herramienta **INES**. **825**: relación entre el ENS y la norma **ISO 27001**. **830**: **ámbito de aplicación** del ENS.`,
     quiz: [
