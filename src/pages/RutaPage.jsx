@@ -4,6 +4,7 @@ import { useProgress } from '../store/progress';
 import { useRuta } from '../hooks/useRuta';
 import { SUPUESTOS } from '../engine/ruta.js';
 import { today } from '../utils/dates';
+import Prompt from '../components/ui/Prompt';
 
 // Ruta recomendada (engine/ruta.js): el orden de estudio para quien parte de
 // cero, con cada paso marcado según el progreso guardado.
@@ -13,7 +14,7 @@ export default function RutaPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ ./ruta --desde-cero</p>
+      <Prompt cmd="./ruta --desde-cero" />
       <h1 className="mt-1 text-2xl font-bold text-gray-100 sm:text-3xl">Ruta recomendada</h1>
       <p className="mt-3 text-gray-300">
         El orden en que conviene estudiar si partes de cero, pensado según{' '}

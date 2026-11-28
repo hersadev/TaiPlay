@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { href } from '../hooks/useRoute';
 import { useProgress } from '../store/progress';
 import { CORTES, PENALIZACION, evaluarCortes, transformada } from '../engine/corte.js';
+import Prompt from '../components/ui/Prompt';
 
 // «Cómo es el examen»: lo que alguien que empieza necesita saber de la
 // oposición antes de estudiar. Los datos de la convocatoria salen de sus
@@ -28,7 +29,7 @@ export default function ExamenPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ cat examen.txt</p>
+      <Prompt cmd="cat examen.txt" />
       <h1 className="mt-1 text-2xl font-bold text-gray-100 sm:text-3xl">Cómo es el examen del TAI</h1>
       <p className="mt-3 text-gray-300">
         Antes de estudiar nada conviene saber cómo te van a medir, porque decide qué estudias primero y cómo respondes el día del

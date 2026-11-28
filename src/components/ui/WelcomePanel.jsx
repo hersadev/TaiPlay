@@ -3,6 +3,7 @@ import { href, navigate } from '../../hooks/useRoute';
 import { SECTIONS, LOGROS_SECTION } from '../../data/secciones';
 import { useProgress } from '../../store/progress';
 import { usuario, limpiarNombre, MAX_NOMBRE } from '../../utils/usuario';
+import Prompt from './Prompt';
 
 // Lo primero para quien empieza: entender el examen y seguir la ruta.
 const EMPIEZA = [
@@ -42,7 +43,7 @@ export default function WelcomePanel({ onClose }) {
       >
         <div className="flex items-start gap-3 border-b border-gray-800 p-5">
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-sm text-green-400">{usuario(nombre)}@taiplay:~$ ./bienvenida</p>
+            <Prompt cmd="./bienvenida" />
             <h2 id="welcome-title" className="mt-1 text-2xl font-bold text-gray-100">
               Te damos la bienvenida a Tai<span className="text-yellow-400">Play</span>
             </h2>

@@ -6,6 +6,7 @@ import { SECTIONS } from '../data/secciones';
 import { answered, correct } from '../data/niveles.js';
 import RESUMEN from '../data/resumen.json';
 import { useRuta } from '../hooks/useRuta';
+import Prompt from '../components/ui/Prompt';
 
 // La portada solo usa recuentos ya calculados (data/resumen.json, ver
 // scripts/resumen.js): las lecciones y los exámenes se descargan al entrar en
@@ -45,7 +46,7 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <section className="max-w-3xl">
-        <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ ./preparar-tai</p>
+        <Prompt cmd="./preparar-tai" />
         <h1 className="mt-2 text-3xl font-bold text-gray-100 sm:text-4xl">Prepara el TAI practicando, aunque partas de cero</h1>
         <p className="mt-3 text-lg text-gray-400">
           Aprende cada tema con explicaciones sencillas y ejercicios guiados, practica con las {RESUMEN.preguntas} preguntas reales de
