@@ -37,7 +37,16 @@ export const FICHAS = TEMAS_POR_BLOQUE.flatMap((n, b) =>
 );
 
 // Las lecciones de lectura del bloque I (lessons/_bloque1.js).
-export const LECCIONES_B1 = ['lg-constitucion', 'lg-instituciones', 'lg-procedimiento'];
+export const LECCIONES_B1 = [
+  'lg-constitucion',
+  'lg-instituciones',
+  'lg-empleo',
+  'lg-igualdad',
+  'lg-firma',
+  'lg-datos',
+  'lg-procedimiento',
+  'lg-sedes',
+];
 
 export const META = { tarjetas: 20, probarSupuesto: 10, supuestos: 5, simulacros: 3 };
 
@@ -176,7 +185,7 @@ export function rutaRecomendada(ctx) {
         pasoLecciones(
           'lecciones-b1',
           'Empieza el bloque I desde cero',
-          'Tres lecciones para quien nunca ha estudiado Derecho: el mapa de la Constitución y qué norma manda más, quién es quién en el Estado, y el procedimiento administrativo de la Ley 39/2015.',
+          'Una lección por tema para quien nunca ha estudiado Derecho: la Constitución y quién es quién en el Estado, el empleo público, la igualdad, la firma electrónica, la protección de datos y la IA, el procedimiento de la Ley 39/2015 y cómo es un trámite por internet. Léela antes que la ficha de su tema.',
           LECCIONES_B1,
           lessons,
           (falta) => ({ path: falta ? `aprende/legislacion/${falta}` : 'aprende/legislacion' }),

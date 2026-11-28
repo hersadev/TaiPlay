@@ -230,7 +230,7 @@ El Gobierno responde **solidariamente** de su gestión política ante el **Congr
     short: 'Empleo público, transparencia y Agenda 2030',
     title:
       'El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.',
-    lessons: ['lg-test-empleo', 'lg-repaso'],
+    lessons: ['lg-empleo', 'lg-test-empleo', 'lg-repaso'],
     body: `## TREBEP (RDL 5/2015)
 El **Texto Refundido de la Ley del Estatuto Básico del Empleado Público** (TREBEP) es la norma común a todos los empleados públicos de todas las Administraciones. Es un *real decreto legislativo* porque refunde en un solo texto leyes anteriores.
 
@@ -330,7 +330,7 @@ Los 17 ODS, por su número (a veces se pregunta cuál es el de un número dado):
     short: 'Igualdad, LGTBI, discapacidad y dependencia',
     title:
       'Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.',
-    lessons: ['lg-test-empleo', 'lg-repaso'],
+    lessons: ['lg-igualdad', 'lg-test-empleo', 'lg-repaso'],
     body: `## Igualdad entre mujeres y hombres: LO 3/2007
 La **Ley Orgánica 3/2007**, para la igualdad efectiva de mujeres y hombres, define los conceptos básicos que luego usan el resto de normas:
 - **Discriminación directa**: tratar a una persona de forma menos favorable que a otra por razón de su sexo.
@@ -362,7 +362,7 @@ En **educación (art. 4)** fija un objetivo para cada etapa:
 ## Discapacidad
 La norma básica es el **RDL 1/2013**, Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.
 
-Se considera persona con discapacidad, a efectos legales, a quien tiene reconocido un **grado de discapacidad igual o superior al 33 %**. Se equiparan a ellos, entre otros, los pensionistas de **incapacidad permanente** en grado total, absoluta o gran invalidez.
+Se considera persona con discapacidad, a efectos legales, a quien tiene reconocido un **grado de discapacidad igual o superior al 33 %**. Desde la **Ley 4/2026** (en vigor el 23 de octubre de 2026), quien tiene reconocida una **dependencia de grado I** se considera con una discapacidad del **33 %**, y la de **grado II o III**, del **65 %** (salvo en el ámbito tributario). Los pensionistas de **incapacidad permanente** en grado total, absoluta o gran invalidez se asimilan a un 33 % solo para algunos efectos de la ley.
 
 Sus principios (art. 3) y conceptos clave (art. 2) se preguntan por el nombre, así que conviene saber qué significa cada uno:
 - **Vida independiente**: que la persona decida sobre su propia vida.
@@ -377,7 +377,7 @@ En el **empleo público** se reserva un cupo de **no menos del 7 %** de las vaca
 ## Dependencia
 La **Ley 39/2006**, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, crea el **SAAD** (Sistema para la Autonomía y Atención a la Dependencia), que coordina las prestaciones y servicios de todas las Administraciones.
 
-La dependencia es la necesidad de ayuda de otra persona para realizar las actividades básicas de la vida diaria (asearse, vestirse, comer, moverse por casa…). La ley distingue **tres grados** (art. 26):
+La dependencia es el estado permanente en que una persona, por dificultades que afectan a su autonomía, necesita cuidados y apoyos de otras personas o ayudas importantes para las **actividades de la vida diaria** (asearse, vestirse, comer, moverse por casa…). Puede estar asociada a la edad, la discapacidad o la enfermedad. Hasta la Ley 4/2026 la ley decía «actividades **básicas** de la vida diaria», como en las preguntas de exámenes anteriores. La ley distingue **tres grados** (art. 26):
 - **Grado I, dependencia moderada**: necesita ayuda **al menos una vez al día**.
 - **Grado II, dependencia severa**: necesita ayuda **dos o tres veces al día**, pero no el apoyo permanente de un cuidador.
 - **Grado III, gran dependencia**: necesita ayuda **varias veces al día** y el apoyo indispensable y continuo de otra persona.
@@ -409,7 +409,7 @@ El grado es **revisable** (art. 30): puede pedirlo el propio interesado o sus re
     short: 'Sociedad de la información, firma electrónica y DNIe',
     title:
       'La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.',
-    lessons: ['lg-test-digital', 'lg-repaso'],
+    lessons: ['lg-firma', 'lg-test-digital', 'lg-repaso'],
     body: `## Normas que hay que reconocer
 - **LSSI, Ley 34/2002**, de servicios de la sociedad de la información y comercio electrónico. Se aplica a quien presta servicios a través de internet (tiendas en línea, webs con publicidad, buscadores, proveedores de alojamiento…). Regula sus **obligaciones de información** (identificarse en la web), la **responsabilidad de los intermediarios** (quien da acceso o aloja contenidos ajenos no responde de ellos salvo que conozca que son ilícitos y no actúe), las **comunicaciones comerciales** (el correo publicitario necesita consentimiento previo) y la **contratación electrónica**.
 - **Ley 56/2007**, de Medidas de Impulso de la Sociedad de la Información. Entre otras cosas regula la **factura electrónica**, cuyos formatos estructurados permiten visualizarla y emitirla en las distintas lenguas oficiales.
@@ -489,7 +489,7 @@ Planes conectados con ella: la **Estrategia de Inteligencia Artificial** (con el
     short: 'Protección de datos y Reglamento de IA',
     title:
       'La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.',
-    lessons: ['lg-test-digital', 'lg-repaso'],
+    lessons: ['lg-datos', 'lg-test-digital', 'lg-repaso'],
     body: `## Normas
 La protección de datos personales es un derecho fundamental (deriva del art. 18.4 de la Constitución). Hoy la regulan dos normas que se aplican juntas:
 - El **RGPD**, Reglamento (UE) **2016/679**, Reglamento General de Protección de Datos, aplicable desde el **25 de mayo de 2018**. Al ser un reglamento europeo, rige directamente en toda la UE.
@@ -745,7 +745,7 @@ La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo en la práctica,
     short: 'Sedes, identificación y servicios comunes',
     title:
       'Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.',
-    lessons: ['lg-procedimiento', 'lg-test-electronica', 'lg-repaso'],
+    lessons: ['lg-sedes', 'lg-procedimiento', 'lg-test-electronica', 'lg-repaso'],
     body: `## Sede electrónica y puntos de acceso
 La **sede electrónica** es la **dirección electrónica** (una web) cuya titularidad corresponde a una Administración y a través de la cual el ciudadano realiza trámites **con garantías jurídicas**. Se distingue de un portal informativo normal en que la Administración responde de la integridad y veracidad de lo que publica en ella, y en que se identifica con un **certificado de sede** (un certificado electrónico que acredita que la web es realmente de esa Administración).
 

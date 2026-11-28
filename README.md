@@ -112,11 +112,14 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     `stash`, `reset`, `revert` y `reflog`; un remoto con `clone`, `fetch`, `pull` y
     `push` (con el rechazo cuando otro ha publicado antes) y una mirada a `.git` con
     `git cat-file` para ver objetos, referencias, índice y reflog.
-  - *Legislación*: tres lecciones para quien nunca ha estudiado Derecho (el mapa de la
-    Constitución y la jerarquía normativa; el Rey, las Cortes, el Gobierno y el Tribunal
-    Constitucional, con cómo se hace una ley; y el procedimiento de la Ley 39/2015:
-    interesados, fases, silencio, registros, plazos, notificaciones y recursos), contrastadas
-    con el texto consolidado del BOE. Después, repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
+  - *Legislación*: una lección por tema para quien nunca ha estudiado Derecho, contrastadas
+    con el texto consolidado del BOE: el mapa de la Constitución y la jerarquía normativa; el
+    Rey, las Cortes, el Gobierno y el Tribunal Constitucional, con cómo se hace una ley; el
+    empleo público y la transparencia; igualdad, discapacidad y dependencia (ya con la Ley
+    4/2026); cómo funciona por dentro una firma electrónica, eIDAS y el DNI; protección de
+    datos y el Reglamento de IA por niveles de riesgo; el procedimiento de la Ley 39/2015
+    (interesados, fases, silencio, registros, plazos, notificaciones y recursos); y un trámite
+    por internet de principio a fin (sede, Cl@ve, registro, PID, DEHú). Después, repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
     mayorías, normas y artículos del Bloque I, y tests por bloque de temas que mezclan
     preguntas reales, las de las fichas y otras generadas a partir de las tarjetas.
 - **Temario**: los 34 temas del programa oficial (4 bloques), cada uno con una ficha de

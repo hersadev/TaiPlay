@@ -749,9 +749,39 @@ export const CATALOGO = {
       "type": "concept"
     },
     {
+      "id": "lg-empleo",
+      "title": "Trabajar para la Administración: el Estatuto del Empleado Público y la transparencia",
+      "summary": "Clases de personal, cuerpos y grupos, cómo se entra, la carrera, la disciplina y el derecho a saber.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-igualdad",
+      "title": "Igualdad, discapacidad y dependencia: de la ley a la vida real",
+      "summary": "Discriminación directa e indirecta, violencia de género, igualdad de trato, discapacidad y grados de dependencia.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-firma",
+      "title": "Identidad y firma electrónica desde cero: certificados, eIDAS y el DNI",
+      "summary": "Cómo funciona una firma electrónica por dentro, sus niveles, los formatos y qué lleva el DNI.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-datos",
+      "title": "Protección de datos y el Reglamento de IA desde cero",
+      "summary": "Qué es un dato personal, quién responde, los principios y derechos, los derechos digitales y la IA por niveles de riesgo.",
+      "type": "concept"
+    },
+    {
       "id": "lg-procedimiento",
       "title": "El procedimiento administrativo y la Ley 39/2015",
       "summary": "Qué es un procedimiento, quién es interesado, plazos, silencio, registros, notificaciones y recursos.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-sedes",
+      "title": "Un trámite por internet de principio a fin: sedes, Cl@ve y servicios comunes",
+      "summary": "Qué pasa por detrás desde que entras en una sede electrónica hasta que recibes la notificación.",
       "type": "concept"
     },
     {

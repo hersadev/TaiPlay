@@ -579,8 +579,28 @@
           "title": "Quién es quién: el Rey, las Cortes, el Gobierno y el Tribunal Constitucional"
         },
         {
+          "id": "lg-empleo",
+          "title": "Trabajar para la Administración: el Estatuto del Empleado Público y la transparencia"
+        },
+        {
+          "id": "lg-igualdad",
+          "title": "Igualdad, discapacidad y dependencia: de la ley a la vida real"
+        },
+        {
+          "id": "lg-firma",
+          "title": "Identidad y firma electrónica desde cero: certificados, eIDAS y el DNI"
+        },
+        {
+          "id": "lg-datos",
+          "title": "Protección de datos y el Reglamento de IA desde cero"
+        },
+        {
           "id": "lg-procedimiento",
           "title": "El procedimiento administrativo y la Ley 39/2015"
+        },
+        {
+          "id": "lg-sedes",
+          "title": "Un trámite por internet de principio a fin: sedes, Cl@ve y servicios comunes"
         },
         {
           "id": "lg-repaso",
