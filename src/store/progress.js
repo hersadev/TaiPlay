@@ -12,8 +12,9 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //             engine/repaso/falladas.js)
 //   attempts: últimos simulacros/supuestos hechos en modo examen (con
 //             topics, su desglose por tema, desde que hay simulacro dirigido)
-//   settings: penalización por error, duración de los simulacros y fecha
+//   settings: penalización por error, duración de los simulacros, fecha
 //             del examen (examDate, AAAA-MM-DD o null; ver engine/plan.js)
+//             y el nombre de quien estudia (nombre; ver utils/usuario.js)
 //   badges:   { [logroId]: fecha en que se ganó }
 //   streak:   aciertos seguidos en el banco { current, best }
 //   days:     días (AAAA-MM-DD, hora local) en los que se ha estudiado
@@ -21,6 +22,8 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   road:     el camino seguro del Road { cleared, fails } (ver engine/road.js)
 //   roadLoco: el camino alocado del Road, con la misma forma
 //   welcomed: si ya se ha visto (y cerrado) el panel de bienvenida
+//   nombrePedido: si ese panel ya se ha cerrado desde que pide el nombre;
+//             a quien no lo tiene se le vuelve a abrir una vez
 //   guia:     la ruta recomendada { examen: si se ha leído «Cómo es el
 //             examen», supuesto: 'desarrollo' | 'sistemas' | null } (ver
 //             engine/ruta.js)
@@ -29,7 +32,7 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   lastBackup: cuándo se exportó la última copia de seguridad (ms) o null
 //   enCurso:  el simulacro o supuesto que se está haciendo, para retomarlo
 //             (ver engine/enCurso.js); null si no hay ninguno
-export const DEFAULT_SETTINGS = { penalty: 1 / 3, simulacroMin: 120, supuestoMin: 30, examDate: null };
+export const DEFAULT_SETTINGS = { penalty: 1 / 3, simulacroMin: 120, supuestoMin: 30, examDate: null, nombre: '' };
 
 // localStorage puede no existir o lanzar (modo privado, almacenamiento
 // bloqueado): en ese caso la app funciona igual, solo que sin guardar.
@@ -60,6 +63,7 @@ const EMPTY = {
   road: EMPTY_ROAD,
   roadLoco: EMPTY_ROAD,
   welcomed: false,
+  nombrePedido: false,
   guia: {},
   sesion: null,
   enCurso: null,
@@ -124,7 +128,7 @@ export const useProgress = create(
       roadPass: (stages, id, key = 'road') => set((s) => ({ [key]: passStage(s[key], stages, id), days: withToday(s.days) })),
       roadFail: (stages, id, key = 'road') => set((s) => ({ [key]: failStage(s[key], stages, id), days: withToday(s.days) })),
 
-      markWelcomed: () => set({ welcomed: true }),
+      markWelcomed: () => set({ welcomed: true, nombrePedido: true }),
 
       updateGuia: (patch) => set((s) => ({ guia: { ...s.guia, ...patch } })),
 

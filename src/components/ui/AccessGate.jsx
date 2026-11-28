@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { CODIGOS, CANAL_AVISOS } from '../../data/codigos';
 import { hashCodigo, descifrarNombre, describirDispositivo, mensajeAviso } from '../../utils/acceso';
+import { usuario } from '../../utils/usuario';
+import { useProgress } from '../../store/progress';
 
 // Pantalla de acceso: hasta que no se escribe un código válido no se ve la
 // app. El hash aceptado se recuerda en este navegador y se vuelve a comprobar
@@ -35,6 +37,7 @@ export default function AccessGate({ children }) {
   const [ok, setOk] = useState(() => VALIDOS.has(leer()));
   const [codigo, setCodigo] = useState('');
   const [error, setError] = useState(false);
+  const nombre = useProgress((s) => s.settings.nombre);
 
   if (ok) return children;
 
@@ -53,7 +56,7 @@ export default function AccessGate({ children }) {
   return (
     <div className="grid min-h-full place-items-center px-4 py-10">
       <form onSubmit={entrar} className="w-full max-w-sm rounded-2xl border border-gray-700 bg-gray-950 p-6 shadow-2xl">
-        <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ ./acceso</p>
+        <p className="font-mono text-sm text-green-400">{usuario(nombre)}@taiplay:~$ ./acceso</p>
         <h1 className="mt-1 text-2xl font-bold text-gray-100">
           Tai<span className="text-yellow-400">Play</span>
         </h1>

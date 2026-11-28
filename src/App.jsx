@@ -87,7 +87,9 @@ function Page({ segments, params }) {
 export default function App() {
   const { segments, params } = useRoute();
   const section = segments[0];
-  const welcomed = useProgress((s) => s.welcomed);
+  // La bienvenida se abre sola la primera vez y, una vez más, a quien la
+  // cerró antes de que pidiera el nombre y sigue sin tenerlo.
+  const welcomed = useProgress((s) => s.welcomed && (s.nombrePedido || !!s.settings.nombre));
   const markWelcomed = useProgress((s) => s.markWelcomed);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

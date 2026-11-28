@@ -10,7 +10,7 @@ export const PROGRESS_KEY = 'taiplay:progress';
 
 const OBJECTS = ['lessons', 'answers', 'settings', 'badges', 'streak', 'cards', 'road', 'roadLoco', 'guia'];
 const ARRAYS = ['attempts', 'days'];
-const OTHERS = ['welcomed', 'sesion'];
+const OTHERS = ['welcomed', 'nombrePedido', 'sesion'];
 export const BACKUP_KEYS = [...OBJECTS, ...ARRAYS, ...OTHERS];
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

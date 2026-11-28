@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { href, navigate } from '../../hooks/useRoute';
 import { SECTIONS, LOGROS_SECTION } from '../../data/secciones';
+import { useProgress } from '../../store/progress';
+import { usuario, limpiarNombre, MAX_NOMBRE } from '../../utils/usuario';
 
 // Lo primero para quien empieza: entender el examen y seguir la ruta.
 const EMPIEZA = [
@@ -12,6 +14,8 @@ const EMPIEZA = [
 // botón «?» de la cabecera. Se cierra con la X, con Escape o pulsando fuera.
 export default function WelcomePanel({ onClose }) {
   const closeRef = useRef(null);
+  const nombre = useProgress((s) => s.settings.nombre) ?? '';
+  const updateSettings = useProgress((s) => s.updateSettings);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -38,7 +42,7 @@ export default function WelcomePanel({ onClose }) {
       >
         <div className="flex items-start gap-3 border-b border-gray-800 p-5">
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-sm text-green-400">alumno@taiplay:~$ ./bienvenida</p>
+            <p className="font-mono text-sm text-green-400">{usuario(nombre)}@taiplay:~$ ./bienvenida</p>
             <h2 id="welcome-title" className="mt-1 text-2xl font-bold text-gray-100">
               Te damos la bienvenida a Tai<span className="text-yellow-400">Play</span>
             </h2>
@@ -62,6 +66,25 @@ export default function WelcomePanel({ onClose }) {
           </p>
           <p className="mt-2 text-sm text-gray-400">
             No necesitas cuenta: tu progreso se guarda en este navegador.
+          </p>
+
+          <label htmlFor="welcome-nombre" className="mt-5 block text-sm font-semibold text-gray-300">
+            ¿Cómo te llamas?
+          </label>
+          <input
+            id="welcome-nombre"
+            value={nombre}
+            onChange={(e) => updateSettings({ nombre: limpiarNombre(e.target.value) })}
+            maxLength={MAX_NOMBRE}
+            autoComplete="given-name"
+            spellCheck={false}
+            placeholder="Tu nombre"
+            aria-describedby="welcome-nombre-ayuda"
+            className="mt-1 w-full max-w-xs rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-gray-100 placeholder:text-gray-600 focus:border-yellow-400 focus:outline-none"
+          />
+          <p id="welcome-nombre-ayuda" className="mt-1 text-xs text-gray-500">
+            Sale en lugar de «alumno» en <span className="font-mono text-green-400">{usuario(nombre)}@taiplay</span>. Puedes cambiarlo
+            cuando quieras desde el botón «?».
           </p>
 
           <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Si acabas de empezar</h3>
