@@ -47,7 +47,13 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     abreviaturas, `?` y Tab, VLAN, `switchport access vlan`, troncales 802.1Q, SVI con
     `ip helper-address`, port-security con MAC sticky y `copy running-config startup-config`.
     Además, una práctica al azar de puertos bien conocidos y de abreviar y expandir
-    direcciones IPv6.
+    direcciones IPv6, y otra de PoE, generaciones de Wi-Fi, categorías de cable y
+    transceptores. La monitorización en la terminal: `nmap` (con `-sV` y `-sn`), `nc -v`,
+    `tcpdump` capturando a fichero y releyendo con filtros, SNMP con `snmpget`, `snmpwalk`
+    y `snmpbulkwalk` en v2c y v3 (MIB, OID, GetBulk) y `nagios -v` para validar la
+    configuración antes de reiniciar. Y para emparejar: topologías, métodos de acceso y
+    dispositivos de una LAN; conmutación, multiplexación, VPLS, LPWAN, H.245 y SIP tras
+    NAT; y monitorización, MDM (BYOD, enrolamiento, Jamf) e ITSM.
   - *Seguridad*: dimensiones del ENS y tipos de ataque; permisos (ejercicios de octal,
     rwx y umask, y bastionado con `find -perm`, `chmod` y `chown`); hashes con
     `sha256sum -c`; el cortafuegos de RHEL con `firewall-cmd`, `nc -vz` y `sysctl`; y un

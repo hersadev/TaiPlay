@@ -26,6 +26,7 @@ import { makeGitCommands, GIT_MANUAL } from './git.js';
 import { httpCurl, HTTP_MANUAL } from './http.js';
 import { makeTlsCommands, TLS_MANUAL } from './tls.js';
 import { DEV_MANUAL, makeDevCommands, devCurl } from './dev.js';
+import { NETMON_MANUAL, makeNetmonCommands } from './netmon.js';
 
 const ok = (out = '') => ({ out, err: '', code: 0 });
 const fail = (err, code = 1, out = '') => ({ out, err, code });
@@ -777,3 +778,6 @@ commands.curl = (sh, ctx, argv, stdin) => httpCurl(sh, ctx, argv, readFile, writ
 // Maven, java, dotnet y sed (ruta de Jakarta EE y .NET).
 Object.assign(MANUAL, DEV_MANUAL);
 Object.assign(commands, makeDevCommands({ ok, fail, readFile, writeFile }));
+// nmap, tcpdump, SNMP y nagios -v (monitorización de red, B4T04).
+Object.assign(MANUAL, NETMON_MANUAL);
+Object.assign(commands, makeNetmonCommands({ readFile, writeFile, abs }));

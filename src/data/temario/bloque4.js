@@ -272,7 +272,7 @@ En el **sector público**, los servicios en la nube deben cumplir el **ENS**: el
     id: 'B4T04',
     short: 'Administración de redes locales',
     title: 'Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.',
-    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan', 'rd-ios-svi', 'lx-red', 'win-ad'],
+    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan', 'rd-ios-svi', 'lx-red', 'rd-monitor', 'rd-snmp', 'rd-gestion', 'win-ad'],
     body: `## Usuarios: Active Directory
 **Active Directory** (AD) es el **servicio de directorio** de Microsoft: una base de datos central con los usuarios, los equipos, los grupos y las impresoras de la organización, que permite iniciar sesión con la misma cuenta en cualquier equipo y gestionarlo todo desde un sitio. Los servidores que la guardan son los **controladores de dominio**.
 
@@ -522,7 +522,7 @@ El control remoto sirve para dar **soporte sin desplazarse**: el técnico **ve l
     short: 'Comunicaciones: medios, equipos y redes',
     title:
       'Comunicaciones. Medios de transmisión. Modos de comunicación. Equipos terminales y equipos de interconexión y conmutación. Redes de comunicaciones. Redes de conmutación y redes de difusión. Comunicaciones móviles e inalámbricas.',
-    lessons: ['f-redes', 'rd-protocolos', 'rd-vlan'],
+    lessons: ['f-redes', 'rd-protocolos', 'rd-vlan', 'rd-comunicaciones', 'rd-lan-practica'],
     body: `## Medios de transmisión
 El **medio de transmisión** es el soporte físico por el que viajan las señales. Los principales:
 
@@ -862,7 +862,7 @@ El puesto de trabajo es el punto más expuesto, porque es donde está el usuario
     id: 'B4T10',
     short: 'Redes locales y wifi',
     title: 'Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.',
-    lessons: ['f-redes', 'rd-vlan', 'rd-ios-vlan'],
+    lessons: ['f-redes', 'rd-lan', 'rd-lan-practica', 'rd-vlan', 'rd-ios-vlan'],
     body: `## Topologías
 La **topología** es la forma en que se conectan los equipos de una red:
 - **Estrella**: todos se conectan a un **nodo central** (hoy, un **switch**). Es la **habitual**: si falla un cable, solo se pierde ese equipo; si falla el nodo central, cae toda la red.

@@ -6,6 +6,7 @@
 import { drillGoal } from './_drillHelpers.js';
 import { iosRan, vlanNamed, accessPort, trunkPort, sviIs, stickyOn, routingOn, savedConfig } from './_iosHelpers.js';
 import { rdPuertosIpv6 } from './_calculos.js';
+import { rdLanPractica, rdLan, rdComunicaciones, rdMonitor, rdSnmp, rdGestion } from './_gestionRed.js';
 
 export const redes = [
   {
@@ -417,4 +418,10 @@ o el atajo clásico \`write memory\` (abreviado \`wr\`). Desde el modo de config
     curiosity: 'Se llama «helper» porque no solo reenvía DHCP: por defecto también reenvía otros siete servicios UDP de difusión, como TFTP, DNS o NetBIOS. Por eso en redes grandes se suele afinar con «ip forward-protocol».',
     exam: ['tai2025A-S2-4', 'tai2025A-S2-1', 'tai2025A-P67', 'tai2025A-P80'],
   },
+  rdLanPractica,
+  rdLan,
+  rdComunicaciones,
+  rdMonitor,
+  rdSnmp,
+  rdGestion,
 ];

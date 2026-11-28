@@ -213,6 +213,30 @@
         {
           "id": "rd-ios-svi",
           "title": "Cisco IOS II: SVI, DHCP relay, troncal y port-security"
+        },
+        {
+          "id": "rd-lan-practica",
+          "title": "Practica: PoE, Wi-Fi y cableado"
+        },
+        {
+          "id": "rd-lan",
+          "title": "Redes locales: topologías, acceso al medio y dispositivos"
+        },
+        {
+          "id": "rd-comunicaciones",
+          "title": "Comunicaciones: conmutación, multiplexación y tecnologías"
+        },
+        {
+          "id": "rd-monitor",
+          "title": "Ver qué pasa en la red: nmap, nc y tcpdump"
+        },
+        {
+          "id": "rd-snmp",
+          "title": "Gestionar la red: SNMP y Nagios"
+        },
+        {
+          "id": "rd-gestion",
+          "title": "Gestión de red y de dispositivos: monitorización, MDM e ITSM"
         }
       ]
     },

@@ -279,6 +279,42 @@ export const CATALOGO = {
       "title": "Cisco IOS II: SVI, DHCP relay, troncal y port-security",
       "summary": "El switch de distribución del supuesto de 2025: ip helper-address, 802.1Q, sticky y guardar.",
       "type": "ios"
+    },
+    {
+      "id": "rd-lan-practica",
+      "title": "Practica: PoE, Wi-Fi y cableado",
+      "summary": "Qué estándar PoE alimenta cada aparato, las generaciones de Wi-Fi y qué cable o transceptor pide cada velocidad.",
+      "type": "drill"
+    },
+    {
+      "id": "rd-lan",
+      "title": "Redes locales: topologías, acceso al medio y dispositivos",
+      "summary": "Estrella, bus y sus terminadores, CSMA/CD y CSMA/CA, hub, switch, router y pasarela, piconet y scatternet. Empareja cada uno con lo que es.",
+      "type": "match"
+    },
+    {
+      "id": "rd-comunicaciones",
+      "title": "Comunicaciones: conmutación, multiplexación y tecnologías",
+      "summary": "Circuitos y paquetes, CDMA y OFDM, MPLS y VPLS, LPWAN, H.323 y H.245, SIP tras NAT, la UIT, el plenum y la fibra plástica.",
+      "type": "match"
+    },
+    {
+      "id": "rd-monitor",
+      "title": "Ver qué pasa en la red: nmap, nc y tcpdump",
+      "summary": "Escanear los puertos de un servidor, comprobar si un puerto concreto está abierto y capturar el tráfico de una interfaz en un fichero.",
+      "type": "terminal"
+    },
+    {
+      "id": "rd-snmp",
+      "title": "Gestionar la red: SNMP y Nagios",
+      "summary": "Preguntar a un switch por SNMP (MIB, OID, GetBulk, v2c y v3) y comprobar la configuración de Nagios antes de reiniciarlo.",
+      "type": "terminal"
+    },
+    {
+      "id": "rd-gestion",
+      "title": "Gestión de red y de dispositivos: monitorización, MDM e ITSM",
+      "summary": "Nagios, Check_MK y Datadog; BYOD, COPE, enrolamiento y Jamf Now; Remedy como ITSM. Empareja cada uno con lo que es.",
+      "type": "match"
     }
   ],
   "bbdd": [

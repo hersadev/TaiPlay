@@ -109,6 +109,7 @@ const CATALOG = {
     git: ['2.39.3-1.el8', 'appstream', 'Fast Version Control System', '91 k'],
     traceroute: ['2.1.0-6.el8', 'baseos', 'Traces the route taken by packets over an IPv4/IPv6 network', '64 k'],
     'nmap-ncat': ['7.70-8.el8', 'appstream', 'Nmap\'s Netcat replacement', '237 k'],
+    'net-snmp-utils': ['5.8-27.el8', 'appstream', 'Network management utilities using SNMP, from the NET-SNMP project', '232 k'],
   },
   debian: {
     bash: ['5.2.21-2ubuntu4', 'main', 'GNU Bourne Again SHell', '794 kB'],

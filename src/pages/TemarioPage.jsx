@@ -170,7 +170,7 @@ export function TemaPage({ temaId }) {
                 <a href={href(`aprende/${l.trackId}/${l.id}`)} className="text-yellow-400 hover:text-yellow-300">
                   → {l.title}
                 </a>
-                <span className="text-gray-500"> · {{ terminal: 'práctica con terminal', sql: 'práctica con SQL' }[l.type] ?? 'lectura + test'}</span>
+                <span className="text-gray-500"> · {{ terminal: 'práctica con terminal', sql: 'práctica con SQL', powershell: 'práctica con PowerShell', ios: 'práctica con el switch', web: 'práctica web', code: 'código y retos', drill: 'ejercicios al azar', match: 'emparejar', flashcards: 'tarjetas', test: 'test' }[l.type] ?? 'lectura + test'}</span>
               </li>
             ))}
           </ul>
