@@ -30,9 +30,9 @@ El Título I recoge los derechos y deberes, pero no todos tienen la misma protec
 - **Arts. 30 a 38** (Sección 2ª): **derechos y deberes de los ciudadanos**: el servicio militar y la objeción de conciencia, contribuir con los tributos, el matrimonio, la **propiedad privada (art. 33)**, el trabajo y la libertad de empresa. Que la propiedad privada *no* sea un derecho fundamental es una pregunta típica.
 - **Arts. 39 a 52** (Capítulo III): **principios rectores de la política social y económica**, como la protección de la familia, la salud, el medio ambiente o la vivienda. No son derechos que se puedan exigir directamente: orientan («informan») la legislación, la práctica judicial y la actuación de los poderes públicos, y solo se pueden alegar ante los jueces según lo que digan las leyes que los desarrollen.
 
-**Garantías (art. 53)**: todos estos derechos vinculan a los poderes públicos. Los de los arts. 14 a 29 y la objeción de conciencia (art. 30.2) tienen además dos protecciones reforzadas:
+**Garantías (art. 53)**: todos estos derechos vinculan a los poderes públicos. Los de los arts. 14 a 29 tienen además dos protecciones reforzadas (art. 53.2):
 - Un **procedimiento preferente y sumario** ante los tribunales ordinarios: *preferente* porque pasa por delante de otros asuntos y *sumario* porque es más rápido y con menos trámites.
-- El **recurso de amparo** ante el Tribunal Constitucional, que es el último recurso cuando los tribunales ordinarios no han reparado la vulneración.
+- El **recurso de amparo** ante el Tribunal Constitucional, que es el último recurso cuando los tribunales ordinarios no han reparado la vulneración. El amparo se extiende también a la **objeción de conciencia (art. 30.2)**, aunque esta no tiene el procedimiento preferente y sumario.
 
 Los derechos de la Sección 1ª (arts. 15-29) se desarrollan por **ley orgánica** (art. 81), que es la que necesita la **mayoría absoluta del Congreso** en una votación final sobre el conjunto del proyecto. El resto del Capítulo II se regula por ley ordinaria, que en todo caso debe respetar su **contenido esencial** (el núcleo del derecho que ninguna ley puede vaciar, art. 53.1).
 
@@ -136,7 +136,7 @@ Su mandato es de **9 años** y se renueva **por terceras partes cada 3 años**, 
 ## Defensor del Pueblo (art. 54; LO 3/1981)
 Es el **alto comisionado de las Cortes Generales** para la defensa de los derechos del Título I. Para ello **supervisa la actividad de la Administración**: investiga las quejas de los ciudadanos y puede hacer recomendaciones, aunque no anular actos administrativos.
 
-Lo eligen las Cortes por **5 años**, con una mayoría de **3/5 de cada Cámara**. Puede ser elegido **cualquier español mayor de edad** que esté en pleno disfrute de sus derechos civiles y políticos: no se exige ser jurista ni tener una profesión concreta.
+Lo eligen las Cortes por **5 años**, con una mayoría de **3/5 de cada Cámara**. Si no se logra, basta con los **3/5 del Congreso** y la **mayoría absoluta del Senado** (art. 2.5 LO 3/1981). Puede ser elegido **cualquier español mayor de edad** que esté en pleno disfrute de sus derechos civiles y políticos: no se exige ser jurista ni tener una profesión concreta.
 
 Lo auxilian **dos adjuntos** y cada año presenta un **informe anual** a las Cortes sobre su gestión.`,
     quiz: [
@@ -364,7 +364,7 @@ La norma básica es el **RDL 1/2013**, Texto Refundido de la Ley General de dere
 
 Se considera persona con discapacidad, a efectos legales, a quien tiene reconocido un **grado de discapacidad igual o superior al 33 %**. Se equiparan a ellos, entre otros, los pensionistas de **incapacidad permanente** en grado total, absoluta o gran invalidez.
 
-Sus principios se preguntan por el nombre, así que conviene saber qué significa cada uno:
+Sus principios (art. 3) y conceptos clave (art. 2) se preguntan por el nombre, así que conviene saber qué significa cada uno:
 - **Vida independiente**: que la persona decida sobre su propia vida.
 - **Accesibilidad universal**: que los entornos, productos y servicios puedan usarlos **todas las personas** con seguridad y de la forma más autónoma posible.
 - **Diseño universal** o diseño para todas las personas: concebir desde el principio los entornos y productos para que los use todo el mundo, sin necesidad de adaptarlos después.
@@ -453,7 +453,7 @@ Desde el **2 de abril de 2025**, el DNI lo regula el **Real Decreto 255/2025**, 
 
 **Certificados del chip**: el DNI lleva **certificados cualificados** para dos usos: **identificarse** (el certificado de **autenticación**, para entrar en webs de la Administración) y **firmar** (el de **firma**, también llamado de no repudio, porque el firmante no puede negar después que firmó). Su validez es ahora de **2 años** (art. 11.3); con la norma anterior podía llegar a 5. Cuidado con los exámenes antiguos, que preguntan por el régimen derogado.
 
-**Contenido del chip (art. 11.2)**: guarda, por separado, los **certificados cualificados**, y la **fotografía**, los **datos personales** y las **dos huellas dactilares**. En su **zona de seguridad**, que el ciudadano puede leer en los **Puntos de Actualización** de las comisarías, están los **datos de filiación**, la **imagen de la fotografía** y la de la **firma manuscrita** (pregunta del examen de 2025).
+**Contenido del chip (art. 11.2)**: guarda, por separado, los **certificados cualificados** por un lado, y la **fotografía**, los **datos personales** y las **dos huellas dactilares** por otro. La **documentación técnica del DNIe** (no el real decreto) describe además el chip por zonas: en su **zona de seguridad**, que el ciudadano puede leer en los **Puntos de Actualización** de las comisarías, están los **datos de filiación**, la **imagen de la fotografía** y la de la **firma manuscrita** (pregunta del examen de 2025).
 
 El **DNIe 3.0** y el **4.0** incorporan **NFC** (*Near Field Communication*), una tecnología inalámbrica de muy corto alcance, la misma de los pagos con el móvil. Gracias a ella el DNI se puede leer acercándolo a un teléfono, sin necesidad de lector de tarjetas.
 
@@ -652,7 +652,7 @@ Las desarrolla el **RD 203/2021**, Reglamento de actuación y funcionamiento del
 - Interponer **recursos**.
 - **Desistir** de acciones y **renunciar** a derechos.
 
-**Registros (art. 16)**: cada Administración tiene un **registro electrónico general**, donde se anota la entrada y salida de documentos. Funciona **las 24 horas, todos los días del año**. Lo que se presenta en un día inhábil se entiende presentado a la **primera hora del primer día hábil siguiente**.
+**Registros (art. 16)**: cada Administración tiene un **registro electrónico general**, donde se anota la entrada y salida de documentos. Funciona **las 24 horas, todos los días del año**. Lo que se presenta en un día inhábil se entiende presentado a la **primera hora del primer día hábil siguiente** (art. 31.2).
 
 **Plazos (art. 30)**: cuando un plazo se fija en días, se entiende que son **hábiles** salvo que la norma diga otra cosa. Se excluyen los **sábados, domingos y festivos**. Se empiezan a contar **desde el día siguiente** a la notificación o publicación del acto.
 

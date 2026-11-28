@@ -229,7 +229,7 @@ En **cada nodo** (cada servidor que ejecuta Pods) trabajan el **kubelet** (el ag
 - **Privada**: para **una sola organización**, en sus instalaciones o en las de un tercero; por ejemplo, montada con **OpenStack** (software libre para crear nubes propias).
 - **Pública**: de un proveedor, **compartida por muchos clientes**: **AWS**, **Azure**, **Google Cloud**.
 - **Comunitaria**: compartida por **organizaciones con necesidades comunes** (por ejemplo, varios organismos públicos).
-- **Híbrida**: **combina privada y pública**, con **portabilidad** de datos y aplicaciones entre ellas.
+- **Híbrida**: **combina dos o más nubes distintas** (lo normal, una privada y una pública), que siguen siendo independientes pero están unidas por una tecnología que permite la **portabilidad** de datos y aplicaciones entre ellas.
 - **Multinube**: usar **varios proveedores públicos** a la vez.
 
 **Riesgos**: la **dependencia del proveedor** (*vendor lock-in*: que cueste mucho cambiarse a otro), la **ubicación de los datos** (el RGPD limita enviarlos fuera de la UE), la **disponibilidad de la conexión** (sin red no hay servicio) y una **mala configuración** (la causa más frecuente de filtraciones en la nube).
@@ -417,7 +417,7 @@ La **MFA** (autenticación multifactor) combina factores de **categorías distin
 - Los mecanismos de **revocación**, para anular certificados antes de que caduquen (por ejemplo, si se roba la clave privada): las **CRL** (listas de certificados revocados que se descargan) y **OCSP** (una consulta en línea del estado de un certificado concreto).
 
 ## CPD y su infraestructura
-El **CPD** (centro de proceso de datos) es la sala o el edificio donde están los servidores. Su diseño se rige por la norma **TIA-942**, que define cuatro niveles de disponibilidad, **Tier I a IV**, de menor a mayor redundancia:
+El **CPD** (centro de proceso de datos) es la sala o el edificio donde están los servidores. Su diseño se rige por la norma **TIA-942**, que define cuatro niveles de disponibilidad, **Tier I a IV**, de menor a mayor redundancia (desde 2014 la TIA los llama **Rated 1 a 4**, porque «Tier» es también la clasificación del Uptime Institute; el examen usa «Tier»):
 - **Tier I**: básico, sin componentes redundantes.
 - **Tier II**: con componentes redundantes.
 - **Tier III**: **permite hacer mantenimiento sin parar** (*concurrentemente mantenible*): hay caminos alternativos de energía y refrigeración.
@@ -444,7 +444,7 @@ La norma organiza el CPD en **zonas** según el cableado: la **MDA** (*Main Dist
 - **ATENEA**: **formación** (retos de ciberseguridad).
 
 ## Sistemas de gestión de incidencias
-Se basan en **ITIL**, el marco de **buenas prácticas de gestión de servicios TI**: no es una norma obligatoria, sino una recopilación de cómo organizar el soporte y la operación. **ITIL 4** es de **2019**, y en **2026** se ha anunciado **ITIL 5**. Distingue cuatro conceptos que se preguntan mucho:
+Se basan en **ITIL**, el marco de **buenas prácticas de gestión de servicios TI**: no es una norma obligatoria, sino una recopilación de cómo organizar el soporte y la operación. **ITIL 4** es de **2019**, y en **febrero de 2026** se publicó **ITIL (Version 5)**, que convive con ITIL 4; las definiciones de abajo son las de ITIL 4, las que siguen preguntándose. Distingue cuatro conceptos que se preguntan mucho:
 - **Incidencia**: una **interrupción no planificada** de un servicio o una **reducción de su calidad** («no me funciona el correo»). El objetivo es **restablecer el servicio cuanto antes**, aunque sea con una solución provisional.
 - **Problema**: la **causa, o causa potencial, de una o varias incidencias**. La **gestión de problemas** busca la **causa raíz** para que no se repitan. Cuando el problema ya se ha analizado y documentado, pero aún no está resuelto, es un **error conocido**, con su **solución provisional** (*workaround*), y se guarda en la base de datos de errores conocidos (**KEDB**).
 - **Petición de servicio**: algo que el usuario **pide** y **no es un fallo**: una cuenta nueva, un programa, restablecer una contraseña olvidada.
@@ -559,7 +559,7 @@ Se clasifican según la **capa del modelo OSI** en la que trabajan (ver el tema 
 - **Repetidor** y **hub** (capa 1, física): **regeneran la señal** y la reenvían, sin entender lo que transporta. El hub la reenvía **a todos sus puertos**.
 - **Puente** y **switch** (capa 2, enlace): leen la **dirección MAC** de cada trama y la envían **solo al puerto** donde está el destino.
 - **Router** (capa 3, red): **encamina** los paquetes **entre redes distintas** según su **dirección IP**.
-- **Pasarela o gateway**: **conecta redes con protocolos o tecnologías distintas** y traduce entre ellas (por ejemplo, coaxial con Ethernet).
+- **Pasarela o gateway**: **conecta redes con protocolos o tecnologías distintas** y traduce entre ellas (por ejemplo, la pasarela VoIP que une la red telefónica clásica con una red IP).
 
 ## Móviles e inalámbricas
 **Generaciones de telefonía móvil**: **2G** (GSM, voz y SMS digitales), **3G** (UMTS, datos móviles), **4G** (LTE, banda ancha móvil) y **5G** (más velocidad, menos latencia y muchos más dispositivos conectados).

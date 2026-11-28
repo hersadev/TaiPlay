@@ -293,7 +293,7 @@ Describe cómo se colocan los registros dentro de un fichero, lo que determina c
 
 **Documentos**:
 - **ODF** (*OpenDocument*, .odt, .ods…): formato **abierto** y **norma ISO**.
-- **OOXML**: el formato de Microsoft Office (.docx, .xlsx…).
+- **OOXML**: el formato de Microsoft Office (.docx, .xlsx…). También es norma internacional (**ISO/IEC 29500**), aunque nació en Microsoft; ODF es la **ISO/IEC 26300**.
 - **PDF/A**: una versión de PDF pensada para el **archivo a largo plazo**: incrusta las fuentes y prohíbe todo lo que dependa de elementos externos, para que el documento se vea igual dentro de décadas.
 
 **Datos**:
@@ -488,7 +488,7 @@ Las bases de datos **NoSQL** («no solo SQL») renuncian al modelo de tablas par
 - **Columnares** (de familias de columnas): agrupan los datos por columnas, eficientes para grandes volúmenes (**Cassandra**, **HBase**).
 - De **grafos**: guardan **nodos y relaciones**, ideales para redes sociales o recomendaciones (**Neo4j**, cuyo lenguaje de consulta es **Cypher**).
 
-**Teorema CAP**: un sistema distribuido no puede garantizar a la vez **Consistencia** (todos ven los mismos datos al mismo tiempo), **Disponibilidad** (siempre responde) y **Tolerancia a particiones** (sigue funcionando aunque se corte la comunicación entre nodos): **solo puede garantizar dos de las tres**.
+**Teorema CAP**: un sistema distribuido no puede garantizar a la vez **Consistencia** (todos ven los mismos datos al mismo tiempo), **Disponibilidad** (siempre responde) y **Tolerancia a particiones** (sigue funcionando aunque se corte la comunicación entre nodos): **solo puede garantizar dos de las tres**. En la práctica, como en una red las particiones acaban ocurriendo, la elección real es entre **consistencia y disponibilidad** mientras dura la partición.
 
 Por eso muchas NoSQL ofrecen el modelo **BASE** (*Basically Available, Soft state, Eventual consistency*) en lugar de ACID: priorizan estar disponibles y aceptan una **consistencia eventual**, es decir, que los datos tarden un poco en ser iguales en todos los nodos.`,
     quiz: [

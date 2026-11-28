@@ -41,7 +41,7 @@ Diseñar una base de datos es pasar de la realidad que se quiere representar a u
 Al pasar al modelo relacional, cada entidad se convierte en una tabla, y las relaciones se resuelven según su tipo:
 - **1:N**: la clave primaria del lado «1» pasa como **clave foránea** a la tabla del lado «N». Por ejemplo, la tabla Empleado lleva una columna \`id_departamento\`.
 - **N:M**: se crea una **tabla intermedia** cuya clave está formada por las claves de las dos entidades (la tabla Matrícula, con \`id_alumno\` e \`id_asignatura\`). Los atributos de la relación, como la nota, van en esa tabla.
-- **1:1**: la clave foránea puede ir a **cualquiera de los dos lados**; normalmente se pone en el lado **opcional**, para evitar columnas vacías.
+- **1:1**: la clave foránea puede ir a **cualquiera de los dos lados**; normalmente se pone en la tabla de la entidad cuya participación es **obligatoria** (la que siempre tiene pareja), para que esa columna nunca quede vacía. Si un departamento tiene siempre un director y no todo empleado dirige uno, la clave del director va en Departamento.
 
 ## Normalización
 La **normalización** es el proceso de organizar las tablas para **eliminar la redundancia** (datos repetidos) y las **anomalías** que provoca: si el nombre de un departamento se repite en cada empleado, cambiarlo obliga a cambiarlo en muchas filas, y es fácil que queden incoherentes.
@@ -138,7 +138,7 @@ Un subprograma es un bloque de código con nombre que se puede llamar desde otra
 - **Por valor**: el subprograma recibe una **copia** del dato; si lo modifica, el original no cambia.
 - **Por referencia**: recibe el **original** (su dirección en memoria); los cambios afectan a la variable de quien llama, así que el parámetro sirve de **entrada y salida**.
 
-## Asincronía
+## Asincronía e importaciones
 Una operación **asíncrona** es la que tarda (leer un fichero, llamar a una API) y no bloquea el programa mientras tanto: el programa sigue con otras cosas y recoge el resultado cuando llega.
 - **C#**: un método asíncrono se declara \`async\` y devuelve \`Task\` (si no devuelve nada) o \`Task<T>\` (si devuelve un valor de tipo T). Dentro, \`await\` espera el resultado sin bloquear el hilo.
 - **JavaScript**: una **Promesa** representa un valor que llegará en el futuro. Se puede usar con \`.then()\` o con \`async/await\`. Ejemplo típico: \`fetch(url).then(r => r.json())\` pide una URL y, cuando llega la respuesta, la convierte de JSON.
@@ -624,7 +624,7 @@ En el mundo **Apple** se desarrolla con **Xcode**, en **Swift**, y la interfaz c
     body: `## Normas
 La **accesibilidad** es que las webs y apps las puedan usar **todas las personas**, incluidas las que tienen alguna discapacidad (visual, auditiva, motora o cognitiva): que un ciego pueda navegar con un lector de pantalla o que alguien que no puede usar el ratón llegue a todo con el teclado.
 
-- **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del **sector público**. **Traspone la Directiva (UE) 2016/2102** (es decir, la incorpora al Derecho español). Exige cumplir la norma **UNE-EN 301 549**, que en lo que toca a las webs **equivale a WCAG 2.1 nivel AA**.
+- **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del **sector público**. **Traspone la Directiva (UE) 2016/2102** (es decir, la incorpora al Derecho español). Se presume que un sitio cumple los requisitos si sigue la norma **EN 301 549** (en España, **UNE-EN 301 549**; art. 6), que en su versión vigente, en lo que toca a las webs, **equivale a WCAG 2.1 nivel AA**.
 - **Obligaciones**:
   - Publicar una **declaración de accesibilidad**, que explica el grado de cumplimiento del sitio, qué contenidos no son accesibles y por qué.
   - Ofrecer un **mecanismo de comunicación** para que los usuarios hagan **solicitudes de información accesible** (pedir en formato accesible un contenido que no lo es) y **quejas**. Deben responderse en **20 días hábiles**.
