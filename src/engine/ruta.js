@@ -36,6 +36,9 @@ export const FICHAS = TEMAS_POR_BLOQUE.flatMap((n, b) =>
   Array.from({ length: n }, (_, i) => `B${b + 1}T${String(i + 1).padStart(2, '0')}`),
 );
 
+// Las lecciones de lectura del bloque I (lessons/_bloque1.js).
+export const LECCIONES_B1 = ['lg-constitucion', 'lg-instituciones', 'lg-procedimiento'];
+
 export const META = { tarjetas: 20, probarSupuesto: 10, supuestos: 5, simulacros: 3 };
 
 // Por qué está cada ruta en su sitio.
@@ -170,10 +173,18 @@ export function rutaRecomendada(ctx) {
       title: 'El bloque I, en paralelo',
       text: 'La legislación son unas 21 de las 80 preguntas de la primera parte, unos 13 puntos de 100, y no entra en el supuesto. Pesa menos que lo técnico, pero son puntos que se ganan memorizando. Intercálala con la etapa anterior, por ejemplo con una ficha por semana.',
       steps: [
+        pasoLecciones(
+          'lecciones-b1',
+          'Empieza el bloque I desde cero',
+          'Tres lecciones para quien nunca ha estudiado Derecho: el mapa de la Constitución y qué norma manda más, quién es quién en el Estado, y el procedimiento administrativo de la Ley 39/2015.',
+          LECCIONES_B1,
+          lessons,
+          (falta) => ({ path: falta ? `aprende/legislacion/${falta}` : 'aprende/legislacion' }),
+        ),
         pasoFichas(
           'fichas-b1',
-          'Lee las fichas del bloque I',
-          'Las nueve fichas de la Constitución, las Cortes, el Gobierno, el empleo público, la protección de datos y la administración electrónica. Cada una acaba con un test; la ficha cuenta como hecha al aprobarlo.',
+          'Lee las fichas del bloque I y sus normas',
+          'Las nueve fichas de la Constitución, las Cortes, el Gobierno, el empleo público, la protección de datos y la administración electrónica. En este bloque las preguntas copian artículos casi al pie de la letra, así que cada ficha enlaza la norma en el BOE y dice qué parte leer. Cada ficha acaba con un test, y cuenta como hecha al aprobarlo.',
           FICHAS.filter((t) => t.startsWith('B1')),
           lessons,
         ),

@@ -17,8 +17,10 @@ const fmtDay = (day) => {
 };
 
 // Portada: la sesión del día y el plan hasta el examen. Necesita el banco y
-// las tarjetas, así que HomePage lo carga aparte (lazy).
-export default function HoyPanel() {
+// las tarjetas, así que HomePage lo carga aparte (lazy). Con soloSesion
+// (quien acaba de empezar) se queda solo la sesión: la fecha del examen se
+// pide en la ruta recomendada.
+export default function HoyPanel({ soloSesion = false }) {
   const { plan, sesion } = useHoy();
   const answers = useProgress((s) => s.answers);
   const cards = useProgress((s) => s.cards);
@@ -26,9 +28,9 @@ export default function HoyPanel() {
   const falladas = useMemo(() => repasoStats(BANK, answers, day).pendientes, [answers, day]);
   const tarjetas = useMemo(() => deckStats(TARJETAS, cards, day).pendientes, [cards, day]);
   return (
-    <section className="mt-8 grid gap-4 lg:grid-cols-2">
+    <section className={`mt-8 grid gap-4 ${soloSesion ? 'max-w-3xl' : 'lg:grid-cols-2'}`}>
       <SesionCard sesion={sesion} falladas={falladas} tarjetas={tarjetas} />
-      <PlanCard plan={plan} />
+      {!soloSesion && <PlanCard plan={plan} />}
     </section>
   );
 }

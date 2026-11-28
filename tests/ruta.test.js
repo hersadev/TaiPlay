@@ -26,10 +26,12 @@ test('la ruta pasa por todas las rutas de Aprende una sola vez, elija el supuest
   }
 });
 
-test('los tests de legislación de la ruta existen', () => {
+test('las lecciones y los tests de legislación de la ruta existen', () => {
   const legislacion = TRACKS.find((t) => t.id === 'legislacion').lessons.map((l) => l.id);
   const r = ruta({ lessons: hechas(legislacion) });
   assert.equal(paso(r, 'tests-legislacion').done, true);
+  assert.equal(paso(r, 'lecciones-b1').done, true);
+  assert.deepEqual(paso(ruta(), 'lecciones-b1').link, { path: 'aprende/legislacion/lg-constitucion' });
 });
 
 test('quien llega empieza por entender el examen; la fecha no atasca el siguiente paso', () => {

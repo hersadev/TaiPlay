@@ -137,7 +137,7 @@ const RUTAS = [
     id: 'legislacion',
     title: 'Legislación y Administración',
     icon: '§',
-    description: 'Tests por bloque de temas y repaso espaciado de los datos que hay que memorizar: plazos, mayorías, normas y artículos.',
+    description: 'Desde cero: el mapa de la Constitución, quién es quién en el Estado y el procedimiento de la Ley 39/2015. Después, tests por bloque de temas y repaso espaciado de lo que hay que memorizar: plazos, mayorías, normas y artículos.',
     topics: ['constitucion', 'legislacion', 'admin-electronica', 'proteccion-datos', 'accesibilidad'],
     temas: ['B1T01', 'B1T02', 'B1T03', 'B1T04', 'B1T05', 'B1T06', 'B1T07', 'B1T08', 'B1T09', 'B3T08'],
   },

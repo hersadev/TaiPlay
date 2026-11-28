@@ -16,7 +16,8 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
 - **Ruta recomendada**: el orden de estudio para quien parte de cero, en ocho etapas
   (cimientos, núcleo técnico, bloque I en paralelo, elegir supuesto, el resto del programa
   y entrenar como en el examen). Cada paso se marca solo con el progreso, y la portada
-  lleva siempre al siguiente.
+  lleva siempre al siguiente. Hasta llevar algo de progreso, la portada solo muestra ese
+  botón y la sesión del día.
 - **Aprende**: rutas ordenadas de menos a más.
   - *Empieza desde cero*: hardware, binario y hexadecimal, sistemas operativos, redes y
     subnetting, y lógica de programación. Lectura más un test corto, y dos prácticas con
@@ -111,12 +112,17 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
     `stash`, `reset`, `revert` y `reflog`; un remoto con `clone`, `fetch`, `pull` y
     `push` (con el rechazo cuando otro ha publicado antes) y una mirada a `.git` con
     `git cat-file` para ver objetos, referencias, índice y reflog.
-  - *Legislación*: repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
+  - *Legislación*: tres lecciones para quien nunca ha estudiado Derecho (el mapa de la
+    Constitución y la jerarquía normativa; el Rey, las Cortes, el Gobierno y el Tribunal
+    Constitucional, con cómo se hace una ley; y el procedimiento de la Ley 39/2015:
+    interesados, fases, silencio, registros, plazos, notificaciones y recursos), contrastadas
+    con el texto consolidado del BOE. Después, repaso espaciado (cajas de Leitner) de 96 tarjetas con los plazos,
     mayorías, normas y artículos del Bloque I, y tests por bloque de temas que mezclan
     preguntas reales, las de las fichas y otras generadas a partir de las tarjetas.
 - **Temario**: los 34 temas del programa oficial (4 bloques), cada uno con una ficha de
   repaso propia (lo esencial y lo que más cae), un test corto, las lecciones relacionadas
-  y sus preguntas reales. Se ve cuánto ha pesado cada tema en los exámenes.
+  y sus preguntas reales. Se ve cuánto ha pesado cada tema en los exámenes. Las del
+  bloque I enlazan además las normas que citan en el BOE, con la parte que hay que leer.
 - **Banco de preguntas**: las 675 preguntas de los exámenes de 2019, 2022, 2024 y 2025
   (modelo A) y del llamamiento extraordinario de 2025,
   con la respuesta de la **plantilla oficial definitiva** del INAP (incluidas las

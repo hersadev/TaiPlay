@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { BLOQUES, findTema, TEMAS } from '../data/temario';
+import { NORMAS, boeUrl } from '../data/temario/normas.js';
 import { ALL_QUESTIONS, PROPIAS } from '../data/exams';
 import { findLesson } from '../lessons';
 import { useProgress } from '../store/progress';
@@ -161,6 +162,8 @@ export function TemaPage({ temaId }) {
 
       <RichText text={tema.body} />
 
+      <Normas temaId={tema.id} />
+
       {lessons.length > 0 && (
         <section className="rounded-xl border border-gray-700 bg-gray-900 p-4">
           <h2 className="mb-2 font-semibold text-gray-100">Practícalo en TaiPlay</h2>
@@ -197,5 +200,31 @@ export function TemaPage({ temaId }) {
         )}
       </div>
     </div>
+  );
+}
+
+// Bloque I: las normas que hay que leer en el BOE además de la ficha.
+function Normas({ temaId }) {
+  const normas = NORMAS[temaId];
+  if (!normas) return null;
+  return (
+    <section className="rounded-xl border border-yellow-700/60 bg-gray-900 p-4">
+      <h2 className="font-semibold text-gray-100">Completa la ficha con la norma</h2>
+      <p className="mt-1 text-sm text-gray-300">
+        En este bloque las preguntas copian casi al pie de la letra un artículo concreto («Según el artículo 64 de la Constitución…»).
+        La ficha te da el mapa y lo que más cae; para llegar al examen, lee en el BOE los artículos que cita. No hace falta la ley
+        entera: basta con la parte que se indica o con los artículos que nombra la ficha.
+      </p>
+      <ul className="mt-3 space-y-2 text-sm">
+        {normas.map((n) => (
+          <li key={n.id}>
+            <a href={boeUrl(n.id)} target="_blank" rel="noreferrer" className="text-yellow-400 hover:text-yellow-300">
+              {n.nombre} ↗
+            </a>
+            {n.leer && <span className="block text-gray-400">Lee: {n.leer}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

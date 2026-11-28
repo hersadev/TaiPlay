@@ -737,6 +737,24 @@ export const CATALOGO = {
   ],
   "legislacion": [
     {
+      "id": "lg-constitucion",
+      "title": "La Constitución desde cero: el mapa, las normas y los derechos",
+      "summary": "Cómo está organizada, cómo leer «art. 53.2», qué norma manda más y cómo se protegen los derechos.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-instituciones",
+      "title": "Quién es quién: el Rey, las Cortes, el Gobierno y el Tribunal Constitucional",
+      "summary": "Los poderes del Estado, cómo se hace una ley y cómo se controla al Gobierno.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-procedimiento",
+      "title": "El procedimiento administrativo y la Ley 39/2015",
+      "summary": "Qué es un procedimiento, quién es interesado, plazos, silencio, registros, notificaciones y recursos.",
+      "type": "concept"
+    },
+    {
       "id": "lg-repaso",
       "title": "Repaso espaciado: plazos, mayorías y artículos",
       "summary": "Tarjetas que vuelven justo cuando estás a punto de olvidarlas.",

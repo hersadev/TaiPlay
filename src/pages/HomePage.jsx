@@ -14,6 +14,11 @@ import { useRuta } from '../hooks/useRuta';
 const HoyPanel = lazy(() => import('../components/hoy/HoyPanel'));
 
 const TRACKS = RESUMEN.rutas;
+
+// Hasta tener algo de progreso, la portada solo enseña el camino: el botón de
+// la ruta recomendada y la sesión de hoy. Los demás apartados siguen en el
+// menú y aparecen aquí a partir de este punto.
+const PRIMEROS_PASOS = { lecciones: 2, preguntas: 20 };
 const ALL_LESSONS = TRACKS.flatMap((t) => t.lecciones.map((l) => ({ ...l, trackId: t.id })));
 
 export default function HomePage() {
@@ -25,6 +30,7 @@ export default function HomePage() {
   const ok = correct({ answers });
   const nextLesson = ALL_LESSONS.find((l) => !lessons[l.id]?.done);
   const isNew = doneLessons === 0 && seen === 0;
+  const empezando = doneLessons < PRIMEROS_PASOS.lecciones && seen < PRIMEROS_PASOS.preguntas;
   const ruta = useRuta();
   const examenLeido = useProgress((s) => Boolean(s.guia.examen));
   // El botón principal lleva al siguiente paso de la ruta recomendada; quien
@@ -51,7 +57,7 @@ export default function HomePage() {
               {principal.label} →
             </a>
           )}
-          {examenLeido ? (
+          {empezando ? null : examenLeido ? (
             <a href={href('preguntas')} className="rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400">
               Ir directo a las preguntas
             </a>
@@ -70,7 +76,7 @@ export default function HomePage() {
         )}
       </section>
 
-      {!isNew && (
+      {!empezando && (
         <section className="mt-8 grid gap-3 sm:grid-cols-4">
           <Stat value={`${doneLessons}/${ALL_LESSONS.length}`} label="lecciones completadas" />
           <Stat value={`${seen}/${RESUMEN.preguntas}`} label="preguntas practicadas" />
@@ -79,30 +85,39 @@ export default function HomePage() {
         </section>
       )}
       <Suspense fallback={<div className="mt-8 min-h-[16rem] rounded-xl border border-gray-800 bg-gray-900/50" aria-hidden="true" />}>
-        <HoyPanel />
+        <HoyPanel soloSesion={empezando} />
       </Suspense>
 
-      <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {SECTIONS.map((s) => (
-          <a key={s.path} href={href(s.path)} className="group rounded-xl border border-gray-700 bg-gray-900 p-5 hover:border-yellow-400">
-            <span className="grid h-10 w-10 place-items-center rounded-lg bg-gray-800 font-mono text-lg text-yellow-400">{s.icon}</span>
-            <h2 className="mt-3 font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</h2>
-            <p className="mt-1 text-sm text-gray-400">{s.text}</p>
-          </a>
-        ))}
-      </section>
+      {empezando ? (
+        <p className="mt-10 max-w-3xl text-sm text-gray-400">
+          Por ahora no necesitas nada más: sigue la ruta y haz la sesión de cada día. El resto de apartados (el temario, las preguntas,
+          los supuestos, el simulacro…) están en el menú de arriba, y aparecerán aquí cuando lleves algo de progreso.
+        </p>
+      ) : (
+        <>
+          <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SECTIONS.map((s) => (
+              <a key={s.path} href={href(s.path)} className="group rounded-xl border border-gray-700 bg-gray-900 p-5 hover:border-yellow-400">
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-gray-800 font-mono text-lg text-yellow-400">{s.icon}</span>
+                <h2 className="mt-3 font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</h2>
+                <p className="mt-1 text-sm text-gray-400">{s.text}</p>
+              </a>
+            ))}
+          </section>
 
-      <section className="mt-10">
-        <h2 className="mb-3 font-semibold text-gray-100">Rutas de aprendizaje</h2>
-        <div className="flex flex-wrap gap-2">
-          {TRACKS.map((t) => (
-            <a key={t.id} href={href(`aprende/${t.id}`)} className="rounded-full border border-gray-700 px-3 py-1 text-sm text-gray-300 hover:border-yellow-400">
-              <span className="mr-1 font-mono text-yellow-400">{t.icon}</span> {t.title}
-              {!t.lecciones.length && <span className="ml-1 text-gray-500">(pronto)</span>}
-            </a>
-          ))}
-        </div>
-      </section>
+          <section className="mt-10">
+            <h2 className="mb-3 font-semibold text-gray-100">Rutas de aprendizaje</h2>
+            <div className="flex flex-wrap gap-2">
+              {TRACKS.map((t) => (
+                <a key={t.id} href={href(`aprende/${t.id}`)} className="rounded-full border border-gray-700 px-3 py-1 text-sm text-gray-300 hover:border-yellow-400">
+                  <span className="mr-1 font-mono text-yellow-400">{t.icon}</span> {t.title}
+                  {!t.lecciones.length && <span className="ml-1 text-gray-500">(pronto)</span>}
+                </a>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

@@ -9,7 +9,7 @@ export const bloque1 = [
     short: 'Constitución: derechos y Corona',
     title:
       'La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.',
-    lessons: ['lg-test-constitucion', 'lg-repaso'],
+    lessons: ['lg-constitucion', 'lg-instituciones', 'lg-test-constitucion', 'lg-repaso'],
     body: `## La Constitución en cifras
 La Constitución es la norma suprema del ordenamiento: ninguna ley puede contradecirla. Se aprobó en **referéndum** (una votación directa de toda la ciudadanía) el **6 de diciembre de 1978**, el Rey la **sancionó** (la firmó) el 27 y se publicó en el BOE el **29 de diciembre**, que es cuando entró en vigor.
 
@@ -93,7 +93,7 @@ Su persona es **inviolable** y no está sujeta a responsabilidad. Como no respon
     short: 'Cortes Generales, TC y Defensor del Pueblo',
     title:
       'Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.',
-    lessons: ['lg-test-constitucion', 'lg-repaso'],
+    lessons: ['lg-instituciones', 'lg-test-constitucion', 'lg-repaso'],
     body: `## Cortes Generales (Título III)
 Las Cortes Generales son el Parlamento español: representan al pueblo y están formadas por dos Cámaras, el **Congreso de los Diputados** y el **Senado**. Se habla de **bicameralismo imperfecto** porque las dos no pesan lo mismo: el Congreso tiene la última palabra en las leyes (puede levantar el veto del Senado o rechazar sus enmiendas), es quien inviste al Presidente del Gobierno y quien puede derribarlo con una moción de censura.
 
@@ -165,7 +165,7 @@ Lo auxilian **dos adjuntos** y cada año presenta un **informe anual** a las Cor
     short: 'El Gobierno',
     title:
       'El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.',
-    lessons: ['lg-test-constitucion', 'lg-repaso'],
+    lessons: ['lg-instituciones', 'lg-test-constitucion', 'lg-repaso'],
     body: `## Composición y regulación
 El Gobierno es el órgano que dirige la política del país y la Administración. Lo regulan el **Título IV de la Constitución (arts. 97-107)** y la **Ley 50/1997, de 27 de noviembre, del Gobierno**.
 
@@ -630,7 +630,7 @@ Su enfoque se **basa en el riesgo**: cuanto más daño puede causar un uso de la
     short: 'Procedimiento electrónico, ENS y ENI',
     title:
       'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.',
-    lessons: ['lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn'],
+    lessons: ['lg-procedimiento', 'lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn'],
     body: `## Normas
 El procedimiento administrativo electrónico se apoya en dos leyes de 2015 que se reparten el terreno:
 - **Ley 39/2015**, del **Procedimiento Administrativo Común** de las Administraciones Públicas: regula la relación **hacia fuera**, entre la Administración y los ciudadanos (cómo se presentan solicitudes, plazos, notificaciones, recursos…).
@@ -745,7 +745,7 @@ La **serie 800** desarrolla el **ENS**: explica cómo aplicarlo en la práctica,
     short: 'Sedes, identificación y servicios comunes',
     title:
       'Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.',
-    lessons: ['lg-test-electronica', 'lg-repaso'],
+    lessons: ['lg-procedimiento', 'lg-test-electronica', 'lg-repaso'],
     body: `## Sede electrónica y puntos de acceso
 La **sede electrónica** es la **dirección electrónica** (una web) cuya titularidad corresponde a una Administración y a través de la cual el ciudadano realiza trámites **con garantías jurídicas**. Se distingue de un portal informativo normal en que la Administración responde de la integridad y veracidad de lo que publica en ella, y en que se identifica con un **certificado de sede** (un certificado electrónico que acredita que la web es realmente de esa Administración).
 

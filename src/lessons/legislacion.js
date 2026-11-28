@@ -1,11 +1,16 @@
-// Ruta «Legislación y Administración». Dos herramientas:
+// Ruta «Legislación y Administración». Empieza con tres lecciones de lectura
+// para quien nunca ha estudiado Derecho (_bloque1.js) y sigue con dos
+// herramientas:
 //   - «flashcards»: repaso espaciado de las tarjetas de data/legislacion
 //     (plazos, mayorías, cifras, normas) con cajas de Leitner.
 //   - «test»: tests por bloque de temas que mezclan preguntas reales del
 //     banco, las de las fichas del temario y otras generadas a partir de
 //     las tarjetas (engine/repaso/pool.js). Se supera con un 80 %.
 
+import { bloque1 } from './_bloque1.js';
+
 export const legislacion = [
+  ...bloque1,
   {
     id: 'lg-repaso',
     type: 'flashcards',

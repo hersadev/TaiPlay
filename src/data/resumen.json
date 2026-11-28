@@ -571,6 +571,18 @@
       "icon": "§",
       "lecciones": [
         {
+          "id": "lg-constitucion",
+          "title": "La Constitución desde cero: el mapa, las normas y los derechos"
+        },
+        {
+          "id": "lg-instituciones",
+          "title": "Quién es quién: el Rey, las Cortes, el Gobierno y el Tribunal Constitucional"
+        },
+        {
+          "id": "lg-procedimiento",
+          "title": "El procedimiento administrativo y la Ley 39/2015"
+        },
+        {
           "id": "lg-repaso",
           "title": "Repaso espaciado: plazos, mayorías y artículos"
         },
