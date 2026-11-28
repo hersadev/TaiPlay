@@ -571,7 +571,7 @@ Su enfoque se **basa en el riesgo**: cuanto más daño puede causar un uso de la
 - **Responsable del despliegue**: quien **usa** el sistema bajo su autoridad en su actividad profesional, como una Administración que lo emplea para tramitar expedientes.
 - **Importador** (quien lo trae a la UE desde fuera) y **distribuidor** (quien lo comercializa sin ser proveedor ni importador).
 
-**Alfabetización en IA (art. 4)**: proveedores y responsables del despliegue deben procurar que su personal sepa lo suficiente de IA para usarla con criterio. El **Ómnibus de 2026** lo suavizó: ahora «adoptarán medidas para apoyar» esa alfabetización, sin exigir un nivel concreto.
+**Alfabetización en IA (art. 4)**: proveedores y responsables del despliegue deben procurar que su personal sepa lo suficiente de IA para usarla con criterio. El **Ómnibus de 2026** lo suavizó: ahora «adoptarán medidas para apoyar la promoción» de esa alfabetización, sin exigir un nivel concreto.
 
 **Gobernanza**: a nivel europeo están la **Oficina de IA** (dentro de la Comisión Europea, que supervisa sobre todo los modelos de uso general) y el **Comité Europeo de IA** (con representantes de los Estados). En cada país actúan **autoridades de vigilancia del mercado**.
 

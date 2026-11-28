@@ -183,7 +183,7 @@ Una vez establecida la llamada, el audio y el vídeo viajan por **RTP** (*Real-t
 
 **Calidad de la videoconferencia**: depende de cuatro factores de la red:
 - El **ancho de banda** disponible.
-- La **latencia** (el retardo): según la Recomendación UIT-T **G.114**, por debajo de unos **150 ms** en un sentido la conversación es fluida; por encima, la gente empieza a pisarse al hablar.
+- La **latencia** (el retardo): según la Recomendación UIT-T **G.114**, si el retardo en un sentido se mantiene por debajo de **150 ms**, casi todas las aplicaciones (también la voz) tienen una interactividad prácticamente transparente; por encima, la gente empieza a pisarse al hablar. Y **400 ms** es el máximo que no se debe superar al planificar una red.
 - El **jitter**: la **variación del retardo** entre paquetes, que produce cortes y saltos.
 - La **pérdida de paquetes**.
 
