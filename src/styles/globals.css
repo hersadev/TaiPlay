@@ -33,7 +33,9 @@
   --c-green-300: 202 203 87;
   --c-green-400: 184 187 38;
   --c-green-500: 166 167 31;
-  --c-green-600: 152 151 26;
+  /* Fondo de las marcas ✓ (con text-white): el verde apagado de Gruvbox,
+     que con el crema da 4,3:1; el #98971a se quedaba en 2,7:1. */
+  --c-green-600: 121 116 14;
   --c-green-700: 114 112 16;
   --c-green-800: 90 88 12;
   --c-green-900: 69 68 8;

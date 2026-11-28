@@ -87,7 +87,7 @@ function blocks(text) {
 
 export default function RichText({ text, className = '' }) {
   return (
-    <div className={`space-y-3 leading-relaxed text-gray-200 ${className}`}>
+    <div className={`space-y-3 break-words leading-relaxed text-gray-200 ${className}`}>
       {blocks(text).map((b, i) => {
         if (b.type === 'h') return <h3 key={i} className="pt-2 text-base font-semibold text-yellow-400">{b.text}</h3>;
         if (b.type === 'code')
@@ -137,7 +137,7 @@ export default function RichText({ text, className = '' }) {
               {b.items.map((it, j) => (
                 <li key={j} className={`flex gap-2 ${it.nested ? 'ml-6' : ''}`}>
                   <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/70" />
-                  <span>{inline(it.text, `${i}-${j}`)}</span>
+                  <span className="min-w-0">{inline(it.text, `${i}-${j}`)}</span>
                 </li>
               ))}
             </ul>
