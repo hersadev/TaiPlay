@@ -32,6 +32,8 @@ const ProgresoPage = lazy(() => import('./pages/ProgresoPage'));
 const RoadPage = lazy(() => import('./pages/RoadPage'));
 const SesionPage = lazy(() => import('./pages/SesionPage'));
 const BuscarPage = lazy(() => import('./pages/BuscarPage'));
+const ExamenPage = lazy(() => import('./pages/ExamenPage'));
+const RutaPage = lazy(() => import('./pages/RutaPage'));
 
 const NAV = [
   ['aprende', 'Aprende'],
@@ -73,6 +75,10 @@ function Page({ segments, params }) {
       return <SesionPage />;
     case 'buscar':
       return <BuscarPage params={params} />;
+    case 'examen':
+      return <ExamenPage />;
+    case 'ruta':
+      return <RutaPage />;
     default:
       return <NotFound />;
   }

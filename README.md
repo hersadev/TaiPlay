@@ -9,6 +9,14 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
 
 ## Qué tiene
 
+- **Cómo es el examen**: lo que hay que saber de la oposición antes de estudiar, según las
+  bases de la convocatoria de 2026: plazas y requisitos, las dos partes del ejercicio, cómo
+  se puntúa (por qué el supuesto vale tanto como el cuestionario), las notas de corte de
+  las convocatorias anteriores, una calculadora de nota y cuándo conviene dejar en blanco.
+- **Ruta recomendada**: el orden de estudio para quien parte de cero, en ocho etapas
+  (cimientos, núcleo técnico, bloque I en paralelo, elegir supuesto, el resto del programa
+  y entrenar como en el examen). Cada paso se marca solo con el progreso, y la portada
+  lleva siempre al siguiente.
 - **Aprende**: rutas ordenadas de menos a más.
   - *Empieza desde cero*: hardware, binario y hexadecimal, sistemas operativos, redes y
     subnetting, y lógica de programación. Lectura más un test corto, y dos prácticas con

@@ -1,6 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { href } from '../../hooks/useRoute';
+import { href, navigate } from '../../hooks/useRoute';
 import { SECTIONS, LOGROS_SECTION } from '../../data/secciones';
+
+// Lo primero para quien empieza: entender el examen y seguir la ruta.
+const EMPIEZA = [
+  { path: 'examen', title: 'Cómo es el examen', text: 'Qué se pregunta, cómo se puntúa y cuánto hace falta para aprobar.', icon: '!' },
+  { path: 'ruta', title: 'Ruta recomendada', text: 'El orden en que estudiar desde cero, paso a paso.', icon: '→' },
+];
 
 // Panel de bienvenida: se abre solo en la primera visita y luego desde el
 // botón «?» de la cabecera. Se cierra con la X, con Escape o pulsando fuera.
@@ -58,6 +64,25 @@ export default function WelcomePanel({ onClose }) {
             No necesitas cuenta: tu progreso se guarda en este navegador.
           </p>
 
+          <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Si acabas de empezar</h3>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {EMPIEZA.map((s) => (
+              <li key={s.path}>
+                <a
+                  href={href(s.path)}
+                  onClick={onClose}
+                  className="group flex h-full gap-3 rounded-xl border border-yellow-700/60 bg-gray-900 p-3 hover:border-yellow-400"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</span>
+                    <span className="block text-sm text-gray-400">{s.text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
           <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Apartados</h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {[...SECTIONS, LOGROS_SECTION].map((s) => (
@@ -79,10 +104,13 @@ export default function WelcomePanel({ onClose }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-gray-800 p-5">
-          <p className="min-w-0 flex-1 text-sm text-gray-400">¿Partes de cero? Empieza por la primera ruta de Aprende.</p>
+          <p className="min-w-0 flex-1 text-sm text-gray-400">¿Partes de cero? La ruta recomendada te dice qué hacer en cada momento.</p>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              onClose();
+              navigate('ruta');
+            }}
             className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
           >
             Empezar

@@ -8,7 +8,7 @@
 
 export const PROGRESS_KEY = 'taiplay:progress';
 
-const OBJECTS = ['lessons', 'answers', 'settings', 'badges', 'streak', 'cards', 'road', 'roadLoco'];
+const OBJECTS = ['lessons', 'answers', 'settings', 'badges', 'streak', 'cards', 'road', 'roadLoco', 'guia'];
 const ARRAYS = ['attempts', 'days'];
 const OTHERS = ['welcomed', 'sesion'];
 export const BACKUP_KEYS = [...OBJECTS, ...ARRAYS, ...OTHERS];

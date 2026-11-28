@@ -5,6 +5,7 @@ import { href } from '../hooks/useRoute';
 import { SECTIONS } from '../data/secciones';
 import { answered, correct } from '../data/niveles.js';
 import RESUMEN from '../data/resumen.json';
+import { useRuta } from '../hooks/useRuta';
 
 // La portada solo usa recuentos ya calculados (data/resumen.json, ver
 // scripts/resumen.js): las lecciones y los exámenes se descargan al entrar en
@@ -24,6 +25,16 @@ export default function HomePage() {
   const ok = correct({ answers });
   const nextLesson = ALL_LESSONS.find((l) => !lessons[l.id]?.done);
   const isNew = doneLessons === 0 && seen === 0;
+  const ruta = useRuta();
+  const examenLeido = useProgress((s) => Boolean(s.guia.examen));
+  // El botón principal lleva al siguiente paso de la ruta recomendada; quien
+  // acaba de llegar va a la ruta entera, para ver el camino antes de andarlo.
+  const paso = ruta.siguiente;
+  const principal = isNew
+    ? { to: href('ruta'), label: 'Empezar por la ruta recomendada' }
+    : paso
+      ? { to: paso.link ? href(paso.link.path, paso.link.params) : href('ruta'), label: `Siguiente paso: ${paso.title}` }
+      : nextLesson && { to: href(`aprende/${nextLesson.trackId}/${nextLesson.id}`), label: `Seguir: ${nextLesson.title}` };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -35,18 +46,28 @@ export default function HomePage() {
           los últimos exámenes y ensaya los supuestos prácticos en condiciones de examen. Todo se guarda en tu navegador.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          {nextLesson && (
-            <a
-              href={href(`aprende/${nextLesson.trackId}/${nextLesson.id}`)}
-              className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
-            >
-              {isNew ? 'Empezar por la primera lección' : `Seguir: ${nextLesson.title}`} →
+          {principal && (
+            <a href={principal.to} className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300">
+              {principal.label} →
             </a>
           )}
-          <a href={href('preguntas')} className="rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400">
-            Ir directo a las preguntas
-          </a>
+          {examenLeido ? (
+            <a href={href('preguntas')} className="rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400">
+              Ir directo a las preguntas
+            </a>
+          ) : (
+            <a href={href('examen')} className="rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400">
+              Cómo es el examen
+            </a>
+          )}
         </div>
+        {!isNew && (
+          <p className="mt-3 text-sm text-gray-400">
+            <a href={href('ruta')} className="hover:text-gray-200">
+              Ruta recomendada: {ruta.hechos} de {ruta.total} pasos →
+            </a>
+          </p>
+        )}
       </section>
 
       {!isNew && (

@@ -14,6 +14,13 @@ export function TracksPage() {
         Rutas ordenadas de menos a más. Si nunca has tocado la informática, empieza por «Empieza desde cero». Cada lección enlaza con
         las preguntas reales del examen que cubre.
       </p>
+      <p className="mt-2 text-sm text-gray-400">
+        ¿No sabes en qué orden seguir?{' '}
+        <a href={href('ruta')} className="text-yellow-400 hover:text-yellow-300">
+          La ruta recomendada
+        </a>{' '}
+        mezcla estas rutas con el temario y la práctica según lo que más puntúa.
+      </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TRACKS.map((t) => {
           const done = t.lessons.filter((l) => lessons[l.id]?.done).length;

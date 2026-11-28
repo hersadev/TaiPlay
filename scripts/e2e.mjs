@@ -614,7 +614,7 @@ async function pasada(cdp, base, modo, pantalla) {
 
   // Páginas generales, con las fichas y los supuestos que enlazan.
   if (!RUTAS) {
-    const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker'];
+    const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker', 'examen', 'ruta'];
     for (const ruta of generales) if (await ir(ruta)) await revisar(ruta || 'inicio');
     for (const [seccion, prefijo] of [
       ['temario', '#/temario/'],

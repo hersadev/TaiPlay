@@ -21,6 +21,9 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   road:     el camino seguro del Road { cleared, fails } (ver engine/road.js)
 //   roadLoco: el camino alocado del Road, con la misma forma
 //   welcomed: si ya se ha visto (y cerrado) el panel de bienvenida
+//   guia:     la ruta recomendada { examen: si se ha leído «Cómo es el
+//             examen», supuesto: 'desarrollo' | 'sistemas' | null } (ver
+//             engine/ruta.js)
 //   sesion:   la última sesión del día terminada { day, ok, total } (ver
 //             engine/sesion.js)
 //   lastBackup: cuándo se exportó la última copia de seguridad (ms) o null
@@ -57,6 +60,7 @@ const EMPTY = {
   road: EMPTY_ROAD,
   roadLoco: EMPTY_ROAD,
   welcomed: false,
+  guia: {},
   sesion: null,
   enCurso: null,
   lastBackup: null,
@@ -121,6 +125,8 @@ export const useProgress = create(
       roadFail: (stages, id, key = 'road') => set((s) => ({ [key]: failStage(s[key], stages, id), days: withToday(s.days) })),
 
       markWelcomed: () => set({ welcomed: true }),
+
+      updateGuia: (patch) => set((s) => ({ guia: { ...s.guia, ...patch } })),
 
       saveEnCurso: (enCurso) => set({ enCurso }),
       clearEnCurso: () => set({ enCurso: null }),

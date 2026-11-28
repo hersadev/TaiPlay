@@ -1,6 +1,7 @@
 // Genera dos ficheros a partir de las lecciones completas y los exámenes:
 // - src/data/resumen.json: los recuentos y títulos que pinta la portada
-//   (rutas, lecciones y número de preguntas oficiales). Así la portada no
+//   (rutas, lecciones y número de preguntas oficiales: todas y las que se
+//   pueden contestar, sin las anuladas). Así la portada no
 //   importa las lecciones ni los exámenes, que pesan más de 1 MB y se
 //   descargan solo al entrar en sus apartados.
 // - src/lessons/catalogo.js: id, título, resumen y tipo de cada lección, lo
@@ -31,8 +32,10 @@ function examenes() {
 }
 
 export function buildResumen() {
+  const preguntas = examenes().flatMap((e) => e.parts.flatMap((p) => p.questions));
   return {
-    preguntas: examenes().reduce((n, e) => n + e.parts.reduce((m, p) => m + p.questions.length, 0), 0),
+    preguntas: preguntas.length,
+    jugables: preguntas.filter((q) => !q.annulled && q.answer).length,
     rutas: RUTAS.map((t) => ({ id: t.id, title: t.title, icon: t.icon, lecciones: t.lessons.map((l) => ({ id: l.id, title: l.title })) })),
   };
 }
