@@ -2,7 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crearIndice, buscar, resaltar, palabras, trozo, limpiar } from '../src/engine/buscar.js';
 import { TEMAS } from '../src/data/temario/index.js';
-import { ALL_LESSONS } from '../src/lessons/index.js';
+import { cargarTodas } from '../src/lessons/index.js';
+
+// Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
+const ALL_LESSONS = await cargarTodas();
 
 const doc = (id, title, body = '', kind = 'ficha') => ({ kind, id, title, fields: [[body, 1]] });
 

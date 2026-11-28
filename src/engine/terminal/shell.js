@@ -11,6 +11,7 @@ import { dockerCommand } from './docker.js';
 import { dir, file, getNode, setNode, resolve, parentOf } from './vfs.js';
 import { defaultFirewall, defaultSysctl, defaultRemote } from './security.js';
 import { defaultStorage, defaultJournal, defaultPackages } from './sysadmin.js';
+import { completeLine } from './complete.js';
 
 const USER = 'alumno';
 const HOME = `/home/${USER}`;
@@ -121,6 +122,10 @@ export function createShell(setup = {}) {
     },
     run(line) {
       return runLine(this, line);
+    },
+    // Tab: { line } completada, { options } si hay varias, o null.
+    complete(line) {
+      return completeLine(this, line);
     },
     // Ejecuta una línea en otro entorno (lo usa el RUN de docker build) sin
     // pintar nada en pantalla ni dejar rastro en el historial.

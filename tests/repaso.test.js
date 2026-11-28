@@ -5,8 +5,11 @@ import { review, sessionQueue, deckStats, addDays, isDue } from '../src/engine/r
 import { buildPool, drawRound, distractorsFor } from '../src/engine/repaso/pool.js';
 import { seeded } from '../src/engine/drills/random.js';
 import { TEMAS } from '../src/data/temario/index.js';
-import { ALL_LESSONS } from '../src/lessons/index.js';
+import { cargarTodas } from '../src/lessons/index.js';
 import { readFileSync } from 'node:fs';
+
+// Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
+const ALL_LESSONS = await cargarTodas();
 
 const exams = ['tai2024A', 'tai2025A'].map((id) => JSON.parse(readFileSync(new URL(`../src/data/exams/${id}.json`, import.meta.url))));
 const QUESTIONS = exams.flatMap((e) => e.parts.flatMap((p) => p.questions.map((q) => ({ ...q, examTitle: e.title, partTitle: p.title }))));

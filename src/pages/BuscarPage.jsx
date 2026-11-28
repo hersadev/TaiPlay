@@ -1,7 +1,8 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { BANK } from '../data/exams';
 import { TEMAS } from '../data/temario';
-import { ALL_LESSONS, TRACKS } from '../lessons';
+import { TRACKS } from '../lessons';
+import { useLecciones } from '../hooks/useLecciones';
 import { topicLabel } from '../data/topics';
 import { href } from '../hooks/useRoute';
 import { crearIndice, buscar, resaltar } from '../engine/buscar.js';
@@ -9,22 +10,24 @@ import QuestionCard from '../components/quiz/QuestionCard';
 
 // Buscador global (#/buscar?q=…): preguntas, fichas del temario y lecciones a
 // la vez (engine/buscar.js). Va en su propia página, que se descarga al
-// entrar, porque necesita todo el contenido.
+// entrar, porque necesita todo el contenido. Los textos de las lecciones van
+// por rutas aparte (useLecciones): hasta que llegan se busca en lo demás.
 const trackTitle = Object.fromEntries(TRACKS.map((t) => [t.id, t.title]));
 
-const INDICE = crearIndice([
-  ...TEMAS.map((t) => ({
-    kind: 'ficha',
-    id: t.id,
-    title: t.short,
-    fields: [
-      [t.title, 2],
-      [t.body, 1],
-    ],
-    href: href(`temario/${t.id}`),
-    meta: `Bloque ${t.roman} · Tema ${t.n}`,
-  })),
-  ...ALL_LESSONS.map((l) => ({
+const FICHAS = TEMAS.map((t) => ({
+  kind: 'ficha',
+  id: t.id,
+  title: t.short,
+  fields: [
+    [t.title, 2],
+    [t.body, 1],
+  ],
+  href: href(`temario/${t.id}`),
+  meta: `Bloque ${t.roman} · Tema ${t.n}`,
+}));
+
+const docsLecciones = (lecciones) =>
+  lecciones.map((l) => ({
     kind: 'leccion',
     id: l.id,
     title: l.title,
@@ -34,19 +37,19 @@ const INDICE = crearIndice([
     ],
     href: href(`aprende/${l.trackId}/${l.id}`),
     meta: trackTitle[l.trackId],
-  })),
-  ...BANK.map((q) => ({
-    kind: 'pregunta',
-    id: q.id,
-    title: q.text,
-    fields: [
-      [q.options.join(' · '), 2],
-      [q.explanation, 1],
-    ],
-    question: q,
-    meta: [q.examTitle, q.partId.startsWith('supuesto') ? q.partTitle : null, topicLabel(q.topic)].filter(Boolean).join(' · '),
-  })),
-]);
+  }));
+
+const PREGUNTAS = BANK.map((q) => ({
+  kind: 'pregunta',
+  id: q.id,
+  title: q.text,
+  fields: [
+    [q.options.join(' · '), 2],
+    [q.explanation, 1],
+  ],
+  question: q,
+  meta: [q.examTitle, q.partId.startsWith('supuesto') ? q.partTitle : null, topicLabel(q.topic)].filter(Boolean).join(' · '),
+}));
 
 // [tipo, título, cuántos se ven de entrada, singular y plural del recuento]
 const GRUPOS = [
@@ -60,7 +63,9 @@ const EJEMPLOS = ['subnetting', 'chmod', 'protección de datos', 'Kubernetes', '
 export default function BuscarPage({ params }) {
   const [consulta, setConsulta] = useState(() => params.get('q') ?? '');
   const diferida = useDeferredValue(consulta);
-  const resultados = useMemo(() => buscar(INDICE, diferida), [diferida]);
+  const { lecciones, error } = useLecciones();
+  const indice = useMemo(() => crearIndice([...FICHAS, ...docsLecciones(lecciones ?? []), ...PREGUNTAS]), [lecciones]);
+  const resultados = useMemo(() => buscar(indice, diferida), [indice, diferida]);
 
   // La búsqueda queda en la URL (para volver con «atrás» o compartirla), sin
   // apilar una entrada del historial por cada letra.
@@ -105,6 +110,7 @@ export default function BuscarPage({ params }) {
               const n = resultados.filter((r) => r.doc.kind === kind).length;
               return `${n} ${n === 1 ? uno : varios}`;
             }).join(' · ')}
+            {!lecciones && (error ? ' · no se han podido descargar las lecciones' : ' · buscando también en las lecciones…')}
           </p>
           {GRUPOS.map(([kind, title, primeros]) => (
             <Grupo key={kind + diferida} title={title} items={resultados.filter((r) => r.doc.kind === kind)} primeros={primeros} consulta={diferida} />

@@ -8,7 +8,7 @@
 // imports lo ha traído.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -89,4 +89,25 @@ test('el test ve los imports de verdad', () => {
   for (const f of ['src/pages/LessonPage.jsx', 'src/components/hoy/HoyPanel.jsx', 'src/engine/evaluarLogros.js']) {
     assert.ok(!VIA.has(join(ROOT, f)), `${f} se carga con import() y no debería contar`);
   }
+});
+
+// Las lecciones completas de cada ruta (src/lessons/linux.js…) se descargan
+// solo al abrir una lección o el buscador, con el import() de
+// lessons/index.js. Un import estático de cualquiera de ellas mete esa ruta y
+// sus simuladores en el trozo de quien la importa: las listas y los enlaces
+// tienen bastante con el catálogo (TRACKS, findLesson).
+test('ninguna ruta de lecciones se importa de forma estática', () => {
+  const LESSONS = join(ROOT, 'src/lessons');
+  const esRuta = (f) => dirname(f) === LESSONS && !/^(_|index\.js$|catalogo\.js$)/.test(f.slice(LESSONS.length + 1));
+  const todos = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? todos(join(dir, n)) : [join(dir, n)]));
+  const estaticos = [];
+  for (const f of todos(join(ROOT, 'src')).filter((f) => /\.jsx?$/.test(f))) {
+    for (const [, spec] of quitarComentarios(readFileSync(f, 'utf8')).matchAll(IMPORT)) {
+      const dep = resolver(f, spec);
+      if (dep && esRuta(dep)) estaticos.push(`${relative(ROOT, f)} → ${relative(ROOT, dep)}`);
+    }
+  }
+  assert.deepEqual(estaticos, [], 'usa TRACKS/findLesson del catálogo o cargarRuta()');
+  // Y el filtro reconoce las rutas de verdad.
+  assert.ok(esRuta(join(LESSONS, 'linux.js')) && !esRuta(join(LESSONS, '_helpers.js')) && !esRuta(join(LESSONS, 'index.js')));
 });

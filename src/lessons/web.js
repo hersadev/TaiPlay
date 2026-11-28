@@ -7,7 +7,7 @@
 import { firstMeaningful, textOf, elements } from '../engine/web/markup.js';
 import { querySelectorAll, computedStyle, matchComplex } from '../engine/web/css.js';
 import { evaluate, sameResult } from '../engine/web/xpath.js';
-import { drillGoal } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
 
 // ── Ayudantes de los objetivos ─────────────────────────────────────────
 

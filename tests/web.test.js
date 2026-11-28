@@ -5,10 +5,13 @@ import { selectorSpecificity, querySelectorAll, parseStylesheet, computedStyle, 
 import { evaluate, sameResult } from '../src/engine/web/xpath.js';
 import { parseDtd, validateDtd } from '../src/engine/web/dtd.js';
 import { webState, initialInput } from '../src/engine/web/index.js';
-import { ALL_LESSONS } from '../src/lessons/index.js';
+import { cargarTodas } from '../src/lessons/index.js';
 import { XML_ERROR_CASES } from '../src/engine/drills/web.js';
 import { makeExercise, checkExercise } from '../src/engine/drills/index.js';
 import { seeded } from '../src/engine/drills/random.js';
+
+// Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
+const ALL_LESSONS = await cargarTodas();
 
 const spec = (s) => selectorSpecificity(s)[0].join('-');
 

@@ -164,3 +164,14 @@ test('seguridad: find -perm, chown, firewall-cmd, nc y sysctl', () => {
   run(sh, 'sudo sysctl -w net.ipv4.conf.all.rp_filter=1');
   assert.equal(sh.sysctl['net.ipv4.conf.all.rp_filter'], '1');
 });
+
+test('Tab completa órdenes, subórdenes de docker y rutas', () => {
+  const sh = createShell({ files: { '/home/alumno/informe.txt': 'x', '/home/alumno/datos/a.csv': 'y' } });
+  assert.deepEqual(sh.complete('ech'), { line: 'echo ' });
+  assert.deepEqual(sh.complete('sudo systemc'), { line: 'sudo systemctl ' });
+  assert.deepEqual(sh.complete('docker ru'), { line: 'docker run ' });
+  assert.deepEqual(sh.complete('cat inf'), { line: 'cat informe.txt ' });
+  assert.deepEqual(sh.complete('ls dat'), { line: 'ls datos/' });
+  assert.deepEqual(sh.complete('docker st'), { options: ['start', 'stop'] });
+  assert.equal(sh.complete('cat nada'), null);
+});

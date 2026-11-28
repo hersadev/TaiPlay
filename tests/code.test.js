@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { formatValue, MAX_LINES, FAKE_API } from '../src/engine/js/format.js';
 import { LIMIT } from '../src/engine/js/run.js';
-import { ALL_LESSONS } from '../src/lessons/index.js';
+import { cargarTodas } from '../src/lessons/index.js';
+
+// Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
+const ALL_LESSONS = await cargarTodas();
 
 // Réplica en Node del Worker de engine/js/run.js: mismo formateo, mismo
 // límite de líneas y el mismo fetch simulado.

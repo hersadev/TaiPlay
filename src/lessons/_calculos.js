@@ -3,7 +3,7 @@
 // almacenamiento en «Empieza desde cero», crontab en Linux, y puertos e
 // IPv6 en Redes.
 
-import { drillGoal } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
 
 export const fBases = {
   id: 'f-bases',

@@ -2,7 +2,7 @@
 // Bases de datos) y UML, patrones y principios de diseño para emparejar (en
 // la de Programación).
 
-import { drillGoal } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
 
 export const bdNormalizacion = {
   id: 'bd-normalizacion',

@@ -208,8 +208,12 @@ Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
   (validación con un DTD). La vista previa es un iframe aislado, sin scripts.
 - [src/engine/sql/](src/engine/sql/): la base de datos de práctica sobre sql.js, con
   las tablas de los supuestos (`seeds.js`) y los errores de SQLite traducidos.
-- [src/lessons/](src/lessons/): una ruta por fichero. Los validadores reutilizables
+- [src/lessons/](src/lessons/): una ruta por fichero, registrada en
+  [src/lessons/index.js](src/lessons/index.js). Los validadores reutilizables
   están en [src/lessons/_helpers.js](src/lessons/_helpers.js).
+- [src/components/leccion/](src/components/leccion/): cada tipo de práctica (terminal,
+  switch, PowerShell, SQL, web, ejercicios, código), que se descarga al abrir una
+  lección de ese tipo.
 - [src/data/temario/](src/data/temario/): las fichas de los 34 temas, un fichero por bloque.
 - [src/data/exams/](src/data/exams/): un JSON por examen con el enunciado, las
   opciones, la respuesta oficial, el tema y la explicación. Es la fuente de verdad: si
@@ -230,9 +234,12 @@ objetivo se cumple sin hacer nada. Si añades una lección, añade su solución 
 
 La portada no importa las lecciones ni los exámenes (se descargan al entrar en
 cada apartado): pinta los títulos y recuentos de
-[src/data/resumen.json](src/data/resumen.json), que genera `npm run resumen`. Se
-regenera solo antes de `npm run dev` y `npm run build`, y un test avisa si se queda
-desfasado.
+[src/data/resumen.json](src/data/resumen.json). Las lecciones completas de cada ruta
+tampoco viajan con las páginas que solo las enlazan (preguntas, temario, progreso…):
+esas usan el catálogo de [src/lessons/catalogo.js](src/lessons/catalogo.js) (id,
+título, resumen y tipo), y el contenido se descarga ruta a ruta al abrir una lección.
+Los dos ficheros los genera `npm run resumen`, que se ejecuta solo antes de
+`npm run dev` y `npm run build`; un test avisa si se quedan desfasados.
 
 ## Fuentes
 

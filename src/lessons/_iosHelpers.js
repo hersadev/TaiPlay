@@ -1,6 +1,5 @@
-// Validadores de las lecciones de Cisco IOS y de los ejercicios generados.
-// Los de IOS reciben el switch (engine/ios/ios.js) y miran su estado; los
-// de ejercicios reciben el recuento de aciertos por tipo.
+// Validadores de las lecciones de Cisco IOS: reciben el switch
+// (engine/ios/ios.js) y miran su estado.
 
 import { parseIface } from '../engine/ios/ios.js';
 
@@ -45,7 +44,3 @@ export const routingOn = (sw) => sw.ipRouting;
 // Guardada después de haber cambiado algo: la de arranque coincide con la
 // de ejecución y se ha usado copy run start o write.
 export const savedConfig = (sw) => sw.saved() && iosRan(/^(do )?(copy running-config startup-config|write)/)(sw);
-
-// Ejercicios: (aciertos por tipo) => boolean
-export const solved = (kind, need) => (counts) => (counts?.[kind] ?? 0) >= need;
-export const drillGoal = (drill, need, label) => ({ label, drill, need, check: solved(drill, need) });

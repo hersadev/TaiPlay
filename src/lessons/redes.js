@@ -3,7 +3,8 @@
 // VLAN, puertos de acceso y troncales, la SVI con ip helper-address y
 // port-security, que es lo que preguntan los supuestos de sistemas.
 
-import { drillGoal, iosRan, vlanNamed, accessPort, trunkPort, sviIs, stickyOn, routingOn, savedConfig } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
+import { iosRan, vlanNamed, accessPort, trunkPort, sviIs, stickyOn, routingOn, savedConfig } from './_iosHelpers.js';
 import { rdPuertosIpv6 } from './_calculos.js';
 
 export const redes = [

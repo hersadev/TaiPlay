@@ -2,13 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createShell } from '../src/engine/terminal/shell.js';
-import { ALL_LESSONS } from '../src/lessons/index.js';
+import { cargarTodas } from '../src/lessons/index.js';
 import initSqlJs from 'sql.js';
 import { createSqlDb } from '../src/engine/sql/db.js';
 import { createSwitch } from '../src/engine/ios/ios.js';
 import { createPowerShell } from '../src/engine/powershell/ps.js';
 import { makeExercise } from '../src/engine/drills/index.js';
 import { seeded } from '../src/engine/drills/random.js';
+
+// Las lecciones completas (el catálogo de lessons/index.js solo trae títulos).
+const ALL_LESSONS = await cargarTodas();
 
 // Solución de referencia de cada lección de terminal: si alguna deja de
 // completar sus objetivos (o alguno se cumple sin hacer nada), algo se ha

@@ -3,7 +3,7 @@
 // el cortafuegos de RHEL y las herramientas del CCN-CERT.
 
 import { ranCmd, modeIs, exists, missing, all } from './_helpers.js';
-import { drillGoal } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
 import { hostNode } from '../engine/terminal/shell.js';
 import { walk } from '../engine/terminal/vfs.js';
 import { sha256 } from '../engine/terminal/hash.js';

@@ -6,7 +6,7 @@
 
 import { requestsOf } from '../engine/terminal/http.js';
 import { pemOf } from '../engine/terminal/tls.js';
-import { drillGoal } from './_iosHelpers.js';
+import { drillGoal } from './_drillHelpers.js';
 
 const H = '/home/alumno';
 const API = 'https://api.becas.example';
