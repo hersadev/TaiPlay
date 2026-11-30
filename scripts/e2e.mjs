@@ -613,29 +613,30 @@ async function pasada(cdp, base, modo, pantalla) {
     await p.llamar(pulsar, '^Cerrar el menú$');
   }
 
-  // Páginas generales, con las fichas y los supuestos que enlazan.
+  // Abre cada página que enlaza la sección (fichas o supuestos) y, en las
+  // fichas, responde su test.
+  const recorrer = async (seccion, prefijo) => {
+    await ir(seccion);
+    const enlaces = await p.evaluar(`[...new Set([...document.querySelectorAll('main a[href^="${prefijo}"]')].map((a) => a.getAttribute('href').slice(2)))]`);
+    if (!enlaces.length) fallo(seccion, 'no enlaza nada');
+    for (const ruta of enlaces) {
+      if (!(await ir(ruta))) continue;
+      await revisar(ruta);
+      const ficha = FICHAS.get(ruta.split('/')[1]);
+      if (seccion !== 'temario' || !ficha) continue;
+      const error = await p.llamar(responderQuiz, ficha.quiz.map((q) => q.options[q.answer]));
+      if (error || !(await esperar(p, ficha.id))) fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
+      else total.fichas++;
+    }
+    console.log(`  ${seccion}: ${enlaces.length} páginas`);
+  };
+
+  // Páginas generales y las fichas que enlaza el temario. Road, Supuestos…
+  // salen aún con candado: abiertos se revisan al desbloquearlos.
   if (!RUTAS) {
     const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker', 'examen', 'ruta', 'calculos', 'calculos?temas=todo', 'calculos?temas=raid'];
-    // Road, Cálculos… salen aún con candado: abiertos se revisan al desbloquearlos.
     for (const ruta of generales) if (await ir(ruta)) await revisar(ruta || 'inicio');
-    for (const [seccion, prefijo] of [
-      ['temario', '#/temario/'],
-      ['supuestos', '#/supuestos/'],
-    ]) {
-      await ir(seccion);
-      const enlaces = await p.evaluar(`[...new Set([...document.querySelectorAll('main a[href^="${prefijo}"]')].map((a) => a.getAttribute('href').slice(2)))]`);
-      if (!enlaces.length) fallo(seccion, 'no enlaza nada');
-      for (const ruta of enlaces) {
-        if (!(await ir(ruta))) continue;
-        await revisar(ruta);
-        const ficha = FICHAS.get(ruta.split('/')[1]);
-        if (seccion !== 'temario' || !ficha) continue;
-        const error = await p.llamar(responderQuiz, ficha.quiz.map((q) => q.options[q.answer]));
-        if (error || !(await esperar(p, ficha.id))) fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
-        else total.fichas++;
-      }
-      console.log(`  ${seccion}: ${enlaces.length} páginas`);
-    }
+    await recorrer('temario', '#/temario/');
   }
 
   // Las rutas de Aprende, lección a lección.
@@ -661,6 +662,7 @@ async function pasada(cdp, base, modo, pantalla) {
         await revisar(`${ruta} (desbloqueo)`);
         await p.llamar(pulsar, '^Seguir aquí$', '[role="dialog"]');
         for (const r of BLOQUEADAS) if (await ir(r)) await revisar(`${r} (desbloqueado)`);
+        if (!RUTAS) await recorrer('supuestos', '#/supuestos/');
       }
     }
     total.lecciones += hechas;

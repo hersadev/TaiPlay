@@ -90,7 +90,7 @@ export default function HomePage() {
 
       {empezando ? (
         <p className="mt-10 max-w-3xl text-sm text-gray-400">
-          Por ahora no necesitas nada más: sigue la ruta y haz la sesión de cada día. El temario, las preguntas y los supuestos ya están
+          Por ahora no necesitas nada más: sigue la ruta y haz la sesión de cada día. El temario y las preguntas ya están
           en el menú de arriba. {listaBloqueadas()} tienen candado 🔒: se abren, y la portada enseña todo, en cuanto completes{' '}
           {PRIMEROS_PASOS.lecciones} lecciones o respondas {PRIMEROS_PASOS.preguntas} preguntas (llevas {doneLessons} y {seen}).
         </p>

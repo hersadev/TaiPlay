@@ -7,7 +7,7 @@ import { answered } from '../data/niveles.js';
 // data/resumen.json; se recibe aparte para probarlo en Node.
 export const PRIMEROS_PASOS = { lecciones: 2, preguntas: 20 };
 
-export const BLOQUEADAS = ['road', 'calculos', 'simulacro', 'editor', 'progreso'];
+export const BLOQUEADAS = ['road', 'calculos', 'supuestos', 'simulacro', 'editor', 'progreso'];
 
 export function primerosPasos({ lessons, answers }, resumen) {
   return {
