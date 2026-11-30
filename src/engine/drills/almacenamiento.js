@@ -25,11 +25,23 @@ export const STORAGE_KINDS = {
       const ratio = factor ** steps;
       const up = rng() < 0.5;
       const [qty, qUnit, ans, aUnit] = up ? [big * ratio, units[to], big, units[from]] : [big, units[from], big * ratio, units[to]];
-      const sense = up ? `se divide entre ${miles(ratio)}` : `se multiplica por ${miles(ratio)}`;
+      // Un paso por salto: 2 GiB → 2 × 1024 = 2048 MiB → 2048 × 1024 = …
+      const op = up ? '÷' : '×';
+      const pasos = [];
+      let valor = qty;
+      for (let s = 1; s <= steps; s++) {
+        const next = up ? valor / factor : valor * factor;
+        const res = `${miles(next)} ${units[up ? to + s : from - s]}`;
+        pasos.push(`${miles(valor)} ${op} ${miles(factor)} = ${s === steps ? `**${res}**` : res}`);
+        valor = next;
+      }
+      const sentido = up
+        ? `Vas de ${qUnit} a ${aUnit}, una unidad **más grande**, así que el número baja: se **divide**`
+        : `Vas de ${qUnit} a ${aUnit}, una unidad **más pequeña**, así que el número sube: se **multiplica**`;
       return {
         prompt: `¿Cuántos **${aUnit}** son **${miles(qty)} ${qUnit}**?`,
         fields: [{ key: 'n', label: aUnit, type: 'int', answer: ans, placeholder: '0' }],
-        explain: `${binary ? 'Las unidades con **i** (KiB, MiB, GiB…) son **binarias**: cada una son **1024** de la anterior' : 'Las unidades sin **i** (KB, MB, GB…) son las del Sistema Internacional: cada una son **1000** de la anterior'}. De ${up ? aUnit : qUnit} a ${up ? qUnit : aUnit} hay ${steps} ${steps === 1 ? 'salto' : 'saltos'}, así que ${sense}: **${miles(ans)} ${aUnit}**. ${binary ? 'Por eso un disco de 1 TB (10¹² bytes) aparece en el sistema como unos 931 GiB: no falta nada, es otra unidad.' : 'Los fabricantes de discos usan estas: 1 TB son 10¹² bytes, que el sistema muestra como unos 931 GiB.'}`,
+        explain: `${binary ? 'Llevan **i**, así que cada salto es de **1024**' : 'No llevan **i**, así que cada salto es de **1000**'}. ${sentido} una vez por cada salto (${steps === 1 ? 'aquí hay uno' : `aquí hay ${steps}`}): ${pasos.join('; ')}. ${binary ? 'Por eso un disco de 1 TB (10¹² bytes) aparece en el sistema como unos 931 GiB: no falta nada, es otra unidad.' : 'Los fabricantes de discos usan estas: 1 TB son 10¹² bytes, que el sistema muestra como unos 931 GiB.'}`,
       };
     },
   },

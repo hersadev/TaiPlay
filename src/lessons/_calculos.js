@@ -72,14 +72,48 @@ export const fAlmacenamiento = {
   exam: ['tai2019-S2-12', 'tai2025A-P27', 'tai2019-P61', 'tai2019-S2R4', 'tai2022-P26', 'tai2025X-P24'],
   body: `Tres cálculos que caen una y otra vez, en el test y en los supuestos prácticos: pasar entre unidades de tamaño, pasar entre bits y bytes para calcular tiempos de copia, y la capacidad de un RAID.
 
-## KB frente a KiB
-Hay dos formas de contar los múltiplos del byte, y conviven:
-- **KB, MB, GB, TB** son las del **Sistema Internacional**: cada una son **1000** de la anterior (1 KB = 1000 bytes). Las usan los fabricantes de discos y las redes.
-- **KiB, MiB, GiB, TiB** (con una **i** en medio, de *binario*; se leen kibibyte, mebibyte…) van de **1024** en 1024, porque 1024 = 2¹⁰ es la potencia de 2 más cercana a mil. Las usa el sistema operativo: en Linux, la «G» de \`df -h\` o de \`lvextend -L 600G\` son GiB.
+## Unidades de tamaño: KB frente a KiB
+El **byte** es la unidad básica de tamaño: 8 bits, lo que ocupa una letra de un texto sencillo. Como los ficheros tienen miles o millones de bytes, se usan **múltiplos**, igual que con los metros se usan los kilómetros. El lío es que hay **dos familias** de múltiplos que conviven, y se distinguen por una letra.
 
-Para convertir, cuenta los saltos entre unidades y multiplica (si vas a una unidad más pequeña) o divide (si vas a una mayor) por 1000 o por 1024 en cada salto. De GiB a MiB hay un salto: 9 GiB = 9 × 1024 = 9216 MiB.
+## Las dos familias
+- **KB, MB, GB, TB** (kilobyte, megabyte, gigabyte, terabyte) son las del **Sistema Internacional**, el mismo de los kilómetros y los kilogramos: cada unidad son **1000** de la anterior. Las usan los fabricantes de discos y memorias USB, y las redes.
+- **KiB, MiB, GiB, TiB** (con una **i** en medio, de *binario*; se leen kibibyte, mebibyte, gibibyte, tebibyte) van de **1024** en 1024. Las usa el sistema operativo: en Linux, la «G» de \`df -h\` o de \`lvextend -L 600G\` son GiB, y Windows enseña GiB aunque escriba «GB».
 
-Esta diferencia explica por qué un disco de 1 TB (10¹² bytes) aparece en el sistema como unos **931 GiB**: no falta nada, es la misma cantidad medida en otra unidad.
+¿Por qué 1024? Porque el ordenador cuenta en binario, y en binario lo cómodo son las potencias de 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, **1024**. La que más se acerca a mil es 1024 = 2¹⁰, así que durante años se llamó «kilo» a 1024. Para acabar con la ambigüedad se crearon en 1998 los nombres con **i**, que siempre significan 1024.
+
+La regla para no confundirte: **si lleva «i», 1024; si no la lleva, 1000.**
+
+## La escalera de unidades
+Piensa en las unidades como los peldaños de una escalera. Cada peldaño es un **salto**, y en cada salto se multiplica o se divide por 1000 (sin «i») o por 1024 (con «i»):
+
+| Peldaño | Sin «i» (×1000) | Con «i» (×1024) |
+|---|---|---|
+| byte | 1 byte | 1 byte |
+| kilo | 1 KB = 1000 bytes | 1 KiB = 1024 bytes |
+| mega | 1 MB = 1000 KB | 1 MiB = 1024 KiB |
+| giga | 1 GB = 1000 MB | 1 GiB = 1024 MiB |
+| tera | 1 TB = 1000 GB | 1 TiB = 1024 GiB |
+
+## Cómo convertir, paso a paso
+1. **Cuenta los saltos** entre la unidad que tienes y la que te piden. De GiB a MiB hay un salto; de GiB a KiB, dos (GiB → MiB → KiB).
+2. **Decide si multiplicas o divides.** Si bajas a una unidad **más pequeña**, el número sale **más grande**, así que **multiplicas**: es como pasar euros a céntimos (3 € son 300 céntimos). Si subes a una unidad **más grande**, el número sale **más pequeño**, así que **divides**.
+3. **Haz una operación por salto**, con 1000 o con 1024 según la familia.
+
+Ejemplos resueltos:
+- **3 GB a MB** (sin «i», un salto hacia abajo): 3 × 1000 = **3000 MB**.
+- **3 GiB a MiB** (con «i», un salto hacia abajo): 3 × 1024 = **3072 MiB**. Fíjate en que no sale lo mismo que en el ejemplo anterior.
+- **5120 KiB a MiB** (con «i», un salto hacia arriba): 5120 ÷ 1024 = **5 MiB**.
+- **7000 MB a GB** (sin «i», un salto hacia arriba): 7000 ÷ 1000 = **7 GB**.
+- **2 GiB a KiB** (con «i», dos saltos hacia abajo): primero 2 × 1024 = 2048 MiB, y después 2048 × 1024 = **2.097.152 KiB**.
+- **4.194.304 KiB a GiB** (con «i», dos saltos hacia arriba): primero 4.194.304 ÷ 1024 = 4096 MiB, y después 4096 ÷ 1024 = **4 GiB**.
+
+Hacerlo salto a salto evita errores. Si prefieres hacerlo de una vez, dos saltos son 1000 × 1000 = **1.000.000** o 1024 × 1024 = **1.048.576**.
+
+## Un atajo para dividir entre 1024
+Dividir entre 1024 de cabeza asusta, pero en los ejercicios el número siempre es un múltiplo exacto. Conviene reconocer los primeros: 1024, 2048, 3072, **4096**, 5120, 6144, 7168, **8192**, 9216, 10.240 (de 1 a 10 veces 1024). Si te dan 6144 MiB, ya sabes que son **6 GiB**. Y si el número que te dan acaba en estas cifras, es una pista de que estás en la familia de la «i».
+
+## Por qué un disco «encoge»
+Un disco de **1 TB** que compras en la tienda tiene 1.000.000.000.000 bytes, porque el fabricante usa la familia del 1000. El sistema operativo, en cambio, cuenta con la del 1024: divide esos bytes entre 1024 tres veces (bytes → KiB → MiB → GiB) y le salen unos **931 GiB**. **No falta nada**: es la misma cantidad medida con una regla distinta. Cuanto más grande es la unidad, más se nota, porque la diferencia del 2,4 % de cada salto se va acumulando.
 
 ## Bits frente a bytes
 La **velocidad** de una red se da en **bits** por segundo (**Mbps**, con b minúscula) y el **tamaño** de un fichero en **bytes** (**MB**, con B mayúscula). Como 1 byte son 8 bits:
@@ -118,7 +152,8 @@ Casi no se usan, pero el examen los ha usado como distractores:
     drillGoal('raid', 4, 'Calcula 4 RAID: capacidad y fallos que aguanta'),
   ],
   hints: [
-    'Con «i» (KiB, MiB…) se multiplica por 1024; sin «i», por 1000.',
+    'Con «i» (KiB, MiB…) cada salto es ×1024; sin «i», ×1000.',
+    'A una unidad más pequeña se multiplica; a una más grande, se divide.',
     'De Mbps a MB/s se divide entre 8.',
     'RAID 5 pierde un disco de capacidad y RAID 6, dos.',
     'RAID 10: la mitad de la capacidad; en el peor caso solo aguanta 1 fallo.',
