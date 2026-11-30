@@ -88,10 +88,13 @@ export default function App() {
   const { segments, params } = useRoute();
   const section = segments[0];
   // La bienvenida se abre sola la primera vez y, una vez más, a quien la
-  // cerró antes de que pidiera el nombre y sigue sin tenerlo.
-  const welcomed = useProgress((s) => s.welcomed && (s.nombrePedido || !!s.settings.nombre));
+  // cerró antes de que pidiera el nombre y sigue sin tenerlo. Se decide solo
+  // al cargar: si dependiera del nombre en vivo, se cerraría al escribirlo.
   const markWelcomed = useProgress((s) => s.markWelcomed);
-  const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(() => {
+    const s = useProgress.getState();
+    return !(s.welcomed && (s.nombrePedido || !!s.settings.nombre));
+  });
   const [menuOpen, setMenuOpen] = useState(false);
   // Pide al navegador que no borre el progreso cuando le falte espacio o,
   // en Safari, tras 7 días sin visitar la web. Puede decir que no; entonces
@@ -194,7 +197,7 @@ export default function App() {
       </header>
       <EnCursoBanner segments={segments} />
       <LogrosAvisos />
-      {(welcomeOpen || !welcomed) && <WelcomePanel onClose={closeWelcome} />}
+      {welcomeOpen && <WelcomePanel onClose={closeWelcome} />}
       <main className="flex-1">
         <Suspense fallback={<p className="px-4 py-8 text-center text-sm text-gray-500">Cargando…</p>}>
           <Page segments={segments} params={params} />
