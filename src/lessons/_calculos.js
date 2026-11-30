@@ -120,18 +120,91 @@ Entre estas tres bases no hace falta pasar por decimal, gracias a una casualidad
 **Trampa típica**: agrupar empezando por la **izquierda**. \`101101\` agrupado mal sería \`1011 01\` y daría un resultado erróneo; los grupos se forman siempre desde la derecha.
 
 ## Operaciones con bits
-Las operaciones lógicas trabajan **bit a bit**: se colocan los dos números uno encima del otro y se compara cada columna por separado.
+Las **operaciones lógicas** (AND, OR, XOR y NOT) vienen de la lógica de Boole, en la que solo hay dos valores: verdadero y falso. En el ordenador, verdadero es **1** y falso es **0**. Aplicadas a números, sirven para quedarse con unos bits concretos, encenderlos, apagarlos o invertirlos, y aparecen por todas partes: al calcular la dirección de red de una IP, en los permisos de Linux, en la paridad de los RAID y en el cifrado. En los lenguajes de programación se escriben \`&\` (AND), \`|\` (OR), \`^\` (XOR) y \`~\` (NOT).
 
-| Operación | Da 1 cuando… | Para qué se usa |
-|---|---|---|
-| AND (Y) | los dos bits son 1 | Aplicar una máscara: así se calcula la dirección de red de una IP |
-| OR (O) | alguno de los dos es 1 | Encender bits concretos |
-| XOR (O exclusivo) | los dos bits son distintos | Cambiar bits, comparar, cifrado |
-| NOT (NO) | el bit era 0 | Invertir todos los bits (la «máscara wildcard» de los routers) |
+## Cómo se hacen: bit a bit
+Se escriben los dos números en binario, **uno encima del otro y con el mismo número de bits** (en los ejercicios, 8, rellenando con ceros a la izquierda). Después se mira **cada columna por separado** y se escribe el resultado debajo. A diferencia de una suma, aquí **no se lleva nada** a la columna siguiente: cada columna es una cuenta independiente de un bit con otro.
 
-Ejemplo de AND: \`1000 0011 AND 0011 0011 = 0000 0011\`, porque solo en las dos últimas columnas hay un 1 arriba y abajo.
+Esta tabla resume las tres operaciones de dos números (A y B son los dos bits de una misma columna):
 
-**Desplazamientos**: mover los bits **n posiciones a la izquierda** (\`x << n\`) equivale a **multiplicar por 2ⁿ**, porque cada bit pasa a una posición que vale el doble. Moverlos **a la derecha** (\`x >> n\`) equivale a **dividir entre 2ⁿ** quitando los decimales: \`56 >> 2\` es 56 ÷ 4 = 14.`,
+| A | B | A AND B | A OR B | A XOR B |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | **1** | 1 | **0** |
+
+## AND (Y): «los dos»
+AND da 1 **solo si los dos bits son 1**; en cualquier otro caso, 0. Piensa en la frase «tengo llave Y tengo la alarma desactivada»: solo entras si se cumplen las dos.
+
+\`\`\`
+    1100 1010
+AND 1010 0110
+  = 1000 0010
+\`\`\`
+
+Solo la primera columna y la penúltima tienen un 1 arriba y abajo, así que solo ahí sale 1.
+
+**Para qué sirve: aplicar una máscara.** Hacer AND con un número que hace de **máscara** conserva los bits donde la máscara tiene un 1 y **apaga** (pone a 0) los bits donde tiene un 0. Así se calcula la **dirección de red** de una IP. Ejemplo: la IP 192.168.10.77 con máscara /26, cuyo último byte es 192. Los tres primeros bytes de la máscara son 255 (todo unos), así que se conservan tal cual; solo hay que operar el último:
+
+\`\`\`
+    0100 1101   (77)
+AND 1100 0000   (192, la máscara)
+  = 0100 0000   (64)
+\`\`\`
+
+La dirección de red es **192.168.10.64**.
+
+## OR (O): «alguno»
+OR da 1 **si al menos uno de los dos bits es 1**; solo da 0 cuando los dos son 0. Como en «aceptamos tarjeta O efectivo»: con cualquiera de las dos vale.
+
+\`\`\`
+    1010 0000
+OR  0000 0101
+  = 1010 0101
+\`\`\`
+
+**Para qué sirve: encender bits** sin tocar los demás. Donde el segundo número tiene un 1, el resultado tiene un 1 seguro; donde tiene un 0, se queda lo que había. Ejemplo con permisos de Linux: un fichero con permiso de solo lectura, r-- (\`100\` = 4), al que se le añade el de escritura, -w- (\`010\` = 2): \`100 OR 010 = 110\`, que es rw- (6).
+
+## XOR (O exclusivo): «distintos»
+XOR da 1 **si los dos bits son distintos** y 0 si son iguales. Es como OR, salvo en el caso de dos unos: ahí OR da 1 y XOR da **0**. Es la diferencia que más se confunde.
+
+\`\`\`
+    1100 1010
+XOR 0110 0110
+  = 1010 1100
+\`\`\`
+
+XOR tiene una propiedad muy útil: **si aplicas dos veces el mismo XOR, recuperas el número original**. Si haces XOR de \`1010 1100\` con la misma clave, \`0110 0110\`, vuelve a salir \`1100 1010\`. En eso se basa:
+- el **cifrado** más sencillo: se hace XOR del mensaje con una clave para cifrarlo, y otra vez con la misma clave para descifrarlo;
+- la **paridad** de los RAID 5 y 6: el disco de paridad guarda el XOR de los datos. Si un disco tiene \`1010\` y otro \`0110\`, la paridad es \`1100\`. Si se rompe el segundo, se recupera con XOR de lo que queda: \`1010 XOR 1100 = 0110\`.
+
+Dos reglas más: un número XOR él mismo da 0 (todos los bits son iguales), y un número XOR 0 se queda igual.
+
+## NOT (NO): invertir
+NOT solo trabaja con **un** número: **cambia cada 0 por 1 y cada 1 por 0**.
+
+\`\`\`
+NOT 1100 1010
+  = 0011 0101
+\`\`\`
+
+Un atajo para comprobarlo: en un byte, **NOT x = 255 − x**. Aquí, 1100 1010 es 202, y 255 − 202 = 53, que es justo 0011 0101.
+
+**Para qué sirve:** la **máscara wildcard** de los routers Cisco es la máscara de red invertida. La máscara 255.255.255.0 tiene como wildcard 0.0.0.255.
+
+## Desplazamientos
+**Desplazar** es mover todos los bits de un número varias posiciones hacia un lado. Los bits que se salen por el borde se pierden, y por el otro lado entran ceros.
+
+**A la izquierda** (\`x << n\`): cada bit pasa a una posición que vale el doble, así que desplazar **n** posiciones equivale a **multiplicar por 2ⁿ** (por 2, por 4, por 8…). Es lo mismo que pasa en decimal cuando añades un cero a la derecha y el número se multiplica por 10.
+- \`5 << 1\`: 0000 0101 → 0000 1010 = **10** (5 × 2).
+- \`5 << 3\`: 0000 0101 → 0010 1000 = **40** (5 × 8).
+
+**A la derecha** (\`x >> n\`): cada bit pasa a una posición que vale la mitad, así que equivale a **dividir entre 2ⁿ quitando los decimales**, porque los bits que salen por la derecha se pierden.
+- \`56 >> 2\`: 0011 1000 → 0000 1110 = **14** (56 ÷ 4).
+- \`13 >> 1\`: 0000 1101 → 0000 0110 = **6** (13 ÷ 2 = 6,5, y el 0,5 se pierde).
+
+**Trampas habituales**: confundir OR con XOR cuando los dos bits son 1 (OR da 1, XOR da 0); «llevarse una» como en la suma, cuando cada columna va por libre; y en los desplazamientos, olvidar que el resultado de \`>>\` no tiene decimales.`,
   objectives: [
     drillGoal('a-decimal', 4, 'Pasa 4 números a decimal'),
     drillGoal('desde-decimal', 4, 'Pasa 4 números de decimal a otra base'),
@@ -142,7 +215,8 @@ Ejemplo de AND: \`1000 0011 AND 0011 0011 = 0000 0011\`, porque solo en las dos 
     'Pesos en binario: 128 64 32 16 8 4 2 1.',
     'Hexadecimal: A=10, B=11, C=12, D=13, E=14, F=15.',
     'De binario a hexadecimal: grupos de 4 bits desde la derecha.',
-    'AND: 1 solo si los dos son 1. XOR: 1 si son distintos.',
+    'AND: 1 solo si los dos son 1. OR: 1 si alguno es 1. XOR: 1 si son distintos.',
+    'NOT en un byte: 255 − x. x << n multiplica por 2ⁿ; x >> n divide entre 2ⁿ sin decimales.',
   ],
   curiosity: 'El octal sobrevive sobre todo en los permisos de Linux: chmod 755 son tres cifras octales, una por cada trío rwx (3 bits).',
 };

@@ -149,7 +149,7 @@ export const BASE_KINDS = {
         return {
           prompt: `Sobre un byte, ¿cuánto vale **NOT ${byte(a)}**? Responde en binario (8 bits).`,
           fields: [{ key: 'bin', label: 'Binario', type: 'bin', answer: byte(res), placeholder: '0000 0000' }],
-          explain: `NOT invierte cada bit: los 0 pasan a 1 y los 1 a 0. ${byte(a)} → **${byte(res)}**.`,
+          explain: `NOT invierte cada bit: los 0 pasan a 1 y los 1 a 0. ${byte(a)} → **${byte(res)}**. Comprobación en decimal: en un byte, NOT x = 255 − x, y aquí 255 − ${a} = ${res}.`,
         };
       }
       const res = op === 'AND' ? a & b : op === 'OR' ? a | b : a ^ b;
