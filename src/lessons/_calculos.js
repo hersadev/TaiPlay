@@ -11,30 +11,113 @@ export const fBases = {
   title: 'Practica: binario, octal, hexadecimal y bits',
   summary: 'Cambios de base y operaciones AND, OR, XOR y desplazamientos, generados al azar.',
   exam: ['tai2024A-P20'],
-  body: `Aquí no hay que memorizar nada: hay que **soltar la mano** con los cambios de base. Cada ejercicio se genera al azar y, si fallas, ves el cálculo paso a paso. Antes de empezar, repasa los cuatro procedimientos.
+  body: `Aquí no hay que memorizar nada: hay que **soltar la mano** con los cambios de base. Cada ejercicio se genera al azar y, si fallas, ves el cálculo paso a paso. Antes de empezar, repasa los procedimientos: todos salen de una sola idea, la del valor de cada posición.
 
 ## Qué es una base
-La **base** de un sistema de numeración es el número de símbolos que usa: el decimal usa 10 (del 0 al 9), el **binario** 2 (0 y 1), el **octal** 8 (del 0 al 7) y el **hexadecimal** 16 (del 0 al 9 y de la A a la F, donde A = 10, B = 11, C = 12, D = 13, E = 14 y F = 15). En todos ellos, cada posición vale la base elevada a su lugar, contando desde 0 por la derecha.
+La **base** de un sistema de numeración es el número de símbolos distintos que usa para escribir cifras:
+- el **decimal** (base 10), el de siempre, usa 10: del 0 al 9;
+- el **binario** (base 2), el que usa el ordenador por dentro, usa 2: el 0 y el 1;
+- el **octal** (base 8) usa 8: del 0 al 7 (el 8 y el 9 no existen en octal);
+- el **hexadecimal** (base 16) necesita 16 símbolos, y como solo hay diez cifras, añade seis letras: **A = 10, B = 11, C = 12, D = 13, E = 14 y F = 15**.
+
+Lo que tienen en común es que **cada posición vale la base multiplicada por la posición de su derecha**. En decimal lo haces sin pensar: en 352, el 2 son unidades, el 5 son decenas (×10) y el 3 son centenas (×100). En binario cada posición vale el doble que la anterior; en octal, 8 veces más; en hexadecimal, 16 veces más.
+
+Por eso un mismo número escrito, como \`10\`, vale cosas distintas según la base: en decimal es diez, en binario es **2**, en octal es **8** y en hexadecimal es **16**. Para no confundirse, se suele marcar la base: con un subíndice (10₂), con un prefijo (\`0b1010\` en binario, \`0o17\` en octal, \`0x2C\` en hexadecimal) o con una **h** al final (\`2Ch\`).
+
+## Los pesos de cada posición
+El **peso** de una posición es lo que vale un 1 colocado en ella. Se cuentan desde la **derecha**, empezando por 1, y cada uno es el anterior multiplicado por la base:
+
+| Base | Pesos, de derecha a izquierda |
+|---|---|
+| Binario (2) | 1, 2, 4, 8, 16, 32, 64, 128, 256… |
+| Octal (8) | 1, 8, 64, 512, 4096… |
+| Hexadecimal (16) | 1, 16, 256, 4096… |
+
+Los pesos del binario hasta el 128 conviene sabérselos de memoria: salen en casi todos los ejercicios, también en los de subredes.
+
+## Los primeros 16 números en las cuatro bases
+Esta tabla es la clave de los atajos de más abajo. No hace falta memorizarla: cada fila de binario se construye sumando los pesos 8, 4, 2 y 1. Por ejemplo, 13 = 8 + 4 + 1, así que en binario tiene un 1 en las posiciones del 8, del 4 y del 1, y un 0 en la del 2: \`1101\`.
+
+| Decimal | Binario (4 bits) | Octal | Hexadecimal |
+|---|---|---|---|
+| 0 | 0000 | 0 | 0 |
+| 1 | 0001 | 1 | 1 |
+| 2 | 0010 | 2 | 2 |
+| 3 | 0011 | 3 | 3 |
+| 4 | 0100 | 4 | 4 |
+| 5 | 0101 | 5 | 5 |
+| 6 | 0110 | 6 | 6 |
+| 7 | 0111 | 7 | 7 |
+| 8 | 1000 | 10 | 8 |
+| 9 | 1001 | 11 | 9 |
+| 10 | 1010 | 12 | A |
+| 11 | 1011 | 13 | B |
+| 12 | 1100 | 14 | C |
+| 13 | 1101 | 15 | D |
+| 14 | 1110 | 16 | E |
+| 15 | 1111 | 17 | F |
 
 ## De cualquier base a decimal
-Se multiplica cada cifra por el peso de su posición y se suman los resultados:
-- Binario \`1011\`: los pesos son 8, 4, 2 y 1 → 1×8 + 0×4 + 1×2 + 1×1 = **11**.
-- Octal \`17\`: los pesos son 8 y 1 → 1×8 + 7×1 = **15**.
-- Hexadecimal \`2C\`: los pesos son 16 y 1, y C vale 12 → 2×16 + 12 = **44**.
+Se multiplica **cada cifra por el peso de su posición** y se suman los resultados. Los ceros no aportan nada, así que se pueden saltar.
+
+**Desde binario**, como cada cifra es 0 o 1, basta con **sumar los pesos donde hay un 1**:
+- \`1011\`: los pesos son 8, 4, 2 y 1, y hay unos en el 8, el 2 y el 1 → 8 + 2 + 1 = **11**.
+- \`1100 1010\`: los pesos son 128, 64, 32, 16, 8, 4, 2 y 1; hay unos en el 128, el 64, el 8 y el 2 → 128 + 64 + 8 + 2 = **202**.
+
+**Desde octal**, con pesos 64, 8 y 1:
+- \`17\` → 1×8 + 7×1 = 8 + 7 = **15**.
+- \`755\` (el de \`chmod 755\`) → 7×64 + 5×8 + 5×1 = 448 + 40 + 5 = **493**.
+
+**Desde hexadecimal**, con pesos 256, 16 y 1, y cambiando antes cada letra por su valor:
+- \`2C\`: C vale 12 → 2×16 + 12×1 = 32 + 12 = **44**.
+- \`FF\`: F vale 15 → 15×16 + 15×1 = 240 + 15 = **255**, el número más alto que cabe en un byte.
+- \`1A3\`: A vale 10 → 1×256 + 10×16 + 3×1 = 256 + 160 + 3 = **419**.
 
 ## De decimal a otra base
-Se divide el número entre la base, se apunta el resto, y se vuelve a dividir el cociente, hasta que el cociente sea 0. El resultado son **los restos leídos de abajo arriba**.
+Aquí se hace el camino contrario con **divisiones sucesivas**: se divide el número entre la base y se apunta el **resto**; luego se divide el cociente (el resultado de la división, sin decimales) y se apunta su resto, y así hasta que el cociente sea 0. El resultado son **los restos leídos de abajo arriba**: el último resto es la cifra de la izquierda.
 
-Ejemplo, 44 a hexadecimal: 44 ÷ 16 = 2 y sobran 12 (que se escribe C); 2 ÷ 16 = 0 y sobran 2. Leídos de abajo arriba: **2C**.
+Ejemplo, **44 a binario** (dividiendo entre 2):
 
-Para pasar a binario se hace lo mismo dividiendo entre 2, aunque suele ser más rápido ir restando potencias de 2: 44 = 32 + 8 + 4 → \`101100\`.
+\`\`\`
+44 ÷ 2 = 22   resto 0   ↑
+22 ÷ 2 = 11   resto 0   │
+11 ÷ 2 =  5   resto 1   │  se lee
+ 5 ÷ 2 =  2   resto 1   │  de abajo
+ 2 ÷ 2 =  1   resto 0   │  arriba
+ 1 ÷ 2 =  0   resto 1   │
+\`\`\`
+
+Leídos de abajo arriba: **101100**. Comprobación: 32 + 8 + 4 = 44.
+
+Ejemplo, **100 a octal** (dividiendo entre 8): 100 ÷ 8 = 12, resto 4; 12 ÷ 8 = 1, resto 4; 1 ÷ 8 = 0, resto 1. De abajo arriba: **144**. Comprobación: 1×64 + 4×8 + 4 = 100.
+
+Ejemplo, **300 a hexadecimal** (dividiendo entre 16): 300 ÷ 16 = 18, resto 12, que se escribe **C**; 18 ÷ 16 = 1, resto 2; 1 ÷ 16 = 0, resto 1. De abajo arriba: **12C**. Ojo: un resto de 10 a 15 siempre se escribe con su letra.
+
+**Atajo para binario: restar pesos.** En lugar de dividir, busca el peso más grande que quepa en el número, réstalo y repite con lo que sobra. Cada peso usado es un 1 y cada peso que te saltas, un 0:
+- **44**: cabe el 32 (sobran 12), no cabe el 16, cabe el 8 (sobran 4), cabe el 4 (sobra 0), no hacen falta ni el 2 ni el 1. Pesos 32, 16, 8, 4, 2, 1 → \`101100\`.
+- **200**: 128 (sobran 72), 64 (sobran 8), ni 32 ni 16, 8 (sobra 0) → \`11001000\`.
 
 ## El atajo entre binario, hexadecimal y octal
-Como **una cifra hexadecimal son exactamente 4 bits** y **una cifra octal son 3 bits**, no hace falta pasar por decimal. Se agrupan los bits desde la derecha (rellenando con ceros a la izquierda si falta alguno) y se traduce cada grupo por separado:
-- \`1100 0011 1101\` → C, 3, D → **C3D** en hexadecimal.
-- \`010 001 111\` → 2, 1, 7 → **217** en octal.
+Entre estas tres bases no hace falta pasar por decimal, gracias a una casualidad muy útil: 16 = 2⁴ y 8 = 2³. Por eso **una cifra hexadecimal son exactamente 4 bits** y **una cifra octal son exactamente 3 bits**, y cada grupo de bits se traduce por separado con la tabla de arriba.
 
-Y al revés: cada cifra hexadecimal se convierte en sus 4 bits (\`A\` → \`1010\`).
+**De binario a hexadecimal**: se hacen grupos de **4 bits empezando por la derecha**. Si el grupo de la izquierda se queda corto, se rellena con ceros a la izquierda (no cambian el valor, igual que 007 es 7). Luego se traduce cada grupo:
+- \`1100 0011 1101\` → 1100 = 12 = C, 0011 = 3, 1101 = 13 = D → **C3D**.
+- \`101101\` → se rellena a \`0010 1101\` → 2 y D → **2D**.
+- \`11111111\` → \`1111 1111\` → **FF**.
+
+**De binario a octal**: lo mismo, con grupos de **3 bits**:
+- \`010 001 111\` → 2, 1, 7 → **217**.
+- \`101101\` → \`101 101\` → 5 y 5 → **55**. Es el mismo número que el 2D de antes (45 en decimal), escrito en otra base.
+- \`11111111\` → se rellena a \`011 111 111\` → **377**.
+
+**Al revés**, cada cifra se convierte en su grupo de bits, siempre completo:
+- Hexadecimal \`A7\` → A = 1010 y 7 = 0111 → **1010 0111**.
+- Hexadecimal \`3F\` → 3 = 0011 y F = 1111 → **0011 1111**, es decir, **111111** (los ceros de la izquierda del todo se pueden quitar).
+- Octal \`644\` → 6 = 110, 4 = 100, 4 = 100 → **110 100 100**. Es el \`chmod 644\` de Linux: cada grupo de 3 bits son los permisos rw-, r-- y r--.
+
+**Entre octal y hexadecimal** se pasa por binario y se reagrupa. Ejemplo, hexadecimal \`2F\` a octal: 2F → \`0010 1111\` → se quitan los ceros de la izquierda (\`101111\`) y se agrupa de 3 en 3 → \`101 111\` → **57**. Comprobación: 2F = 2×16 + 15 = 47, y 57 en octal = 5×8 + 7 = 47.
+
+**Trampa típica**: agrupar empezando por la **izquierda**. \`101101\` agrupado mal sería \`1011 01\` y daría un resultado erróneo; los grupos se forman siempre desde la derecha.
 
 ## Operaciones con bits
 Las operaciones lógicas trabajan **bit a bit**: se colocan los dos números uno encima del otro y se compara cada columna por separado.

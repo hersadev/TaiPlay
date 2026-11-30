@@ -69,10 +69,17 @@ export const BASE_KINDS = {
       const base = pick(rng, [2, 2, 8, 16, 16]);
       const n = randomValue(rng);
       const shown = base === 2 ? groups(n.toString(2)) : fmt(n, base);
+      const letras = [...new Set(fmt(n, base).match(/[A-F]/g) ?? [])].sort();
+      const valorLetras =
+        letras.length === 1
+          ? ` La letra ${letras[0]} vale ${parseInt(letras[0], 16)}.`
+          : letras.length
+            ? ` Las letras valen ${letras.map((l) => `${l} = ${parseInt(l, 16)}`).join(', ').replace(/, ([^,]+)$/, ' y $1')}.`
+            : '';
       return {
         prompt: `Pasa a **decimal** el número ${BASES[base].name} **${shown}**.`,
         fields: [{ key: 'dec', label: 'Decimal', type: 'int', answer: n, placeholder: '0' }],
-        explain: `Cada posición vale ${base} veces la anterior (de derecha a izquierda: 1, ${base}, ${base ** 2}${base < 16 ? `, ${base ** 3}` : ''}…). Se suma cada cifra por su peso: ${expand(n, base)}.`,
+        explain: `Cada posición vale ${base} veces la anterior (de derecha a izquierda: 1, ${base}, ${base ** 2}${base < 16 ? `, ${base ** 3}` : ''}…).${valorLetras} Se suma cada cifra por su peso: ${expand(n, base)}.`,
       };
     },
   },
