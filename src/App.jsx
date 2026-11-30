@@ -34,12 +34,14 @@ const SesionPage = lazy(() => import('./pages/SesionPage'));
 const BuscarPage = lazy(() => import('./pages/BuscarPage'));
 const ExamenPage = lazy(() => import('./pages/ExamenPage'));
 const RutaPage = lazy(() => import('./pages/RutaPage'));
+const CalculosPage = lazy(() => import('./pages/CalculosPage'));
 
 const NAV = [
   ['aprende', 'Aprende'],
   ['temario', 'Temario'],
   ['preguntas', 'Preguntas'],
   ['road', 'Road'],
+  ['calculos', 'Cálculos'],
   ['supuestos', 'Supuestos'],
   ['simulacro', 'Simulacro'],
   ['editor', 'Editor'],
@@ -79,6 +81,8 @@ function Page({ segments, params }) {
       return <ExamenPage />;
     case 'ruta':
       return <RutaPage />;
+    case 'calculos':
+      return <CalculosPage params={params} />;
     default:
       return <NotFound />;
   }
@@ -123,12 +127,12 @@ export default function App() {
               Tai<span className="text-yellow-400">Play</span>
             </span>
           </a>
-          <nav className="ml-auto hidden gap-1 text-sm lg:flex">
+          <nav className="ml-auto hidden gap-1 text-sm xl:flex">
             {NAV.map(([path, label]) => (
               <a
                 key={path}
                 href={href(path)}
-                className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 xl:px-3 ${
+                className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 2xl:px-3 ${
                   section === path ? 'bg-gray-800 text-yellow-300' : 'text-gray-300 hover:bg-gray-900 hover:text-gray-100'
                 }`}
               >
@@ -142,7 +146,7 @@ export default function App() {
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
             aria-label={menuOpen ? 'Cerrar el menú' : 'Abrir el menú'}
-            className="ml-auto flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-gray-700 px-2.5 text-sm text-gray-300 hover:border-gray-500 hover:text-gray-100 lg:hidden"
+            className="ml-auto flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-gray-700 px-2.5 text-sm text-gray-300 hover:border-gray-500 hover:text-gray-100 xl:hidden"
           >
             <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
             {NAV.find(([path]) => path === section)?.[1] ?? 'Menú'}
@@ -174,7 +178,7 @@ export default function App() {
           <NivelLink active={section === 'logros'} />
         </div>
         {menuOpen && (
-          <nav id="menu-movil" className="grid grid-cols-2 gap-1 border-t border-gray-800 px-4 py-3 text-sm lg:hidden">
+          <nav id="menu-movil" className="grid grid-cols-2 gap-1 border-t border-gray-800 px-4 py-3 text-sm xl:hidden">
             {NAV.map(([path, label]) => (
               <a
                 key={path}

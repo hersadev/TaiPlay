@@ -26,6 +26,12 @@ export const SECTIONS = [
     icon: '⚑',
   },
   {
+    path: 'calculos',
+    title: 'Cálculos',
+    text: 'Cambios de base, bits, KB y KiB, RAID, subredes… por temas o todo mezclado. Lo que fallas vuelve a salir más.',
+    icon: '±',
+  },
+  {
     path: 'supuestos',
     title: 'Supuestos prácticos',
     text: 'Los diez supuestos reales, con su enunciado y su modelo de datos, en modo estudio o contra el reloj.',
