@@ -3,8 +3,26 @@
 //   «1. » lista numerada, tablas «| a | b |» (la segunda fila |---| separa
 //   la cabecera), ``` bloque de código ```, y en línea `código`, **negrita**
 //   y *cursiva*.
+//   Las siglas del glosario (data/siglas.js) se pueden pulsar para ver qué
+//   significan, salvo dentro del código o con siglas={false}: en los
+//   enunciados de las preguntas, donde la explicación podría dar la respuesta.
 
-function inline(text, keyBase) {
+import { Fragment } from 'react';
+import { partirSiglas } from '../../data/siglas';
+import Sigla from './Sigla';
+
+function texto(p, key, siglas) {
+  if (!siglas) return p;
+  const trozos = partirSiglas(p);
+  if (trozos.length === 1 && typeof trozos[0] === 'string') return p;
+  return (
+    <Fragment key={key}>
+      {trozos.map((t, i) => (typeof t === 'string' ? t : <Sigla key={i} sigla={t.sigla} />))}
+    </Fragment>
+  );
+}
+
+function inline(text, keyBase, siglas) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g);
   return parts.map((p, i) => {
     const key = `${keyBase}-${i}`;
@@ -15,9 +33,14 @@ function inline(text, keyBase) {
         </code>
       );
     // La negrita y la cursiva pueden llevar código dentro (**`pom.xml`**).
-    if (p.startsWith('**') && p.endsWith('**')) return <strong key={key} className="font-semibold text-gray-100">{inline(p.slice(2, -2), key)}</strong>;
-    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{inline(p.slice(1, -1), key)}</em>;
-    return p;
+    if (p.startsWith('**') && p.endsWith('**'))
+      return (
+        <strong key={key} className="font-semibold text-gray-100">
+          {inline(p.slice(2, -2), key, siglas)}
+        </strong>
+      );
+    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{inline(p.slice(1, -1), key, siglas)}</em>;
+    return texto(p, key, siglas);
   });
 }
 
@@ -85,7 +108,7 @@ function blocks(text) {
   return out;
 }
 
-export default function RichText({ text, className = '' }) {
+export default function RichText({ text, className = '', siglas = true }) {
   return (
     <div className={`space-y-3 break-words leading-relaxed text-gray-200 ${className}`}>
       {blocks(text).map((b, i) => {
@@ -104,7 +127,7 @@ export default function RichText({ text, className = '' }) {
                   <tr>
                     {b.head.map((c, j) => (
                       <th key={j} className="border-b border-gray-600 px-2 py-1.5 text-left font-semibold text-gray-100">
-                        {inline(c, `${i}-h${j}`)}
+                        {inline(c, `${i}-h${j}`, siglas)}
                       </th>
                     ))}
                   </tr>
@@ -114,7 +137,7 @@ export default function RichText({ text, className = '' }) {
                     <tr key={j} className="border-b border-gray-800">
                       {r.map((c, k) => (
                         <td key={k} className="px-2 py-1.5 align-top">
-                          {inline(c, `${i}-${j}-${k}`)}
+                          {inline(c, `${i}-${j}-${k}`, siglas)}
                         </td>
                       ))}
                     </tr>
@@ -127,7 +150,7 @@ export default function RichText({ text, className = '' }) {
           return (
             <ol key={i} className="list-decimal space-y-1.5 pl-6 marker:text-yellow-400">
               {b.items.map((it, j) => (
-                <li key={j}>{inline(it.text, `${i}-${j}`)}</li>
+                <li key={j}>{inline(it.text, `${i}-${j}`, siglas)}</li>
               ))}
             </ol>
           );
@@ -137,12 +160,12 @@ export default function RichText({ text, className = '' }) {
               {b.items.map((it, j) => (
                 <li key={j} className={`flex gap-2 ${it.nested ? 'ml-6' : ''}`}>
                   <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/70" />
-                  <span className="min-w-0">{inline(it.text, `${i}-${j}`)}</span>
+                  <span className="min-w-0">{inline(it.text, `${i}-${j}`, siglas)}</span>
                 </li>
               ))}
             </ul>
           );
-        return <p key={i}>{inline(b.text, i)}</p>;
+        return <p key={i}>{inline(b.text, i, siglas)}</p>;
       })}
     </div>
   );

@@ -86,7 +86,7 @@ export default function Drill({ tabs, counts, onSolved, nonce = 0, className = '
         }}
       >
         <div className="text-lg text-gray-100">
-          <RichText text={ex.prompt} />
+          <RichText text={ex.prompt} siglas={false} />
         </div>
 
         {choiceField ? (

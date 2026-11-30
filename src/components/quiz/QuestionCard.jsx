@@ -99,7 +99,7 @@ export default function QuestionCard({
       )}
 
       {q.intro && <p className="mb-2 border-l-2 border-yellow-700 pl-3 text-sm italic text-gray-400">{q.intro}</p>}
-      <RichText text={q.text} className="font-medium text-gray-100" />
+      <RichText text={q.text} className="font-medium text-gray-100" siglas={false} />
 
       <ol className="mt-4 space-y-2">
         {q.options.map((opt, i) => {

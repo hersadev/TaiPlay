@@ -93,7 +93,7 @@ export default function TemaTest({ temas, done, onPass }) {
         </span>
       </div>
       <div className="mb-3 font-medium text-gray-100">
-        <RichText text={q.text} />
+        <RichText text={q.text} siglas={false} />
       </div>
       <div className="grid gap-2">
         {q.options.map((o, j) => {
