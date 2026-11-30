@@ -7,6 +7,7 @@ import { answered, correct } from '../data/niveles.js';
 import RESUMEN from '../data/resumen.json';
 import { useRuta } from '../hooks/useRuta';
 import Prompt from '../components/ui/Prompt';
+import { useEmpezando, PRIMEROS_PASOS, listaBloqueadas } from '../hooks/useDesbloqueo';
 
 // La portada solo usa recuentos ya calculados (data/resumen.json, ver
 // scripts/resumen.js): las lecciones y los exámenes se descargan al entrar en
@@ -16,10 +17,8 @@ const HoyPanel = lazy(() => import('../components/hoy/HoyPanel'));
 
 const TRACKS = RESUMEN.rutas;
 
-// Hasta tener algo de progreso, la portada solo enseña el camino: el botón de
-// la ruta recomendada y la sesión de hoy. Los demás apartados siguen en el
-// menú y aparecen aquí a partir de este punto.
-const PRIMEROS_PASOS = { lecciones: 2, preguntas: 20 };
+// Hasta dar los primeros pasos (engine/desbloqueo.js), la portada solo
+// enseña el camino: el botón de la ruta recomendada y la sesión de hoy.
 const ALL_LESSONS = TRACKS.flatMap((t) => t.lecciones.map((l) => ({ ...l, trackId: t.id })));
 
 export default function HomePage() {
@@ -31,7 +30,7 @@ export default function HomePage() {
   const ok = correct({ answers });
   const nextLesson = ALL_LESSONS.find((l) => !lessons[l.id]?.done);
   const isNew = doneLessons === 0 && seen === 0;
-  const empezando = doneLessons < PRIMEROS_PASOS.lecciones && seen < PRIMEROS_PASOS.preguntas;
+  const empezando = useEmpezando();
   const ruta = useRuta();
   const examenLeido = useProgress((s) => Boolean(s.guia.examen));
   // El botón principal lleva al siguiente paso de la ruta recomendada; quien
@@ -91,8 +90,9 @@ export default function HomePage() {
 
       {empezando ? (
         <p className="mt-10 max-w-3xl text-sm text-gray-400">
-          Por ahora no necesitas nada más: sigue la ruta y haz la sesión de cada día. El resto de apartados (el temario, las preguntas,
-          los supuestos, el simulacro…) están en el menú de arriba, y aparecerán aquí cuando lleves algo de progreso.
+          Por ahora no necesitas nada más: sigue la ruta y haz la sesión de cada día. El temario, las preguntas y los supuestos ya están
+          en el menú de arriba. {listaBloqueadas()} tienen candado 🔒: se abren, y la portada enseña todo, en cuanto completes{' '}
+          {PRIMEROS_PASOS.lecciones} lecciones o respondas {PRIMEROS_PASOS.preguntas} preguntas (llevas {doneLessons} y {seen}).
         </p>
       ) : (
         <>

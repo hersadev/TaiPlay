@@ -4,6 +4,7 @@ import { SECTIONS, LOGROS_SECTION } from '../../data/secciones';
 import { useProgress } from '../../store/progress';
 import { usuario, limpiarNombre, MAX_NOMBRE } from '../../utils/usuario';
 import Prompt from './Prompt';
+import { useEmpezando, BLOQUEADAS } from '../../hooks/useDesbloqueo';
 
 // Lo primero para quien empieza: entender el examen y seguir la ruta.
 const EMPIEZA = [
@@ -17,6 +18,7 @@ export default function WelcomePanel({ onClose }) {
   const closeRef = useRef(null);
   const nombre = useProgress((s) => s.settings.nombre) ?? '';
   const updateSettings = useProgress((s) => s.updateSettings);
+  const empezando = useEmpezando();
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -118,7 +120,12 @@ export default function WelcomePanel({ onClose }) {
                 >
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
                   <span className="min-w-0">
-                    <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</span>
+                    <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">
+                      {s.title}
+                      {empezando && BLOQUEADAS.includes(s.path) && (
+                        <span className="ml-2 text-xs font-normal text-gray-400">🔒 tras tus primeros pasos</span>
+                      )}
+                    </span>
                     <span className="block text-sm text-gray-400">{s.text}</span>
                   </span>
                 </a>

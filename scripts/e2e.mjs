@@ -39,6 +39,7 @@ import { TEMAS } from '../src/data/temario/index.js';
 import { PROPIAS } from '../src/data/propias/preguntas.js';
 import { DRILL_KINDS, makeExercise } from '../src/engine/drills/index.js';
 import { buildPool } from '../src/engine/repaso/pool.js';
+import { BLOQUEADAS } from '../src/engine/desbloqueo.js';
 import * as SOLUCIONES from '../tests/soluciones.js';
 
 const { values: opciones } = parseArgs({
@@ -615,6 +616,7 @@ async function pasada(cdp, base, modo, pantalla) {
   // Páginas generales, con las fichas y los supuestos que enlazan.
   if (!RUTAS) {
     const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker', 'examen', 'ruta', 'calculos', 'calculos?temas=todo', 'calculos?temas=raid'];
+    // Road, Cálculos… salen aún con candado: abiertos se revisan al desbloquearlos.
     for (const ruta of generales) if (await ir(ruta)) await revisar(ruta || 'inicio');
     for (const [seccion, prefijo] of [
       ['temario', '#/temario/'],
@@ -653,6 +655,13 @@ async function pasada(cdp, base, modo, pantalla) {
         continue;
       }
       await revisar(`${ruta} (hecha)`);
+      // Al completar las primeras lecciones se desbloquea todo y sale el
+      // cartel; se revisa, se cierra y se abren los apartados que tenían candado.
+      if (await p.evaluar(`Boolean(document.querySelector('#desbloqueo-titulo'))`)) {
+        await revisar(`${ruta} (desbloqueo)`);
+        await p.llamar(pulsar, '^Seguir aquí$', '[role="dialog"]');
+        for (const r of BLOQUEADAS) if (await ir(r)) await revisar(`${r} (desbloqueado)`);
+      }
     }
     total.lecciones += hechas;
     console.log(`  ${track.id}: ${hechas}/${track.lessons.length} lecciones completadas`);

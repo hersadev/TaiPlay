@@ -9,6 +9,7 @@ import ExamCountdown from './components/hoy/ExamCountdown';
 import { EnCursoBanner } from './components/exam/EnCurso';
 import { useAchievements, useLevel } from './hooks/useAchievements';
 import { useTheme } from './hooks/useTheme';
+import { useEmpezando, BLOQUEADAS } from './hooks/useDesbloqueo';
 
 // Cada apartado se descarga al entrar en él: los simuladores (terminal, IOS,
 // SQL…) y sus lecciones no tienen por qué viajar en la carga inicial.
@@ -35,6 +36,8 @@ const BuscarPage = lazy(() => import('./pages/BuscarPage'));
 const ExamenPage = lazy(() => import('./pages/ExamenPage'));
 const RutaPage = lazy(() => import('./pages/RutaPage'));
 const CalculosPage = lazy(() => import('./pages/CalculosPage'));
+const Bloqueada = lazy(() => import('./components/ui/Bloqueada'));
+const DesbloqueoCartel = lazy(() => import('./components/ui/DesbloqueoCartel'));
 
 const NAV = [
   ['aprende', 'Aprende'],
@@ -48,8 +51,9 @@ const NAV = [
   ['progreso', 'Progreso'],
 ];
 
-function Page({ segments, params }) {
+function Page({ segments, params, empezando }) {
   const [a, b, c] = segments;
+  if (empezando && BLOQUEADAS.includes(a)) return <Bloqueada seccion={a} params={params} />;
   switch (a) {
     case undefined:
       return <HomePage />;
@@ -113,6 +117,7 @@ export default function App() {
     return true;
   });
   const { theme, toggle: toggleTheme } = useTheme();
+  const empezando = useEmpezando();
   const closeWelcome = useCallback(() => {
     setWelcomeOpen(false);
     markWelcomed();
@@ -136,7 +141,7 @@ export default function App() {
                   section === path ? 'bg-gray-800 text-yellow-300' : 'text-gray-300 hover:bg-gray-900 hover:text-gray-100'
                 }`}
               >
-                {label}
+                <NavLabel label={label} bloqueada={empezando && BLOQUEADAS.includes(path)} />
               </a>
             ))}
           </nav>
@@ -186,7 +191,7 @@ export default function App() {
                 onClick={() => setMenuOpen(false)}
                 className={`rounded-lg px-3 py-2.5 ${section === path ? 'bg-gray-800 text-yellow-300' : 'text-gray-300 hover:bg-gray-900 hover:text-gray-100'}`}
               >
-                {label}
+                <NavLabel label={label} bloqueada={empezando && BLOQUEADAS.includes(path)} />
               </a>
             ))}
             <button
@@ -201,14 +206,46 @@ export default function App() {
       </header>
       <EnCursoBanner segments={segments} />
       <LogrosAvisos />
+      <AvisoDesbloqueo empezando={empezando} />
       {welcomeOpen && <WelcomePanel onClose={closeWelcome} />}
       <main className="flex-1">
         <Suspense fallback={<p className="px-4 py-8 text-center text-sm text-gray-500">Cargando…</p>}>
-          <Page segments={segments} params={params} />
+          <Page segments={segments} params={params} empezando={empezando} />
         </Suspense>
       </main>
       {section !== 'aprende' && <Footer />}
     </div>
+  );
+}
+
+// El cartel sale al pasar de empezando a desbloqueado mientras se estudia,
+// no a quien abre la app con todo ya abierto.
+function AvisoDesbloqueo({ empezando }) {
+  const [antes, setAntes] = useState(empezando);
+  const [abierto, setAbierto] = useState(false);
+  if (antes !== empezando) {
+    setAntes(empezando);
+    setAbierto(antes && !empezando);
+  }
+  if (!abierto) return null;
+  return (
+    <Suspense fallback={null}>
+      <DesbloqueoCartel onClose={() => setAbierto(false)} />
+    </Suspense>
+  );
+}
+
+// Con candado, el apartado lleva 🔒; al entrar, Bloqueada explica qué falta.
+function NavLabel({ label, bloqueada }) {
+  if (!bloqueada) return label;
+  return (
+    <span title="Se desbloquea al dar tus primeros pasos">
+      <span aria-hidden="true" className="mr-1 text-xs">
+        🔒
+      </span>
+      {label}
+      <span className="sr-only"> (bloqueado)</span>
+    </span>
   );
 }
 
