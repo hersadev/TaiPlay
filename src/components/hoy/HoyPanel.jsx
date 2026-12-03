@@ -29,13 +29,15 @@ export default function HoyPanel({ soloSesion = false }) {
   const tarjetas = useMemo(() => deckStats(TARJETAS, cards, day).pendientes, [cards, day]);
   return (
     <section className={`mt-8 grid gap-4 ${soloSesion ? 'max-w-3xl' : 'lg:grid-cols-2'}`}>
-      <SesionCard sesion={sesion} falladas={falladas} tarjetas={tarjetas} />
+      <SesionCard sesion={sesion} falladas={falladas} tarjetas={tarjetas} estrena={Object.keys(answers).length === 0} />
       {!soloSesion && <PlanCard plan={plan} />}
     </section>
   );
 }
 
-function SesionCard({ sesion, falladas, tarjetas }) {
+// estrena: aún no ha respondido nada. Sin respuestas no hay tema flojo:
+// todos empatan y engine/sesion.js elige primero el que más preguntas tiene.
+function SesionCard({ sesion, falladas, tarjetas, estrena }) {
   const hecha = useProgress((s) => s.sesion);
   const hoy = hecha?.day === today();
   const preguntas = sesion.falladas.length + sesion.nuevas.length;
@@ -62,8 +64,13 @@ function SesionCard({ sesion, falladas, tarjetas }) {
           )}
           {sesion.nuevas.length > 0 && (
             <li>
-              <span className="text-blue-300">●</span> {plural(sesion.nuevas.length, 'pregunta nueva', 'preguntas nuevas')} de tu tema más flojo
-              {temas.length > 1 ? ' y los siguientes' : ''}: <span className="text-gray-400">{temas.join(', ')}</span>
+              <span className="text-blue-300">●</span> {plural(sesion.nuevas.length, 'pregunta nueva', 'preguntas nuevas')}{' '}
+              {estrena
+                ? temas.length > 1
+                  ? 'de los temas que más caen en el examen'
+                  : 'del tema que más cae en el examen'
+                : `de tu tema más flojo${temas.length > 1 ? ' y los siguientes' : ''}`}
+              : <span className="text-gray-400">{temas.join(', ')}</span>
             </li>
           )}
         </ul>

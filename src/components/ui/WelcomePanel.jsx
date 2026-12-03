@@ -5,6 +5,7 @@ import { useProgress } from '../../store/progress';
 import { usuario, limpiarNombre, MAX_NOMBRE } from '../../utils/usuario';
 import Prompt from './Prompt';
 import { useEmpezando, BLOQUEADAS } from '../../hooks/useDesbloqueo';
+import { SERVIDOR } from '../../data/servidor';
 
 // Lo primero para quien empieza: entender el examen y seguir la ruta.
 const EMPIEZA = [
@@ -14,7 +15,9 @@ const EMPIEZA = [
 
 // Panel de bienvenida: se abre solo en la primera visita y luego desde el
 // botón «?» de la cabecera. Se cierra con la X, con Escape o pulsando fuera.
-export default function WelcomePanel({ onClose }) {
+// La primera vez es corto (qué es, el nombre y a empezar); completa, desde
+// el «?», añade qué hay en cada apartado.
+export default function WelcomePanel({ onClose, completa = false }) {
   const closeRef = useRef(null);
   const nombre = useProgress((s) => s.settings.nombre) ?? '';
   const updateSettings = useProgress((s) => s.updateSettings);
@@ -68,7 +71,9 @@ export default function WelcomePanel({ onClose }) {
             navegador y entrenas con las preguntas y supuestos reales de los exámenes.
           </p>
           <p className="mt-2 text-sm text-gray-400">
-            No necesitas cuenta: tu progreso se guarda en este navegador.
+            {SERVIDOR
+              ? 'Tu progreso va unido a tu código: entra con él en el móvil o en el ordenador y seguirás donde lo dejaste.'
+              : 'No necesitas cuenta: tu progreso se guarda en este navegador.'}
           </p>
 
           <label htmlFor="welcome-nombre" className="mt-5 block text-sm font-semibold text-gray-300">
@@ -90,48 +95,52 @@ export default function WelcomePanel({ onClose }) {
             cuando quieras desde el botón «?».
           </p>
 
-          <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Si acabas de empezar</h3>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-            {EMPIEZA.map((s) => (
-              <li key={s.path}>
-                <a
-                  href={href(s.path)}
-                  onClick={onClose}
-                  className="group flex h-full gap-3 rounded-xl border border-yellow-700/60 bg-gray-900 p-3 hover:border-yellow-400"
-                >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</span>
-                    <span className="block text-sm text-gray-400">{s.text}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Apartados</h3>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-            {[...SECTIONS, LOGROS_SECTION].map((s) => (
-              <li key={s.path}>
-                <a
-                  href={href(s.path)}
-                  onClick={onClose}
-                  className="group flex h-full gap-3 rounded-xl border border-gray-800 bg-gray-900 p-3 hover:border-yellow-400"
-                >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">
-                      {s.title}
-                      {empezando && BLOQUEADAS.includes(s.path) && (
-                        <span className="ml-2 text-xs font-normal text-gray-400">🔒 tras tus primeros pasos</span>
-                      )}
+          {completa && (
+            <>
+            <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Si acabas de empezar</h3>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {EMPIEZA.map((s) => (
+                <li key={s.path}>
+                  <a
+                    href={href(s.path)}
+                    onClick={onClose}
+                    className="group flex h-full gap-3 rounded-xl border border-yellow-700/60 bg-gray-900 p-3 hover:border-yellow-400"
+                  >
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">{s.title}</span>
+                      <span className="block text-sm text-gray-400">{s.text}</span>
                     </span>
-                    <span className="block text-sm text-gray-400">{s.text}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">Apartados</h3>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {[...SECTIONS, LOGROS_SECTION].map((s) => (
+                <li key={s.path}>
+                  <a
+                    href={href(s.path)}
+                    onClick={onClose}
+                    className="group flex h-full gap-3 rounded-xl border border-gray-800 bg-gray-900 p-3 hover:border-yellow-400"
+                  >
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gray-800 font-mono text-yellow-400">{s.icon}</span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-gray-100 group-hover:text-yellow-300">
+                        {s.title}
+                        {empezando && BLOQUEADAS.includes(s.path) && (
+                          <span className="ml-2 text-xs font-normal text-gray-400">🔒 tras tus primeros pasos</span>
+                        )}
+                      </span>
+                      <span className="block text-sm text-gray-400">{s.text}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            </>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-gray-800 p-5">

@@ -613,7 +613,17 @@ async function pasada(cdp, base, modo, pantalla) {
   }
   await p.recargar();
   await p.llamar(listo, null);
-  if (!(await p.evaluar(`Boolean(document.querySelector('[role="dialog"]'))`))) fallo('bienvenida', 'no sale el panel de bienvenida la primera vez');
+  // La bienvenida se descarga aparte (lazy): se le dan unos segundos.
+  const hayBienvenida = await p.evaluar(`new Promise((ok) => {
+    const t = Date.now();
+    const mirar = () => {
+      const hay = Boolean(document.querySelector('[role="dialog"]'));
+      if (hay || Date.now() - t > 5000) ok(hay);
+      else setTimeout(mirar, 50);
+    };
+    mirar();
+  })`);
+  if (!hayBienvenida) fallo('bienvenida', 'no sale el panel de bienvenida la primera vez');
   await revisar('bienvenida');
   await p.llamar(pulsar, '^Cerrar$', '[role="dialog"]');
   // Al entrar con código, el progreso se sube al servidor (el falso), y lo

@@ -5,6 +5,7 @@ import { href } from '../hooks/useRoute';
 import { SECTIONS } from '../data/secciones';
 import { answered, correct } from '../data/niveles.js';
 import RESUMEN from '../data/resumen.json';
+import { SERVIDOR } from '../data/servidor';
 import { useRuta } from '../hooks/useRuta';
 import Prompt from '../components/ui/Prompt';
 import { useEmpezando, PRIMEROS_PASOS, listaBloqueadas } from '../hooks/useDesbloqueo';
@@ -49,7 +50,8 @@ export default function HomePage() {
         <h1 className="mt-2 text-3xl font-bold text-gray-100 sm:text-4xl">Prepara el TAI practicando, aunque partas de cero</h1>
         <p className="mt-3 text-lg text-gray-400">
           Aprende cada tema con explicaciones sencillas y ejercicios guiados, practica con las {RESUMEN.preguntas} preguntas reales de
-          los últimos exámenes y ensaya los supuestos prácticos en condiciones de examen. Todo se guarda en tu navegador.
+          los últimos exámenes y ensaya los supuestos prácticos en condiciones de examen.{' '}
+          {SERVIDOR ? 'Tu progreso te sigue del móvil al ordenador.' : 'Todo se guarda en tu navegador.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           {principal && (

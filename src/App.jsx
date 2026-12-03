@@ -5,7 +5,6 @@ import { useProgress } from './store/progress';
 import { borrarTodo, useSincronizacion } from './store/sincronizacion';
 import HomePage from './pages/HomePage';
 import LogroToast from './components/logros/LogroToast';
-import WelcomePanel from './components/ui/WelcomePanel';
 import ExamCountdown from './components/hoy/ExamCountdown';
 import { EnCursoBanner } from './components/exam/EnCurso';
 import { useAchievements, useLevel } from './hooks/useAchievements';
@@ -39,6 +38,8 @@ const RutaPage = lazy(() => import('./pages/RutaPage'));
 const CalculosPage = lazy(() => import('./pages/CalculosPage'));
 const Bloqueada = lazy(() => import('./components/ui/Bloqueada'));
 const DesbloqueoCartel = lazy(() => import('./components/ui/DesbloqueoCartel'));
+// Solo sale la primera vez o desde el botón «?».
+const WelcomePanel = lazy(() => import('./components/ui/WelcomePanel'));
 
 const NAV = [
   ['aprende', 'Aprende'],
@@ -99,10 +100,11 @@ export default function App() {
   // La bienvenida se abre sola la primera vez y, una vez más, a quien la
   // cerró antes de que pidiera el nombre y sigue sin tenerlo. Se decide solo
   // al cargar: si dependiera del nombre en vivo, se cerraría al escribirlo.
+  // Sola sale la versión corta; desde el botón «?», la guía de apartados.
   const markWelcomed = useProgress((s) => s.markWelcomed);
-  const [welcomeOpen, setWelcomeOpen] = useState(() => {
+  const [welcome, setWelcome] = useState(() => {
     const s = useProgress.getState();
-    return !(s.welcomed && (s.nombrePedido || !!s.settings.nombre));
+    return s.welcomed && (s.nombrePedido || !!s.settings.nombre) ? null : 'primera';
   });
   const [menuOpen, setMenuOpen] = useState(false);
   // Pide al navegador que no borre el progreso cuando le falte espacio o,
@@ -120,7 +122,7 @@ export default function App() {
   const { theme, toggle: toggleTheme } = useTheme();
   const empezando = useEmpezando();
   const closeWelcome = useCallback(() => {
-    setWelcomeOpen(false);
+    setWelcome(null);
     markWelcomed();
   }, [markWelcomed]);
   return (
@@ -129,7 +131,8 @@ export default function App() {
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-4">
           <a href={href('')} onClick={() => setMenuOpen(false)} className="flex shrink-0 items-center gap-2 font-semibold text-gray-100">
             <span className="font-mono text-green-400">›_</span>
-            <span className="hidden sm:inline">
+            {/* Solo se esconde en pantallas muy estrechas, donde no cabe. */}
+            <span className="hidden min-[360px]:inline">
               Tai<span className="text-yellow-400">Play</span>
             </span>
           </a>
@@ -174,7 +177,7 @@ export default function App() {
           <ThemeToggle theme={theme} onToggle={toggleTheme} className="hidden sm:grid" />
           <button
             type="button"
-            onClick={() => setWelcomeOpen(true)}
+            onClick={() => setWelcome('completa')}
             title="Qué es TaiPlay y qué hay en cada apartado"
             aria-label="Abrir la bienvenida"
             className="hidden h-8 w-8 shrink-0 place-items-center rounded-lg border border-gray-700 text-sm text-gray-300 hover:border-gray-500 hover:text-gray-100 sm:grid"
@@ -206,7 +209,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setMenuOpen(false);
-                setWelcomeOpen(true);
+                setWelcome('completa');
               }}
               className="col-span-2 rounded-lg border border-gray-700 px-3 py-2.5 text-left text-gray-300 hover:bg-gray-900 hover:text-gray-100 sm:hidden"
             >
@@ -218,7 +221,11 @@ export default function App() {
       <EnCursoBanner segments={segments} />
       <LogrosAvisos />
       <AvisoDesbloqueo empezando={empezando} />
-      {welcomeOpen && <WelcomePanel onClose={closeWelcome} />}
+      {welcome && (
+        <Suspense fallback={null}>
+          <WelcomePanel completa={welcome === 'completa'} onClose={closeWelcome} />
+        </Suspense>
+      )}
       <main className="flex-1">
         <Suspense fallback={<p className="px-4 py-8 text-center text-sm text-gray-500">Cargando…</p>}>
           <Page segments={segments} params={params} empezando={empezando} />
