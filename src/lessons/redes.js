@@ -14,28 +14,63 @@ export const redes = [
     type: 'drill',
     title: 'Subnetting I: máscaras, hosts, red y broadcast',
     summary: 'Ejercicios generados al azar hasta que el cálculo salga solo.',
-    body: `En el supuesto práctico de sistemas y redes **siempre** caen cálculos de subredes: cuántos equipos caben, cuál es la dirección de red, cuál la de broadcast. Asustan, pero no hace falta pasar todo a binario: basta con entender qué es la máscara, aprender **un truco** y practicar.
+    body: `En el supuesto práctico de sistemas y redes **siempre** caen cálculos de subredes: cuántos equipos caben, cuál es la dirección de red, cuál la de broadcast. Asustan, pero no hace falta pasar todo a binario: basta con entender qué es la máscara, seguir **siempre la misma receta** y practicar. Esta lección la explica paso a paso, con ejemplos resueltos de cada tipo de ejercicio.
 
-## Repaso: red, host y máscara
-Una dirección IPv4 son 32 bits, escritos como cuatro números (**octetos**) del 0 al 255. La **máscara** dice cuántos de esos bits, empezando por la izquierda, identifican a la **red**; el resto identifica al **equipo** (*host*) dentro de esa red. El **prefijo** es esa cantidad escrita con una barra: **/26** significa que los 26 primeros bits son de red y quedan 32 − 26 = **6 bits de host**.
+## Lo que hay que saber antes
+Una dirección **IPv4** son **32 bits** (ceros y unos). Para leerla se parte en **4 trozos de 8 bits**, llamados **octetos**, que se escriben en decimal separados por puntos: \`192.168.1.20\`. Con 8 bits hay 256 combinaciones, por eso cada octeto va del **0 al 255**; y 4 octetos × 8 bits = **32**, que es el número del que se resta en todos los cálculos.
 
-La máscara también se escribe en decimal, como una IP, poniendo a 1 los bits de red: /26 es \`255.255.255.192\`. Para pasar de la máscara decimal al prefijo, se cuentan los bits a 1: cada 255 son 8 bits, y el último octeto se traduce con la tabla de abajo. \`255.255.255.128\` son 8 + 8 + 8 + 1 = **/25**, como preguntó el supuesto de 2019.
+Los bits de la izquierda identifican la **red** y los de la derecha, al **equipo** (*host*) dentro de esa red, como el nombre de la calle y el número del portal en una dirección postal. La **máscara** dice dónde está el corte, y se escribe de dos formas:
+- **Prefijo**: \`/26\` significa «los 26 primeros bits son de red».
+- **Máscara decimal**: como una IP, con los bits de red a 1 y los de equipo a 0. /26 es \`255.255.255.192\`.
 
-Los valores posibles de un octeto de máscara son solo nueve, porque los unos siempre van seguidos por la izquierda: **0, 128, 192, 224, 240, 248, 252, 254 y 255** (0, 1, 2, 3, 4, 5, 6, 7 y 8 bits a uno). Apréndelos: cualquier otro valor (194, 196, 190…) no es una máscara válida.
+La primera cuenta de cualquier ejercicio es **bits de equipo = 32 − prefijo**. Un /26 deja 32 − 26 = **6 bits de equipo**.
 
-## El truco del bloque
-Para saber a qué red pertenece una IP y cuál es su broadcast:
-1. **Mira en qué octeto corta el prefijo.** Cada octeto son 8 bits: /8, /16 y /24 son los finales del 1.º, 2.º y 3.º. Así que /26 corta en el **4.º** octeto, y /20, en el **3.º**.
-2. **Calcula el tamaño del bloque**: 2 elevado a los bits de host que quedan **en ese octeto**. /26 deja 6 bits en el cuarto octeto → 2⁶ = **64**. Otra forma: 256 menos el valor de la máscara en ese octeto; 255.255.255.**192** → 256 − 192 = 64.
-3. **Las redes empiezan en los múltiplos del bloque**: .0, .64, .128 y .192.
-4. **Busca en qué bloque cae la IP.** 192.168.1.100/26 cae entre .64 y .127. La **dirección de red** es la primera del bloque, **.64**; la de **broadcast**, la última, **.127**; y los equipos pueden usar las de en medio, de **.65 a .126**.
+## Las dos tablas que hacen falta
+**Lo que vale cada bit de un octeto**, de izquierda a derecha. Un octeto vale la suma de los bits que están a 1, y con los 8 a 1 da 255:
 
-Con un prefijo que corta en el tercer octeto se hace igual, pero el bloque se cuenta en el tercer octeto. 10.0.0.0/21 deja 3 bits de host en el tercer octeto (bloque de 8): la red va de 10.0.**0**.0 a 10.0.**7**.255. Los hosts, de **10.0.0.1 a 10.0.7.254**.
+| Bit | 1.º | 2.º | 3.º | 4.º | 5.º | 6.º | 7.º | 8.º |
+|---|---|---|---|---|---|---|---|---|
+| Vale | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
 
-## Cuántos equipos caben
-Con **h** bits de host hay **2ʰ direcciones** y **2ʰ − 2 hosts**, porque se pierden la de red y la de broadcast.
-- Un /20 deja 12 bits → 4096 − 2 = **4094** (supuestos de 2024 y 2025).
-- Un /21 deja 11 bits → 2048 − 2 = **2046** (supuesto de 2019).
+**Los valores posibles de un octeto de máscara.** En una máscara los unos van seguidos desde la izquierda, así que un octeto solo puede valer uno de estos nueve números. Cada uno es el anterior más el bit siguiente (128; 128 + 64 = 192; 192 + 32 = 224…), y la última fila es el **bloque**, que se usa en la receta de más abajo (256 menos el valor):
+
+| Bits a 1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Valor | 0 | 128 | 192 | 224 | 240 | 248 | 252 | 254 | 255 |
+| Bloque | 256 | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+Cualquier otro valor (194, 196, 190…) **no es una máscara válida**; el examen lo usa como trampa.
+
+Y las **potencias de 2**, porque con h bits se forman 2ʰ combinaciones y cada bit más duplica la cantidad: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64, 2⁷ = 128, 2⁸ = 256, 2⁹ = 512, 2¹⁰ = 1024, 2¹¹ = 2048, 2¹² = 4096, 2¹⁶ = 65 536.
+
+## Ejercicio 1: del prefijo a la máscara y al revés
+**De prefijo a máscara**: reparte los bits de red en grupos de 8, de izquierda a derecha. Cada grupo completo es un **255**, el grupo incompleto se busca en la tabla y los octetos sin bits de red son **0**.
+- /26 = 8 + 8 + 8 + 2 → 255.255.255.**192**.
+- /27 = 8 + 8 + 8 + 3 → 255.255.255.**224**.
+- /30 = 8 + 8 + 8 + 6 → 255.255.255.**252**.
+- /20 = 8 + 8 + 4 → 255.255.**240**.0.
+- /22 = 8 + 8 + 6 → 255.255.**252**.0.
+- /12 = 8 + 4 → 255.**240**.0.0.
+- /16 = 8 + 8 → 255.255.0.0 (justo dos octetos enteros).
+
+**De máscara a prefijo**: se cuentan los unos. Cada 255 son 8 bits, el octeto incompleto se mira en la tabla y los 0 no suman.
+- 255.255.255.128 → 8 + 8 + 8 + 1 = **/25**. Lo preguntó el supuesto de 2019 con la red 10.0.4.0.
+- 255.255.240.0 → 8 + 8 + 4 = **/20**.
+- 255.255.252.0 → 8 + 8 + 6 = **/22**.
+
+## Ejercicio 2: cuántos equipos caben
+Con **h** bits de equipo hay **2ʰ direcciones**, pero dos de ellas no se pueden dar a ningún equipo: la **dirección de red**, la primera del rango (todos los bits de equipo a 0), que es el nombre de la red, y la de **broadcast** (difusión), la última (todos a 1), que sirve para enviar algo a todos los equipos de la red a la vez. Por eso caben **2ʰ − 2** equipos. Tres pasos:
+1. Bits de equipo: 32 − prefijo.
+2. Direcciones: 2 elevado a ese número.
+3. Equipos: restar 2.
+
+Ejemplos:
+- **10.30.16.0/20** (supuestos de 2024 y 2025): 32 − 20 = 12 → 2¹² = 4096 → **4094** equipos. La trampa es la opción 4096, que olvida restar 2.
+- **10.0.0.0/21** (supuesto de 2019): 32 − 21 = 11 → 2¹¹ = 2048 → **2046**.
+- **/24**: 8 bits → 256 → **254**.
+- **/26**: 6 bits → 64 → **62**.
+- **/30**: 2 bits → 4 → **2**. Es la red típica de un enlace entre dos routers: solo hacen falta dos direcciones.
+- **/16**: 16 bits → 65 536 → **65 534**.
 
 | Prefijo | Máscara | Direcciones | Hosts |
 |---|---|---|---|
@@ -49,8 +84,63 @@ Con **h** bits de host hay **2ʰ direcciones** y **2ʰ − 2 hosts**, porque se 
 | /28 | 255.255.255.240 | 16 | 14 |
 | /30 | 255.255.255.252 | 4 | 2 |
 
-## ¿Están en la misma red?
-Dos IP están en la misma red si caen en el mismo bloque. Con máscara 255.255.255.192 (bloques de 64), la 192.168.123.**71** cae en .64-.127 y la .**133** en .128-.191: están en **redes distintas**. Esa afirmación, presentada como verdadera, era la incorrecta en el examen de 2024.
+## Ejercicio 3: red y broadcast de una IP
+Es el ejercicio que más asusta y el que más cae. La receta tiene cuatro pasos y sirve para cualquier prefijo:
+1. **¿En qué octeto corta el prefijo?** El 1.er octeto cubre los bits 1 a 8; el 2.º, del 9 al 16; el 3.º, del 17 al 24; el 4.º, del 25 al 32. Ese es el **octeto de trabajo**: los de su izquierda se **copian** tal cual de la IP.
+2. **Tamaño del bloque** = 256 − valor de la máscara en el octeto de trabajo (o la fila «Bloque» de la tabla).
+3. **Escribe los múltiplos del bloque** desde 0: son los principios de cada red.
+4. **Busca entre qué dos múltiplos cae la IP** en el octeto de trabajo. La **red** empieza en el de abajo y el **broadcast** acaba en el de arriba menos 1. Los octetos a la **derecha** del de trabajo valen **0** en la red y **255** en el broadcast.
+
+Los equipos utilizables son todo lo de en medio: de la red + 1 al broadcast − 1.
+
+**Ejemplo 1: corte en el 4.º octeto. 192.168.1.100/26.**
+1. El 26 está entre 25 y 32 → 4.º octeto. Se copia 192.168.1.
+2. /26 es 255.255.255.**192** → bloque 256 − 192 = **64**.
+3. Múltiplos: 0, 64, 128, 192, 256.
+4. El 100 cae entre **64** y **128**. Red: **192.168.1.64**. Broadcast: 128 − 1 → **192.168.1.127**. Equipos: de .65 a .126.
+
+**Ejemplo 2: la primera subred (supuesto de 2022). 10.20.30.0/26.**
+1. 4.º octeto; se copia 10.20.30.
+2. Bloque 64.
+3. Múltiplos: 0, 64…
+4. El 0 cae en el primer bloque, 0-63. Red: **10.20.30.0**. Broadcast: **10.20.30.63**. Las opciones con .1 y .62 eran el primer y el último equipo, no la red y el broadcast.
+
+**Ejemplo 3: primera subred /25 de 10.30.16.0/20 (supuesto de 2025).** Se trabaja con el prefijo de la subred, /25.
+1. 4.º octeto; se copia 10.30.16.
+2. /25 es .**128** → bloque **128**.
+3. Múltiplos: 0, 128, 256.
+4. La primera subred es la que empieza en 0. Red: **10.30.16.0**. Broadcast: **10.30.16.127**.
+
+**Ejemplo 4: corte en el 3.er octeto. 172.16.37.200/20.**
+1. El 20 está entre 17 y 24 → 3.er octeto. Se copia 172.16.
+2. /20 es 255.255.**240**.0 → bloque **16**.
+3. Múltiplos: 0, 16, 32, 48, 64…
+4. El 37 cae entre **32** y **48**. Red: 172.16.32.**0**. Broadcast: 172.16.47.**255** (el 4.º octeto, a la derecha, pasa a 0 y a 255). Equipos: de 172.16.32.1 a 172.16.47.254.
+
+El error típico aquí es mirar solo el último número y contestar 172.16.37.0: en una /20 se trabaja en el tercer octeto.
+
+**Ejemplo 5: otra en el 3.er octeto. 10.0.0.0/21 (supuesto de 2019).**
+1. 3.er octeto; se copia 10.0.
+2. /21 es 255.255.**248**.0 → bloque **8**.
+3. Múltiplos: 0, 8, 16…
+4. El 0 cae en 0-7. Red: **10.0.0.0**. Broadcast: **10.0.7.255**. Equipos: de **10.0.0.1 a 10.0.7.254**, los 2046 del ejercicio anterior.
+
+**Ejemplo 6: corte en el 2.º octeto. 10.45.130.7/12.**
+1. El 12 está entre 9 y 16 → 2.º octeto. Se copia 10.
+2. /12 es 255.**240**.0.0 → bloque **16**.
+3. Múltiplos: 0, 16, 32, 48…
+4. El 45 cae entre **32** y **48**. Red: 10.32.**0.0**. Broadcast: 10.47.**255.255**.
+
+**Ejemplo 7: prefijo justo en el borde de un octeto. 172.20.45.9/16.** Si el prefijo es 8, 16 o 24, no hay octeto a medias: los octetos de red se copian y los demás valen 0 en la red y 255 en el broadcast. Red: **172.20.0.0**. Broadcast: **172.20.255.255**. Con 192.168.5.77/24 serían **192.168.5.0** y **192.168.5.255**.
+
+## Ejercicio 4: ¿están en la misma red?
+Dos IP están en la misma red si, con la misma máscara, **caen en el mismo bloque** del octeto de trabajo (y los octetos de su izquierda coinciden). Se hacen los pasos 1 a 3 de la receta y se mira dónde cae cada una.
+
+**Ejemplo 1 (examen de 2024).** 192.168.123.71 y 192.168.123.133 con máscara 255.255.255.192. Bloque 64, en el 4.º octeto: 0-63, 64-127, 128-191, 192-255. El 71 cae en 64-127 y el 133 en 128-191: **redes distintas**. El examen lo presentaba como verdadero, y era la afirmación incorrecta.
+
+**Ejemplo 2.** 10.1.5.20 y 10.1.6.200 con /22. El 22 corta en el 3.er octeto, máscara 252, bloque **4**: 0-3, 4-7, 8-11… El 5 y el 6 caen los dos en 4-7: **misma red**, la 10.1.4.0/22. Fíjate en que el último octeto no importa: el 20 y el 200 son solo el número de equipo.
+
+**Ejemplo 3.** 172.18.33.10 y 172.18.35.10 con /23. Máscara 254 en el 3.er octeto, bloque **2**: 32-33, 34-35… El 33 y el 35 caen en bloques distintos: **redes distintas**, aunque se parezcan mucho.
 
 ## Las clases de direcciones
 Antes de que existieran los prefijos, las redes se repartían en **clases** según el **primer octeto**, y el examen sigue preguntándolas:
@@ -63,12 +153,12 @@ Antes de que existieran los prefijos, las redes se repartían en **clases** seg�
 | D | 224 – 239 | — | **Multicast** (envío a un grupo) |
 | E | 240 – 255 | — | Experimental |
 
-El 127 no está en ninguna: es el **loopback** (127.0.0.1, el propio equipo). Así, 2.17.39.162 y 10.0.4.0 son de **clase A**, 142.x es de clase B, 192.168.x de clase C y 239.x de clase D.
+El 127 no está en ninguna: es el **loopback** (127.0.0.1, el propio equipo). Así, 2.17.39.162 y 10.0.4.0 son de **clase A**, 142.x y 172.16.52.63 son de clase B, 192.168.x de clase C y 239.x de clase D.
 
 Dentro de las clases hay rangos **privados**, que se usan dentro de las organizaciones y no salen a Internet: **10.0.0.0/8** (en la clase A), **172.16.0.0/12** (de 172.16 a 172.31, en la B) y **192.168.0.0/16** (en la C). Por eso la red 10.0.4.0 del supuesto de 2019 es de clase A y, además, privada.
 
 ## Cómo funcionan los ejercicios
-En el panel tienes cuatro tipos de ejercicio. Cada uno es distinto y, si fallas, verás la solución explicada paso a paso; los fallos no restan. El prefijo puedes escribirlo como \`/26\`, \`26\` o \`255.255.255.192\`.`,
+En el panel tienes cuatro tipos de ejercicio, uno por cada apartado de esta lección. Cada uno es distinto y, si fallas, verás la solución explicada paso a paso; los fallos no restan. El prefijo puedes escribirlo como \`/26\`, \`26\` o \`255.255.255.192\`.`,
     objectives: [
       drillGoal('mascara', 3, 'Acierta 3 conversiones entre prefijo y máscara'),
       drillGoal('hosts', 3, 'Acierta 3 cálculos de hosts utilizables'),
@@ -78,6 +168,7 @@ En el panel tienes cuatro tipos de ejercicio. Cada uno es distinto y, si fallas,
     hints: [
       'Bloque = 256 − (valor de la máscara en el octeto que corta). /27 → 256 − 224 = 32.',
       'Red: el múltiplo del bloque justo por debajo de la IP. Broadcast: la red + bloque − 1.',
+      'Octetos a la derecha del que corta: 0 en la red y 255 en el broadcast. /20 → 172.16.32.0 a 172.16.47.255.',
       'Misma red: calcula la red de cada IP con la misma máscara y compáralas.',
     ],
     curiosity: 'Antes de 1993 no había prefijos: las redes eran de clase A (/8), B (/16) o C (/24). CIDR, la notación con barra, se inventó porque las direcciones IPv4 se estaban acabando a toda velocidad.',

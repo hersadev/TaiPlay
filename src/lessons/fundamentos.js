@@ -269,25 +269,99 @@ Tres protocolos ayudan a manejarlas:
 - **DHCP** reparte las IP automáticamente a los equipos que se conectan.
 - **DNS** traduce nombres que entendemos (\`www.boe.es\`) a las IP que entienden las máquinas.
 
-## Dirección IP y máscara
-Una dirección **IPv4** tiene 32 bits, que se escriben como 4 números del 0 al 255 separados por puntos (cada número es un byte). Una parte de esos bits identifica la **red** y el resto identifica al **equipo** (*host*) dentro de ella, igual que en una dirección postal hay calle y número.
+## Dirección IP: 32 bits en cuatro trozos
+Un ordenador solo maneja **bits**, ceros y unos. Una dirección **IPv4** es una fila de **32 bits**; para que una persona pueda leerla se parte en **4 trozos de 8 bits**, llamados **octetos**, y cada trozo se escribe como un número decimal separado por puntos: \`192.168.1.20\`. Con 8 bits se pueden formar 256 combinaciones, por eso cada número va del **0 al 255**. Y como son 4 octetos de 8 bits, 4 × 8 = **32**: de ahí sale el 32 que vas a restar en todos los cálculos.
 
-La **máscara** dice dónde está el corte. Se escribe como \`255.255.255.0\` o, abreviado, \`/24\`, que significa «los primeros 24 bits son la red». Quedan 32 − 24 = 8 bits para los equipos.
+Una parte de esos 32 bits, la de la izquierda, identifica la **red**, y el resto identifica al **equipo** (*host*) dentro de esa red. Es como una dirección postal: todos los vecinos de una calle comparten el nombre de la calle (la red) y cada uno tiene su número de portal (el equipo).
 
-En cada red hay dos direcciones reservadas que no se pueden dar a ningún equipo:
-- la **dirección de red**, con todos los bits de equipo a 0 (la primera del rango);
-- la de **broadcast** (difusión, «a todos»), con todos los bits de equipo a 1 (la última del rango).
+## La máscara: dónde se corta
+La **máscara** dice cuántos bits, contando desde la izquierda, son de red. Se escribe de dos formas que significan lo mismo:
+- **Prefijo** (notación con barra): \`/24\` significa «los 24 primeros bits son la red».
+- **Máscara decimal**: se escribe como una IP, poniendo a 1 los bits de red y a 0 los de equipo. /24 son 24 unos y 8 ceros, \`11111111.11111111.11111111.00000000\`, que en decimal es \`255.255.255.0\`.
 
-**Fórmula clave**: si quedan **h** bits para equipos, la red tiene 2ʰ direcciones y caben **2ʰ − 2** equipos. En un /24 quedan 8 bits: 2⁸ = 256 direcciones, 254 equipos.
+Lo primero que se hace en **cualquier** ejercicio es una resta: **bits de equipo = 32 − prefijo**. Un /24 deja 32 − 24 = 8 bits para los equipos; un /26 deja 6; un /20 deja 12.
+
+## El binario justo que hace falta
+No hay que pasar direcciones enteras a binario, pero sí saber dos cosas.
+
+**1. Lo que vale cada bit de un octeto.** Los 8 bits de un octeto valen, de izquierda a derecha:
+
+| Bit | 1.º | 2.º | 3.º | 4.º | 5.º | 6.º | 7.º | 8.º |
+|---|---|---|---|---|---|---|---|---|
+| Vale | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+Un octeto vale la suma de los bits que están a 1. Si están los 8: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = **255**. En una máscara los unos van siempre seguidos desde la izquierda, así que un octeto de máscara solo puede valer uno de estos nueve números:
+
+| Bits a 1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Valor | 0 | 128 | 192 | 224 | 240 | 248 | 252 | 254 | 255 |
+
+No hace falta memorizarla: cada valor es el anterior más el bit siguiente (128; 128 + 64 = 192; 192 + 32 = 224…). Cualquier otro número, como 194, no es una máscara válida.
+
+**2. Las potencias de 2.** 2ʰ («2 elevado a h») es multiplicar 2 por sí mismo h veces. Con h bits se pueden formar 2ʰ combinaciones, y cada bit más **duplica** la cantidad: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64, 2⁷ = 128, 2⁸ = 256, 2⁹ = 512, 2¹⁰ = 1024, 2¹¹ = 2048, 2¹² = 4096.
+
+## Pasar del prefijo a la máscara y al revés
+**De prefijo a máscara**: reparte los bits de red en grupos de 8, de izquierda a derecha. Cada grupo completo es un 255; el grupo incompleto se busca en la tabla de arriba; y los octetos que no tienen ningún bit de red son 0.
+- /26 = 8 + 8 + 8 + **2** → 255.255.255.**192** (2 bits a 1: 128 + 64).
+- /20 = 8 + 8 + **4** → 255.255.**240**.0 (4 bits a 1: 128 + 64 + 32 + 16).
+- /21 = 8 + 8 + **5** → 255.255.**248**.0.
+
+**De máscara a prefijo**: se cuentan los unos. Cada 255 son 8 y el octeto incompleto se mira en la tabla. 255.255.255.128 son 8 + 8 + 8 + 1 = **/25**, como preguntó el supuesto de 2019.
+
+## Cuántos equipos caben
+Con **h** bits de equipo hay **2ʰ direcciones**. Pero en cada red hay dos direcciones reservadas que no se pueden dar a ningún equipo:
+- la **dirección de red**, la **primera** del rango (todos los bits de equipo a 0), que sirve de «nombre» de la red;
+- la de **broadcast** (difusión, «a todos»), la **última** del rango (todos los bits de equipo a 1): lo que se envía a ella les llega a todos los equipos de esa red.
+
+Por eso caben **2ʰ − 2** equipos. Siempre son los mismos tres pasos:
+1. Bits de equipo: 32 − prefijo.
+2. Direcciones: 2 elevado a ese número.
+3. Equipos: le restas 2.
+
+Con un /24: 32 − 24 = 8 → 2⁸ = 256 direcciones → **254** equipos. Con un /20: 32 − 20 = 12 → 2¹² = 4096 → **4094** equipos.
+
+## Red y broadcast de una IP: la receta
+La pregunta típica es «el equipo 192.168.1.100/26, ¿en qué red está y cuál es su broadcast?». Se resuelve siempre igual:
+
+**Paso 1. ¿En qué octeto corta el prefijo?** El 1.er octeto cubre los bits 1 a 8; el 2.º, del 9 al 16; el 3.º, del 17 al 24, y el 4.º, del 25 al 32. El 26 cae en el **4.º octeto**. Solo hay que hacer cuentas en ese octeto: los de su izquierda son enteros de red y se **copian tal cual** (192.168.1).
+
+**Paso 2. Tamaño del bloque.** Toma el valor de la máscara en ese octeto y réstalo de 256. /26 es 255.255.255.**192**, así que el bloque es 256 − 192 = **64**: en ese octeto las redes van de 64 en 64.
+
+**Paso 3. Escribe los múltiplos del bloque**, empezando en 0, hasta llegar a 256: **0, 64, 128, 192** (y 256). Cada uno es el principio de una red.
+
+**Paso 4. Mira entre qué dos múltiplos cae la IP.** El 100 está entre el 64 y el 128:
+- **red**: el múltiplo de abajo → 192.168.1.**64**;
+- **broadcast**: el múltiplo de arriba menos 1 → 128 − 1 → 192.168.1.**127**;
+- **equipos utilizables**: todo lo de en medio, de **192.168.1.65 a 192.168.1.126** (62 equipos, lo mismo que da 2⁶ − 2).
+
+**Cuando el prefijo corta en el 3.er octeto** se hace exactamente igual, con un añadido: el octeto que queda a la **derecha** es entero de equipo, así que en la dirección de red vale **0** y en la de broadcast, **255**. Ejemplo: 172.16.37.200/20.
+1. El 20 cae en el **3.er octeto** (bits 17 a 24). Se copia 172.16.
+2. /20 es 255.255.**240**.0 → bloque 256 − 240 = **16**.
+3. Múltiplos de 16: 0, 16, 32, 48, 64…
+4. El 37 está entre el **32** y el **48**. Red: 172.16.**32.0**. Broadcast: 172.16.**47.255**. Equipos: de 172.16.32.1 a 172.16.47.254 (4094, lo que da 2¹² − 2).
+
+**Error típico**: fijarse solo en el último número. En una /20 la red **no** es 172.16.37.0; hay que trabajar en el octeto donde corta la máscara.
+
+## Dividir una red en subredes
+Hacer **subredes** (*subnetting*) es partir una red grande en varias más pequeñas e iguales: una por planta, por departamento… Se consigue **tomando prestados bits** de la parte de equipo para usarlos como bits de red. Cada bit prestado **duplica** el número de subredes y parte por la mitad el tamaño de cada una.
+1. **¿Cuántos bits hacen falta?** El menor número **n** con el que 2ⁿ llega a las subredes pedidas. Para 4 subredes, 2² = 4 → n = 2. Para 600, 2⁹ = 512 no llega y 2¹⁰ = 1024 sí → n = 10.
+2. **Nuevo prefijo** = prefijo original + n.
+3. **Lista las subredes** con el bloque del nuevo prefijo: la primera empieza donde empieza la red original y cada una empieza un bloque más allá.
+
+Ejemplo del supuesto: **partir 10.30.24.0/21 en 4 subredes iguales y decir cuál es la tercera**.
+1. 4 subredes → 2 bits prestados.
+2. /21 + 2 = **/23**.
+3. El 23 cae en el 3.er octeto, con 23 − 16 = 7 bits de red en él → máscara 255.255.**254**.0 → bloque 256 − 254 = **2**. Empezando en 24, de 2 en 2: 10.30.**24**.0, 10.30.**26**.0, **10.30.28.0** y 10.30.**30**.0. La tercera es **10.30.28.0/23**, que va de 10.30.28.0 a 10.30.29.255.
+
+**Al revés: una subred para N equipos.** Si piden la máscara de una red donde quepan, por ejemplo, 50 equipos, busca el menor h con 2ʰ − 2 ≥ 50: con 5 bits, 32 − 2 = 30, no llega; con 6, 64 − 2 = 62, sí. h = 6 → prefijo 32 − 6 = **/26**.
 
 ## Ejemplos de examen
-- **Hosts de 10.30.16.0/20**: quedan 32 − 20 = 12 bits → 2¹² − 2 = **4094 hosts**.
-- **Primera subred /25 de 10.30.16.0**: un /25 deja 7 bits, 2⁷ = 128 direcciones, así que va de **10.30.16.0** (red) a **10.30.16.127** (broadcast).
-- **Broadcast de 192.168.1.0/26**: 6 bits → 64 direcciones, de .0 a **.63**.
-- **Partir 10.30.24.0/21 en 4 subredes iguales**: para hacer 4 trozos hacen falta 2 bits más (2² = 4), así que cada trozo es un /23. Un /23 ocupa 2 valores del tercer octeto: .24, .26, **.28** y .30. La tercera subred es **10.30.28.0/23**.
-- **Crear 600 subredes dentro de 10.0.0.0/8**: con 9 bits salen 2⁹ = 512 subredes (no llega) y con 10 bits, 1024 (sí llega). La máscara es 8 + 10 = **/18**.
+- **Hosts de 10.30.16.0/20**: 32 − 20 = 12 bits → 2¹² − 2 = **4094 hosts**.
+- **Primera subred /25 de 10.30.16.0**: /25 corta en el 4.º octeto con 1 bit de red (máscara .128) → bloque 256 − 128 = 128. Va de **10.30.16.0** (red) a **10.30.16.127** (broadcast).
+- **Broadcast de 192.168.1.0/26**: bloque 64, así que la red .0 llega hasta el 63: broadcast **192.168.1.63**.
+- **Crear 600 subredes dentro de 10.0.0.0/8**: hacen falta 10 bits (2¹⁰ = 1024) → 8 + 10 = **/18**.
 
-**¿Están dos IP en la misma red?** Se calcula el tamaño del bloque y se mira en qué bloque cae cada una. Con máscara \`255.255.255.192\` (/26) los bloques son de 64: .0-.63, .64-.127, .128-.191 y .192-.255. La 192.168.123.**71** cae en el bloque .64-.127 y la .**133** en el .128-.191, así que están en **redes distintas**. En la ruta de Redes practicarás esto con ejercicios al azar.
+**¿Están dos IP en la misma red?** Calcula el bloque y mira en qué bloque cae cada una. Con máscara \`255.255.255.192\` (/26) los bloques son de 64: .0-.63, .64-.127, .128-.191 y .192-.255. La 192.168.123.**71** cae en el bloque .64-.127 y la .**133** en el .128-.191, así que están en **redes distintas**. En la ruta de Redes practicarás todo esto con ejercicios al azar que, si fallas, te enseñan la solución paso a paso.
 
 ## El modelo OSI (7 capas)
 Enviar un dato por una red implica muchas tareas: convertirlo en señales eléctricas, decidir el camino, comprobar que llega entero… El **modelo OSI** (de la organización ISO) las ordena en **7 capas**, y cada una se ocupa de una cosa. De abajo a arriba:
@@ -333,6 +407,18 @@ La **topología** es la forma en que se conectan los equipos. En **estrella**, t
         options: ['192.168.1.255', '192.168.1.63', '192.168.1.64', '192.168.1.127'],
         answer: 1,
         why: 'Un /26 tiene 2⁶ = 64 direcciones: de .0 a .63. La última es el broadcast.',
+      },
+      {
+        q: '¿Cuál es la dirección de red del equipo 192.168.1.100/26?',
+        options: ['192.168.1.0', '192.168.1.64', '192.168.1.100', '192.168.1.127'],
+        answer: 1,
+        why: 'Bloque: 256 − 192 = 64. El 100 cae entre el 64 y el 128, así que la red es .64 (y el broadcast, .127).',
+      },
+      {
+        q: '¿Cuál es el broadcast de 172.16.37.200/20?',
+        options: ['172.16.37.255', '172.16.47.255', '172.16.32.255', '172.16.255.255'],
+        answer: 1,
+        why: '/20 corta en el tercer octeto (máscara 240): bloque 16. El 37 cae entre el 32 y el 48, así que el broadcast es 172.16.47.255, con el último octeto entero a 255.',
       },
       {
         q: '¿En qué capa OSI se cifran y comprimen los datos?',
