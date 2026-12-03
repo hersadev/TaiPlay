@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { findQuestion } from '../../data/exams';
 import { href } from '../../hooks/useRoute';
 import RichText from '../ui/RichText';
@@ -106,6 +106,74 @@ function ObjectivesBox({ lesson, done, allDone, onRestart, restartLabel }) {
   );
 }
 
+// Aviso al completar todos los objetivos. El recuadro de objetivos queda
+// fuera de la vista mientras se practica, así que sin él se puede seguir
+// resolviendo sin enterarse. Sale solo al pasar de pendiente a completada,
+// no al volver a una lección ya hecha. Se cierra con sus botones, con
+// Escape o pulsando fuera.
+function CompletadaModal({ lesson, track, next, onClose }) {
+  const botonRef = useRef(null);
+  useEffect(() => botonRef.current?.focus(), []);
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="completada-titulo"
+        className="relative w-full max-w-md animate-[logro-entra_.5s_cubic-bezier(.2,1.4,.4,1)] rounded-2xl border border-green-500/70 bg-gray-900 bg-gradient-to-br from-green-600/20 via-gray-900 to-gray-900 p-6 text-center shadow-[0_0_50px_rgba(34,197,94,.25)]"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-3 top-3 rounded-md px-1 text-2xl leading-none text-gray-400 hover:bg-gray-800 hover:text-gray-100"
+          aria-label="Cerrar"
+        >
+          ×
+        </button>
+        <p className="text-5xl" aria-hidden="true">
+          🎉
+        </p>
+        <p className="mt-3 text-xs font-bold uppercase tracking-widest text-green-300">Objetivos cumplidos</p>
+        <h2 id="completada-titulo" className="mt-1 text-xl font-bold text-white">
+          ¡Lección completada!
+        </h2>
+        <p className="mt-2 text-sm text-gray-300">
+          Ya has hecho lo necesario en «{lesson.title}». Puedes pasar a la siguiente lección o quedarte practicando todo lo que quieras.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            ref={botonRef}
+            href={href(next ? `aprende/${track.id}/${next.id}` : `aprende/${track.id}`)}
+            onClick={onClose}
+            className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
+          >
+            {next ? 'Siguiente lección →' : 'Volver a la ruta'}
+          </a>
+          <button type="button" onClick={onClose} className="rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400">
+            Seguir trasteando
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AvisoCompletada({ allDone, ...props }) {
+  const [antes, setAntes] = useState(allDone);
+  const [abierto, setAbierto] = useState(false);
+  if (antes !== allDone) {
+    setAntes(allDone);
+    setAbierto(!antes && allDone);
+  }
+  if (!abierto) return null;
+  return <CompletadaModal {...props} onClose={() => setAbierto(false)} />;
+}
+
 // Columna de texto común a las prácticas. En pantalla ancha es la columna
 // izquierda, con su propio scroll, y el panel de práctica va a la derecha.
 // En el móvil no caben las dos: PracticeLayout muestra unas pestañas y cada
@@ -133,6 +201,7 @@ export function PracticeText({ lesson, track, next, prev, objectives, onRestart,
       <div className={objectives.allDone ? '' : 'only-theory'}>
         <NextNav track={track} next={next} prev={prev} done={objectives.allDone} />
       </div>
+      <AvisoCompletada key={lesson.id} allDone={objectives.allDone} lesson={lesson} track={track} next={next} />
     </div>
   );
 }
