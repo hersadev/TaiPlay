@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { findQuestion } from '../../data/exams';
 import { href } from '../../hooks/useRoute';
 import RichText from '../ui/RichText';
 import QuestionCard from '../quiz/QuestionCard';
+import { useProgress } from '../../store/progress';
 
 // Piezas comunes a todos los tipos de lección (pages/LessonPage.jsx y las
 // prácticas de esta carpeta, que se descargan cada una aparte).
@@ -49,7 +50,7 @@ export function ExamLinks({ ids }) {
   const qs = (ids ?? []).map(findQuestion).filter(Boolean);
   if (!qs.length) return null;
   return (
-    <section className="space-y-3">
+    <section id="preguntas-test" className="scroll-mt-20 space-y-3">
       <h2 className="font-semibold text-gray-100">Así lo preguntaron en el examen</h2>
       {qs.map((q) => (
         <QuestionCard key={q.id} question={q} mode="practice" showContext />
@@ -110,8 +111,9 @@ function ObjectivesBox({ lesson, done, allDone, onRestart, restartLabel }) {
 // fuera de la vista mientras se practica, así que sin él se puede seguir
 // resolviendo sin enterarse. Sale solo al pasar de pendiente a completada,
 // no al volver a una lección ya hecha. Se cierra con sus botones, con
-// Escape o pulsando fuera.
-function CompletadaModal({ lesson, track, next, onClose }) {
+// Escape o pulsando fuera. Si la lección trae preguntas tipo test que aún
+// no se han respondido nunca, invita a hacerlas antes de seguir.
+function CompletadaModal({ lesson, track, next, pendientes, onTest, onClose }) {
   const botonRef = useRef(null);
   useEffect(() => botonRef.current?.focus(), []);
   useEffect(() => {
@@ -142,15 +144,39 @@ function CompletadaModal({ lesson, track, next, onClose }) {
         <h2 id="completada-titulo" className="mt-1 text-xl font-bold text-white">
           ¡Lección completada!
         </h2>
-        <p className="mt-2 text-sm text-gray-300">
-          Ya has hecho lo necesario en «{lesson.title}». Puedes pasar a la siguiente lección o quedarte practicando todo lo que quieras.
-        </p>
+        {pendientes ? (
+          <p className="mt-2 text-sm text-gray-300">
+            Ya has hecho lo necesario en «{lesson.title}». Antes de pasar a la siguiente, te {pendientes === 1 ? 'queda 1 pregunta' : `quedan ${pendientes} preguntas`}{' '}
+            tipo test de examen sobre esto: hazlas ahora que lo tienes fresco.
+          </p>
+        ) : (
+          <p className="mt-2 text-sm text-gray-300">
+            Ya has hecho lo necesario en «{lesson.title}». Puedes pasar a la siguiente lección o quedarte practicando todo lo que quieras.
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {pendientes > 0 && (
+            <button
+              ref={botonRef}
+              type="button"
+              onClick={() => {
+                onClose();
+                onTest();
+              }}
+              className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
+            >
+              Hacer {pendientes === 1 ? 'la pregunta' : 'las preguntas'} tipo test ↓
+            </button>
+          )}
           <a
-            ref={botonRef}
+            ref={pendientes ? undefined : botonRef}
             href={href(next ? `aprende/${track.id}/${next.id}` : `aprende/${track.id}`)}
             onClick={onClose}
-            className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
+            className={
+              pendientes
+                ? 'rounded-lg border border-gray-600 px-5 py-2.5 text-gray-200 hover:border-gray-400'
+                : 'rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300'
+            }
           >
             {next ? 'Siguiente lección →' : 'Volver a la ruta'}
           </a>
@@ -163,15 +189,34 @@ function CompletadaModal({ lesson, track, next, onClose }) {
   );
 }
 
+// Preguntas tipo test de la lección que no se han respondido nunca (las
+// anuladas no se registran al responderlas, así que no cuentan).
+function usePendientes(ids) {
+  const answers = useProgress((s) => s.answers);
+  return (ids ?? []).map(findQuestion).filter((q) => q && !q.annulled && !answers[q.id]).length;
+}
+
+// Lleva a las preguntas tipo test. En el móvil están en la pestaña
+// «Explicación», así que primero se cambia a ella.
+function useIrAlTest() {
+  const show = useContext(PestanaContext);
+  return () => {
+    show?.('teoria');
+    requestAnimationFrame(() => document.getElementById('preguntas-test')?.scrollIntoView({ behavior: 'smooth' }));
+  };
+}
+
 function AvisoCompletada({ allDone, ...props }) {
   const [antes, setAntes] = useState(allDone);
   const [abierto, setAbierto] = useState(false);
+  const pendientes = usePendientes(props.lesson.exam);
+  const irAlTest = useIrAlTest();
   if (antes !== allDone) {
     setAntes(allDone);
     setAbierto(!antes && allDone);
   }
   if (!abierto) return null;
-  return <CompletadaModal {...props} onClose={() => setAbierto(false)} />;
+  return <CompletadaModal {...props} pendientes={pendientes} onTest={irAlTest} onClose={() => setAbierto(false)} />;
 }
 
 // Columna de texto común a las prácticas. En pantalla ancha es la columna
@@ -206,6 +251,9 @@ export function PracticeText({ lesson, track, next, prev, objectives, onRestart,
   );
 }
 
+// Cambia de pestaña en el móvil (lo da PracticeLayout).
+const PestanaContext = createContext(null);
+
 // Rejilla de las prácticas: PracticeText y el panel (terminal, consola…).
 // En el móvil, pestañas «Explicación» y «Práctica»; el panel nunca se
 // desmonta, solo se oculta, para no perder lo que se lleva hecho.
@@ -230,7 +278,7 @@ export function PracticeLayout({ children: [text, panel] }) {
           Práctica
         </button>
       </div>
-      {text}
+      <PestanaContext.Provider value={show}>{text}</PestanaContext.Provider>
       <div className="only-practice lg:grid lg:min-h-0 lg:grid-rows-[minmax(0,1fr)]">{panel}</div>
       <button
         type="button"
