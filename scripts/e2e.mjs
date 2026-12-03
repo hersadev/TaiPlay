@@ -628,6 +628,18 @@ async function pasada(cdp, base, modo, pantalla) {
     else if (!subido.state.welcomed) fallo('sincronización', 'no se sube lo que cambia (la bienvenida cerrada)');
   }
 
+  // Con fecha de examen, la cabecera lleva además la cuenta atrás: se pone
+  // una a más de 100 días (tres cifras), lo más ancho, para ver que cabe.
+  await p.evaluar(`(() => {
+    const d = new Date(Date.now() + 200 * 864e5);
+    const guardado = JSON.parse(localStorage.getItem('taiplay:progress'));
+    guardado.state.settings = { ...guardado.state.settings, examDate: d.toISOString().slice(0, 10) };
+    localStorage.setItem('taiplay:progress', JSON.stringify(guardado));
+  })()`);
+  await p.recargar();
+  await p.llamar(listo, null);
+  if (!(await p.evaluar(`Boolean(document.querySelector('header a[title^="Quedan"]'))`))) fallo('cabecera', 'no sale la cuenta atrás del examen');
+
   // El modo día se pone con su botón: en el escritorio, el de la cabecera;
   // en el móvil, dentro del menú. Y tiene que seguir puesto al recargar.
   if (modo === 'dia') {

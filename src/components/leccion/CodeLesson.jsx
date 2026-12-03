@@ -18,7 +18,7 @@ export default function CodeLesson({ lesson, track, next, prev }) {
     if (nextSolved.every(Boolean) && !saved?.done) completeLesson(lesson.id);
   };
   return (
-    <ReadingLayout {...{ lesson, track, next, prev }} done={Boolean(saved?.done)}>
+    <ReadingLayout {...{ lesson, track, next, prev }} done={Boolean(saved?.done)} salto="Ir a los ejercicios">
       <CodeExercises exercises={lesson.exercises} solved={solved.slice(0, nEx)} onSolve={onSolve} />
       <Challenges lessonId={lesson.id} challenges={lesson.challenges} solved={solved.slice(nEx)} onSolve={(i) => onSolve(nEx + i)} />
     </ReadingLayout>

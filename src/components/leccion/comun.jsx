@@ -244,15 +244,29 @@ export function PracticeLayout({ children: [text, panel] }) {
 }
 
 // Página de lectura con una actividad debajo (emparejar, código, tarjetas…).
-export function ReadingLayout({ lesson, track, next, prev, done, wide = false, children }) {
+// Con `salto`, un botón bajo el título lleva directamente a la actividad:
+// en el móvil, tras un texto largo, queda muy abajo.
+export function ReadingLayout({ lesson, track, next, prev, done, wide = false, salto, children }) {
+  const actividad = useRef(null);
   return (
     <div className={`mx-auto ${wide ? 'max-w-4xl' : 'max-w-3xl'} space-y-6 px-4 py-6`}>
       <div>
         <Breadcrumb track={track} lesson={lesson} />
         <h1 className="mt-1 text-2xl font-bold text-gray-100">{lesson.title}</h1>
+        {salto && (
+          <button
+            type="button"
+            onClick={() => actividad.current?.scrollIntoView()}
+            className="mt-3 rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-300 hover:border-gray-500 hover:text-gray-100"
+          >
+            {salto} ↓
+          </button>
+        )}
       </div>
       <RichText text={lesson.body} />
-      {children}
+      <div ref={actividad} className="scroll-mt-20 space-y-6">
+        {children}
+      </div>
       <ExamLinks ids={lesson.exam} />
       <NextNav track={track} next={next} prev={prev} done={done} />
     </div>
