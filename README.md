@@ -5,7 +5,8 @@ de la Administración del Estado partiendo de cero. Aprendes cada tema con expli
 sencillas y ejercicios guiados, practicas con las preguntas reales de los últimos
 exámenes y ensayas los supuestos prácticos en condiciones de examen.
 
-Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni servidor.
+Todo corre en tu navegador. Se entra con un código de acceso, y con ese mismo código el
+progreso se guarda en Google Drive y te sigue al móvil o al ordenador.
 
 ## Qué tiene
 
@@ -180,6 +181,10 @@ Todo corre en tu navegador y el progreso se guarda solo ahí: no hay cuentas ni 
   exporta e importa una copia de seguridad del progreso en JSON.
 - **Sin conexión**: es una PWA. Se puede instalar en el móvil o el ordenador y, una vez
   cargada, funciona sin red (service worker en [pwa/sw.js](pwa/sw.js)).
+- **Acceso y progreso en varios dispositivos**: cada persona tiene un código
+  `TAI-XXXX-XXXX`. Con él entra y su progreso se sincroniza solo: al cambiar algo, al
+  volver a la app y al recuperar la conexión. Sin red se sigue estudiando con lo que hay
+  en el navegador, y al volver se fusiona lo hecho en cada dispositivo sin perder nada.
 
 ## Cómo ejecutarlo
 
@@ -202,7 +207,19 @@ y abre http://localhost:8080.
 
 ## Si quieres tocar el código
 
-Es React 18 con Vite, Tailwind y Zustand, sin backend, igual que JSPlay.
+Es React 18 con Vite, Tailwind y Zustand, igual que JSPlay. El único servidor es un
+Google Apps Script, gratuito:
+
+- [servidor/taiplay.gs](servidor/taiplay.gs): vive en una hoja de cálculo privada de
+  Drive, que es la lista de códigos (una fila por persona, con una casilla «Activo» para
+  quitar el acceso), y guarda el progreso de cada código en un JSON de una carpeta de Drive.
+  Arriba del fichero está cómo ponerlo en marcha; el menú TaiPlay → «Nuevo código…» de la
+  hoja da de alta a alguien. Su URL va en [src/data/servidor.js](src/data/servidor.js);
+  vacía, la app no pide código y el progreso se queda en el navegador.
+- [src/utils/sincronizacion.js](src/utils/sincronizacion.js): cómo se fusiona el progreso
+  de dos dispositivos (lecciones y preguntas de los dos, la respuesta más reciente de cada
+  pregunta, y «Reiniciar progreso» borra en todos), y
+  [src/store/motorSincronizacion.js](src/store/motorSincronizacion.js), cuándo se sincroniza.
 
 - [src/engine/terminal/](src/engine/terminal/): el simulador. `vfs.js` (sistema de
   ficheros en memoria), `parse.js` (comillas, `|`, `>`, `>>`, `&&`), `commands.js`

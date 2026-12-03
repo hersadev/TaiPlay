@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useRoute, href, navigate } from './hooks/useRoute';
 import { useKeys } from './hooks/useKeys';
 import { useProgress } from './store/progress';
+import { borrarTodo, useSincronizacion } from './store/sincronizacion';
 import HomePage from './pages/HomePage';
 import LogroToast from './components/logros/LogroToast';
 import WelcomePanel from './components/ui/WelcomePanel';
@@ -286,7 +287,7 @@ function LogrosAvisos() {
 }
 
 function Footer() {
-  const reset = useProgress((s) => s.reset);
+  const sincroniza = useSincronizacion((s) => Boolean(s.codigo));
   const [confirm, setConfirm] = useState(false);
   return (
     <footer className="border-t border-gray-800 px-4 py-6 text-xs text-gray-500">
@@ -298,11 +299,11 @@ function Footer() {
         <span className="ml-auto">
           {confirm ? (
             <>
-              ¿Borrar todo tu progreso?{' '}
+              {sincroniza ? '¿Borrar todo tu progreso, también en tus otros dispositivos?' : '¿Borrar todo tu progreso?'}{' '}
               <button
                 type="button"
                 onClick={() => {
-                  reset();
+                  borrarTodo();
                   setConfirm(false);
                 }}
                 className="text-red-400 hover:text-red-300"

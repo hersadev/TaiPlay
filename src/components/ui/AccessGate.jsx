@@ -1,64 +1,63 @@
-import { useState } from 'react';
-import { CODIGOS, CANAL_AVISOS } from '../../data/codigos';
-import { hashCodigo, descifrarNombre, describirDispositivo, mensajeAviso } from '../../utils/acceso';
+import { useEffect, useState } from 'react';
+import { SERVIDOR } from '../../data/servidor';
+import { esCodigo } from '../../utils/acceso';
+import { useSincronizacion, arrancar, entrar } from '../../store/sincronizacion';
 import Prompt from './Prompt';
 
 // Pantalla de acceso: hasta que no se escribe un código válido no se ve la
-// app. El hash aceptado se recuerda en este navegador y se vuelve a comprobar
-// en cada visita, así que quitar un código de data/codigos.js corta el acceso.
-const KEY = 'taiplay-acceso';
-const VALIDOS = new Set(CODIGOS.map((c) => c.hash));
-
-// Avisa por ntfy.sh de que un código se ha activado en este dispositivo. Si
-// falla (sin conexión, ntfy caído) se pierde el aviso, pero se entra igual.
-function avisar(codigo, hash) {
-  const c = CODIGOS.find((x) => x.hash === hash);
-  const nombre = c ? descifrarNombre(codigo, c.nombre, c.iv) : 'desconocido';
-  const cuerpo = mensajeAviso(CANAL_AVISOS, nombre, describirDispositivo(navigator.userAgent), import.meta.env.DEV);
-  fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(cuerpo), keepalive: true }).catch(() => {});
-}
-
-function leer() {
-  try {
-    return localStorage.getItem(KEY);
-  } catch (_) {
-    return null;
-  }
-}
-
-function guardar(hash) {
-  try {
-    localStorage.setItem(KEY, hash);
-  } catch (_) {}
-}
-
+// app. Lo comprueba el servidor (servidor/taiplay.gs) y, si vale, se recuerda
+// en este navegador y sirve para guardar y traer el progreso. Si el código
+// se da de baja en la hoja, se vuelve a pedir en la siguiente sincronización.
+// Sin servidor configurado (data/servidor.js) se entra sin código.
 export default function AccessGate({ children }) {
-  const [ok, setOk] = useState(() => VALIDOS.has(leer()));
-  const [codigo, setCodigo] = useState('');
-  const [error, setError] = useState(false);
+  const codigo = useSincronizacion((s) => s.codigo);
+  const antiguo = useSincronizacion((s) => s.antiguo);
+  const [texto, setTexto] = useState('');
+  const [error, setError] = useState(null);
+  const [comprobando, setComprobando] = useState(false);
 
-  if (ok) return children;
+  useEffect(() => {
+    if (codigo) arrancar();
+  }, [codigo]);
 
-  const entrar = (e) => {
+  if (!SERVIDOR || codigo) return children;
+
+  const enviar = async (e) => {
     e.preventDefault();
-    const hash = hashCodigo(codigo);
-    if (VALIDOS.has(hash)) {
-      guardar(hash);
-      avisar(codigo, hash);
-      setOk(true);
-    } else {
-      setError(true);
+    if (!esCodigo(texto)) {
+      setError('Ese código no es válido.');
+      return;
+    }
+    setComprobando(true);
+    try {
+      const r = await entrar(texto);
+      if (r === 'codigo') setError('Ese código no es válido.');
+      else if (r) setError('El servidor no ha podido comprobar el código. Inténtalo dentro de un rato.');
+    } catch (_) {
+      setError('No se ha podido comprobar el código. Revisa la conexión e inténtalo otra vez.');
+    } finally {
+      setComprobando(false);
     }
   };
 
   return (
     <div className="grid min-h-full place-items-center px-4 py-10">
-      <form onSubmit={entrar} className="w-full max-w-sm rounded-2xl border border-gray-700 bg-gray-950 p-6 shadow-2xl">
+      <form onSubmit={enviar} className="w-full max-w-sm rounded-2xl border border-gray-700 bg-gray-950 p-6 shadow-2xl">
         <Prompt cmd="./acceso" />
         <h1 className="mt-1 text-2xl font-bold text-gray-100">
           Tai<span className="text-yellow-400">Play</span>
         </h1>
-        <p className="mt-3 text-sm text-gray-400">Para entrar necesitas un código de acceso. Si no lo tienes, pídeselo a quien te pasó el enlace.</p>
+        {antiguo ? (
+          <p className="mt-3 text-sm text-gray-400">
+            Ahora tu progreso se guarda con tu código, para que lo tengas en cualquier dispositivo. Escríbelo una vez más en este: no
+            perderás nada de lo que llevas.
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-gray-400">
+            Para entrar necesitas un código de acceso. Si no lo tienes, pídeselo a quien te pasó el enlace. Entra con el mismo código en
+            el móvil o en el ordenador y tendrás tu progreso en los dos.
+          </p>
+        )}
         <label htmlFor="codigo" className="mt-5 block text-sm font-semibold text-gray-300">
           Código
         </label>
@@ -68,13 +67,13 @@ export default function AccessGate({ children }) {
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          value={codigo}
+          value={texto}
           onChange={(e) => {
-            setCodigo(e.target.value);
-            setError(false);
+            setTexto(e.target.value);
+            setError(null);
           }}
           placeholder="TAI-XXXX-XXXX"
-          aria-invalid={error}
+          aria-invalid={Boolean(error)}
           aria-describedby={error ? 'codigo-error' : undefined}
           className={`mt-1 w-full rounded-lg border bg-gray-900 px-3 py-2.5 font-mono uppercase tracking-wider text-gray-100 placeholder:text-gray-600 focus:outline-none ${
             error ? 'border-red-400' : 'border-gray-700 focus:border-yellow-400'
@@ -82,15 +81,15 @@ export default function AccessGate({ children }) {
         />
         {error && (
           <p id="codigo-error" role="alert" className="mt-2 text-sm text-red-400">
-            Ese código no es válido.
+            {error}
           </p>
         )}
         <button
           type="submit"
-          disabled={!codigo.trim()}
+          disabled={!texto.trim() || comprobando}
           className="mt-5 w-full rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300 disabled:opacity-50"
         >
-          Entrar
+          {comprobando ? 'Comprobando…' : 'Entrar'}
         </button>
       </form>
     </div>

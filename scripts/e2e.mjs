@@ -34,7 +34,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { TRACKS, cargarTodas } from '../src/lessons/index.js';
-import { CODIGOS } from '../src/data/codigos.js';
+import { SERVIDOR } from '../src/data/servidor.js';
 import { TEMAS } from '../src/data/temario/index.js';
 import { PROPIAS } from '../src/data/propias/preguntas.js';
 import { DRILL_KINDS, makeExercise } from '../src/engine/drills/index.js';
@@ -103,6 +103,29 @@ const normalizar = (s) => String(s).normalize('NFKC').toLowerCase().replace(/[^\
 
 // Se inyecta en cada página antes de que cargue: apunta los números que
 // devuelve Math.random (sin cambiarlos) para reproducir los ejercicios al azar.
+// El servidor de los códigos y el progreso (servidor/taiplay.gs), de
+// mentira: acepta un solo código y guarda en memoria, para no tocar la hoja
+// de verdad.
+const CODIGO_PRUEBA = 'TAI-PRUE-BA22';
+const SERVIDOR_FALSO = `(() => {
+  const url = ${JSON.stringify(SERVIDOR)};
+  if (!url) return;
+  let datos = null;
+  window.__datosServidor = () => datos;
+  const real = window.fetch;
+  window.fetch = async (destino, opciones) => {
+    if (String(destino) !== url) return real(destino, opciones);
+    const p = JSON.parse(opciones.body);
+    let r = { ok: false, error: 'codigo' };
+    if (p.codigo === ${JSON.stringify(CODIGO_PRUEBA)}) {
+      if (p.accion === 'leer') r = { ok: true, datos };
+      else if (p.accion === 'guardar') (datos = p.datos), (r = { ok: true });
+      else r = { ok: true };
+    }
+    return new Response(JSON.stringify(r), { headers: { 'Content-Type': 'application/json' } });
+  };
+})();`;
+
 const APUNTAR_AZAR = `(() => {
   const azar = Math.random;
   const vistos = [];
@@ -241,6 +264,7 @@ async function abrirPestana(cdp, pantalla) {
   });
   await send('Page.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: APUNTAR_AZAR });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: SERVIDOR_FALSO });
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Emulation.setDeviceMetricsOverride', PANTALLA[pantalla]);
@@ -578,18 +602,31 @@ async function pasada(cdp, base, modo, pantalla) {
     return r.ok;
   };
 
-  // Acceso: sin código guardado solo se ve la pantalla para escribirlo.
+  // Acceso: sin código guardado solo se ve la pantalla para escribirlo. Se
+  // entra guardando el código, como tras escribirlo. Sin servidor
+  // configurado (src/data/servidor.js) no se pide código.
   await p.cargar(base);
-  if (!(await p.evaluar(`Boolean(document.querySelector('#codigo'))`))) fallo('acceso', 'no sale la pantalla del código');
-  await revisar('acceso');
-  // Se entra guardando el hash de un código válido, como tras escribirlo
-  // (así no se manda el aviso de dispositivo nuevo).
-  await p.evaluar(`localStorage.setItem('taiplay-acceso', ${JSON.stringify(CODIGOS[0].hash)})`);
+  if (SERVIDOR) {
+    if (!(await p.evaluar(`Boolean(document.querySelector('#codigo'))`))) fallo('acceso', 'no sale la pantalla del código');
+    await revisar('acceso');
+    await p.evaluar(`localStorage.setItem('taiplay-codigo', ${JSON.stringify(CODIGO_PRUEBA)})`);
+  }
   await p.recargar();
   await p.llamar(listo, null);
   if (!(await p.evaluar(`Boolean(document.querySelector('[role="dialog"]'))`))) fallo('bienvenida', 'no sale el panel de bienvenida la primera vez');
   await revisar('bienvenida');
   await p.llamar(pulsar, '^Cerrar$', '[role="dialog"]');
+  // Al entrar con código, el progreso se sube al servidor (el falso), y lo
+  // que cambia después (la bienvenida cerrada), unos segundos más tarde.
+  if (SERVIDOR) {
+    let subido = null;
+    for (let i = 0; i < 100 && !subido?.state?.welcomed; i++) {
+      await sleep(100);
+      subido = JSON.parse((await p.evaluar(`window.__datosServidor()`)) ?? 'null');
+    }
+    if (subido?.app !== 'taiplay') fallo('sincronización', 'el progreso no llega al servidor');
+    else if (!subido.state.welcomed) fallo('sincronización', 'no se sube lo que cambia (la bienvenida cerrada)');
+  }
 
   // El modo día se pone con su botón: en el escritorio, el de la cabecera;
   // en el móvil, dentro del menú. Y tiene que seguir puesto al recargar.
