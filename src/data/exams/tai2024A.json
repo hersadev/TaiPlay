@@ -1642,7 +1642,8 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "JAXB (Java Architecture for XML Binding) mapea elementos XML a clases Java y viceversa."
+     "explanation": "JAXB (Java Architecture for XML Binding) mapea elementos XML a clases Java y viceversa.",
+     "learn": "web-xsd"
     },
     {
      "id": "tai2024A-S1-10",
@@ -2390,7 +2391,8 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B4T02",
-     "explanation": "La tabla mysql.user guarda los usuarios con su columna host (desde dónde pueden conectarse)."
+     "explanation": "La tabla mysql.user guarda los usuarios con su columna host (desde dónde pueden conectarse).",
+     "learn": "sql-select"
     },
     {
      "id": "tai2024A-S2-20",

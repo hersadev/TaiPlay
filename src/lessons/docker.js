@@ -181,6 +181,8 @@ Verás que el prompt cambia a \`root@…\`: estás dentro de un Ubuntu aislado, 
     summary: 'docker run -d --name -p, docker ps y docker logs.',
     body: `Un servidor (web, base de datos…) **no termina**: se queda en marcha atendiendo peticiones indefinidamente. Si lo arrancas como \`hello-world\`, ocupará tu terminal hasta que lo pares. Para lanzarlo **en segundo plano** y seguir trabajando se usa la opción **-d** (*detached*, desacoplado).
 
+Recuerda qué hace \`docker run\`, porque es lo que pregunta el examen: **crea un contenedor nuevo a partir de una imagen y lo arranca**, descargando antes la imagen si no la tienes, y ejecuta en él la orden indicada (o la que trae la imagen por defecto). No hay que confundirla con \`docker start\`, que vuelve a arrancar un contenedor **que ya existe** y está parado, ni con \`docker exec\`, que ejecuta una orden en uno **que ya está en marcha** (lo verás en la lección siguiente).
+
 ## Más opciones de docker run
 - \`--name web\` le pone un **nombre** fácil de recordar, para referirte a él en otras órdenes. Si no, Docker inventa uno como *feliz_turing*.
 - \`-p 8080:80\` **publica un puerto**. El contenedor tiene su propia red aislada: nginx escucha en el puerto 80, pero **dentro** del contenedor. Publicar significa que lo que llegue al puerto **8080 del anfitrión** se redirige al **80 del contenedor**. El formato es siempre **anfitrión:contenedor** (primero fuera, después dentro).
@@ -201,6 +203,7 @@ Pista extra: \`ss -ltn\` (de la ruta de Linux) también mostrará el puerto 8080
       { label: 'Consulta sus logs', check: ranCmd('docker', (a) => a[1] === 'logs') },
     ],
     hints: ['docker run -d --name web -p 8080:80 nginx', 'docker ps', 'docker logs web'],
+    exam: ['tai2025A-P64'],
   },
   {
     id: 'dk-parar',
@@ -263,6 +266,12 @@ Cada contenedor tiene un **ID** hexadecimal largo, pero no hace falta escribirlo
 - \`docker exec web ls /usr/share/nginx/html\` ejecuta esa orden dentro del contenedor \`web\`, muestra el resultado y te devuelve a tu terminal.
 - \`docker exec -it web bash\` abre una **terminal interactiva** dentro del contenedor (las opciones \`-i\` y \`-t\` son las mismas que en \`docker run\`). Trabajas dentro como si fuera otra máquina, y sales con \`exit\`.
 
+## run, start y exec: tres órdenes que se confunden
+El examen de 2025 las puso juntas como opciones de la misma pregunta, así que conviene tenerlas claras:
+- \`docker run imagen orden\` **crea** un contenedor nuevo a partir de la imagen (descargándola si hace falta), lo **arranca** y ejecuta la orden. Es la respuesta cuando piden «crear e iniciar un nuevo contenedor».
+- \`docker start contenedor\` **vuelve a arrancar** un contenedor que ya existía y estaba parado. No crea nada ni descarga imágenes.
+- \`docker exec contenedor orden\` ejecuta una orden **más** dentro de un contenedor que **ya está en marcha**.
+
 ## Por qué el contenedor sigue vivo al salir
 Un contenedor vive mientras vive su **proceso principal**, el que se lanzó al crearlo:
 - Al salir de un \`docker run -it ubuntu bash\`, el contenedor **se para**, porque esa shell era su proceso principal.
@@ -288,6 +297,7 @@ Ten en cuenta que los cambios hechos así viven solo en ese contenedor: si lo bo
       'echo "<h1>Hola TAI</h1>" > /usr/share/nginx/html/index.html',
       'exit y luego docker ps',
     ],
+    exam: ['tai2025A-P64'],
   },
   {
     id: 'dk-build',

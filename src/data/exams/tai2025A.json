@@ -640,7 +640,8 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "En el modelo de Kimball, una outrigger es una dimensión enlazada desde otra dimensión, no desde la tabla de hechos."
+     "explanation": "En el modelo de Kimball, una outrigger es una dimensión enlazada desde otra dimensión, no desde la tabla de hechos.",
+     "learn": "ia-bi"
     },
     {
      "id": "tai2025A-P38",
@@ -1777,7 +1778,8 @@
      "answer": "c",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "WCAG recomienda usar etiquetas semánticas (<main>, <header>, <nav>, <section>…) para que las tecnologías de asistencia entiendan la estructura."
+     "explanation": "WCAG recomienda usar etiquetas semánticas (<main>, <header>, <nav>, <section>…) para que las tecnologías de asistencia entiendan la estructura.",
+     "learn": "web-semantica"
     },
     {
      "id": "tai2025A-S1-18",

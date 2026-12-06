@@ -836,7 +836,8 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "**StAX** (Streaming API for XML) procesa XML en Java. JNA y JNI sirven para llamar a código nativo, y JPaX no existe (es JAXP)."
+     "explanation": "**StAX** (Streaming API for XML) procesa XML en Java. JNA y JNI sirven para llamar a código nativo, y JPaX no existe (es JAXP).",
+     "learn": "web-xsd"
     },
     {
      "id": "tai2019-P49",

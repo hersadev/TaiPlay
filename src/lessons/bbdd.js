@@ -100,7 +100,14 @@ El asterisco \`*\` significa «todas las columnas». Para elegir solo algunas, s
 SELECT nombre, email FROM ALUMNO;
 \`\`\`
 
-El resultado de una consulta es siempre otra tabla, con las columnas que has pedido.
+El resultado de una consulta es siempre otra tabla, con las columnas que has pedido. Por eso hay que pedir **todas** las que respondan a la pregunta, y solo esas: en el supuesto de 2024 querían saber qué usuarios entran en MySQL **y desde qué host** (el equipo o la IP desde la que se conectan). Los usuarios de MySQL están en la tabla \`user\` de la base de datos \`mysql\` (se escribe \`mysql.user\`, base y tabla separadas por un punto), así que la consulta correcta es \`SELECT user, host FROM mysql.user\`: con \`SELECT user\` a secas faltaría el host.
+
+## SELECT es DML
+Las sentencias de SQL se agrupan por lo que hacen, y el examen pregunta a qué grupo pertenece cada una:
+- **DML** (*Data Manipulation Language*, lenguaje de manipulación de datos) trabaja con **los datos** que hay dentro de las tablas: \`SELECT\` (consultarlos), \`INSERT\`, \`UPDATE\` y \`DELETE\`.
+- **DDL** (*Data Definition Language*, lenguaje de definición de datos) trabaja con **la estructura**: \`CREATE\`, \`ALTER\`, \`DROP\` y también \`TRUNCATE\` (vacía una tabla de golpe: aunque parezca un DELETE, cuenta como DDL).
+
+La trampa típica: DML significa *Manipulation*, no *Manager*, y crear bases de datos o tablas no es DML sino DDL.
 
 ## NULL, el valor que falta
 Cuando una celda no tiene dato (un alumno que no ha dado su email), su valor es **NULL**. NULL no es cero ni un texto vacío: significa «desconocido». Por eso **no se compara con \`=\`**: \`email = NULL\` nunca es verdadero, ni siquiera cuando el email falta. Se usa \`IS NULL\` (o \`IS NOT NULL\`):
@@ -119,6 +126,7 @@ Escribe la consulta en el editor y pulsa **Ejecutar** (o Ctrl+Intro). El punto y
       { label: 'Lista los alumnos que no tienen email', check: returnsSame('SELECT nombre FROM ALUMNO WHERE email IS NULL') },
     ],
     hints: ['SELECT * FROM ALUMNO;', 'SELECT nombre, email FROM ALUMNO;', 'SELECT nombre FROM ALUMNO WHERE email IS NULL;'],
+    exam: ['tai2024A-S2-19', 'tai2024A-P37'],
     curiosity: 'SQL nació en IBM en los años 70 con el nombre SEQUEL (Structured English Query Language). Por eso hay quien lo pronuncia «sícuel».',
   },
   {

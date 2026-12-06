@@ -356,6 +356,11 @@ Es la pareja que más se confunde:
 - \`<time>\` marca una fecha u hora y, con su atributo \`datetime\`, la escribe en un formato que entienden las máquinas: \`<time datetime="2026-06-15">15 de junio</time>\`.
 - \`<strong>\` indica que un texto es **importante**, y \`<em>\`, que lleva **énfasis**. Por defecto se ven en negrita y en cursiva, pero tienen significado: un lector de pantalla puede cambiar la entonación. \`<b>\` e \`<i>\`, en cambio, solo cambian el aspecto.
 
+## Accesibilidad: estructura con significado
+Las pautas **WCAG 2.1** (*Web Content Accessibility Guidelines*, las pautas de accesibilidad del W3C) piden que la estructura de la página se pueda entender **sin verla**, porque un lector de pantalla no ve colores ni tamaños: lee las etiquetas. De ahí salen dos preguntas que han caído en los supuestos:
+- Para estructurar el contenido principal, lo recomendado es usar **etiquetas semánticas** (\`<main>\`, \`<header>\`, \`<section>\`…). Maquetar todo con \`<div>\` y clases, con tablas o solo con CSS puede verse igual, pero deja al lector de pantalla sin saber qué es cada parte.
+- Los **encabezados** \`<h1>\` a \`<h6>\` forman una jerarquía, como el índice de un libro: \`<h1>\` es el título de la página, \`<h2>\` cada apartado, \`<h3>\` cada subapartado dentro de un \`<h2>\`… Saltarse un nivel (pasar de \`<h1>\` a \`<h3>\` sin un \`<h2>\` en medio) es un **error de accesibilidad**, porque quien navega por encabezados cree que falta un apartado. En cambio, usar \`<strong>\` en lugar de \`<b>\` no es un error: es lo correcto cuando el texto es importante.
+
 En el ejercicio tendrás que emparejar cada etiqueta con lo que significa.`,
     leftTitle: 'Etiqueta',
     rightTitle: 'Qué significa',
@@ -371,6 +376,7 @@ En el ejercicio tendrás que emparejar cada etiqueta con lo que significa.`,
       { left: '<time>', right: 'Una fecha u hora legible por las máquinas (datetime)' },
       { left: '<strong>', right: 'Texto con importancia (no solo en negrita)' },
     ],
+    exam: ['tai2025A-S1-17', 'tai2025X-S1-14'],
   },
   {
     id: 'web-selectores',
@@ -594,13 +600,17 @@ El documento de la derecha tiene un error de cada tipo. Arréglalo: abajo verás
 - **un solo elemento raíz** que contiene a todos los demás;
 - todas las etiquetas **cerradas**, y **en orden** (la última que se abrió es la primera que se cierra);
 - las **mayúsculas y minúsculas iguales** en la apertura y en el cierre (\`<Nota>\` no se cierra con \`</nota>\`);
-- los valores de los atributos **entre comillas**;
+- los atributos van **dentro de la etiqueta de apertura**, con la forma \`nombre="valor"\`: el signo es \`=\` (no \`:\`) y el valor siempre **entre comillas** (\`<alumno id_alumno="10">\`, nunca \`id_alumno=10\`);
+- un elemento **vacío** puede abreviarse cerrándolo en la misma etiqueta: \`<Nota1/>\` equivale a \`<Nota1></Nota1>\`. Lo que no existe es un cierre sin nombre como \`</>\`;
 - los caracteres especiales escritos como **entidades** (\`&amp;\` para &, \`&lt;\` para <…);
 - la declaración \`<?xml …?>\`, si la hay, **al principio del todo**.
+
+Sobre la raíz, la especificación del W3C es tajante: **exactamente una**, la única cuyas etiquetas de apertura y cierre no están dentro de ningún otro elemento. Ni un DTD permite que no haya ninguna, ni las instrucciones de procesamiento (las líneas \`<?…?>\`) permiten tener varias. Y los **comentarios** se escriben igual que en HTML: \`<!-- Aquí va el comentario -->\`.
 
 En el examen suele presentarse como «¿cuál de estos fragmentos está bien formado?». El método: revisa cada opción regla por regla, empezando por las más fáciles de ver (comillas y mayúsculas), y después sigue el orden de apertura y cierre de las etiquetas.`,
     objectives: [drillGoal('xml-error', 6, 'Acierta 6 documentos')],
     hints: ['Mira primero la raíz, luego el cierre de cada etiqueta, y después atributos y caracteres.'],
+    exam: ['tai2019-S1-6', 'tai2025A-S1-11', 'tai2025A-S1-12', 'tai2025A-P53', 'tai2019-P52'],
   },
   {
     id: 'web-dtd',
@@ -613,6 +623,8 @@ En el examen suele presentarse como «¿cuál de estos fragmentos está bien for
 
 ## Qué es un DTD
 Un **DTD** (*Document Type Definition*, definición de tipo de documento) define la **gramática** de un tipo de documento: qué elementos puede haber, qué contiene cada uno, en qué orden y con qué atributos. El XML lo enlaza con una declaración al principio: \`<!DOCTYPE convocatoria SYSTEM "convocatoria.dtd">\` (el nombre que va tras DOCTYPE es el del elemento raíz). También puede incluirse dentro del propio documento, entre corchetes.
+
+Validar es un paso **más** que estar bien formado, no uno distinto: un documento válido tiene que estar también bien formado. Por eso un DTD no relaja ninguna regla de buena formación: aunque el documento declare un DTD, sigue teniendo que haber **exactamente un elemento raíz** (ni ninguno ni varios), una trampa que cayó en 2025.
 
 ## Declarar elementos
 Cada elemento se declara con \`<!ELEMENT nombre contenido>\`. El contenido puede ser:
@@ -669,6 +681,7 @@ Completa el DTD (pestaña **convocatoria.dtd**) para que el documento sea válid
       'Revisa los mensajes de abajo hasta que diga «Válido según el DTD».',
       'En convocatoria.xml: <opositor id="o3"><nombre>Eva Sanz</nombre></opositor>',
     ],
+    exam: ['tai2025A-P53'],
   },
   {
     id: 'web-xsd',
@@ -707,12 +720,15 @@ Se lee así: un opositor contiene, en este orden, un nombre de texto y cualquier
 ## La familia de XML
 Alrededor de XML hay una familia de tecnologías del W3C, cada una para una tarea:
 - **XPath**: el lenguaje para **seleccionar** partes de un documento (\`/convocatoria/opositor[@turno='libre']\`). Lo usan por dentro XSLT y XQuery. Lo practicarás en la última lección.
-- **XSLT**: **transforma** un XML en otra cosa (otro XML, una página HTML, texto) aplicando **plantillas**. Es la respuesta cuando preguntan cómo convertir XML en HTML.
+- **XSLT**: **transforma** un XML en otra cosa (otro XML, una página HTML, texto) aplicando **plantillas**. Es la respuesta cuando preguntan cómo convertir XML en HTML. Ojo: aunque **XSL** (*eXtensible Stylesheet Language*, la familia de XSLT) se llame «lenguaje de hojas de estilo», no sirve para cambiar el color de un botón de una web: eso es **CSS**.
 - **XQuery**: **consulta** colecciones de documentos XML, como SQL para las bases de datos.
 - **DOM** y **SAX** son las dos formas de leer un XML desde un programa:
   - **DOM** (*Document Object Model*) carga el documento **entero en memoria** como un árbol que se puede recorrer y modificar a voluntad.
   - **SAX** (*Simple API for XML*) lo lee **secuencialmente**, de principio a fin, lanzando **eventos** («empieza un elemento», «aquí hay texto», «acaba el elemento»). Gasta muy poca memoria, así que es la elección para un XML de varios gigas, pero no permite volver atrás.
-- **Lenguajes derivados** de XML: **XHTML**, **SVG** (gráficos vectoriales), **RSS** y **Atom** (sindicación de noticias), **SOAP** (servicios web) o **UBL** (facturas y documentos comerciales).`,
+  - En **Java**, estas formas de leer XML vienen en el propio JDK, agrupadas en **JAXP** (*Java API for XML Processing*): DOM, SAX y una tercera, **StAX** (*Streaming API for XML*), que también lee en flujo pero al revés que SAX: en vez de recibir los eventos, el programa **pide** el siguiente cuando lo necesita. Y para no recorrer el árbol a mano está **JAXB** (*Java Architecture for XML Binding*), que **mapea elementos XML a clases Java** y viceversa: convierte \`<opositor>\` en un objeto \`Opositor\` con sus campos. No confundirla con JPA (que mapea clases a tablas de una base de datos) ni con JAX-RS (servicios REST).
+- **Lenguajes derivados** de XML: **XHTML**, **SVG** (gráficos vectoriales), **RSS** y **Atom** (sindicación de noticias), **SOAP** (servicios web) o **UBL** (facturas y documentos comerciales). Como **XHTML** es HTML escrito con las reglas de XML, en él **todos los elementos tienen que cerrarse** (\`<br/>\`, no \`<br>\`), cosa que el HTML normal perdona.
+
+Una trampa que apareció mezclada con estas siglas en 2025: **jQuery** no es un lenguaje de programación, sino una **biblioteca** de JavaScript (código ya escrito que se usa desde tus programas) que simplifica recorrer la página y hacer peticiones.`,
     quiz: [
       { q: '¿Qué ventaja tiene XSD frente a DTD?', options: ['Es más antiguo y compatible', 'Tiene tipos de datos y está escrito en XML', 'No necesita que el documento esté bien formado', 'Solo valida atributos'], answer: 1, why: 'XSD está escrito en XML y tiene tipos (xs:integer, xs:date…). El DTD no tiene tipos ni usa sintaxis XML.' },
       { q: 'En XSD, ¿cómo se indica que un elemento puede aparecer cualquier número de veces, también ninguna?', options: ['minOccurs="1" maxOccurs="1"', 'minOccurs="0" maxOccurs="unbounded"', 'use="optional"', 'type="xs:any"'], answer: 1, why: 'minOccurs="0" permite que no aparezca y maxOccurs="unbounded" quita el límite: equivale al * del DTD.' },
@@ -721,6 +737,7 @@ Alrededor de XML hay una familia de tecnologías del W3C, cada una para una tare
       { q: 'Hay que procesar un XML de varios gigas con poca memoria. ¿Qué API usarías?', options: ['DOM', 'SAX', 'XSLT', 'XHTML'], answer: 1, why: 'SAX lee el documento secuencialmente lanzando eventos, sin cargarlo entero; DOM lo carga todo en memoria.' },
       { q: 'En XSD, un atributo que no lleva use="required"…', options: ['Es obligatorio', 'Es opcional', 'Está prohibido', 'Tiene valor fijo'], answer: 1, why: 'Por defecto los atributos de XSD son opcionales (use="optional").' },
     ],
+    exam: ['tai2025X-P48', 'tai2019-P48', 'tai2024A-S1-9', 'tai2022-S1-17'],
   },
   {
     id: 'web-xpath',

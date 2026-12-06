@@ -270,6 +270,8 @@ Los datos se organizan en **cubos**: las **medidas** o hechos son lo que se cuen
 - **Copo de nieve**: las dimensiones se normalizan en varias tablas.
 - **Constelación**: varias tablas de hechos que comparten dimensiones.
 
+Kimball tiene nombre para un caso intermedio, que cayó en 2025: una **dimensión *outrigger*** (en inglés, «estabilizador lateral») es una **tabla de dimensión enlazada a otra tabla de dimensión**, en vez de a la de hechos. Por ejemplo, la dimensión *solicitante* guarda la fecha de su primera solicitud apuntando a la dimensión *tiempo*. Es un pequeño copo de nieve, y Kimball lo admite solo con moderación. La trampa: una tabla de hechos enlazada a otra de hechos o a una dimensión no es una outrigger.
+
 Y se guardan de tres maneras: **MOLAP** (cubos multidimensionales precalculados, muy rápido), **ROLAP** (sobre tablas relacionales, escala mejor) y **HOLAP** (híbrido).
 
 ## Mostrar los resultados
@@ -291,6 +293,7 @@ En la siguiente lección harás tú mismo las operaciones OLAP con SQL sobre un 
       { left: 'KPI', right: 'Indicador clave de rendimiento que muestra un cuadro de mando' },
       { left: 'Balanced Scorecard', right: 'Perspectivas financiera, clientes, procesos internos y aprendizaje y crecimiento' },
     ],
+    exam: ['tai2025A-P37'],
   },
   {
     id: 'ia-olap',

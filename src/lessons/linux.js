@@ -305,6 +305,8 @@ Con tres cifras, una por grupo, se describen todos los permisos: \`755\` es \`rw
 - **numérica**: \`chmod 600 claves.txt\` deja \`rw-------\`: solo el dueño lee y escribe, y nadie más puede ni mirarlo;
 - **simbólica**: \`chmod +x script.sh\` añade el permiso de ejecución, \`chmod g-w fichero\` quita la escritura al grupo, \`chmod o=r fichero\` deja a los demás solo lectura.
 
+En la forma simbólica, la letra de delante dice **a quién** se aplica: **u** (*user*, el dueño), **g** (*group*, el grupo), **o** (*others*, los demás) y **a** (*all*, todos). Detrás va \`+\` (añadir), \`-\` (quitar) o \`=\` (dejar exactamente esos). La trampa del examen: si te piden un fichero «ejecutable **solo por el propietario** sin tocar los permisos del grupo ni de los demás», la respuesta es \`chmod u+x\`. \`chmod a+x\` da la ejecución a todos, y \`chmod +x\` también (salvo lo que bloquee la *umask*, la máscara de permisos por defecto, que normalmente no bloquea la x), y \`chmod 755\` también se la da al grupo y a los demás. Al revés, para traducir un número basta con descomponer cada cifra: \`chmod 640\` es 6 = \`rw-\` para el dueño, 4 = \`r--\` para el grupo y 0 = \`---\` para los demás.
+
 Un **script** es un fichero de texto con una lista de órdenes. Para lanzarlo se escribe su ruta, \`./script.sh\` (el \`./\` significa «el que está en esta carpeta»), y para eso necesita **permiso de ejecución**.
 
 ## El administrador: root y sudo
@@ -328,7 +330,7 @@ Hay carpetas del sistema, como \`/etc\`, donde solo puede escribir **root**, el 
       'chmod 600 claves.txt (6 = rw para el dueño; 0 para grupo y otros)',
       'touch /etc/taiplay.conf fallará: prueba sudo touch /etc/taiplay.conf',
     ],
-    exam: [],
+    exam: ['tai2019-P32', 'tai2025X-S2-1'],
   },
   {
     id: 'lx-sistema',

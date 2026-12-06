@@ -74,6 +74,13 @@ Estás en la carpeta \`becas-web\`, con la web de las becas. Ponla bajo control 
     summary: 'Qué ha cambiado línea a línea, cómo descartar un cambio y cómo hacer que Git ignore ficheros.',
     body: `Ya tienes un commit. Desde entonces alguien ha tocado la web: \`git status\` te dice **qué ficheros** han cambiado y \`git diff\` te enseña **qué líneas**: las que empiezan por \`-\` se han quitado y las que empiezan por \`+\` se han añadido.
 
+Para entender estas órdenes hay que tener presentes los **tres estados** de un cambio en Git, que el examen pregunta por su nombre en inglés:
+- **modificado** (*modified*): has cambiado el fichero, pero Git aún no lo tiene apuntado para nada;
+- **preparado** (*staged*): lo has marcado con \`git add\` para que entre en el **próximo commit**. Vive en el **índice** o área de preparación;
+- **confirmado** (*committed*): ya está guardado en el repositorio local como parte de un commit.
+
+La trampa: *staged* no significa que el cambio esté subido al remoto ni que tenga conflictos; solo que está apuntado para el siguiente commit.
+
 - \`git diff\`: lo que has cambiado y **aún no** has preparado (directorio de trabajo frente al índice).
 - \`git diff --staged\`: lo que **ya** has preparado y entrará en el próximo commit.
 - \`git restore fichero\`: **descarta** los cambios de un fichero y lo deja como en el último commit. Cuidado: lo descartado no se recupera.
@@ -107,6 +114,7 @@ Aquí: \`estilo.css\` se ha estropeado y hay que descartarlo, \`index.html\` tie
       'git add index.html .gitignore y git commit -m "Añade el plazo e ignora los logs"',
       'git show',
     ],
+    exam: ['tai2025X-P55'],
     curiosity: 'GitHub mantiene una colección pública de .gitignore para casi cualquier lenguaje y herramienta (github.com/github/gitignore). Es lo primero que se copia al empezar un proyecto.',
   },
   {
@@ -122,11 +130,13 @@ Lo normal es no trabajar directamente en main: cada funcionalidad o corrección 
 - \`git switch nombre\`: cambia de rama (y cambia los ficheros que ves). \`git switch -c nombre\` la crea y se cambia. La orden antigua, \`git checkout -b nombre\`, hace lo mismo.
 - \`git merge otra\`: trae a la rama actual el trabajo de \`otra\`.
 - \`git branch -d nombre\`: borra una rama **ya fusionada** (con \`-D\` la borra aunque no lo esté).
-- \`git log --oneline --graph --all\`: dibuja la historia con todas las ramas.
+- \`git log\`: **lista los commits anteriores**, del más reciente al más antiguo, con su autor, fecha y mensaje. Con \`--oneline --graph --all\` dibuja la historia de todas las ramas, una línea por commit.
 
 Hay dos tipos de fusión:
 - **Avance rápido** (*fast-forward*): si main no se ha movido desde que creaste la rama, Git solo adelanta la etiqueta main. No hay commit nuevo.
 - **De tres vías**: si las dos ramas tienen commits nuevos, Git combina los cambios de ambas desde su **ancestro común** y crea un **commit de fusión** con dos padres.
+
+En un equipo, la fusión no suele hacerse a mano en main: en plataformas como GitHub o GitLab se abre una **pull request** (en GitLab, *merge request*), que es una **propuesta para fusionar** los cambios de una rama en otra, para que alguien los revise antes de aceptarla. No es una orden de Git ni tiene que ver con \`git pull\`; lo verás con más detalle en la lección del trabajo en equipo.
 
 En el repositorio hay ya una rama \`accesibilidad\` de una compañera. Tú vas a hacer el formulario en tu propia rama.`,
     setup: {
@@ -155,6 +165,7 @@ En el repositorio hay ya una rama \`accesibilidad\` de una compañera. Tú vas a
       'git log --oneline --graph --all',
       'git branch -d formulario',
     ],
+    exam: ['tai2019-S1-20', 'tai2025A-P57'],
     curiosity: 'En 2020 GitHub, GitLab y el propio Git empezaron a usar «main» como nombre por defecto de la rama principal en lugar de «master». Para Git es un nombre como cualquier otro.',
   },
   {
@@ -297,7 +308,7 @@ En el repositorio: tu rama \`buscador\` se quedó atrás respecto a main, y en l
   Como reescribe la historia, úsalo **solo con commits que no hayas publicado**.
 - \`git revert <commit>\`: crea un commit **nuevo** que hace lo contrario de otro. No reescribe nada, así que es la forma segura de deshacer algo que **ya está publicado**.
 - \`git commit --amend -m "…"\`: rehace el último commit (para corregir el mensaje o añadir un fichero olvidado).
-- \`git reflog\`: el diario de todo lo que ha hecho HEAD (commits, cambios de rama, resets…). Si un \`reset --hard\` te borra algo, ahí está el hash para volver con \`git reset --hard HEAD@{1}\`.
+- \`git reflog\`: el diario de todo lo que ha hecho HEAD (commits, cambios de rama, resets…). Si un \`reset --hard\` te borra algo, ahí está el hash para volver con \`git reset --hard HEAD@{1}\`. Los **reflogs** son tan importantes que la documentación de Git los cuenta entre los **cuatro tipos de datos** de su modelo: **objetos** (*objects*: los commits, árboles y ficheros), **referencias** (*references*: ramas y etiquetas), el **índice** (*index*: el área de preparación) y los **reflogs**. Los verás por dentro en la última lección.
 
 **La situación**: estabas cambiando \`index.html\` cuando te avisan de dos problemas. Tu último commit (sin publicar) sube \`config.php\` con la contraseña de la base de datos: hay que sacarlo de la historia, pero sin perder el fichero (luego se añadirá al .gitignore). Y hace dos commits alguien quitó el aviso legal, que es obligatorio, y eso ya está publicado.`,
     setup: {
@@ -329,6 +340,7 @@ En el repositorio: tu rama \`buscador\` se quedó atrás respecto a main, y en l
       'git stash pop',
       'git reflog',
     ],
+    exam: ['tai2025A-S1R3'],
     curiosity: 'Si una contraseña llega a publicarse en un repositorio, quitarla de la historia no basta: hay que darla por comprometida y cambiarla. Hay bots que rastrean GitHub buscando claves en cuestión de minutos.',
   },
   {
