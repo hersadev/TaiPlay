@@ -13,7 +13,8 @@
 //     temas reconociendo cada pregunta; y los ejercicios al azar
 //     reproduciendo en Node el mismo ejercicio (con los números que ha
 //     sacado Math.random en la página) para escribir su solución;
-//   - responde el test de cada ficha del temario;
+//   - responde el test de cada ficha del temario y comprueba que entonces
+//     se baja su esquema en PDF (y el del bloque al acabar sus temas);
 //   - y en cada página comprueba que no haya errores en la consola, que
 //     nada se salga a lo ancho y que el texto se lea (contraste mínimo).
 //
@@ -493,6 +494,30 @@ async function responderQuiz(correctas) {
   return null;
 }
 
+// Pulsa un botón de descarga del esquema sin bajar nada de verdad:
+// intercepta el clic del enlace y comprueba que lo que iba a descargar es un
+// PDF.
+async function descargarEsquema(patron) {
+  const b = [...document.querySelectorAll('main button')].find((x) => new RegExp(patron).test(x.textContent));
+  if (!b) return `no encuentro el botón «${patron}»`;
+  const original = HTMLAnchorElement.prototype.click;
+  let enlace = null;
+  HTMLAnchorElement.prototype.click = function () {
+    if (this.download) enlace = { nombre: this.download, href: this.href };
+    else original.call(this);
+  };
+  try {
+    b.click();
+    for (let i = 0; i < 100 && !enlace; i++) await new Promise((r) => setTimeout(r, 50));
+  } finally {
+    HTMLAnchorElement.prototype.click = original;
+  }
+  if (!enlace) return 'no se descarga nada';
+  const bytes = new Uint8Array(await (await fetch(enlace.href)).arrayBuffer());
+  if (String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-' || bytes.length < 2000) return `${enlace.nombre} no es un PDF (${bytes.length} bytes)`;
+  return null;
+}
+
 // Emparejar: cada nombre de la izquierda con su función de la derecha.
 async function emparejar(parejas) {
   const tic = () => new Promise((r) => setTimeout(r, 0));
@@ -568,7 +593,7 @@ function leerEjercicio() {
 
 // ── La prueba ───────────────────────────────────────────────────────────
 
-const total = { paginas: 0, lecciones: 0, fichas: 0, fallos: 0 };
+const total = { paginas: 0, lecciones: 0, fichas: 0, esquemas: 0, fallos: 0 };
 
 async function pasada(cdp, base, modo, pantalla) {
   console.log(`\n▸ ${modo === 'dia' ? 'modo día' : 'modo noche'} · ${pantalla === 'movil' ? 'móvil' : 'escritorio'}`);
@@ -684,8 +709,28 @@ async function pasada(cdp, base, modo, pantalla) {
       const ficha = FICHAS.get(ruta.split('/')[1]);
       if (seccion !== 'temario' || !ficha) continue;
       const error = await p.llamar(responderQuiz, ficha.quiz.map((q) => q.options[q.answer]));
-      if (error || !(await esperar(p, ficha.id))) fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
-      else total.fichas++;
+      if (error || !(await esperar(p, ficha.id))) {
+        fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
+        continue;
+      }
+      total.fichas++;
+      // Aprobado el test, se puede bajar el esquema del tema y, con el
+      // último tema del bloque, el del bloque.
+      await sleep(50);
+      await revisar(`${ruta} (aprobada)`);
+      const pdf = await p.llamar(descargarEsquema, '^Descargar esquema del tema');
+      if (pdf) fallo(ruta, `esquema del tema: ${pdf}`);
+      else total.esquemas++;
+      if (await p.evaluar(`[...document.querySelectorAll('main button')].some((b) => b.textContent.startsWith('Esquema del Bloque'))`)) {
+        const deBloque = await p.llamar(descargarEsquema, '^Esquema del Bloque');
+        if (deBloque) fallo(ruta, `esquema del bloque: ${deBloque}`);
+        else total.esquemas++;
+      }
+    }
+    if (seccion === 'temario' && (await ir('temario'))) {
+      const bloques = new Set(TEMAS.map((t) => t.bloque)).size;
+      const botones = await p.evaluar(`[...document.querySelectorAll('main button')].filter((b) => b.textContent.startsWith('Esquema del bloque')).length`);
+      if (botones !== bloques) fallo('temario', `con todas las fichas aprobadas salen ${botones} de ${bloques} esquemas de bloque`);
     }
     console.log(`  ${seccion}: ${enlaces.length} páginas`);
   };
@@ -938,5 +983,5 @@ try {
   servidor.cerrar();
 }
 const segundos = Math.round((Date.now() - inicio) / 1000);
-console.log(`\n${total.fallos ? '✗' : '✓'} ${total.paginas} páginas revisadas, ${total.lecciones} lecciones y ${total.fichas} fichas completadas, ${total.fallos} fallo(s) · ${segundos} s`);
+console.log(`\n${total.fallos ? '✗' : '✓'} ${total.paginas} páginas revisadas, ${total.lecciones} lecciones y ${total.fichas} fichas completadas, ${total.esquemas} esquemas en PDF, ${total.fallos} fallo(s) · ${segundos} s`);
 process.exit(total.fallos ? 1 : 0);

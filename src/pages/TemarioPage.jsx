@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { BLOQUES, findTema, TEMAS } from '../data/temario';
 import { NORMAS, boeUrl } from '../data/temario/normas.js';
 import { ALL_QUESTIONS, PROPIAS } from '../data/exams';
@@ -9,6 +9,7 @@ import { href } from '../hooks/useRoute';
 import RichText from '../components/ui/RichText';
 import ConceptQuiz from '../components/quiz/ConceptQuiz';
 import { NotFound } from './LearnPage';
+import { bloqueTerminado, temaTerminado } from '../engine/esquema.js';
 
 const questionsOf = (temaId) => ALL_QUESTIONS.filter((q) => q.tema === temaId);
 
@@ -39,7 +40,8 @@ export function TemarioPage() {
       <h1 className="text-2xl font-bold text-gray-100">Temario</h1>
       <p className="mt-1 max-w-3xl text-gray-400">
         Los 34 temas del programa oficial, con una ficha de repaso de lo esencial, un test corto y las preguntas reales que han
-        caído de cada uno.
+        caído de cada uno. Al aprobar el test de un tema puedes descargar su esquema en PDF, y al terminar todos los de un bloque,
+        el del bloque entero.
       </p>
       <p className="mt-2 text-sm text-gray-500">
         {done}/{TEMAS.length} fichas superadas
@@ -58,9 +60,12 @@ export function TemarioPage() {
       <div className="mt-6 space-y-8">
         {BLOQUES.map((b) => (
           <section key={b.n}>
-            <h2 className="mb-3 font-semibold text-yellow-400">
-              Bloque {b.roman} · <span className="text-gray-100">{b.title}</span>
-            </h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-semibold text-yellow-400">
+                Bloque {b.roman} · <span className="text-gray-100">{b.title}</span>
+              </h2>
+              <EsquemaBloque bloque={b} stats={stats} />
+            </div>
             <ol className="grid gap-2 md:grid-cols-2">
               {TEMAS.filter((t) => t.bloque === b.n).map((t) => {
                 const s = stats[t.id];
@@ -182,6 +187,8 @@ export function TemaPage({ temaId }) {
 
       <ConceptQuiz key={tema.id} quiz={tema.quiz} done={Boolean(saved?.done)} onComplete={onComplete} />
 
+      <EsquemaTema tema={tema} />
+
       <p className="text-xs text-gray-500">
         Ficha de repaso: resume lo esencial y lo que más se pregunta, pero no sustituye al estudio completo del tema ni a la lectura de
         la norma.
@@ -200,6 +207,108 @@ export function TemaPage({ temaId }) {
         )}
       </div>
     </div>
+  );
+}
+
+// Descarga el PDF del esquema (de un tema o de un bloque). El generador se
+// carga aparte, solo al pulsar.
+function BotonPdf({ tema, bloque, children, className }) {
+  const [estado, setEstado] = useState('listo');
+  const descargar = async () => {
+    setEstado('generando');
+    try {
+      const m = await import('../engine/esquemaPdf.js');
+      const bytes = tema ? m.pdfTema(tema) : m.pdfBloque(bloque);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = tema ? m.nombreTema(tema) : m.nombreBloque(bloque);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      setEstado('listo');
+    } catch {
+      setEstado('error');
+    }
+  };
+  return (
+    <button type="button" onClick={descargar} disabled={estado === 'generando'} className={className}>
+      {estado === 'generando' ? 'Preparando el PDF…' : estado === 'error' ? 'No se pudo crear el PDF: reintentar' : children}
+    </button>
+  );
+}
+
+// En el índice: el esquema del bloque, o cuánto falta para tenerlo.
+function EsquemaBloque({ bloque, stats }) {
+  const temas = TEMAS.filter((t) => t.bloque === bloque.n);
+  const hechos = temas.filter((t) => stats[t.id].done).length;
+  if (hechos === temas.length)
+    return (
+      <BotonPdf
+        bloque={bloque.n}
+        className="rounded-lg border border-yellow-600 px-3 py-1 text-sm text-yellow-300 hover:border-yellow-400 hover:text-yellow-200 disabled:opacity-60"
+      >
+        Esquema del bloque (PDF) ↓
+      </BotonPdf>
+    );
+  return (
+    <span className="text-xs text-gray-500" title="Aprueba el test de todos los temas del bloque para descargar su esquema en PDF">
+      🔒 Esquema del bloque: {hechos}/{temas.length} temas
+    </span>
+  );
+}
+
+// Bajo el test de la ficha: el esquema del tema al aprobarlo y, si con él se
+// cierra el bloque, también el del bloque.
+function EsquemaTema({ tema }) {
+  const lessons = useProgress((s) => s.lessons);
+  const temas = TEMAS.filter((t) => t.bloque === tema.bloque);
+  const hechos = temas.filter((t) => temaTerminado(lessons, t.id)).length;
+  const bloque = bloqueTerminado(lessons, temas);
+
+  if (!temaTerminado(lessons, tema.id))
+    return (
+      <section className="flex items-start gap-3 rounded-xl border border-dashed border-gray-700 p-4">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gray-800" aria-hidden="true">
+          🔒
+        </span>
+        <div className="text-sm">
+          <h2 className="font-semibold text-gray-300">Esquema del tema en PDF</h2>
+          <p className="mt-1 text-gray-400">
+            Aprueba el test de arriba y podrás descargar un esquema de este tema para repasarlo en papel o sin conexión.
+          </p>
+        </div>
+      </section>
+    );
+
+  return (
+    <section className="rounded-xl border border-green-700 bg-gray-900 p-4">
+      <h2 className="font-semibold text-gray-100">Tu esquema del tema</h2>
+      <p className="mt-1 text-sm text-gray-400">
+        Lo esencial de la ficha en viñetas, con las preguntas clave del test, listo para imprimir o repasar sin pantalla.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <BotonPdf
+          tema={tema.id}
+          className="rounded-lg bg-yellow-400 px-3 py-1.5 text-sm font-semibold text-gray-950 hover:bg-yellow-300 disabled:opacity-60"
+        >
+          Descargar esquema del tema (PDF) ↓
+        </BotonPdf>
+        {bloque ? (
+          <BotonPdf
+            bloque={tema.bloque}
+            className="rounded-lg border border-yellow-600 px-3 py-1.5 text-sm text-yellow-300 hover:border-yellow-400 hover:text-yellow-200 disabled:opacity-60"
+          >
+            Esquema del Bloque {tema.roman} completo (PDF) ↓
+          </BotonPdf>
+        ) : (
+          <span className="text-xs text-gray-500">
+            Bloque {tema.roman}: {hechos}/{temas.length} temas. Termínalos todos para descargar el esquema del bloque.
+          </span>
+        )}
+      </div>
+    </section>
   );
 }
 
