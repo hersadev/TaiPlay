@@ -17,7 +17,9 @@ Diseñar una base de datos es pasar de la realidad que se quiere representar a u
 **Elementos y su símbolo** en el diagrama:
 - **Entidad** (rectángulo): un objeto o concepto del que se quiere guardar información (Alumno, Asignatura).
 - **Relación** (rombo): una asociación entre entidades (un alumno *se matricula en* una asignatura).
-- **Atributo** (elipse): una propiedad de una entidad o relación (el nombre del alumno).
+- **Atributo** (elipse): una propiedad de una entidad o relación (el nombre del alumno). Cada atributo toma sus valores de **un dominio**, el conjunto de valores posibles, que tiene existencia propia aunque ningún atributo lo use todavía.
+
+Métrica v3 define la **entidad** como un **objeto, real o abstracto, acerca del cual se desea almacenar información** en la base de datos, y el atributo como una propiedad asociada a un conjunto de entidades.
 
 **Tipos de atributo**:
 - **Identificador** o clave (**subrayado**): distingue cada ocurrencia de la entidad (el DNI).
@@ -30,30 +32,47 @@ Diseñar una base de datos es pasar de la realidad que se quiere representar a u
 - **1:N**: un departamento tiene muchos empleados, y cada empleado está en un departamento.
 - **N:M**: un alumno cursa muchas asignaturas y una asignatura tiene muchos alumnos.
 
-**Entidad débil**: es la que **depende de otra** (la entidad fuerte) **para existir** o **para identificarse**. Por ejemplo, las líneas de una factura no tienen sentido sin la factura, y se identifican por el número de factura más el número de línea.
+**Entidad débil**: es la que **depende de otra** (la entidad fuerte). Se dibuja con un **rectángulo doble** y hay dos clases:
+- **Por identificación**: no puede identificarse con sus propios atributos y **necesita la clave de la entidad fuerte**. Las líneas de una factura se identifican por el número de factura más el número de línea.
+- **Por existencia**: solo depende de la otra **para existir**, pero tiene **clave propia** (los familiares de un empleado, si se identifican por su DNI).
+
+**Relación reflexiva** (o recursiva): la que une una entidad **consigo misma**: un EMPLEADO **dirige** a otros EMPLEADOS. Al pasarla a tablas, si es 1:N, se resuelve con una clave foránea que apunta **a la misma tabla** (una columna \`id_jefe\` en Empleado).
 
 **E/R extendido** (el que usa Métrica v3) añade otras construcciones:
-- **Generalización/especialización** (relación *es-un*): una entidad general (Persona) se divide en subtipos (Alumno, Profesor) que heredan sus atributos. Se caracteriza por la **exclusividad** (si una ocurrencia puede pertenecer a un solo subtipo o a varios) y la **totalidad** (si toda ocurrencia del supertipo tiene que pertenecer a algún subtipo o puede no pertenecer a ninguno).
+- **Generalización/especialización** (relación *es-un*): una entidad general (Persona) se divide en subtipos (Alumno, Profesor) que heredan sus atributos. Las dos palabras indican el sentido en que se construye: la **generalización** obtiene el **supertipo** a partir de lo que tienen en común varios subtipos, y la **especialización** parte del supertipo para crear **subtipos**, que **heredan** de él. Nunca es el supertipo el que hereda de los subtipos. Se caracteriza por dos cosas:
+  - **Total o parcial**: es **total** si **toda ocurrencia del supertipo pertenece al menos a un subtipo** (toda Persona es Alumno o Profesor); **parcial** si puede haber personas que no son ninguna de las dos.
+  - **Exclusiva o solapada**: es **exclusiva** si una ocurrencia solo puede estar en **un** subtipo, y **solapada** si puede estar en **varios** a la vez (un profesor que también es alumno).
 - **Agregación**: tratar una relación junto con sus entidades como si fuera una entidad de nivel superior, para poder relacionarla a su vez con otras.
 - **Asociación**: dos entidades de dominios independientes que se relacionan de forma coyuntural.
 
 ## Del E/R a tablas
-Al pasar al modelo relacional, cada entidad se convierte en una tabla, y las relaciones se resuelven según su tipo:
+Al pasar al modelo relacional, cada entidad se convierte en una tabla. Recuerda el vocabulario: el **grado** de una tabla es su número de **columnas** y la **cardinalidad**, su número de **filas** (una tabla de 4 columnas y 7 filas tiene grado 4 y cardinalidad 7). Las relaciones se resuelven con **claves foráneas**: una columna o grupo de columnas cuyos valores deben coincidir con la **clave primaria de otra tabla**. Según el tipo de relación:
 - **1:N**: la clave primaria del lado «1» pasa como **clave foránea** a la tabla del lado «N». Por ejemplo, la tabla Empleado lleva una columna \`id_departamento\`.
-- **N:M**: se crea una **tabla intermedia** cuya clave está formada por las claves de las dos entidades (la tabla Matrícula, con \`id_alumno\` e \`id_asignatura\`). Los atributos de la relación, como la nota, van en esa tabla.
+- **N:M**: se crea una **tabla intermedia** cuya clave está formada por las claves de las dos entidades (la tabla Matrícula, con \`id_alumno\` e \`id_asignatura\`). Esas dos claves foráneas, **juntas, forman la clave primaria** de la tabla intermedia, y los atributos de la relación, como la nota, van en ella. Poner una clave foránea en uno de los lados solo sirve para las 1:N.
 - **1:1**: la clave foránea puede ir a **cualquiera de los dos lados**; normalmente se pone en la tabla de la entidad cuya participación es **obligatoria** (la que siempre tiene pareja), para que esa columna nunca quede vacía. Si un departamento tiene siempre un director y no todo empleado dirige uno, la clave del director va en Departamento.
+
+## Diagramas de flujo de datos (DFD)
+Además de los datos guardados, Métrica v3 modela **cómo se mueven** con los **DFD**, que tienen cuatro elementos:
+- **Entidad externa**: alguien o algo de fuera del sistema que envía o recibe datos (un ciudadano, otro organismo).
+- **Proceso**: transforma los datos que le llegan. Un **proceso de control** es especial: no transforma datos, sino que **coordina y sincroniza las actividades de otros procesos** del diagrama.
+- **Almacén**: datos **en reposo**, guardados para usarlos después (una tabla, un fichero).
+- **Flujo de datos**: datos **en movimiento** entre los demás elementos. Un flujo **no puede ir directamente de un almacén a otro**, ni entre dos entidades externas: siempre tiene que pasar por un proceso.
 
 ## Normalización
 La **normalización** es el proceso de organizar las tablas para **eliminar la redundancia** (datos repetidos) y las **anomalías** que provoca: si el nombre de un departamento se repite en cada empleado, cambiarlo obliga a cambiarlo en muchas filas, y es fácil que queden incoherentes.
 
 Se basa en las **dependencias funcionales**: B **depende funcionalmente** de A cuando cada valor de A determina un único valor de B (el DNI determina el nombre). Las formas normales son niveles sucesivos:
-- **1FN**: todos los valores son **atómicos** (indivisibles) y no hay **grupos repetitivos**. Una columna «teléfonos» con «600111222, 911222333» incumple la 1FN.
+- **1FN**: todos los valores son **atómicos** (indivisibles) y no hay **grupos repetitivos**. Una columna «teléfonos» con «600111222, 911222333» incumple la 1FN. Se arregla con una tabla Teléfono aparte, que lleva la clave de la persona como clave foránea.
 - **2FN**: estar en 1FN y que todo atributo no clave tenga **dependencia funcional completa** de la clave, es decir, que dependa de **toda la clave y no de una parte**. Solo puede fallar cuando la clave es compuesta: en una tabla con clave (alumno, asignatura), una columna «nombre del alumno» depende solo de una parte de la clave, el alumno, e incumple la 2FN.
 - **3FN**: estar en 2FN y que no haya **dependencias transitivas**, es decir, un atributo no clave que dependa de otro no clave. En una tabla Empleado con «departamento» y «nombre del departamento», el nombre depende del departamento, no del empleado: hay que llevarlo a otra tabla.
-- **FNBC** (forma normal de Boyce-Codd): una versión más estricta de la 3FN: **todo determinante es clave candidata** (todo lo que determina a otro atributo debe poder ser clave).
-- La **4FN** elimina las **dependencias multivaluadas** (dos hechos independientes mezclados en una tabla) y la **5FN**, las **dependencias de reunión** (información que solo se puede reconstruir uniendo tres o más tablas).
+- **FNBC** (forma normal de Boyce-Codd): una versión más estricta de la 3FN: **todo determinante es clave candidata** (todo lo que determina a otro atributo debe poder ser clave). Dicho formalmente: para toda dependencia funcional no trivial X → Y, X es superclave. Una tabla en FNBC está también en 3FN, pero no siempre al revés.
+- La **4FN** elimina las **dependencias multivaluadas** no triviales: dos hechos independientes mezclados en una tabla, como las asignaturas que da un profesor y los idiomas que habla, que obligan a repetir todas las combinaciones, y la **5FN**, las **dependencias de reunión** (información que solo se puede reconstruir uniendo tres o más tablas).
 
 Cada forma normal **incluye las anteriores**: lo que está en 3FN también está en 2FN y en 1FN.
+
+**Reglas de integridad del modelo relacional**:
+- **Integridad de entidad**: **ningún atributo de la clave primaria puede ser nulo**, porque entonces no identificaría la fila.
+- **Integridad referencial**: una clave foránea solo puede tener valores que **existan en la tabla referenciada** (o nulo, si se permite).
 
 ## Modelado dimensional (Kimball)
 Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el tema 6 del bloque II), propuesto por **Kimball**. No busca evitar la redundancia, sino que las consultas sean sencillas y rápidas:
@@ -90,7 +109,10 @@ Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el te
 **Según cómo se ejecutan**:
 - **Compilados** (C, C++, Go): un **compilador** traduce todo el programa a código máquina **antes** de ejecutarlo. El resultado es rápido, pero hay que compilar para cada plataforma.
 - **Interpretados** (Python, JavaScript): un **intérprete** lee el código y lo ejecuta sobre la marcha, instrucción a instrucción.
-- **Java** y **C#** están a medio camino: compilan a un **código intermedio** (el **bytecode** de Java o el **IL** de .NET) que no es de ninguna máquina real. Lo ejecuta una **máquina virtual** (la JVM o el CLR), que usa un compilador **JIT** (*Just In Time*) para traducirlo a código máquina en el momento de ejecutarlo. Así el mismo programa funciona en cualquier sistema que tenga la máquina virtual.
+- **Java** y **C#** están a medio camino: compilan a un **código intermedio** (el **bytecode** de Java o el **IL** de .NET) que no es de ninguna máquina real. Lo ejecuta una **máquina virtual** (la JVM o el CLR), que usa un compilador **JIT** (*Just In Time*) para traducirlo a código máquina en el momento de ejecutarlo. Así el mismo programa funciona en cualquier sistema que tenga la máquina virtual. En Java, el compilador \`javac\` genera ficheros **.class** con el bytecode, y la **JVM** los ejecuta.
+- Un **transpilador** traduce código fuente a **otro lenguaje de nivel parecido**, no a código máquina: por ejemplo, de **TypeScript a JavaScript**. No es «un intérprete y un compilador a la vez», que es la definición falsa que puso el examen.
+
+**Según dónde se usan**: en el **backend** (la parte del servidor) son habituales **Go**, Java, C#, Python o PHP; en el **frontend** (lo que se ejecuta en el navegador) están JavaScript y sus frameworks, como **Angular**. **SASS** es un preprocesador de CSS y **XML** un lenguaje de marcado: ninguno de los dos es un lenguaje de programación de backend.
 
 **Paradigmas** (formas de plantear la programación):
 - **Imperativo**: el programa es una secuencia de órdenes que van cambiando el estado (las variables). La programación **estructurada** lo ordena con solo tres estructuras: secuencia, selección (if) e iteración (bucles), sin saltos arbitrarios (\`goto\`).
@@ -108,7 +130,9 @@ Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el te
 ## Tipos y operadores
 **Tipos de datos**:
 - **Primitivos**: entero, real (con decimales), carácter y booleano (verdadero o falso).
-- **Compuestos**: los **vectores** o arrays (varios elementos **del mismo tipo**, accesibles por posición) y los **registros** o structs (varios campos **de tipos distintos**, como el nombre y la edad de una persona).
+- **Compuestos**: los **vectores** o arrays (varios elementos **del mismo tipo**, accesibles por su **índice**) y los **registros** o structs (varios campos que pueden ser **de tipos distintos**, como el nombre y la edad de una persona, accesibles por su **nombre**: \`alumno.dni\`).
+
+Los índices de un array empiezan en **0**: en Java, \`int[] v = new int[5]\` tiene las posiciones de la 0 a la 4. Acceder a \`v[5]\` **compila**, pero al ejecutarse lanza la excepción **ArrayIndexOutOfBoundsException** (índice fuera de rango).
 
 **Detalles de Java y C# que se han preguntado**:
 - En Java, \`int\` es un tipo **primitivo**: es un valor simple, no un objeto, y **no tiene métodos**. Por eso \`idAlumno.equals(id)\` **no compila** si \`idAlumno\` es \`int\` (hay que compararlo con \`==\`). Su **clase envoltorio** es \`Integer\`, que sí es un objeto.
@@ -117,22 +141,25 @@ Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el te
 
 **Operadores**:
 - **Aritméticos**: \`+\`, \`-\`, \`*\`, \`/\` y \`%\`, que es el **módulo**, el **resto** de la división entera (\`7 % 3\` vale 1).
-- **Relacionales** (comparan: \`==\`, \`!=\`, \`<\`, \`>\`…) y **lógicos** (AND, OR, NOT).
+- **Relacionales** (comparan: \`==\`, \`!=\`, \`<\`, \`>\`…) y **lógicos** (AND, OR, NOT; en Java, C o JavaScript, \`&&\`, \`||\` y \`!\`).
+- **Evaluación en cortocircuito**: \`&&\` y \`||\` dejan de evaluar en cuanto saben el resultado. En \`a && b\`, si \`a\` es falso el resultado ya es falso y **\`b\` no se evalúa**; en \`a || b\`, si \`a\` es cierto, tampoco. Por eso se puede escribir \`obj != null && obj.campo > 0\` sin miedo a un error cuando \`obj\` es nulo.
 - Hay que vigilar la **precedencia**, el orden en que se evalúan: la multiplicación va antes que la suma (\`2 + 3 * 4\` es 14) y AND antes que OR. Ante la duda, paréntesis.
 - El **operador ternario** es un if en una sola expresión: \`cond ? a : b\` vale \`a\` si la condición es cierta y \`b\` si no.
 
 ## Control de flujo
-- **Condicionales**: \`if/else\` (elige entre caminos según una condición) y \`switch\` (elige entre muchos casos según el valor de una variable).
+- **Condicionales**: \`if/else\` (elige entre caminos según una condición) y \`switch\` (elige entre muchos casos según el valor de una variable). En C, Java o C++ el bloque que depende del \`if\` va entre llaves; en **Python** no hay llaves: el bloque se marca con la **sangría**, y todas sus líneas deben ir precedidas del **mismo número de espacios**.
 - **Bucles**:
   - \`while\`: comprueba la condición **antes** de cada vuelta, así que puede no ejecutarse ninguna vez.
   - \`do-while\`: la comprueba **después**, así que se ejecuta **al menos una vez**.
   - \`for\`: el habitual cuando se sabe cuántas vueltas hay que dar.
+  - Un bucle es **infinito** cuando su condición nunca llega a ser falsa. Hay que seguir el valor de la variable vuelta a vuelta: en \`while x<100 do (x=x+1; print x; x=x-1)\`, x sube a 1 y vuelve a 0 en cada vuelta, así que nunca llega a 100 y el programa imprime 1 sin parar.
 - **Recursividad**: una función que **se llama a sí misma** para resolver un problema a partir de versiones más pequeñas del mismo (el factorial de 5 es 5 por el factorial de 4). Necesita un **caso base** que la detenga (el factorial de 0 es 1); si no lo tiene, se llama indefinidamente hasta **desbordar la pila** de llamadas (*stack overflow*).
 
 ## Subprogramas y parámetros
 Un subprograma es un bloque de código con nombre que se puede llamar desde otras partes del programa.
 - Un **procedimiento** realiza una tarea y **no devuelve valor**.
 - Una **función** **devuelve un valor**, y por eso puede usarse **dentro de una expresión** (\`total = precio * iva(producto)\`).
+- Lenguajes como C++, Java o C# permiten declarar en el mismo ámbito **varias funciones con el mismo nombre** y distintos parámetros (en número o en tipo): son **funciones sobrecargadas**, y el compilador elige cuál llamar según los argumentos.
 
 **Paso de parámetros**:
 - **Por valor**: el subprograma recibe una **copia** del dato; si lo modifica, el original no cambia.
@@ -193,8 +220,13 @@ SELECT nombre FROM Alumno WHERE dni LIKE '0%' ORDER BY nombre;
 **JOIN** (unir tablas por una columna común):
 - \`INNER JOIN\` devuelve **solo las filas que casan en ambas tablas**: los alumnos que tienen alguna matrícula.
 - \`LEFT JOIN\` devuelve **todas las filas de la tabla de la izquierda**, casen o no; donde no hay pareja, las columnas de la otra tabla salen a \`NULL\`. Así salen también los alumnos sin matrícula.
+- \`CROSS JOIN\` hace el **producto cartesiano**: cada fila de una tabla con cada fila de la otra.
 
-**Funciones de agregado**: resumen muchas filas en un valor: **COUNT** (cuenta), **SUM** (suma), **AVG** (media), **MAX** y **MIN**. Con **GROUP BY** se calculan por grupos (el número de alumnos *por* provincia).
+**Combinar resultados**: \`UNION\` junta las filas de dos consultas y **quita los duplicados**; \`UNION ALL\` los **conserva** y por eso es más rápido. En los dos casos las consultas deben devolver el **mismo número de columnas**, con tipos compatibles. Dentro de una sola consulta, \`SELECT DISTINCT provincia\` **quita las filas repetidas** del resultado (cada provincia sale una vez).
+
+**Los nulos**. \`NULL\` significa «valor desconocido», y comparar con él usando \`=\` da **desconocido**, nunca verdadero: \`WHERE email = NULL\` **no devuelve ninguna fila**. Para buscar nulos se escribe \`WHERE email IS NULL\` (o \`IS NOT NULL\`).
+
+**Funciones de agregado**: resumen muchas filas en un valor: **COUNT** (cuenta), **SUM** (suma), **AVG** (media), **MAX** y **MIN**. Con **GROUP BY** se calculan por grupos (el número de alumnos *por* provincia). Ojo con los nulos: \`COUNT(*)\` cuenta **todas las filas**, pero \`COUNT(email)\` cuenta solo las que tienen el email **no nulo**; SUM, AVG, MAX y MIN también **ignoran los nulos**. \`COUNT(DISTINCT provincia)\` cuenta los valores distintos.
 
 Para filtrar esos grupos se usa **HAVING**, no WHERE. La diferencia: **WHERE filtra filas antes de agrupar** y **HAVING filtra los grupos después**. Por ejemplo:
 \`\`\`
@@ -205,32 +237,41 @@ HAVING COUNT(*) > 10;
 \`\`\`
 devuelve las provincias con más de 10 alumnos activos.
 
-**Subconsultas**: una consulta dentro de otra. Se usa \`WHERE id IN (SELECT …)\` cuando la subconsulta devuelve varios valores, y \`= (SELECT …)\` solo si devuelve **un único valor**.
+**Subconsultas**: una consulta dentro de otra. Se usa \`WHERE id IN (SELECT …)\` cuando la subconsulta devuelve varios valores, y \`= (SELECT …)\` solo si devuelve **un único valor**. \`EXISTS (SELECT …)\` es verdadero si la subconsulta devuelve **al menos una fila**; no mira qué columnas trae, por eso se suele escribir \`SELECT 1\`. Por ejemplo, \`WHERE EXISTS (SELECT 1 FROM Matricula m WHERE m.id_alumno = a.id)\` lista los alumnos con alguna matrícula. \`NOT EXISTS\` es lo contrario.
 
 **Orden lógico de ejecución**: aunque se escribe empezando por SELECT, el SGBD evalúa las cláusulas en este orden:
 
 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
 
-Esto explica, por ejemplo, por qué en el WHERE no se puede usar un alias definido en el SELECT: cuando se evalúa el WHERE, el SELECT aún no se ha ejecutado.
+Esto explica, por ejemplo, por qué en el WHERE no se puede usar un alias definido en el SELECT: cuando se evalúa el WHERE, el SELECT aún no se ha ejecutado. En cambio, **ORDER BY** va después del SELECT y **sí** puede usar el alias.
 
 ## Restricciones e índices
 Las **restricciones** son reglas que el SGBD obliga a cumplir a los datos:
 - **PRIMARY KEY**: identifica cada fila; no admite repetidos ni nulos.
-- **FOREIGN KEY … REFERENCES**: la columna solo admite valores que existan en la clave de otra tabla.
+- **FOREIGN KEY … REFERENCES**: la columna solo admite valores que existan en la clave de otra tabla. Se puede indicar qué pasa si se borra la fila referenciada:
+  - \`ON DELETE CASCADE\`: se **borran también** las filas que la referencian (al borrar un alumno, sus matrículas).
+  - \`ON DELETE SET NULL\`: la clave foránea de esas filas se **pone a nulo**.
+  - \`RESTRICT\`: **impide** el borrado de inmediato.
+  - \`NO ACTION\` (la opción por defecto): también acaba en error si quedan filas que la referencian, pero lo comprueba después (y, si la restricción es diferible, al final de la transacción).
 - **UNIQUE**: no admite repetidos (y además crea un índice).
 - **NOT NULL**: obligatorio. **CHECK**: debe cumplir una condición. **DEFAULT**: el valor que se pone si no se indica ninguno.
 
 Un **índice** (\`CREATE INDEX\`) es una estructura auxiliar, como el índice de un libro, que **acelera las búsquedas** por esa columna (a cambio de ralentizar un poco las escrituras). Un índice normal **no impide duplicados**: para eso está UNIQUE.
 
 ## Transacciones y permisos
-- \`COMMIT\` **confirma** los cambios de la transacción y los hace definitivos. \`ROLLBACK\` los **deshace**, hasta el inicio de la transacción o hasta un \`SAVEPOINT\` (un punto intermedio marcado antes).
-- \`GRANT\` concede permisos, \`REVOKE\` los retira y \`DENY\` (propio de T-SQL, el SQL de SQL Server) los deniega expresamente. Son **DCL**.
+- \`COMMIT\` **confirma** los cambios de la transacción y los hace definitivos. \`ROLLBACK\` los **deshace**, hasta el inicio de la transacción o hasta un \`SAVEPOINT\` (un punto intermedio marcado antes). En Oracle, por ejemplo, \`SAVEPOINT antes_borrado\` define ese **punto de salvaguarda** dentro de la transacción y \`ROLLBACK TO SAVEPOINT antes_borrado\` deshace solo lo hecho después de él: **la transacción sigue abierta** y lo anterior al punto se mantiene. Un \`ROLLBACK\` sin más deshace toda la transacción, y \`RELEASE SAVEPOINT\` elimina el punto sin deshacer nada.
+- El **nivel de aislamiento** de cada transacción decide qué anomalías de concurrencia evita (están explicadas en la ficha de SGBD, tema 5 del bloque II): las lecturas **sucias**, las **no repetibles** y las **fantasma**. **REPEATABLE READ** protege contra la sucia y la no repetible, **pero no contra la fantasma**; solo **SERIALIZABLE** evita las tres. Las «lecturas hundidas» no existen.
+- \`GRANT\` concede permisos, \`REVOKE\` los retira y \`DENY\` (propio de T-SQL, el SQL de SQL Server) los deniega expresamente. Son **DCL**. Con \`GRANT SELECT ON Alumno TO ana WITH GRANT OPTION\`, ana recibe el permiso y además **puede concedérselo a otros**; si después se le retira con \`REVOKE … CASCADE\`, se retira también a quienes lo recibieron de ella.
 - En **Oracle**, un usuario se crea con \`CREATE USER nombre IDENTIFIED BY clave;\`.
 - En **MySQL**, los usuarios están en la tabla \`mysql.user\`, y se listan con \`SELECT user, host FROM mysql.user\`.
 
 ## Procedimientos almacenados y disparadores
-- **Procedimiento almacenado**: un bloque de código **guardado dentro del SGBD**, con nombre y parámetros, que se invoca con \`CALL\` o \`EXEC\`. Sirve para centralizar lógica en la base de datos y reducir el tráfico con la aplicación.
-- **Disparador (trigger)**: un código que **se ejecuta solo, automáticamente**, cuando ocurre un evento (**INSERT, UPDATE o DELETE**) sobre una tabla, **antes** (**BEFORE**) o **después** (**AFTER**) de la operación. Se usa, por ejemplo, para guardar un registro de auditoría de cada cambio. Sintaxis ANSI: \`CREATE TRIGGER nombre BEFORE UPDATE ON tabla …\`. Si el trigger falla, **se cancela la operación que lo disparó**.`,
+- **Procedimiento almacenado**: un bloque de código **guardado dentro del SGBD**, con nombre y parámetros, que se invoca con \`CALL\` o \`EXEC\`. Sirve para centralizar lógica en la base de datos y reducir el tráfico con la aplicación. **SQL Server** distingue cuatro tipos: **definidos por el usuario**, **temporales** (locales, con el nombre empezado por #, y globales, por ##), **del sistema** (los que trae el propio SGBD, con prefijo sp_) y **extendidos** (rutinas externas en DLL, hoy en desuso).
+- **Disparador (trigger)**: un código que **se ejecuta solo, automáticamente**, cuando ocurre un evento (**INSERT, UPDATE o DELETE**) sobre una tabla, **antes** (**BEFORE**) o **después** (**AFTER**) de la operación. Se usa, por ejemplo, para guardar un registro de auditoría de cada cambio. Sintaxis ANSI: \`CREATE TRIGGER nombre BEFORE UPDATE ON tabla …\`, o \`BEFORE UPDATE OF columna ON tabla\` si solo interesa el cambio de una columna concreta (por ejemplo, \`CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados\`). La tabla va siempre tras **ON**, no tras «OF TABLE» ni «IN». Si el trigger falla, **se cancela automáticamente la operación que lo disparó**, sin necesidad de programarlo.
+- **SQL Server** tiene tres tipos de desencadenadores: **DML** (saltan con INSERT, UPDATE o DELETE), **DDL** (con CREATE, ALTER o DROP) y de **LOGON** (al iniciar sesión un usuario).
+
+## Funciones de cadena
+Cada SGBD trae funciones para trabajar con textos. En **Oracle**, \`INSTR(cadena, subcadena, inicio, aparición)\` devuelve la **posición** en que aparece la subcadena, empezando a buscar en la posición *inicio* y contando la aparición número *aparición*. Por ejemplo, en \`INSTR('Corporate Floor', 'or', 3, 2)\`, «or» está en las posiciones 2, 5 y 14; buscando desde la 3, la primera aparición es la 5 y la **segunda, la 14**. Las posiciones empiezan a contar en 1. Las consultas que no leen ninguna tabla se hacen en Oracle sobre la tabla ficticia **DUAL**.`,
     quiz: [
       {
         q: '¿Qué cláusula filtra después de agrupar?',
@@ -279,6 +320,21 @@ En la **programación orientada a objetos** el programa se organiza en objetos q
 - **Generalización** o herencia (flecha con **triángulo hueco** y **línea continua**, apuntando a la superclase).
 - **Realización** (triángulo hueco con **línea discontinua**): una clase implementa una interfaz.
 
+La agregación y la composición son los dos tipos especiales de asociación de UML; la «dispersión», que apareció como opción falsa, no lo es. En la **generalización**, la subclase hereda las **propiedades, el comportamiento y las relaciones** de la superclase, y puede añadir los suyos.
+
+**Visibilidad**: en un diagrama de clases, el símbolo delante de cada atributo o método indica quién puede usarlo: **+** público (*public*), **−** **privado** (*private*, solo la propia clase), **#** protegido (*protected*, la clase y sus subclases) y **~** de paquete (*package*).
+
+## Diseño modular: acoplamiento y principios
+Un buen diseño busca **alta cohesión** (cada módulo hace una sola cosa bien definida) y **bajo acoplamiento** (los módulos dependen poco unos de otros). Los tipos de **acoplamiento**, del mejor (más débil) al peor (más fuerte):
+- **De datos**: los módulos se pasan solo **parámetros simples**.
+- **De control**: uno pasa al otro un **indicador** (un *flag*) que decide qué debe hacer.
+- **Común**: varios módulos **comparten una estructura global de datos**; un cambio en ella afecta a todos.
+- **De contenido**: un módulo accede directamente **al interior** de otro.
+
+Los principios **SOLID** resumen cómo lograrlo en orientación a objetos: **S**, responsabilidad única (cada clase, una sola razón para cambiar); **O**, abierto/cerrado (abierto a la extensión, cerrado a la modificación: se añade comportamiento nuevo con subclases, interfaces o composición **sin tocar el código que ya funciona**; lo formuló Bertrand Meyer en 1988); **L**, sustitución de Liskov (los objetos de una subclase deben poder usarse donde se espera su superclase **sin alterar el correcto funcionamiento** del programa); **I**, segregación de interfaces (mejor varias interfaces pequeñas que una enorme, para que ninguna clase dependa de métodos que no usa); y **D**, **inversión de dependencias** (*Dependency Inversion Principle*, **DIP**): las clases de alto nivel **no deben depender de las de bajo nivel, sino ambas de abstracciones** (interfaces).
+
+Los patrones **GRASP** (*General Responsibility Assignment Software Patterns*) son pautas generales para **asignar responsabilidades** a las clases: el **experto** en información (la responsabilidad va a la clase que tiene los datos), el **creador**, el **controlador**, el **bajo acoplamiento** y la **alta cohesión**, entre otros.
+
 ## UML
 **UML** (*Unified Modeling Language*) es un **lenguaje gráfico** para **especificar, visualizar, construir y documentar** software. No es una metodología (dice cómo dibujar, no en qué orden trabajar) y es **independiente del lenguaje de programación**. Modela tanto la parte **estática** del sistema (qué elementos hay) como la **dinámica** (cómo se comportan).
 
@@ -292,15 +348,15 @@ En la **programación orientada a objetos** el programa se organiza en objetos q
 **Diagramas de comportamiento** (la parte dinámica):
 - **Casos de uso**: los **actores** (usuarios u otros sistemas) y las funcionalidades que el sistema les ofrece.
 - **Actividad**: un flujo de trabajo paso a paso, parecido a un diagrama de flujo.
-- **Estados**: los estados por los que pasa un objeto y los eventos que lo hacen cambiar (una solicitud: presentada, en trámite, resuelta).
-- De **interacción**: el de **secuencia**, que muestra los mensajes entre objetos **ordenados en el tiempo** (de arriba abajo), y el de **comunicación**, que muestra los mismos mensajes poniendo el foco en qué objetos están conectados.
+- **Estados** (o **máquina de estados**): los estados por los que pasa un objeto a lo largo de su vida y las **transiciones** que provocan los eventos (una solicitud: presentada, en trámite, resuelta).
+- De **interacción**: el de **secuencia**, que muestra la interacción entre objetos o participantes mediante los **mensajes** que se intercambian, **ordenados en el tiempo** (de arriba abajo), y el de **comunicación** (o colaboración), que muestra los mismos mensajes poniendo el foco en qué objetos están conectados. En **Métrica v3**, el **diagrama de interacción** es el que **describe en detalle un escenario concreto de un caso de uso**.
 
 ## Patrones de diseño (GoF)
 Un **patrón de diseño** es una solución probada a un problema de diseño que se repite. Los clásicos son los **23 patrones** del libro de 1994 de la «banda de los cuatro» (**GoF**, *Gang of Four*), agrupados en tres familias:
 
 **Creacionales** (cómo se crean los objetos):
-- **Singleton**: garantiza que una clase tenga **una sola instancia** y da un punto de acceso global a ella (por ejemplo, la configuración de la aplicación).
-- **Factory Method**: deja que las **subclases decidan** qué clase concreta se instancia.
+- **Singleton**: garantiza que una clase tenga **una sola instancia** y da un punto de acceso global a ella (por ejemplo, la configuración de la aplicación). Se consigue con un **constructor privado** y un **método estático** que devuelve siempre la misma instancia.
+- **Factory Method**: deja que las **subclases decidan** qué clase concreta se instancia. Sirve para crear objetos de **un mismo tipo**, mientras que Abstract Factory crea objetos de **una misma familia**.
 - **Abstract Factory**: crea **familias de objetos relacionados** sin indicar sus clases concretas.
 - **Builder**: construye un objeto complejo **paso a paso**.
 - **Prototype**: crea objetos **clonando** uno existente.
@@ -310,11 +366,14 @@ Un **patrón de diseño** es una solución probada a un problema de diseño que 
 - **Composite**: compone objetos **en árbol** y permite tratar igual a un elemento suelto que a un grupo (una carpeta y un fichero se manejan con las mismas operaciones).
 - **Decorator**: **añade responsabilidades a un objeto de forma dinámica**, envolviéndolo, sin modificar su clase.
 - **Facade** (fachada): ofrece una **interfaz simplificada** a un subsistema complejo.
-- **Proxy**: un objeto que **sustituye a otro** y controla el acceso a él (por ejemplo, para cargarlo solo cuando hace falta).
+- **Proxy**: un objeto que **sustituye a otro**, con **su misma interfaz**, y controla el acceso a él (por ejemplo, para cargarlo solo cuando hace falta).
+- **Bridge** (puente): **separa una abstracción de su implementación** para que las dos puedan cambiar por separado.
+
+Para no confundir los que envuelven a otro objeto: **Adapter** **cambia** la interfaz para que encajen dos clases incompatibles; **Decorator** **mantiene** la interfaz y añade responsabilidades; **Proxy** mantiene la interfaz y **controla el acceso**, y **Facade** pone una puerta sencilla delante de **muchas** clases.
 
 **De comportamiento** (cómo se reparten las responsabilidades y se comunican los objetos):
 - **Observer**: cuando un objeto cambia, **notifica** automáticamente a todos los que se han **suscrito**, con **bajo acoplamiento** (el objeto observado no necesita conocer a sus observadores en detalle).
-- **Strategy**: define una familia de **algoritmos intercambiables** y permite elegir cuál usar en tiempo de ejecución.
+- **Strategy**: define una familia de **algoritmos**, encapsula cada uno y los hace **intercambiables**, de modo que se puede elegir cuál usar en tiempo de ejecución sin tocar a los clientes (por ejemplo, distintos cálculos de un baremo).
 - **Command**: encapsula una **petición como un objeto**, lo que permite encolarla, registrarla o deshacerla.
 - **Iterator**: recorre los elementos de una colección **sin exponer su estructura interna**.
 - **State**: el objeto **cambia su comportamiento** cuando cambia su estado interno.
@@ -355,30 +414,51 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
 - El **recolector de basura** (*garbage collector*) **libera automáticamente** la memoria de los objetos que ya no se usan, sin que el programador tenga que hacerlo.
 - El **JDK** (*Java Development Kit*) es el kit **para desarrollar** (incluye el compilador \`javac\`); el **JRE** (*Java Runtime Environment*) es solo lo necesario **para ejecutar**.
 
-**Jakarta EE** es el nuevo nombre de **Java EE**, la plataforma de Java para aplicaciones empresariales (servidores, web, servicios), desde que pasó a la Fundación Eclipse. Sus piezas principales:
-- **Componentes web**: los **Servlets** (clases Java que reciben peticiones HTTP y generan la respuesta), las **JSP** (páginas HTML con código Java incrustado) y **JSF** (un framework de interfaces web basado en componentes).
+**Detalles del lenguaje Java que han caído**:
+- Una clase declarada **\`abstract\`** puede **no estar implementada o estarlo de forma incompleta** (con métodos abstractos, sin cuerpo). **No se puede instanciar**, pero sí extender: sus subclases completan lo que falta.
+- Una clase indica las interfaces que implementa con la cláusula **\`implements\`**, y puede implementar **varias** separadas por comas (\`class Gato extends Animal implements Comparable, Serializable\`). Con \`extends\` se hereda de una sola clase.
+- Una clase **\`final\`** **no puede tener subclases** (String es un ejemplo); un método \`final\` no puede sobrescribirse y una variable \`final\` no puede reasignarse. No confundir con \`abstract\`: la que **no se puede instanciar** es la abstracta.
+- Desde **Java 8**, una **interfaz** puede incluir **métodos \`default\`** (con cuerpo, que las clases heredan si no los redefinen) y **métodos \`static\`**. Sus atributos siguen siendo **constantes** (\`public static final\`) y no puede tener constructores.
+- **Excepciones**: las **comprobadas** (*checked*, como \`IOException\`: subclases de \`Exception\` que no lo son de \`RuntimeException\`) **obligan a capturarlas con \`try/catch\` o a declararlas con \`throws\`**; si no, el código no compila. Las **no comprobadas** (\`RuntimeException\`, como \`NullPointerException\`) no lo exigen, y los **\`Error\`** son fallos graves de la JVM.
+- El operador **\`^\`** no es la potencia, sino el **XOR bit a bit**: con \`x = 6\` (110 en binario) e \`y = 3\` (011), \`x ^ y\` da 101, es decir, **5**. La potencia se calcula con \`Math.pow\`.
+
+**Jakarta EE** es el nuevo nombre de **Java EE**, la plataforma de Java para aplicaciones empresariales (servidores, web, servicios), desde que pasó a la Fundación Eclipse. Con **Jakarta EE 9** el espacio de nombres de sus API cambió de **\`javax.*\`** a **\`jakarta.*\`** (por ejemplo, \`jakarta.servlet\` o \`jakarta.persistence\`), así que migrar una aplicación antigua obliga a cambiar los \`import\`. Sus piezas principales:
+- **Componentes web**: los **Servlets** (clases Java que reciben peticiones HTTP en métodos como \`doGet\` o \`doPost\` y generan la respuesta; los ejecuta un **contenedor web**, como Tomcat, que gestiona su ciclo de vida, y sobre ellos se construyen JSP, JSF o JAX-RS), las **JSP** (páginas HTML con código Java incrustado) y **JSF** (un framework de interfaces web basado en componentes).
 - **Lógica de negocio**: los **EJB** (*Enterprise JavaBeans*, componentes cuyo contenedor gestiona por ellos las transacciones y la seguridad) y **CDI** (inyección de dependencias: el contenedor crea los objetos que una clase necesita y se los proporciona).
 - **Servicios web**: **JAX-RS** para servicios **REST** y **JAX-WS** para servicios **SOAP**. **JAXB** **convierte XML en objetos Java** y al revés.
 - **Persistencia: JPA** (*Jakarta Persistence*). Es un **ORM** (*Object-Relational Mapping*): permite trabajar con objetos Java y se encarga de guardarlos en tablas, sin escribir SQL a mano.
   - Una **entidad** es una clase que representa una **tabla**, y cada instancia es una **fila**.
   - JPA es solo una especificación: necesita un **proveedor** que la implemente, como **Hibernate** o EclipseLink.
   - Su lenguaje de consultas es **JPQL**, parecido a SQL pero que trabaja con entidades y atributos en lugar de tablas y columnas.
+  - Se configura con **anotaciones**: **@Entity** marca la clase como entidad, **@Table** fija el nombre de la tabla, **@Column** el de una columna, **@Id** el atributo que es **clave primaria** (y **@GeneratedValue**, si la genera la base de datos).
   - Las relaciones entre entidades se indican con anotaciones como **@OneToMany** o **@ManyToOne**.
+  - Es el **homólogo de Entity Framework Core** en .NET. No confundir con otras especificaciones: **Jakarta Transactions** gestiona las transacciones y **Jakarta Validation** valida los datos de los objetos.
+- **JDBC** (*Java Database Connectivity*) es el acceso a bases de datos **de bajo nivel**, el que usa JPA por debajo: se escribe el SQL a mano. Hay **cuatro tipos de driver**: el **tipo 1**, puente JDBC-ODBC; el **tipo 2**, que usa la API nativa del SGBD; el **tipo 3**, que usa un **protocolo de red y un middleware** que se comunica con el servidor; y el **tipo 4**, Java puro que habla directamente el protocolo del SGBD (el habitual hoy).
+  - La interfaz **\`PreparedStatement\`** representa una sentencia SQL **precompilada** con parámetros (\`?\`), que se puede **ejecutar muchas veces** con valores distintos y que además **evita la inyección SQL**.
+- **XML en Java**: la API general es **JAXP**, y dentro de ella están **DOM** (carga todo el documento en memoria como un árbol), **SAX** (lo lee por eventos) y **StAX** (*Streaming API for XML*, lectura en flujo controlada por el programa). **JNI** y **JNA**, en cambio, sirven para llamar a código nativo (C/C++), no para XML.
 
 **Servidores**:
 - **Tomcat**: un **contenedor de servlets** (ejecuta servlets y JSP, pero no toda la plataforma Jakarta EE).
 - **WildFly**, **GlassFish** y **Payara**: servidores de aplicaciones con Jakarta EE completo.
 - **Spring Boot** no es parte de Jakarta EE, sino un framework muy popular que simplifica el desarrollo con Spring y trae el servidor incluido. Un controlador REST se marca con \`@RestController\` y cada ruta con \`@GetMapping("/ruta")\`; la aplicación se arranca con \`mvn spring-boot:run\`.
 
-**Herramientas**: **Maven** y **Gradle** (construcción: compilan, gestionan las dependencias y empaquetan), **Apache CXF** (framework para crear servicios web y sus clientes) y **JUnit** (pruebas unitarias).
+**Herramientas**: **Maven** y **Gradle** (construcción: compilan, gestionan las dependencias y empaquetan), **Apache CXF** (framework para crear servicios web y sus clientes) y **JUnit** (pruebas unitarias). La **Apache Software Foundation** publica además librerías Java muy usadas, como **Log4j** (registro de trazas), **HttpClient** (cliente HTTP) y **Commons IO** (utilidades de ficheros); «Mockete» no existe.
+
+**ORM** en otros lenguajes, por si aparecen como opciones: **Hibernate** (Java), **NHibernate** (su versión para .NET), **Entity Framework** (.NET) y **ActiveRecord** (Ruby). «Ruby Hibernation» es inventado.
 
 ## .NET
+**.NET** es la plataforma de desarrollo de **Microsoft**, y desde 2014 es un proyecto de **código abierto** (licencia MIT, bajo la .NET Foundation) y **multiplataforma**. Sirve para web, escritorio, nube, móvil o juegos.
+
 **Cómo se ejecuta .NET**: el código se compila a un lenguaje intermedio (**IL** o **MSIL**) que ejecuta el **CLR** (*Common Language Runtime*), el equivalente de la JVM. El CLR tiene su propio **JIT**, y se encarga de la **memoria**, las **excepciones** (los errores en tiempo de ejecución) y la **recolección de basura**.
 
-- **Lenguajes**: **C#** (el principal), **VB.NET** y **F#**. Todos compilan al mismo IL, así que pueden usarse juntos.
-- **Ensamblados** (*assemblies*, ficheros **.dll** o **.exe**): son la **unidad de despliegue** de .NET, y solo se cargan en memoria **cuando hacen falta**. En .NET Framework, los ensamblados compartidos por varias aplicaciones se instalan en la **GAC** (*Global Assembly Cache*).
+- **Lenguajes**: **C#** (el principal), **Visual Basic** (VB.NET) y **F#**. Todos compilan al mismo IL, así que pueden usarse juntos. Java, R o PHP no son lenguajes de .NET.
+- Un **POCO** (*Plain Old CLR Object*) es una clase **sencilla de datos**, que no hereda de ninguna clase de un framework ni implementa sus interfaces: solo tiene **propiedades y campos**. Es lo que se usa, por ejemplo, para las entidades de Entity Framework. Según la plantilla del examen, no incluye miembros como eventos y delegados.
+- **Ensamblados** (*assemblies*, ficheros **.dll** o **.exe**): son la **unidad de despliegue** de .NET, y solo se cargan en memoria **cuando hacen falta**. En .NET Framework, los ensamblados compartidos por varias aplicaciones se instalan en la **GAC** (*Global Assembly Cache*), no en una «GAP».
 - **ASP.NET Core**: el framework web de .NET, multiplataforma. Su servidor web integrado es **Kestrel**, sigue el patrón **MVC** y usa vistas **Razor**: plantillas HTML en las que el símbolo **@** permite pasar de HTML a C#.
 - **Entity Framework** es el **ORM** de .NET (el equivalente de JPA/Hibernate).
+- **LINQ** (*Language Integrated Query*): consultas **integradas en el propio lenguaje**, con la misma sintaxis para colecciones en memoria, bases de datos (a través de Entity Framework) o XML: \`from a in alumnos where a.Nota >= 5 select a.Nombre\`.
+- **C#: \`struct\` y \`class\`**. Un \`struct\` es un **tipo por valor**: al asignarlo se **copia entero**. Una \`class\` es un **tipo por referencia**: al asignarla se copia la referencia y las dos variables apuntan al **mismo objeto**. Los dos pueden tener métodos, propiedades y constructores.
+- **C#: la instrucción \`using\`**. \`using (var con = new SqlConnection(cadena)) { … }\` garantiza que se llame a **\`Dispose()\`** al salir del bloque, **aunque haya una excepción**, y así se liberan recursos como conexiones o ficheros. No confundirla con la **directiva** \`using\`, que importa espacios de nombres.
 - **NuGet** es el **gestor de paquetes** (librerías de terceros): \`dotnet add package Nombre\`.
 - **.NET MAUI** crea **apps nativas multiplataforma** (Android, iOS, macOS y Windows) con C# y XAML.
 - **Registro de trazas** (*logging*) con la interfaz **ILogger**, con un método por nivel de gravedad: \`LogInformation\`, \`LogWarning\` y \`LogError\`.
@@ -459,16 +539,23 @@ El **middleware** es el **software intermedio** que comunica los componentes de 
 
 Un **servicio web** es un servicio que se ofrece a través de la red usando protocolos web. Hay dos grandes estilos:
 
-**SOAP**: un **protocolo** con mensajes **XML** con una estructura fija: un sobre (*envelope*) que contiene una cabecera (*header*) opcional y un cuerpo (*body*).
-- Los servicios SOAP se describen con **WSDL** (*Web Services Description Language*), un documento XML que hace de **contrato**: qué operaciones ofrece, qué parámetros reciben y dónde está el servicio.
-- En su día se publicaban en **UDDI**, un registro de servicios que hoy apenas se usa.
+**SOAP**: un **protocolo** con mensajes **XML** con una estructura fija: un sobre (*envelope*) que contiene una cabecera (*header*) opcional y un cuerpo (*body*). Su **última versión es la 1.2**, recomendación del W3C; no existen SOAP 2.0 ni 2.1. El **Envelope** es **obligatorio**, el **Header** **opcional** (seguridad, direccionamiento, transacciones) y el **Body** **obligatorio**, con la petición o la respuesta. Los **errores** se comunican con un elemento **Fault** dentro del Body, con su código (en SOAP 1.2, por ejemplo, Sender o Receiver) y una explicación.
+- Los servicios SOAP se describen con **WSDL** (*Web Services Description Language*), un documento XML que hace de **contrato**: qué operaciones ofrece, qué parámetros reciben y dónde está el servicio. WSDL 2.0 describe el servicio partiendo de un **modelo abstracto** de lo que ofrece (interfaces y operaciones) y lo concreta después con los protocolos y direcciones reales. Respecto a WSDL 1.1 cambiaron los nombres: **portType** pasó a llamarse **interface** (las operaciones abstractas) y **port** pasó a ser **endpoint** (la dirección concreta); **binding** sigue indicando el protocolo y el formato, y el elemento **message** desapareció (los mensajes se describen con tipos de XML Schema).
+- En su día se publicaban en **UDDI**, un registro de servicios que hoy apenas se usa. UDDI es cosa de SOAP, **no de REST**. Como alternativa más sencilla y descentralizada a UDDI para **descubrir** servicios surgió **WSIL** (*Web Services Inspection Language*): cada sitio publica un fichero con la lista de sus servicios.
 - Su seguridad se apoya en **WS-Security**, que permite **firmar y cifrar** los propios mensajes (no solo el canal).
+- Alrededor de SOAP hay toda una familia de especificaciones cuyo nombre empieza por **WS-**, muchas de **OASIS** (un consorcio de estándares): **WS-SecureConversation** establece y comparte **contextos de seguridad** entre las partes y obtiene de ellos las **claves** para proteger muchos mensajes seguidos; **WS-Addressing** indica a quién va dirigido cada mensaje y adónde responder; **WS-Policy** expresa las políticas (requisitos) de un servicio.
+- Para enviar datos **binarios** (una imagen, un PDF) sin convertirlos a texto, existe **XOP** (*XML-binary Optimized Packaging*): el documento XML y sus partes binarias viajan juntos en un **XOP Package**, y en el XML queda solo una referencia a cada parte. **MTOM** es su aplicación a SOAP.
 
 **REST**: no es un protocolo, sino un **estilo de arquitectura** **orientado a recursos**:
 - Cada recurso (un alumno, una solicitud) se identifica por una **URI** (\`/alumnos/42\`).
 - Se manipula con los **métodos de HTTP** (GET para leer, POST para crear, PUT para reemplazar, DELETE para borrar).
 - Es **sin estado**: el servidor **no guarda el estado del cliente** entre peticiones, así que cada petición debe llevar toda la información necesaria (por ejemplo, el token de autenticación).
 - Los datos suelen ir en **JSON**, aunque también puede usarse XML.
+- Por ser ligero, se ajusta muy bien a las **aplicaciones móviles** y a los **servicios web ligeros**.
+
+REST lo definió **Roy Fielding** (en su tesis de 2000) como un conjunto de **restricciones**: **cliente-servidor**, **sin estado**, **caché** (las respuestas dicen si se pueden guardar), **interfaz uniforme**, **sistema en capas** y **código bajo demanda** (que el servidor envíe código, como un script, para que lo ejecute el cliente). Esta última es la **única opcional**.
+
+Dentro de la interfaz uniforme está **HATEOAS** (*Hypermedia As The Engine Of Application State*): las respuestas incluyen **enlaces** a las acciones y recursos relacionados, y el cliente navega por la API siguiéndolos, sin conocer de antemano todas las URL.
 
 **Documentación de APIs**: **OpenAPI/Swagger** (el estándar actual para APIs REST), **RAML** y **WSDL** (para SOAP). Trampa habitual: **REST no es un lenguaje de documentación**.
 
@@ -483,22 +570,26 @@ Dos propiedades de los métodos HTTP que se preguntan:
 | POST | no | no |
 | **PUT** | no | **sí** |
 | DELETE | no | sí |
+| PATCH | no | no |
 
 La pregunta típica es PUT: modifica (no es seguro), pero **es idempotente**, porque reemplaza el recurso entero con lo que se envía, y repetirlo deja lo mismo.
 
+Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: envía **solo los cambios** (\`{"estado": "CONCEDIDA"}\`), mientras que PUT sustituye el recurso **entero**. **HEAD** devuelve **solo las cabeceras**, sin el cuerpo, y **OPTIONS** informa de los **métodos admitidos**.
+
 **Códigos de estado**: el primer dígito indica el tipo de respuesta: **2xx** éxito, **3xx** redirección, **4xx** error **del cliente** y **5xx** error **del servidor**.
-- **200** OK. **201 Created**: se ha **creado** un recurso (la respuesta típica de un POST). **204** No Content: correcto, pero sin contenido que devolver.
+- **200** OK. **201 Created**: se ha **creado** un recurso (la respuesta típica de un POST); la cabecera **Location** da la URI del nuevo recurso (por ejemplo, \`/v1/solicitudes/4\`). **204** No Content: correcto, pero sin contenido que devolver.
 - **301** redirección **permanente** y **302** redirección **temporal**.
 - **400** petición incorrecta (mal formada).
 - **401** **sin autenticar**: no se sabe quién eres (falta o es inválido el login). **403** **prohibido**: se sabe quién eres, pero **no tienes permiso**.
 - **404** no encontrado.
+- **405 Method Not Allowed**: el recurso existe, pero **no admite ese método** (por ejemplo, un DELETE sobre toda la colección). La respuesta debe llevar la cabecera **Allow** con los métodos que sí admite.
 - **500** error interno del servidor y **503** servicio **no disponible** (por sobrecarga o mantenimiento).
 
 **Otras tecnologías**:
 - **GraphQL**: un lenguaje de consultas para APIs en el que el **cliente pide exactamente los campos que necesita**, en una sola petición.
 - **gRPC**: llamadas remotas de alto rendimiento, con mensajes binarios, **sobre HTTP/2**.
 - **WebSocket**: una conexión **bidireccional y permanente**, en la que el servidor también puede enviar datos sin que se los pidan; ideal para chats o datos **en tiempo real**.
-- **JWT** (*JSON Web Token*): un formato de **token** firmado que contiene datos del usuario (quién es, qué permisos tiene, cuándo caduca) y que se envía en cada petición a una API.`,
+- **JWT** (*JSON Web Token*): un formato de **token** firmado que contiene datos del usuario (quién es, qué permisos tiene, cuándo caduca) y que se envía en cada petición a una API. Tiene **tres partes**, codificadas en **Base64url** y separadas por **puntos**: la **cabecera** (el algoritmo de firma), la **carga útil** con las afirmaciones o *claims* (el usuario, los permisos, la caducidad) y la **firma**. Va firmado pero **no cifrado**: cualquiera puede leer la carga útil, así que no debe llevar secretos.`,
     quiz: [
       {
         q: '¿Cuál de estos métodos HTTP es idempotente pero no seguro?',
@@ -540,6 +631,9 @@ La pregunta típica es PUT: modifica (no es seguro), pero **es idempotente**, po
 **Formularios**:
 - \`maxlength\` **limita el número de caracteres** que se pueden escribir en un campo de texto; \`size\` solo cambia su **ancho visible**, sin limitar nada.
 - \`required\` hace el campo obligatorio y \`type="email"\` comprueba que el valor tenga forma de correo. El navegador **valida** antes de enviar.
+- \`<label for="dni">\` se asocia al campo cuyo **\`id\`** es \`dni\` (no con su \`name\`, que es el nombre con el que se envía el valor). Así, al pulsar la etiqueta el campo recibe el foco, y los lectores de pantalla saben qué etiqueta corresponde a cada campo.
+
+**Imágenes**: el atributo **\`alt\`** de \`<img>\` es el **texto alternativo**: lo leen los lectores de pantalla y se muestra si la imagen no carga. Si la imagen es puramente decorativa se pone \`alt=""\` para que se ignore. El texto que aparece al pasar el ratón es otro atributo, **\`title\`**.
 
 **Eventos**: atributos que ejecutan código JavaScript cuando el usuario hace algo: \`onclick\` (al hacer clic), **\`onmouseover\`** (al **pasar el puntero por encima**), \`onmouseout\` (al salir), \`onchange\` (al cambiar el valor de un campo), \`onsubmit\` (al enviar un formulario)…
 
@@ -547,13 +641,14 @@ La pregunta típica es PUT: modifica (no es seguro), pero **es idempotente**, po
 
 ## XML
 **XML** es un lenguaje de marcas para **estructurar datos** con etiquetas que define el propio usuario (\`<alumno>\`, \`<nota>\`). Hay dos niveles de corrección:
-- **Bien formado**: cumple las reglas de sintaxis de XML: tiene un **único elemento raíz** que contiene a todos los demás, las etiquetas **se cierran en orden** (la última abierta es la primera en cerrarse) y los atributos van **entre comillas** (\`<alumno id="10">\`).
+- **Bien formado**: cumple las reglas de sintaxis de XML: tiene un **único elemento raíz** que contiene a todos los demás, las etiquetas **se cierran en orden** (la última abierta es la primera en cerrarse) y los atributos van **entre comillas** (\`<alumno id="10">\`). Los **comentarios** se escriben igual que en HTML: \`<!-- Aquí va el comentario -->\`.
 - **Válido**: además de bien formado, **cumple un esquema** que dice qué elementos y atributos se permiten: un **DTD** (el formato antiguo) o un **XSD** (XML Schema, más potente, con tipos de datos).
 
 **Tecnologías de la familia XML**:
 - **XSD**: define esquemas, como se acaba de ver.
 - **XSLT**: **transforma** un XML en otro documento (otro XML, HTML, texto).
 - **XPath**: un lenguaje para **seleccionar partes** de un XML (\`/alumnos/alumno[@id='10']/nombre\`).
+- **UBL** (*Universal Business Language*): un vocabulario XML estándar para documentos comerciales, como facturas y pedidos.
 - **DOM** y **SAX**: dos formas de leer XML desde un programa. **DOM** carga **todo el documento en memoria** como un árbol que se puede recorrer y modificar; **SAX** lo lee **secuencialmente**, generando eventos a medida que encuentra cada etiqueta, y gasta muy poca memoria.
 
 ## CSS
@@ -570,10 +665,33 @@ Se comparan primero las a, luego las b y luego las c. Por ejemplo, \`input:requi
 - **Relativas** (dependen de otra cosa): **em** (relativa al tamaño de letra del elemento), **rem** (al tamaño de letra del elemento raíz), **%** (al elemento contenedor), **vw** y **vh** (1 % del ancho y del alto de la ventana), **ex** (la altura de la letra x) y **ch** (el ancho del carácter «0»).
 - **Absolutas** (tamaño fijo): **px** (píxel), **cm**, **mm**, **Q** (cuarto de milímetro), **in** (pulgada) y **pt** (punto tipográfico, 1/72 de pulgada).
 
-**Maquetación**: **Flexbox** coloca elementos en **una dimensión** (una fila o una columna) y **Grid**, en **dos** (filas y columnas a la vez). El **diseño adaptable** (*responsive*) hace que la página se ajuste a cualquier pantalla, usando ***media queries***: reglas que solo se aplican según el ancho de la pantalla u otras características.
+**El modelo de caja**: cada elemento es una caja con **contenido**, **relleno** (*padding*), **borde** y **margen**. Con el valor por defecto, \`box-sizing: content-box\`, el \`width\` es **solo el contenido**, y el relleno y el borde se suman aparte. Con **\`box-sizing: border-box\`**, el \`width\` incluye **contenido, relleno y borde**; el **margen** queda siempre fuera.
+
+**Posicionamiento** (\`position\`):
+- \`static\`: el valor por defecto, en el flujo normal.
+- \`relative\`: se desplaza **respecto a su posición normal**.
+- \`absolute\`: sale del flujo y se coloca **respecto a su antecesor posicionado más cercano** (el primero con \`position\` distinta de \`static\`) o, si no hay ninguno, respecto al bloque contenedor inicial.
+- \`fixed\`: fijo **en la ventana**, aunque se haga scroll.
+
+**Maquetación**: **Flexbox** coloca elementos en **una dimensión** (una fila o una columna) y **Grid**, en **dos** (filas y columnas a la vez). El **diseño adaptable** (*responsive*) hace que la página se ajuste a cualquier pantalla, usando ***media queries***: reglas que solo se aplican según el ancho de la pantalla u otras características. \`@media (max-width: 600px) { … }\` se aplica cuando el ancho es **de 600 píxeles o menos** (los móviles); \`min-width\` es lo contrario, a partir de ese ancho, y \`@media print\`, al imprimir.
 
 ## JavaScript y el navegador
 **JavaScript** es el **único lenguaje que los navegadores ejecutan de forma nativa** (además de **WebAssembly**, un formato binario al que se compilan otros lenguajes). Con él la página se vuelve interactiva. Para llamar a APIs desde la página se usa \`fetch\`.
+
+Pese al nombre, JavaScript **no tiene nada que ver con la plataforma Java**. Sus características: es **imperativo**, **dinámico** y **débilmente tipado**, está **basado en prototipos** (los objetos heredan directamente de otros objetos, sin clases en su origen) y sus funciones son **de primera clase**: se pueden guardar en variables, pasar como argumento y devolver desde otras funciones (que sean «de segunda clase» es la opción falsa típica). Dos detalles que caen:
+- \`==\` **convierte los tipos** antes de comparar, así que \`123 == '123'\` es **true**; \`===\` compara **sin convertir**, y \`123 === '123'\` es false.
+- \`isNaN("hola")\` es **true**, porque «hola» convertido a número da NaN (*Not a Number*).
+- **Declarar variables**: \`let\` y \`const\` tienen **ámbito de bloque** (solo existen dentro de las llaves donde se declaran); \`var\` tiene **ámbito de función** y se «eleva» al principio de ella. La que **no se puede reasignar** es \`const\`.
+- **JSON**: \`JSON.stringify()\` convierte un objeto en **texto JSON** (para enviarlo o guardarlo) y \`JSON.parse()\` hace lo contrario.
+- **Guardar datos en el navegador**: \`sessionStorage\` dura lo que **la pestaña** (sobrevive a recargarla, pero no a cerrarla) y \`localStorage\` **persiste** hasta que se borra. Los dos guardan cadenas de texto y **ninguno se envía al servidor**; lo que viaja en cada petición son las **cookies**.
+
+Alrededor de JavaScript hay muchas herramientas que el examen mezcla en las opciones:
+- **jQuery** es una **biblioteca** de JavaScript (simplifica manipular la página), **no un lenguaje**. **React** también es una biblioteca de interfaces, y **Angular** y **Vue**, frameworks. **Bootstrap** es un framework de interfaz (CSS y JS). **JDBC**, en cambio, es la API de **Java** para bases de datos, nada que ver.
+- **Sass**, **Less** y **Stylus** son **preprocesadores de CSS**: añaden variables, anidamiento o funciones y generan CSS normal.
+- **Node.js** ejecuta JavaScript **en el servidor** usando el motor **V8** de Chrome. **Postman** sirve para **probar APIs REST**.
+- En otros lenguajes, **Ruby on Rails** es un framework de aplicaciones web escrito en Ruby que sigue el patrón **MVC**.
+
+**Motores de los navegadores** (la parte que dibuja la página): **Gecko** es el de **Mozilla** (Firefox), **WebKit** el de Safari y **Blink** el de Chrome y Edge.
 
 **Dónde se genera la página**:
 - **SSR** (*Server Side Rendering*): el HTML **se genera en el servidor** y llega ya completo al navegador.
@@ -581,10 +699,11 @@ Se comparan primero las a, luego las b y luego las c. Por ejemplo, \`input:requi
 - **AJAX** son las **peticiones asíncronas** que hace la página al servidor en segundo plano, para actualizar una parte sin recargarla entera.
 
 **Seguridad en el navegador**:
-- **CORS** (*Cross-Origin Resource Sharing*): por defecto, una página solo puede llamar a APIs de su mismo origen (mismo dominio, protocolo y puerto). Con CORS, el servidor de la API indica **qué otros orígenes pueden llamarla**.
+- **CORS** (*Cross-Origin Resource Sharing*): por defecto, una página solo puede llamar a APIs de su mismo origen (es la **política del mismo origen**). El **origen** es la combinación de **esquema** (http o https), **host** y **puerto**: \`https://becas.example\` y \`http://becas.example\` son orígenes distintos. Con CORS, el servidor de la API indica **qué otros orígenes pueden llamarla**.
 - **CSP** (*Content Security Policy*): una cabecera con la que el servidor dice **de qué fuentes** puede cargar la página scripts, estilos o imágenes, lo que dificulta inyectar código.
 - **HSTS**: obliga al navegador a conectarse siempre por **HTTPS** a ese sitio.
 - **XSS** (*Cross-Site Scripting*): un ataque que **inyecta scripts** en una página para que se ejecuten en el navegador de otros usuarios. Se previene **validando las entradas** y **escapando las salidas** (convirtiendo \`<\` en \`&lt;\`, para que el texto no se interprete como código).
+- La práctica que previene **de forma directa** las inyecciones, tanto el XSS como la **inyección SQL** (SQLi, colar órdenes SQL en un campo de un formulario), es la **validación y el saneamiento de las entradas** del usuario, junto con las consultas parametrizadas.
 
 ## Multiplataforma
 Para que una aplicación funcione en muchos dispositivos hay varias estrategias:
@@ -624,11 +743,14 @@ En el mundo **Apple** se desarrolla con **Xcode**, en **Swift**, y la interfaz c
     body: `## Normas
 La **accesibilidad** es que las webs y apps las puedan usar **todas las personas**, incluidas las que tienen alguna discapacidad (visual, auditiva, motora o cognitiva): que un ciego pueda navegar con un lector de pantalla o que alguien que no puede usar el ratón llegue a todo con el teclado.
 
-- **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del **sector público**. **Traspone la Directiva (UE) 2016/2102** (es decir, la incorpora al Derecho español). Se presume que un sitio cumple los requisitos si sigue la norma **EN 301 549** (en España, **UNE-EN 301 549**; art. 6), que en su versión vigente, en lo que toca a las webs, **equivale a WCAG 2.1 nivel AA**.
+- **RD 1112/2018**, sobre la accesibilidad de los sitios web y aplicaciones móviles del **sector público**. **Traspone la Directiva (UE) 2016/2102** (es decir, la incorpora al Derecho español). No confundirla con la **Directiva (UE) 2019/882**, que es la de accesibilidad de productos y servicios del **sector privado**. Se presume que un sitio cumple los requisitos si sigue la norma **EN 301 549** (en España, **UNE-EN 301 549**; art. 6), que en su versión vigente, en lo que toca a las webs, **equivale a WCAG 2.1 nivel AA**.
 - **Obligaciones**:
-  - Publicar una **declaración de accesibilidad**, que explica el grado de cumplimiento del sitio, qué contenidos no son accesibles y por qué.
-  - Ofrecer un **mecanismo de comunicación** para que los usuarios hagan **solicitudes de información accesible** (pedir en formato accesible un contenido que no lo es) y **quejas**. Deben responderse en **20 días hábiles**.
+  - Publicar una **declaración de accesibilidad**, que explica el grado de cumplimiento del sitio, qué contenidos no son accesibles y por qué. Se actualiza **como mínimo una vez al año** o cada vez que se hace una revisión de accesibilidad, y se enlaza desde **todas las páginas** con un enlace llamado **«Accesibilidad»** (art. 15.1).
+  - Ofrecer un **mecanismo de comunicación** para que los usuarios hagan **solicitudes de información accesible** (pedir en formato accesible un contenido que no lo es) y **quejas**. Deben responderse en **20 días hábiles**. Si pasa ese plazo sin respuesta, el interesado puede presentar una **reclamación** ante la **Unidad responsable de accesibilidad** de ese ámbito (art. 13.1).
 - El **contenido accesible** incluye la información **textual y no textual** (imágenes, gráficos), los **documentos y formularios descargables**, el **multimedia pregrabado**, la **interacción bidireccional** y los procesos de **identificación, autenticación, firma y pago**.
+- **Calendario**: el real decreto escalonó sus obligaciones, y las **aplicaciones móviles** fueron las últimas. El plazo de **dos años** desde su entrada en vigor para hacer la **primera revisión de accesibilidad** se fijó para los **sitios web**, no para las aplicaciones móviles, que tenían un calendario posterior (es la trampa del examen de 2019).
+
+La **Directiva (UE) 2016/2102** que traspone parte de la idea de **diseño universal**: que todas las personas puedan usar los productos y servicios, en la mayor medida posible, **sin adaptaciones ni diseño especializado**. Pero el diseño universal **no excluye** los **productos de apoyo** para grupos concretos de personas con discapacidad cuando hagan falta. La Directiva deja **fuera** de su ámbito, entre otros, los sitios y aplicaciones de las **radiodifusoras públicas** y el contenido **multimedia en directo**.
 
 ## WCAG (W3C/WAI)
 Las **WCAG** (*Web Content Accessibility Guidelines*) son las pautas internacionales de accesibilidad del contenido web. Las publica la **WAI** (*Web Accessibility Initiative*), la iniciativa de accesibilidad del **W3C** (el consorcio que hace los estándares web).
@@ -638,6 +760,12 @@ Se organizan en **cuatro principios**, que se recuerdan por las siglas **POUR**:
 - **Operable**: la interfaz debe poder **manejarse**; por ejemplo, todo funciona con el teclado y hay tiempo suficiente para leer.
 - **Comprensible**: la información y el manejo deben **entenderse**: lenguaje claro, comportamiento predecible y ayuda para corregir errores.
 - **Robusto**: el contenido debe funcionar con **distintas tecnologías**, incluidas las de apoyo, como los lectores de pantalla.
+
+Cada principio se desarrolla en **pautas**. Las del principio *perceptible*, que se preguntan por su objetivo, son:
+- **1.1 Alternativas textuales**: dar un texto alternativo a todo contenido no textual. Su criterio **1.1.1 Contenido no textual** es de nivel **A**: quien no ve una imagen que transmite información debe poder percibir su contenido, por ejemplo con un lector de pantalla.
+- **1.2 Medios tempodependientes**: alternativas para el audio y el vídeo (subtítulos, transcripciones, audiodescripción).
+- **1.3 Adaptable**: crear contenido que se pueda presentar de formas distintas sin perder información ni estructura.
+- **1.4 Distinguible**: facilitar a los usuarios **ver y oír** el contenido, incluida la **separación entre el primer plano y el fondo** (contraste suficiente, poder ampliar el texto, sin sonidos que tapen la voz). El **contraste mínimo** de nivel **AA** (criterio 1.4.3) es **4,5:1** para el texto normal y **3:1** para el texto grande; el nivel **AAA** (1.4.6) pide 7:1 y 4,5:1.
 
 Tienen tres **niveles de conformidad**, de menos a más exigente: **A** (lo mínimo), **AA** (el que exige la normativa) y **AAA** (el máximo).
 
@@ -653,7 +781,7 @@ Tienen tres **niveles de conformidad**, de menos a más exigente: **A** (lo mín
 - \`role\`: indica **qué es** un elemento (\`role="button"\`, \`role="dialog"\`).
 
 ## Diseño universal: 7 principios
-El **diseño universal** busca crear productos y entornos que pueda usar **todo el mundo** sin necesidad de adaptarlos. Sus siete principios son:
+El **diseño universal** busca crear productos y entornos que pueda usar **todo el mundo** sin necesidad de adaptarlos. El **RDL 1/2013** (art. 2.l) lo define como concebir **desde el origen** entornos, productos y servicios para que los puedan usar todas las personas en la mayor medida posible, **sin necesidad de adaptación ni diseño especializado**. Las adaptaciones que se hacen después, en un caso concreto, son otra cosa: los **ajustes razonables**. Sus siete principios son:
 1. **Uso equitativo**: útil para personas con capacidades diversas.
 2. **Uso flexible**: se adapta a distintas preferencias y habilidades.
 3. **Uso simple e intuitivo**: fácil de entender sin experiencia previa.
@@ -671,7 +799,7 @@ El **diseño universal** busca crear productos y entornos que pueda usar **todo 
 ## Usabilidad
 La **usabilidad** es la facilidad con la que un usuario consigue lo que quiere en un sistema. Se mide con:
 - Los **10 heurísticos de Nielsen**, principios generales para evaluar una interfaz: **visibilidad del estado del sistema** (el usuario siempre sabe qué está pasando), relación entre el sistema y el mundo real, control y libertad del usuario, consistencia y estándares, **prevención de errores**, reconocer mejor que recordar, flexibilidad y eficiencia de uso, diseño estético y minimalista, ayudar a reconocer, diagnosticar y recuperarse de los errores, y ayuda y documentación.
-- La norma **ISO 9241-11**, que define la usabilidad por tres factores: **eficacia** (conseguir el objetivo), **eficiencia** (con pocos recursos y esfuerzo) y **satisfacción** (que la experiencia resulte agradable).
+- La norma **ISO 9241-11**, que define la usabilidad como el grado en que un producto puede ser usado por usuarios concretos para conseguir objetivos concretos **en un contexto de uso** determinado, medido por tres factores: **eficacia** (conseguir el objetivo), **eficiencia** (con pocos recursos y esfuerzo) y **satisfacción** (que la experiencia resulte agradable).
 - Las **pruebas con usuarios** (observar a usuarios reales mientras usan el sistema) y el ***card sorting*** (los usuarios agrupan tarjetas con los contenidos, lo que ayuda a organizar los menús de forma natural para ellos).
 
 ## Confidencialidad y disponibilidad en el puesto de usuario
@@ -766,6 +894,8 @@ Un **sistema de control de versiones** guarda el **historial de cambios** de los
 - **Centralizados** (**CVS** y **Subversion, SVN**): hay un **único servidor** con el historial, y cada desarrollador solo tiene una copia de trabajo. Sin conexión al servidor no se puede hacer *commit*.
 - **Distribuidos** (**Git** y **Mercurial**): **cada desarrollador tiene una copia completa** del repositorio con todo el historial, y puede trabajar sin conexión. Los cambios se sincronizan después con otros repositorios.
 
+**Los tres estados de un fichero en Git**: **modificado** (*modified*: has cambiado el fichero, pero aún no lo has preparado), **preparado** (*staged*: lo has marcado con \`git add\` para que **entre en el próximo commit**) y **confirmado** (*committed*: ya está guardado en el repositorio local).
+
 **Órdenes básicas de Git**:
 - \`clone\`: copia un repositorio remoto al ordenador.
 - \`add\`: prepara los cambios para el siguiente commit (los pasa al *index*).
@@ -794,7 +924,7 @@ Una metodología de desarrollo dice **cómo se organiza el trabajo** para constr
 - **En V**: una variante de la cascada en la que **cada fase de desarrollo tiene enfrente su nivel de pruebas** (los requisitos se validan con las pruebas de aceptación, el diseño con las de integración…).
 - **Incremental**: el sistema se entrega **por partes**, cada una añadiendo funcionalidad a la anterior.
 - **Por prototipos**: se construye rápidamente una versión de prueba para que el usuario la vea y aclare lo que quiere.
-- **En espiral** (de **Boehm**): **iterativa** y centrada en el **análisis de riesgos**: en cada vuelta de la espiral se planifica, se analizan los riesgos, se desarrolla y se evalúa.
+- **En espiral** (de **Barry Boehm**, 1986): **iterativa** y centrada en el **análisis de riesgos**: en cada vuelta de la espiral se planifica, se analizan los riesgos, se desarrolla y se evalúa.
 - **RUP** (*Rational Unified Process*, Proceso Unificado): **iterativo**, **dirigido por casos de uso** y **centrado en la arquitectura**, con cuatro fases: **inicio**, **elaboración**, **construcción** y **transición**.
 
 **Métrica v3** es la metodología de la **Administración española**. Organiza el trabajo en **procesos**:
@@ -808,6 +938,10 @@ Una metodología de desarrollo dice **cómo se organiza el trabajo** para constr
 
 Además tiene **interfaces**, actividades que acompañan a todos los procesos: **Gestión de proyectos**, **Seguridad**, **Aseguramiento de la calidad** y **Gestión de la configuración**.
 
+Cada tarea de Métrica v3 indica qué **participantes** intervienen. Por ejemplo, la **elaboración de los manuales de usuario** (en el proceso de Construcción, CSI) la hace el **Equipo de Proyecto**.
+
+Para repartir responsabilidades en un proyecto se usa la **matriz RACI**, que para cada tarea indica quién es **R**esponsable (*Responsible*: quien la ejecuta), quién **A**prueba y rinde cuentas (*Accountable*), a quién se **C**onsulta (*Consulted*) y a quién se **I**nforma (*Informed*).
+
 **Ágiles**: priorizan entregar software útil con frecuencia y adaptarse a los cambios. Parten del **Manifiesto Ágil** (2001), que valora más:
 - a los **individuos y su interacción** que los procesos y las herramientas;
 - el **software que funciona** que la documentación exhaustiva;
@@ -815,17 +949,17 @@ Además tiene **interfaces**, actividades que acompañan a todos los procesos: *
 - la **respuesta al cambio** que seguir un plan.
 
 **Scrum**, el marco ágil más usado, trabaja en ciclos cortos llamados **sprints** (de un mes como máximo), al final de cada uno de los cuales hay un incremento del producto que funciona.
-- **Roles**: el **Product Owner** (decide qué se hace y en qué orden, para maximizar el valor del producto), el **Scrum Master** (facilita el proceso y elimina impedimentos) y los **Developers** (construyen el producto).
-- **Eventos**: el **Sprint**; la **Sprint Planning** (se planifica qué se hará en el sprint); la **Daily** (reunión diaria de **15 minutos** para coordinarse); la **Sprint Review** (se **revisa el producto** con los interesados) y la **Sprint Retrospective** (el equipo **revisa cómo ha trabajado** para mejorar).
-- **Artefactos**: el ***Product Backlog*** (la lista priorizada de todo lo que necesita el producto), el ***Sprint Backlog*** (lo que se ha elegido para este sprint) y el **incremento** (lo terminado).
+- **Roles**: según la Guía de Scrum, el **Equipo Scrum** lo forman solo tres: el **Product Owner** (decide qué se hace y en qué orden, para maximizar el valor del producto), el **Scrum Master** (facilita el proceso y elimina impedimentos) y los **Developers** (construyen el producto). Los **stakeholders** (interesados) participan, por ejemplo en la Sprint Review, pero **no forman parte** del equipo.
+- **Eventos**: el **Sprint**; la **Sprint Planning** (se planifica qué se hará en el sprint); la **Daily Scrum** (reunión diaria de **15 minutos** para los **Developers**, que se coordinan); la **Sprint Review** (se **revisa el producto** con los interesados) y la **Sprint Retrospective** (el equipo **revisa cómo ha trabajado** para mejorar).
+- **Artefactos**: el ***Product Backlog*** (la lista priorizada de todo lo que necesita el producto), el ***Sprint Backlog*** (lo que se ha elegido para este sprint) y el **incremento** (lo terminado). Cada artefacto tiene un **compromiso**: el Product Backlog, el **objetivo del producto**; el Sprint Backlog, el **objetivo del Sprint**, y el incremento, la **definición de terminado**. Scrum lo crearon **Ken Schwaber** y Jeff Sutherland.
 
 **Otros enfoques ágiles**:
-- **Kanban**: un **tablero con columnas** (pendiente, en curso, hecho) por las que avanzan las tareas, con un **límite de trabajo en curso** (**WIP**, *Work In Progress*) para no empezar más cosas de las que se pueden terminar.
-- **XP** (programación extrema): **programación en parejas**, **TDD** (*Test-Driven Development*: escribir primero la prueba y luego el código que la supera), **integración continua** y **entregas pequeñas** y frecuentes.
+- **Kanban**: sus dos prácticas principales son **visualizar el trabajo** y **limitar el trabajo en curso**. Usa un **tablero con columnas** (pendiente, en curso, hecho) por las que avanzan las tareas, con un **límite de trabajo en curso** (**WIP**, *Work In Progress*) para no empezar más cosas de las que se pueden terminar.
+- **XP** (programación extrema, creada por **Kent Beck**): **programación en parejas**, **TDD** (*Test-Driven Development*: escribir primero la prueba y luego el código que la supera), **integración continua** y **entregas pequeñas** y frecuentes.
 - **Lean**: **eliminar el desperdicio**, todo lo que no aporta valor al cliente.
 
 ## Integración continua
-- **Integración continua (CI)**: cada desarrollador **integra sus cambios en la rama principal con frecuencia** (varias veces al día), y cada integración lanza **automáticamente la compilación y las pruebas**. Así los fallos se detectan **cuanto antes**, cuando aún es fácil saber qué cambio los provocó.
+- **Integración continua (CI)**: cada desarrollador **integra sus cambios en la rama principal con frecuencia** (según la definición de **Martin Fowler**, **al menos a diario**), y cada integración lanza **automáticamente la compilación y las pruebas**. Así los fallos se detectan **cuanto antes**, cuando aún es fácil saber qué cambio los provocó.
 - **Entrega continua**: además, el software queda siempre **listo para desplegar**, aunque el paso a producción se **aprueba a mano**.
 - **Despliegue continuo**: va un paso más allá: si pasa todas las pruebas, **se despliega solo en producción**, sin intervención humana.
 
@@ -846,7 +980,9 @@ Todo esto va de la mano de **DevOps**, una cultura que **une desarrollo y operac
 - **De sistema**: prueban el sistema completo frente a los requisitos.
 - **De aceptación**: las hace **el usuario** para dar su conformidad.
 - **De regresión**: comprueban que **un cambio no ha roto lo que ya funcionaba**. Se repiten tras cada modificación, por eso conviene automatizarlas.
-- **De rendimiento** (si responde lo bastante rápido) y **de carga** (cómo se comporta con muchos usuarios a la vez).
+- **De rendimiento**: según Métrica v3, determinan que los **tiempos de respuesta** están dentro de los intervalos fijados en las especificaciones. **De carga** o **de sobrecarga**: cómo se comporta el sistema con muchos usuarios a la vez o **en el límite de su capacidad**.
+
+Métrica v3 define con precisión las de **integración**: verifican el **correcto ensamblaje** entre los componentes o subsistemas, que **interactúan correctamente a través de sus interfaces**, tanto internas como externas, cubren la funcionalidad establecida y se ajustan a los requisitos especificados.
 
 **Según si se mira el código**:
 - **Caja blanca**: se diseñan **mirando el código por dentro**, para recorrer sus caminos y condiciones.
@@ -857,8 +993,14 @@ Todo esto va de la mano de **DevOps**, una cultura que **une desarrollo y operac
 - **Selenium**: automatiza pruebas en el **navegador**, simulando a un usuario que hace clic y escribe.
 - **Cucumber**: pruebas **BDD** (*Behavior-Driven Development*), escritas en un lenguaje casi natural del tipo «Dado… Cuando… Entonces…».
 - **TestLink**: **gestión** de los casos de prueba y sus resultados.
-- **Avocado** y **JMeter**: pruebas automatizadas y de **carga**.
+- **Avocado**: un marco de pruebas automatizadas.
+- **JMeter** (de Apache, software libre): pruebas de **carga y estrés**, simulando muchos **usuarios concurrentes**. No es una herramienta de control de versiones, que es la trampa de otra pregunta.
+- **Mockito** (objetos simulados, *mocks*) y **Cactus**: ayudas para las pruebas **unitarias** en Java.
+- Ojo con los intrusos: **OneTrust** no es de pruebas, sino una plataforma de **privacidad y cumplimiento normativo**. **GitLab**, **GitHub** y **Subversion** son de control de versiones, no de pruebas.
 - Para la **calidad del código**: **SonarQube**, **PMD** y los ***linters*** (analizadores que señalan errores de estilo y fallos probables).
+- Para la **seguridad**, durante todo el ciclo de vida se hacen análisis **SAST** (estático), **DAST** (dinámico) y **SCA** (de componentes de terceros), explicados en el tema 8. **S-SDLC** no es un análisis, sino el **ciclo de vida de desarrollo seguro** (*Secure SDLC*); «Secure Software Development Liability Control» es inventado.
+
+Ya en la fase de explotación, la gestión de los servicios TI se apoya en **ITIL**, una **colección de buenas prácticas** para gestionar servicios de tecnologías de la información (se ve en el tema 5 del bloque IV).
 
 ## Construcción y documentación
 - **Herramientas de construcción**: compilan, gestionan las dependencias y empaquetan el proyecto. **Maven** y **Gradle** en Java (\`mvn spring-boot:run\`), **npm** en JavaScript y **dotnet** en .NET.

@@ -6,6 +6,8 @@ import { blocks } from '../src/utils/richtext.js';
 import { esquemaTema, frases, sinGlosas, temaTerminado, bloqueTerminado } from '../src/engine/esquema.js';
 import { Maquetador, runsDe, winAnsi } from '../src/engine/pdf.js';
 import { pdfTema, pdfBloque } from '../src/engine/esquemaPdf.js';
+import { testFicha } from '../src/engine/testFicha.js';
+import { OFICIALES } from './oficiales.js';
 
 test('las frases no se cortan tras una abreviatura ni dentro de la negrita', () => {
   assert.deepEqual(frases('Lo dice el art. 13.2 de la CE. Y **esto. También** sigue. Fin'), [
@@ -24,7 +26,8 @@ test('el esquema quita las glosas sin datos y conserva las que los llevan', () =
 
 test('cada tema tiene un esquema más corto que su ficha, con todos sus apartados y su test', () => {
   for (const t of TEMAS) {
-    const e = esquemaTema(t);
+    const test = testFicha(t, OFICIALES);
+    const e = esquemaTema(t, test);
     const titulos = blocks(t.body).filter((b) => b.type === 'h').map((b) => b.text);
     assert.deepEqual(e.bloques.filter((b) => b.type === 'h').map((b) => b.text), titulos, `${t.id}: apartados`);
     const items = e.bloques.flatMap((b) => (b.type === 'items' ? b.items : []));
@@ -35,15 +38,15 @@ test('cada tema tiene un esquema más corto que su ficha, con todos sus apartado
       assert.ok(it.text.trim(), `${t.id}: viñeta vacía`);
       assert.equal(it.text.split('**').length % 2, 1, `${t.id}: negrita sin cerrar en «${it.text}»`);
     }
-    assert.equal(e.clave.length, t.quiz.length);
-    assert.ok(e.clave.every((c) => c.q && c.a));
+    assert.equal(e.clave.length, test.length);
+    assert.ok(e.clave.every((c) => c.q && c.a && !c.q.includes('\n')));
   }
 });
 
 test('todo el texto de las fichas se puede escribir con las fuentes del PDF', () => {
   const extra = new Set([...'→−←↔≤≥≠⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺']);
   for (const t of TEMAS) {
-    const texto = [t.body, t.short, t.title, ...t.quiz.flatMap((q) => [q.q, ...q.options])].join(' ').replace(/\n/g, ' ');
+    const texto = [t.body, t.short, t.title, ...esquemaTema(t, testFicha(t, OFICIALES)).clave.flatMap((c) => [c.q, c.a])].join(' ').replace(/\n/g, ' ');
     const faltan = [...new Set([...texto].filter((ch) => winAnsi(ch) === null && !extra.has(ch)))];
     assert.deepEqual(faltan, [], `${t.id}: caracteres sin glifo`);
   }
@@ -84,11 +87,11 @@ function comprobarPdf(bytes, nombre) {
 
 test('genera un PDF bien formado para cada tema y cada bloque', () => {
   for (const t of TEMAS) {
-    const paginas = comprobarPdf(pdfTema(t.id), t.id);
+    const paginas = comprobarPdf(pdfTema(t.id, OFICIALES), t.id);
     assert.ok(paginas >= 1 && paginas <= 6, `${t.id}: ${paginas} páginas`);
   }
   for (const b of BLOQUES) {
-    const paginas = comprobarPdf(pdfBloque(b.n, new Date('2026-12-06')), `bloque ${b.n}`);
+    const paginas = comprobarPdf(pdfBloque(b.n, OFICIALES, new Date('2026-12-06')), `bloque ${b.n}`);
     assert.ok(paginas > b.temas.length, `bloque ${b.n}: portada y un tema por página como mínimo`);
   }
 });

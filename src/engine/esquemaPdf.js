@@ -3,6 +3,7 @@
 
 import { BLOQUES, TEMAS } from '../data/temario/index.js';
 import { esquemaTema } from './esquema.js';
+import { testFicha } from './testFicha.js';
 import { A4, Maquetador, anchoTexto, runsDe } from './pdf.js';
 
 // Paleta Gruvbox clara, la del modo día de la web.
@@ -103,10 +104,12 @@ function aviso(m) {
   m.parrafo([{ t: AVISO, i: true }], { cuerpo: 7.5, tinta: GRIS });
 }
 
-export function pdfTema(temaId) {
+// preguntas: las del banco (ALL_QUESTIONS), para incluir en la clave las
+// oficiales del test de cada ficha.
+export function pdfTema(temaId, preguntas = []) {
   const t = TEMAS.find((x) => x.id === temaId);
   if (!t) throw new Error(`No existe el tema ${temaId}`);
-  const e = esquemaTema(t);
+  const e = esquemaTema(t, testFicha(t, preguntas));
   const m = new Maquetador();
   tema(m, e);
   aviso(m);
@@ -115,10 +118,10 @@ export function pdfTema(temaId) {
 
 // Bloque: portada con el índice (y en qué página empieza cada tema) y un
 // tema por página nueva.
-export function pdfBloque(n, hoy = new Date()) {
+export function pdfBloque(n, preguntas = [], hoy = new Date()) {
   const b = BLOQUES.find((x) => x.n === n);
   if (!b) throw new Error(`No existe el bloque ${n}`);
-  const temas = TEMAS.filter((t) => t.bloque === n).map(esquemaTema);
+  const temas = TEMAS.filter((t) => t.bloque === n).map((t) => esquemaTema(t, testFicha(t, preguntas)));
   const m = new Maquetador();
   const empiezan = temas.map((e) => {
     m.nuevaPagina();

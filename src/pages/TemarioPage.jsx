@@ -10,6 +10,7 @@ import RichText from '../components/ui/RichText';
 import ConceptQuiz from '../components/quiz/ConceptQuiz';
 import { NotFound } from './LearnPage';
 import { bloqueTerminado, temaTerminado } from '../engine/esquema.js';
+import { testFicha } from '../engine/testFicha.js';
 
 const questionsOf = (temaId) => ALL_QUESTIONS.filter((q) => q.tema === temaId);
 
@@ -185,7 +186,7 @@ export function TemaPage({ temaId }) {
         </section>
       )}
 
-      <ConceptQuiz key={tema.id} quiz={tema.quiz} done={Boolean(saved?.done)} onComplete={onComplete} />
+      <ConceptQuiz key={tema.id} quiz={testFicha(tema, ALL_QUESTIONS)} done={Boolean(saved?.done)} onComplete={onComplete} />
 
       <EsquemaTema tema={tema} />
 
@@ -218,7 +219,7 @@ function BotonPdf({ tema, bloque, children, className }) {
     setEstado('generando');
     try {
       const m = await import('../engine/esquemaPdf.js');
-      const bytes = tema ? m.pdfTema(tema) : m.pdfBloque(bloque);
+      const bytes = tema ? m.pdfTema(tema, ALL_QUESTIONS) : m.pdfBloque(bloque, ALL_QUESTIONS);
       const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
       const a = document.createElement('a');
       a.href = url;

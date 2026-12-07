@@ -42,6 +42,8 @@ import { DRILL_KINDS, makeExercise } from '../src/engine/drills/index.js';
 import { buildPool } from '../src/engine/repaso/pool.js';
 import { BLOQUEADAS } from '../src/engine/desbloqueo.js';
 import * as SOLUCIONES from '../tests/soluciones.js';
+import { OFICIALES } from '../tests/oficiales.js';
+import { testFicha } from '../src/engine/testFicha.js';
 
 const { values: opciones } = parseArgs({
   options: {
@@ -708,7 +710,7 @@ async function pasada(cdp, base, modo, pantalla) {
       await revisar(ruta);
       const ficha = FICHAS.get(ruta.split('/')[1]);
       if (seccion !== 'temario' || !ficha) continue;
-      const error = await p.llamar(responderQuiz, ficha.quiz.map((q) => q.options[q.answer]));
+      const error = await p.llamar(responderQuiz, testFicha(ficha, OFICIALES).map((q) => q.options[q.answer]));
       if (error || !(await esperar(p, ficha.id))) {
         fallo(ruta, `el test de la ficha no se completa${error ? `: ${error}` : ''}`);
         continue;

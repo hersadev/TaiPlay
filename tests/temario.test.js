@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { TEMAS, BLOQUES } from '../src/data/temario/index.js';
 import { ALL_LESSONS, TRACKS } from '../src/lessons/index.js';
+import { MAX_OFICIALES, MIN_OFICIALES, NO_VALEN_HOY, testFicha } from '../src/engine/testFicha.js';
+import { OFICIALES } from './oficiales.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
@@ -61,5 +63,23 @@ test('cada ficha enlaza al menos una lección', () => {
   for (const tr of TRACKS) {
     const sueltas = tr.lessons.filter((l) => !enlazadas.has(l.id)).map((l) => l.id);
     assert.ok(sueltas.length <= Math.ceil(tr.lessons.length / 2), `${tr.id}: ${sueltas.join(', ')}`);
+  }
+});
+
+test('el test de cada ficha lleva de 2 a 7 preguntas oficiales del TAI libre de su tema', () => {
+  const vistas = new Set();
+  for (const t of TEMAS) {
+    const test = testFicha(t, OFICIALES);
+    assert.deepEqual(test.slice(0, t.quiz.length), t.quiz, `${t.id}: las de comprensión van primero y enteras`);
+    const oficiales = test.filter((q) => q.oficial);
+    assert.ok(oficiales.length >= MIN_OFICIALES && oficiales.length <= MAX_OFICIALES, `${t.id}: ${oficiales.length} oficiales`);
+    for (const q of oficiales) {
+      const o = OFICIALES.find((x) => x.id === q.oficial.id);
+      assert.ok(o && o.tema === t.id && o.partId === 'primera' && !o.annulled && !NO_VALEN_HOY.has(o.id), `${t.id}: ${q.oficial.id}`);
+      assert.equal(q.options[q.answer], o.options['abcd'.indexOf(o.answer)], `${q.oficial.id}: respuesta`);
+      assert.ok(!vistas.has(o.id), `${o.id} repetida`);
+      vistas.add(o.id);
+    }
+    assert.equal(new Set(test.map((q) => q.q)).size, test.length, `${t.id}: enunciados repetidos`);
   }
 });

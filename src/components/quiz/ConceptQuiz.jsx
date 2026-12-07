@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import RichText from '../ui/RichText';
 
 // Test corto de comprobación (lecciones de lectura y fichas del temario).
 // Se puede reintentar cada pregunta hasta acertarla; cuando están todas
-// bien se llama a onComplete una vez.
+// bien se llama a onComplete una vez. Las preguntas con `oficial` son de un
+// examen real: llevan su etiqueta, y su enunciado y su explicación pueden
+// traer formato (código, negrita).
 export default function ConceptQuiz({ quiz, done, onComplete }) {
   const [picks, setPicks] = useState({});
   const allRight = quiz.every((q, i) => picks[i] === q.answer);
@@ -20,9 +23,19 @@ export default function ConceptQuiz({ quiz, done, onComplete }) {
           const pick = picks[i];
           return (
             <li key={q.q}>
-              <p className="mb-2 font-medium text-gray-100">
-                {i + 1}. {q.q}
-              </p>
+              {q.oficial ? (
+                <div className="mb-2">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-yellow-400">Pregunta de examen · {q.oficial.examen}</p>
+                  <div className="flex gap-1.5 font-medium text-gray-100">
+                    <span>{i + 1}.</span>
+                    <RichText text={q.q} className="min-w-0 flex-1 text-gray-100" />
+                  </div>
+                </div>
+              ) : (
+                <p className="mb-2 font-medium text-gray-100">
+                  {i + 1}. {q.q}
+                </p>
+              )}
               <div className="grid gap-2 sm:grid-cols-2">
                 {q.options.map((o, j) => {
                   const chosen = pick === j;
@@ -44,11 +57,17 @@ export default function ConceptQuiz({ quiz, done, onComplete }) {
                   );
                 })}
               </div>
-              {pick !== undefined && (
-                <p className={`mt-2 text-sm ${pick === q.answer ? 'text-green-300' : 'text-red-300'}`}>
-                  {pick === q.answer ? `✓ ${q.why}` : '✗ Prueba otra vez.'}
-                </p>
-              )}
+              {pick !== undefined &&
+                (pick === q.answer && q.oficial ? (
+                  <div className="mt-2 flex gap-1 text-sm text-green-300">
+                    <span>✓</span>
+                    <RichText text={q.why} className="min-w-0 flex-1 text-green-300" />
+                  </div>
+                ) : (
+                  <p className={`mt-2 text-sm ${pick === q.answer ? 'text-green-300' : 'text-red-300'}`}>
+                    {pick === q.answer ? `✓ ${q.why}` : '✗ Prueba otra vez.'}
+                  </p>
+                ))}
             </li>
           );
         })}

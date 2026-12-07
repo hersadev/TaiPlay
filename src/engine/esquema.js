@@ -115,16 +115,26 @@ export function esquemaBloques(body) {
   return out.filter((b) => b.type !== 'items' || b.items.length);
 }
 
+// Los enunciados de examen pueden traer bloques de código (```): en la clave
+// del PDF van en una sola línea, como código en línea.
+const enUnaLinea = (texto) =>
+  texto
+    .replace(/```[^\n]*\n([\s\S]*?)\n?```/g, (_, c) => ` \`${c.replace(/\s*\n\s*/g, ' ').trim()}\` `)
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/[\u2010\u2011]/g, '-') // guiones que no tiene la fuente del PDF
+    .trim();
+
 // El esquema completo de un tema: cabecera, bloques y las preguntas clave de
-// su test con la respuesta correcta.
-export function esquemaTema(tema) {
+// su test con la respuesta correcta (por defecto, solo las de comprensión;
+// la página le pasa el test entero, con las oficiales).
+export function esquemaTema(tema, test = tema.quiz) {
   return {
     id: tema.id,
     etiqueta: `Bloque ${tema.roman} · Tema ${tema.n}`,
     titulo: tema.short,
     subtitulo: tema.title,
     bloques: esquemaBloques(tema.body),
-    clave: tema.quiz.map((q) => ({ q: q.q, a: q.options[q.answer] })),
+    clave: test.map((q) => ({ q: enUnaLinea(q.q), a: enUnaLinea(q.options[q.answer]) })),
   };
 }
 
