@@ -8,6 +8,7 @@ import { firstMeaningful, textOf, elements } from '../engine/web/markup.js';
 import { querySelectorAll, computedStyle, matchComplex } from '../engine/web/css.js';
 import { evaluate, sameResult } from '../engine/web/xpath.js';
 import { drillGoal } from './_drillHelpers.js';
+import { webFrontend, webSeguridad, webAccesibilidad } from './_bloque3.js';
 
 // ── Ayudantes de los objetivos ─────────────────────────────────────────
 
@@ -792,4 +793,7 @@ Escribe una expresión para cada reto: el resultado aparece al momento.`,
     ],
     curiosity: 'XPath también funciona con HTML: en la consola del navegador, $x("//a[@href]") devuelve todos los enlaces de la página. Las herramientas de pruebas como Selenium lo usan para localizar elementos.',
   },
+  webFrontend,
+  webSeguridad,
+  webAccesibilidad,
 ];

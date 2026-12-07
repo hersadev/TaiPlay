@@ -7,6 +7,7 @@
 import { requestsOf } from '../engine/terminal/http.js';
 import { pemOf } from '../engine/terminal/tls.js';
 import { drillGoal } from './_drillHelpers.js';
+import { svCpd, svCorreo } from './_bloque4.js';
 
 const H = '/home/alumno';
 const API = 'https://api.becas.example';
@@ -557,4 +558,6 @@ Un **proxy inverso** (nginx, HAProxy) está al revés: delante de los servidores
       { q: '¿Qué organismo asigna los números de puerto y los bloques de direcciones IP?', options: ['El W3C', 'La IANA', 'El IETF', 'El ETSI'], answer: 1, why: 'La IANA (bajo la ICANN) asigna puertos, bloques de IP y gestiona la zona raíz del DNS.' },
     ],
   },
+  svCorreo,
+  svCpd,
 ];

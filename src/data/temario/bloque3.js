@@ -6,7 +6,7 @@ export const bloque3 = [
     short: 'Modelado de datos y normalización',
     title:
       'Modelado de datos, metodologías y reglas. Entidades, atributos y relaciones. Diseño de bases de datos. Diseño lógico y físico. El modelo lógico relacional. Normalización.',
-    lessons: ['bd-modelo', 'bd-normalizacion', 'sql-crear'],
+    lessons: ['bd-modelo', 'bd-normalizacion', 'sql-crear', 'bd-er-metrica'],
     body: `## Fases del diseño
 Diseñar una base de datos es pasar de la realidad que se quiere representar a unas tablas concretas en un SGBD. Se hace en tres fases, de lo más abstracto a lo más concreto:
 1. **Diseño conceptual**: se representa la realidad con el modelo **Entidad/Relación** (propuesto por **Chen** en 1976), un diagrama que muestra qué «cosas» hay y cómo se relacionan. Es **independiente del SGBD**: no dice nada de tablas ni de Oracle o MySQL.
@@ -104,7 +104,7 @@ Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el te
     short: 'Lenguajes de programación',
     title:
       'Lenguajes de programación. Representación de tipos de datos. Operadores. Instrucciones condicionales. Bucles y recursividad. Procedimientos, funciones y parámetros. Vectores y registros. Estructura de un programa.',
-    lessons: ['f-programar', 'pg-js-tipos', 'pg-js-control', 'pg-js-funciones', 'pg-java', 'pg-csharp'],
+    lessons: ['f-programar', 'pg-js-tipos', 'pg-js-control', 'pg-js-funciones', 'pg-java', 'pg-csharp', 'pg-lenguajes'],
     body: `## Clasificaciones de los lenguajes
 **Según cómo se ejecutan**:
 - **Compilados** (C, C++, Go): un **compilador** traduce todo el programa a código máquina **antes** de ejecutarlo. El resultado es rápido, pero hay que compilar para cada plataforma.
@@ -199,7 +199,7 @@ Una operación **asíncrona** es la que tarda (leer un fichero, llamar a una API
     id: 'B3T03',
     short: 'SQL, procedimientos y disparadores',
     title: 'Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.',
-    lessons: ['sql-select', 'sql-filtros', 'sql-modificar', 'sql-crear', 'sql-join', 'sql-agrupar', 'sql-subconsultas', 'sql-transacciones'],
+    lessons: ['sql-select', 'sql-filtros', 'sql-modificar', 'sql-crear', 'sql-join', 'sql-agrupar', 'sql-subconsultas', 'sql-transacciones', 'sql-fabricantes'],
     body: `## Sentencias básicas
 SQL es el lenguaje estándar de las bases de datos relacionales. Este ejemplo crea una tabla, inserta una fila, la modifica, la borra y hace una consulta:
 \`\`\`
@@ -460,7 +460,7 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
     short: 'Jakarta EE y .NET',
     title:
       'Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.',
-    lessons: ['jk-plataformas', 'jk-equivalencias', 'jk-maven', 'jk-dotnet', 'jk-java-codigo', 'jk-dotnet-codigo', 'pg-java', 'pg-csharp'],
+    lessons: ['jk-plataformas', 'jk-equivalencias', 'jk-maven', 'jk-dotnet', 'jk-java-codigo', 'jk-dotnet-codigo', 'pg-java', 'pg-csharp', 'pg-lenguajes'],
     body: `## Java / Jakarta EE
 **Cómo se ejecuta Java**:
 - El código fuente se compila a **bytecode**, un código intermedio que ejecuta la **JVM** (*Java Virtual Machine*, máquina virtual de Java). Por eso un programa Java funciona en cualquier sistema que tenga JVM.
@@ -610,7 +610,7 @@ Un **servicio web** es un servicio que se ofrece a través de la red usando prot
 - Los servicios SOAP se describen con **WSDL** (*Web Services Description Language*), un documento XML que hace de **contrato**: qué operaciones ofrece, qué parámetros reciben y dónde está el servicio. WSDL 2.0 describe el servicio partiendo de un **modelo abstracto** de lo que ofrece (interfaces y operaciones) y lo concreta después con los protocolos y direcciones reales. Respecto a WSDL 1.1 cambiaron los nombres: **portType** pasó a llamarse **interface** (las operaciones abstractas) y **port** pasó a ser **endpoint** (la dirección concreta); **binding** sigue indicando el protocolo y el formato, y el elemento **message** desapareció (los mensajes se describen con tipos de XML Schema).
 - En su día se publicaban en **UDDI**, un registro de servicios que hoy apenas se usa. UDDI es cosa de SOAP, **no de REST**. Como alternativa más sencilla y descentralizada a UDDI para **descubrir** servicios surgió **WSIL** (*Web Services Inspection Language*): cada sitio publica un fichero con la lista de sus servicios.
 - Su seguridad se apoya en **WS-Security**, que permite **firmar y cifrar** los propios mensajes (no solo el canal).
-- **Generar el código a partir del WSDL**: no hace falta programar a mano el cliente de un servicio SOAP. En Java, **\`wsimport -p paquete fichero.wsdl\`** genera las clases cliente de **JAX-WS** a partir del WSDL (\`-p\` indica el paquete Java; la herramienta venía en el JDK hasta la versión 8). Sus «primas», que salen como opciones falsas: **\`wsgen\`** hace lo contrario (genera los artefactos a partir de una **clase Java**), **\`xjc\`** genera clases JAXB a partir de un **XSD** y **\`schemagen\`** genera un XSD a partir de clases. Frameworks como **Apache CXF** (crear y consumir servicios SOAP y REST en Java) hacen lo mismo con sus propias herramientas. Apache Flink (procesamiento de flujos de datos), Xalan (XSLT) y Xerces (analizador XML) no generan clientes.
+- **Generar el código a partir del WSDL**: no hace falta programar a mano el cliente de un servicio SOAP. En Java, **\`wsimport -p paquete fichero.wsdl\`** genera las clases cliente de **JAX-WS** a partir del WSDL (\`-p\` indica el paquete Java; la herramienta venía en el JDK hasta que **Java 11** retiró los módulos de Java EE; hoy se obtiene con la implementación de Jakarta XML Web Services). Sus «primas», que salen como opciones falsas: **\`wsgen\`** hace lo contrario (genera los artefactos a partir de una **clase Java**), **\`xjc\`** genera clases JAXB a partir de un **XSD** y **\`schemagen\`** genera un XSD a partir de clases. Frameworks como **Apache CXF** (crear y consumir servicios SOAP y REST en Java) hacen lo mismo con sus propias herramientas. Apache Flink (procesamiento de flujos de datos), Xalan (XSLT) y Xerces (analizador XML) no generan clientes.
 - Alrededor de SOAP hay toda una familia de especificaciones cuyo nombre empieza por **WS-**, muchas de **OASIS** (un consorcio de estándares): **WS-SecureConversation** establece y comparte **contextos de seguridad** entre las partes y obtiene de ellos las **claves** para proteger muchos mensajes seguidos; **WS-Addressing** indica a quién va dirigido cada mensaje y adónde responder; **WS-Policy** expresa las políticas (requisitos) de un servicio.
 - Para enviar datos **binarios** (una imagen, un PDF) sin convertirlos a texto, existe **XOP** (*XML-binary Optimized Packaging*): el documento XML y sus partes binarias viajan juntos en un **XOP Package**, y en el XML queda solo una referencia a cada parte. **MTOM** es su aplicación a SOAP.
 
@@ -689,7 +689,7 @@ Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: enví
     short: 'Aplicaciones web: HTML, CSS, JS y XML',
     title:
       'Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.',
-    lessons: ['web-estructura', 'web-formularios', 'web-semantica', 'web-selectores', 'web-especificidad', 'web-css', 'web-xml', 'web-dtd', 'web-xsd', 'web-xpath'],
+    lessons: ['web-estructura', 'web-formularios', 'web-semantica', 'web-selectores', 'web-especificidad', 'web-css', 'web-xml', 'web-dtd', 'web-xsd', 'web-xpath', 'web-frontend', 'web-seguridad'],
     body: `## HTML
 **HTML** es el lenguaje que describe la **estructura** y el **contenido** de una página web mediante **etiquetas** (\`<p>\` para un párrafo, \`<a>\` para un enlace). La estructura básica de un documento es:
 - \`<!DOCTYPE html>\`, que va en la **primera línea**, antes de \`<html>\`, e indica al navegador que el documento es HTML5.
@@ -846,7 +846,7 @@ En el mundo **Apple** se desarrolla con **Xcode**, en **Swift**, y la interfaz c
     short: 'Accesibilidad, usabilidad y seguridad en el desarrollo',
     title:
       'Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.',
-    lessons: ['web-semantica', 'web-formularios', 'sg-bastionado'],
+    lessons: ['web-semantica', 'web-formularios', 'sg-bastionado', 'web-accesibilidad'],
     body: `## Normas
 La **accesibilidad** es que las webs y apps las puedan usar **todas las personas**, incluidas las que tienen alguna discapacidad (visual, auditiva, motora o cognitiva): que un ciego pueda navegar con un lector de pantalla o que alguien que no puede usar el ratón llegue a todo con el teclado.
 
@@ -1000,7 +1000,7 @@ El **ENS** lo recoge en dos medidas:
     short: 'Repositorios, metodologías, pruebas y Git',
     title:
       'Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.',
-    lessons: ['git-primeros-pasos', 'git-cambios', 'git-ramas', 'git-conflictos', 'git-rebase', 'git-deshacer', 'git-remoto', 'git-interior'],
+    lessons: ['git-primeros-pasos', 'git-cambios', 'git-ramas', 'git-conflictos', 'git-rebase', 'git-deshacer', 'git-remoto', 'git-interior', 'pg-pruebas', 'pg-gestion'],
     body: `## Control de versiones
 Un **sistema de control de versiones** guarda el **historial de cambios** de los ficheros de un proyecto: quién cambió qué, cuándo y por qué. Permite volver a versiones anteriores, trabajar varias personas a la vez sin pisarse y desarrollar en paralelo con **ramas**.
 

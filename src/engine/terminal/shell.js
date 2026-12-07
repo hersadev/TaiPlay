@@ -104,6 +104,11 @@ export function createShell(setup = {}) {
     net: DEFAULT_NET(),
     firewall: defaultFirewall(),
     sysctl: defaultSysctl(),
+    // SELinux: etiqueta (tipo) de las rutas que importan y denegaciones AVC
+    // que se han registrado en /var/log/audit/audit.log.
+    selinux: { mode: 'Enforcing', labels: {}, denials: [] },
+    // Reglas de auditd (auditctl -w) y los eventos que han dejado.
+    audit: { rules: [], events: [] },
     docker: { images: [], containers: [], networks: [] },
     storage: defaultStorage(),
     journal: defaultJournal(),

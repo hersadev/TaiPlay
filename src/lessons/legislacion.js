@@ -8,7 +8,7 @@
 //     las tarjetas (engine/repaso/pool.js). Se supera con un 80 %.
 
 import { bloque1 } from './_bloque1.js';
-import { empleo, igualdad, firma, datos, sedes } from './_bloque1b.js';
+import { empleo, igualdad, firma, datos, sedes, esquemas } from './_bloque1b.js';
 
 const [constitucion, instituciones, procedimiento] = bloque1;
 
@@ -20,6 +20,7 @@ export const legislacion = [
   firma,
   datos,
   procedimiento,
+  esquemas,
   sedes,
   {
     id: 'lg-repaso',

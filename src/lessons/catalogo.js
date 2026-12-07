@@ -15,6 +15,18 @@ export const CATALOGO = {
       "type": "concept"
     },
     {
+      "id": "f-arquitectura",
+      "title": "Cómo se diseña un procesador: Von Neumann, Harvard, CISC, RISC y Flynn",
+      "summary": "Las arquitecturas que el examen pregunta por su nombre: dónde están los programas y los datos, cuántas instrucciones tiene el procesador y cómo se clasifican las máquinas paralelas.",
+      "type": "concept"
+    },
+    {
+      "id": "f-perifericos",
+      "title": "Conectores, pantallas e impresión: las cifras que se preguntan",
+      "summary": "USB, Thunderbolt, Lightning, HDMI y SATA; resoluciones y paneles de pantalla; el códec AV1 y el protocolo de impresión IPP.",
+      "type": "concept"
+    },
+    {
       "id": "f-bases",
       "title": "Practica: binario, octal, hexadecimal y bits",
       "summary": "Cambios de base y operaciones AND, OR, XOR y desplazamientos, generados al azar.",
@@ -33,6 +45,12 @@ export const CATALOGO = {
       "type": "concept"
     },
     {
+      "id": "f-moviles",
+      "title": "Sistemas operativos de escritorio y móviles: Windows, macOS, Android e iOS",
+      "summary": "Procesos de 32 y 64 bits en Windows, las versiones de macOS, y cómo funcionan por dentro Android (dex, NDK, HAL, capas) e iOS (sandboxing).",
+      "type": "concept"
+    },
+    {
       "id": "f-redes",
       "title": "Redes: IP, máscaras y el modelo OSI",
       "summary": "Cómo se comunican los equipos y cómo calcular subredes (cae siempre).",
@@ -42,6 +60,12 @@ export const CATALOGO = {
       "id": "f-programar",
       "title": "¿Qué es programar?",
       "summary": "Variables, condiciones, bucles y lógica booleana, sin instalar nada.",
+      "type": "concept"
+    },
+    {
+      "id": "f-estructuras",
+      "title": "Estructuras de datos, algoritmos y formatos de fichero",
+      "summary": "Arrays, pilas y colas; árboles (recorridos, 2-3-4, rojo-negro); ordenación, voraces y Dijkstra; y las reglas de JSON, CSV y PDF.",
       "type": "concept"
     }
   ],
@@ -91,7 +115,7 @@ export const CATALOGO = {
     {
       "id": "lx-sistema",
       "title": "Administrar el servidor web01",
-      "summary": "Exactamente lo que preguntan los supuestos: uname, systemctl, ss, ip route y tar.",
+      "summary": "Exactamente lo que preguntan los supuestos: uname, hostname, systemctl, ss, ip route y tar, más init, UID y VirtualHost.",
       "type": "terminal"
     },
     {
@@ -184,6 +208,12 @@ export const CATALOGO = {
       "id": "win-sfc",
       "title": "Reparar Windows: sfc y DISM",
       "summary": "sfc /scannow, por qué a veces no puede reparar y DISM /RestoreHealth (examen 2024).",
+      "type": "powershell"
+    },
+    {
+      "id": "win-iis",
+      "title": "El servidor web IIS y la red desde la consola",
+      "summary": "net start, iisreset y las copias de configuración con appcmd; route print, rutas persistentes con route -p y la caché ARP.",
       "type": "powershell"
     }
   ],
@@ -321,6 +351,12 @@ export const CATALOGO = {
       "title": "Gestión de red y de dispositivos: monitorización, MDM e ITSM",
       "summary": "Nagios, Check_MK y Datadog; BYOD, COPE, enrolamiento y Jamf Now; Remedy como ITSM. Empareja cada uno con lo que es.",
       "type": "match"
+    },
+    {
+      "id": "rd-acceso-seguro",
+      "title": "Acceso seguro a la red: VPN, wifi, perímetro y enrutamiento",
+      "summary": "VPN de nivel de enlace y sus RFC, MACsec, WPA3-Enterprise y WPS, portal cautivo, doble factor, WAF e IPS de tipo NBA; y además CG-NAT y los protocolos de vector de distancia.",
+      "type": "concept"
     }
   ],
   "bbdd": [
@@ -331,10 +367,22 @@ export const CATALOGO = {
       "type": "concept"
     },
     {
+      "id": "bd-er-metrica",
+      "title": "El modelo E/R extendido y los diagramas de flujo de datos de Métrica v3",
+      "summary": "Entidad, atributo, dominio, cardinalidad; generalización, especialización, agregación y asociación; los símbolos del diagrama; los DFD y la desnormalización.",
+      "type": "concept"
+    },
+    {
       "id": "bd-normalizacion",
       "title": "Practica: dependencias, claves y formas normales",
       "summary": "Cierres de atributos, claves candidatas y la forma normal de relaciones al azar, con la explicación.",
       "type": "drill"
+    },
+    {
+      "id": "bd-no-relacionales",
+      "title": "Más allá del modelo relacional: NoSQL, grafos y bases de datos de objetos",
+      "summary": "Las doce reglas de Codd, los cuatro tipos de NoSQL (con Neo4j y Cypher) y las bases de datos orientadas a objetos: OID, colecciones, OQL y su manifiesto.",
+      "type": "concept"
     },
     {
       "id": "sql-select",
@@ -383,6 +431,12 @@ export const CATALOGO = {
       "title": "Transacciones y disparadores",
       "summary": "BEGIN, ROLLBACK y COMMIT para deshacer errores, y triggers que se ejecutan solos.",
       "type": "sql"
+    },
+    {
+      "id": "sql-fabricantes",
+      "title": "El SQL de cada fabricante: Oracle, SQL Server y MySQL",
+      "summary": "Familias de órdenes (DDL, DML, DCL, TCL), DROP frente a DELETE, PL/SQL y T-SQL, procedimientos de SQL Server, INSTR de Oracle, DBCC CHECKIDENT y AUTO_INCREMENT.",
+      "type": "concept"
     }
   ],
   "programacion": [
@@ -445,6 +499,24 @@ export const CATALOGO = {
       "title": "Principios de diseño: SOLID, GRASP, acoplamiento y cohesión",
       "summary": "Los cinco principios SOLID, GRASP y los tipos de acoplamiento y cohesión del diseño modular.",
       "type": "match"
+    },
+    {
+      "id": "pg-lenguajes",
+      "title": "Lenguajes para cada capa: sobrecarga, Python, Go y librerías de Java",
+      "summary": "Funciones sobrecargadas, qué lenguajes son de backend, cómo se escriben los bloques y las colecciones en Python, sus frameworks y las librerías de Apache para Java.",
+      "type": "concept"
+    },
+    {
+      "id": "pg-pruebas",
+      "title": "Pruebas, calidad del código e integración continua",
+      "summary": "Los tipos de pruebas de Métrica v3; herramientas de pruebas (NUnit, Jest, Selenium, JMeter…), de calidad (SonarQube, PMD, Prettier) y de seguridad (SAST, DAST, SCA); Jenkins, Spring Boot y el README.",
+      "type": "concept"
+    },
+    {
+      "id": "pg-gestion",
+      "title": "Organizar el trabajo: Scrum, la matriz RACI e ITIL",
+      "summary": "Los roles y los eventos de Scrum (con la retrospectiva), qué significa cada letra de RACI y qué es ITIL.",
+      "type": "concept"
     }
   ],
   "jakarta": [
@@ -551,6 +623,24 @@ export const CATALOGO = {
       "title": "Consultas XPath",
       "summary": "Rutas, //, @atributos, predicados [ ], funciones (count, sum, last, not, contains) y ejes.",
       "type": "web"
+    },
+    {
+      "id": "web-frontend",
+      "title": "El frontal web: navegadores, frameworks, Angular y expresiones regulares",
+      "summary": "Qué ejecuta el navegador y con qué motor, frameworks y preprocesadores, renderizado en el servidor, Angular (enlaces y pipes), PHP, vídeo en HTML5 y cómo leer una expresión regular.",
+      "type": "concept"
+    },
+    {
+      "id": "web-seguridad",
+      "title": "Ataques a aplicaciones web y cómo se evitan",
+      "summary": "Inyección SQL, XSS y CSRF; validar y escapar los datos; y las cabeceras de seguridad, como X-Content-Type-Options: nosniff.",
+      "type": "concept"
+    },
+    {
+      "id": "web-accesibilidad",
+      "title": "Accesibilidad web: la norma, las pautas y los atributos ARIA",
+      "summary": "El RD 1112/2018 y la Directiva 2016/2102; WCAG y sus cuatro principios; ATAG y UAAG; aria-expanded y aria-live; validadores y Material Design.",
+      "type": "concept"
     }
   ],
   "servicios": [
@@ -606,6 +696,18 @@ export const CATALOGO = {
       "id": "sw-internet",
       "title": "Internet: organismos, servicios y protocolos",
       "summary": "IETF, W3C, ICANN e IANA; los RFC; FTP y sus modos; proxies y cachés; y la evolución de HTTP.",
+      "type": "concept"
+    },
+    {
+      "id": "sv-correo",
+      "title": "El correo electrónico y la composición de microservicios",
+      "summary": "Qué protocolo actúa en cada tramo de un correo (SMTP, POP3, IMAP), el saludo HELO de Postfix y la coreografía y la orquestación de microservicios.",
+      "type": "concept"
+    },
+    {
+      "id": "sv-cpd-almacenamiento",
+      "title": "El CPD, el almacenamiento y las copias de seguridad",
+      "summary": "Niveles Tier y zonas de TIA-942; DAS, NAS y SAN; thin provisioning; VDI; copias completas, incrementales y diferenciales, la regla 3-2-1, snapshots y VTL; RMAN y V$VERSION en Oracle.",
       "type": "concept"
     }
   ],
@@ -733,6 +835,18 @@ export const CATALOGO = {
       "title": "Las herramientas del CCN-CERT",
       "summary": "LUCIA, EMMA, CLAUDIA, PILAR, INES… Empareja cada nombre con su función.",
       "type": "match"
+    },
+    {
+      "id": "sg-selinux",
+      "title": "SELinux, reglas enriquecidas y auditoría en RHEL",
+      "summary": "Un nginx que no arranca por SELinux (getenforce, sealert, restorecon), firewall-cmd con --zone y --add-rich-rule, y auditd para vigilar ficheros.",
+      "type": "terminal"
+    },
+    {
+      "id": "sg-cripto",
+      "title": "Criptografía y firma: algoritmos, formatos y fortaleza mínima",
+      "summary": "Cifrado simétrico y asimétrico (RSA, ECDSA, ElGamal, GOST), cómo se calcula una firma digital, los formatos XAdES, CAdES y PAdES, la fortaleza de 112 bits del CCN, BitLocker y las metodologías de riesgos.",
+      "type": "concept"
     }
   ],
   "legislacion": [
@@ -776,6 +890,12 @@ export const CATALOGO = {
       "id": "lg-procedimiento",
       "title": "El procedimiento administrativo y la Ley 39/2015",
       "summary": "Qué es un procedimiento, quién es interesado, plazos, silencio, registros, notificaciones y recursos.",
+      "type": "concept"
+    },
+    {
+      "id": "lg-esquemas",
+      "title": "Los dos esquemas: seguridad (ENS) e interoperabilidad (ENI)",
+      "summary": "Categorías y dimensiones del ENS, sus roles y sus tres marcos de medidas; las normas técnicas del ENI y el intercambio de datos con SCSP.",
       "type": "concept"
     },
     {

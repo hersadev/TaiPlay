@@ -19,7 +19,7 @@ export const TERMINAL = {
   'lx-copiar': ['cp config.txt copia_seguridad/', 'mv borrador.txt informe.txt', 'echo "uno" > diario.txt', 'echo "dos" >> diario.txt'],
   'lx-buscar': ['grep ERROR app.log', 'grep ERROR app.log | wc -l', 'grep ERROR app.log > errores.txt', 'find /etc -name "*.conf"'],
   'lx-permisos': ['ls -l', 'chmod +x backup.sh', './backup.sh', 'chmod 600 claves.txt', 'sudo touch /etc/taiplay.conf'],
-  'lx-sistema': ['uname -r', 'sudo systemctl enable nginx', 'sudo systemctl start nginx', 'ss -ltn', 'ip route get 10.30.20.30', 'tar -czf config_backup.tar.gz /srv/app/config/'],
+  'lx-sistema': ['uname -r', 'hostname -f', 'sudo systemctl enable nginx', 'sudo systemctl start nginx', 'ss -ltn', 'ip route get 10.30.20.30', 'tar -czf config_backup.tar.gz /srv/app/config/'],
   'dk-imagenes': ['docker images', 'docker pull hello-world', 'docker pull nginx', 'docker images'],
   'dk-primer': ['docker run hello-world', 'docker ps -a', 'docker run -it ubuntu bash', 'ls', 'exit'],
   'dk-servicios': ['docker run -d --name web -p 8080:80 nginx', 'docker ps', 'docker logs web'],
@@ -29,6 +29,18 @@ export const TERMINAL = {
     const id = fila.slice(0, 4);
     return [`docker kill ${id}`, 'docker stop web', `docker rm web ${id}`, 'docker rmi nginx'];
   },
+  'sg-selinux': [
+    'getenforce',
+    'sudo systemctl start nginx',
+    'sudo sealert -a /var/log/audit/audit.log',
+    'sudo restorecon -Rv /var/www/html',
+    'sudo systemctl start nginx',
+    'firewall-cmd --zone=public --list-services',
+    `sudo firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port port="3306" protocol="tcp" accept'`,
+    'sudo firewall-cmd --reload',
+    'sudo auditctl -w /etc/passwd -p wa -k cuentas',
+    'sudo ausearch -k cuentas',
+  ],
   'sg-bastionado': [
     'find /srv -perm -o+w',
     'sudo chmod o-w config/db.conf public/subir.php',
@@ -336,6 +348,19 @@ export const POWERSHELL = {
     'net accounts /minpwlen:12 /maxpwage:90',
   ],
   'win-sfc': ['sfc /scannow', 'DISM /Online /Cleanup-Image /RestoreHealth', 'sfc /scannow'],
+  'win-iis': [
+    'net start',
+    'iisreset',
+    '!appcmd create backup "BackupManual"',
+    'appcmd add backup "BackupManual"',
+    'appcmd list backup',
+    '!route show',
+    'route print',
+    '!route -p add 10.0.5.0 mask 255.255.255.0 10.0.5.150',
+    'route -p add 10.0.5.0 mask 255.255.255.0 10.30.20.150',
+    'arp -a',
+    'arp -d',
+  ],
 };
 
 // Solución de referencia de cada práctica web: lo que el alumno acabaría

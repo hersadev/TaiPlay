@@ -336,11 +336,22 @@ Hay carpetas del sistema, como \`/etc\`, donde solo puede escribir **root**, el 
     id: 'lx-sistema',
     type: 'terminal',
     title: 'Administrar el servidor web01',
-    summary: 'Exactamente lo que preguntan los supuestos: uname, systemctl, ss, ip route y tar.',
+    summary: 'Exactamente lo que preguntan los supuestos: uname, hostname, systemctl, ss, ip route y tar, más init, UID y VirtualHost.',
     body: `Eres el técnico de sistemas del **supuesto II de 2025**: el servidor **web01** (con RHEL 8.8, Red Hat Enterprise Linux, y situado en la **DMZ**, la zona de la red que da servicio hacia fuera) tiene que servir la web con **nginx**, un servidor web. Cada objetivo de esta práctica corresponde a una pregunta real de aquel examen.
 
 ## La versión del kernel: uname
 Cuando se publica una vulnerabilidad que afecta a cierta versión del kernel de Linux, lo primero es saber cuál tiene tu servidor. \`uname\` muestra información del sistema, y su opción \`-r\` (*release*) muestra **la versión del kernel**: \`uname -r\` → \`4.18.0-477.el8.x86_64\`. Otras opciones: \`-o\` muestra el nombre del sistema operativo y \`-a\`, todo junto.
+
+## El nombre del equipo: hostname
+\`hostname\` a secas muestra el nombre del equipo (web01). Sus opciones caen en los supuestos:
+- **\`hostname -f\`** muestra el **FQDN** (*Fully Qualified Domain Name*, el nombre completo cualificado): el nombre del equipo **con su dominio**, como web01.tai.local o web01.ministerio.es. Es el nombre que identifica al equipo sin ambigüedad en toda la red.
+- \`hostname -s\` muestra el nombre **corto**, sin el dominio (web01), y \`hostname -d\` solo el dominio.
+- \`hostname -I\` muestra **todas sus direcciones IP**.
+
+Las opciones falsas del examen («la forma abreviada», «el formato del nombre», «la función de resolución») se descartan sabiendo que la **f** es de *fully qualified*.
+
+## Usuarios, grupos y el proceso init
+Cada usuario de un sistema UNIX o Linux tiene un número, el **UID** (*User ID*), y cada grupo el suyo, el **GID** (*Group ID*): el sistema trabaja con esos números, y los nombres son solo para las personas. El **administrador** se llama **root** y su UID es el **0**. El primer proceso que arranca el kernel al encender el equipo es **init**, con el **PID 1**: es el padre de todos los demás y el que pone en marcha los servicios. En RHEL y en casi todas las distribuciones actuales, init es **systemd**. Por eso es falso que «init sea el proceso de arranque de un usuario»: arranca el sistema entero, no la sesión de nadie.
 
 ## Los servicios: systemctl
 Un **servicio** (o demonio) es un programa que funciona en segundo plano, sin ventana, esperando peticiones: el servidor web, la base de datos, el SSH. En las distribuciones actuales los gestiona **systemd**, y se manejan con la orden \`systemctl\` seguida de una acción y del nombre del servicio:
@@ -363,7 +374,17 @@ La **tabla de rutas** dice por dónde debe salir cada paquete según su destino.
 - **z**: comprimirlo con gzip, por eso el resultado acaba en \`.tar.gz\`;
 - **f**: el siguiente argumento es el nombre del fichero que se crea.
 
-\`tar -czf config_backup.tar.gz /srv/app/config/\` crea la copia de esa carpeta. Fíjate en el orden: **primero el fichero destino** y después lo que se copia.`,
+\`tar -czf config_backup.tar.gz /srv/app/config/\` crea la copia de esa carpeta. Fíjate en el orden: **primero el fichero destino** y después lo que se copia. Es la misma respuesta que la del supuesto de 2019, que pedía la copia comprimida con gzip de la carpeta de un usuario: \`tar -czf TEMAS.tar.gz /home/opositor/temas/\`. Las opciones falsas cambiaban la **c** por la **x** (eso **extrae**), ponían la **j** (que comprime con **bzip2**, no con gzip) o daban la vuelta al orden de los argumentos. Para ver qué hay dentro de una copia sin extraerla se usa la **t**: \`tar -tzf TEMAS.tar.gz\`.
+
+## Varios dominios en un servidor: VirtualHost
+Un mismo servidor web puede servir **varias webs con dominios distintos**: son los **hosts virtuales**. En **Apache 2.4** cada uno se declara con un bloque **\`<VirtualHost>\`**, con el dominio que atiende (\`ServerName\`) y la carpeta de sus páginas (\`DocumentRoot\`):
+\`\`\`
+<VirtualHost *:80>
+    ServerName intranet.sgi.es
+    DocumentRoot /var/www/intranet
+</VirtualHost>
+\`\`\`
+Apache mira el nombre que pide el navegador (la cabecera Host de HTTP) y elige el bloque que le corresponde. «VirtualMachine», «VirtualDomain» o «VirtualIp» no son directivas de Apache. En nginx, lo mismo se consigue con varios bloques \`server\`, cada uno con su \`server_name\`.`,
     setup: {
       cwd: H,
       files: {
@@ -373,19 +394,20 @@ La **tabla de rutas** dice por dónde debe salir cada paquete según su destino.
     },
     objectives: [
       { label: 'Consulta la versión del kernel', check: ranCmd('uname', (a) => a.includes('-r') || a.includes('-a')) },
+      { label: 'Muestra el nombre completo cualificado (FQDN) del servidor', check: ranCmd('hostname', (a) => a.includes('-f') || a.includes('--fqdn')) },
       { label: 'Haz que nginx arranque automáticamente al iniciar el servidor', check: serviceIs('nginx', { enabled: true }) },
       { label: 'Arranca nginx ahora y comprueba que escucha en el puerto 80 (ss -ltn)', check: all(serviceIs('nginx', { active: true }), ranCmd('ss', (a) => a.slice(1).some((x) => x.includes('l')))) },
       { label: 'Averigua por qué ruta llega web01 a db01 (10.30.20.30)', check: ranCmd('ip', (a) => a.includes('get') && a.includes('10.30.20.30')) },
       { label: 'Haz una copia config_backup.tar.gz de /srv/app/config/', check: all(exists(`${H}/config_backup.tar.gz`, 'file'), fileContains(`${H}/config_backup.tar.gz`, 'TARGZ:')) },
     ],
     hints: [
-      'uname -r',
+      'uname -r · hostname -f',
       'sudo systemctl enable nginx',
       'sudo systemctl start nginx y después ss -ltn',
       'ip route get 10.30.20.30',
       'tar -czf config_backup.tar.gz /srv/app/config/',
     ],
-    exam: ['tai2024A-S2-10', 'tai2025A-S2-5', 'tai2025A-S2-6', 'tai2025A-S2-11', 'tai2025A-S2-13', 'tai2025A-S2-15', 'tai2025X-S2-10'],
+    exam: ['tai2024A-S2-10', 'tai2025A-S2-5', 'tai2025A-S2-6', 'tai2025A-S2-11', 'tai2025A-S2-13', 'tai2025A-S2-15', 'tai2025X-S2-10', 'tai2025X-S2-3', 'tai2019-S2-9', 'tai2022-P62', 'tai2022-S2-16'],
   },
   {
     id: 'lx-procesos',

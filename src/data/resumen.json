@@ -16,6 +16,14 @@
           "title": "Bits, bytes y sistemas de numeración"
         },
         {
+          "id": "f-arquitectura",
+          "title": "Cómo se diseña un procesador: Von Neumann, Harvard, CISC, RISC y Flynn"
+        },
+        {
+          "id": "f-perifericos",
+          "title": "Conectores, pantallas e impresión: las cifras que se preguntan"
+        },
+        {
           "id": "f-bases",
           "title": "Practica: binario, octal, hexadecimal y bits"
         },
@@ -28,12 +36,20 @@
           "title": "El sistema operativo, archivos y carpetas"
         },
         {
+          "id": "f-moviles",
+          "title": "Sistemas operativos de escritorio y móviles: Windows, macOS, Android e iOS"
+        },
+        {
           "id": "f-redes",
           "title": "Redes: IP, máscaras y el modelo OSI"
         },
         {
           "id": "f-programar",
           "title": "¿Qué es programar?"
+        },
+        {
+          "id": "f-estructuras",
+          "title": "Estructuras de datos, algoritmos y formatos de fichero"
         }
       ]
     },
@@ -140,6 +156,10 @@
         {
           "id": "win-sfc",
           "title": "Reparar Windows: sfc y DISM"
+        },
+        {
+          "id": "win-iis",
+          "title": "El servidor web IIS y la red desde la consola"
         }
       ]
     },
@@ -242,6 +262,10 @@
         {
           "id": "rd-gestion",
           "title": "Gestión de red y de dispositivos: monitorización, MDM e ITSM"
+        },
+        {
+          "id": "rd-acceso-seguro",
+          "title": "Acceso seguro a la red: VPN, wifi, perímetro y enrutamiento"
         }
       ]
     },
@@ -255,8 +279,16 @@
           "title": "¿Qué es una base de datos relacional?"
         },
         {
+          "id": "bd-er-metrica",
+          "title": "El modelo E/R extendido y los diagramas de flujo de datos de Métrica v3"
+        },
+        {
           "id": "bd-normalizacion",
           "title": "Practica: dependencias, claves y formas normales"
+        },
+        {
+          "id": "bd-no-relacionales",
+          "title": "Más allá del modelo relacional: NoSQL, grafos y bases de datos de objetos"
         },
         {
           "id": "sql-select",
@@ -289,6 +321,10 @@
         {
           "id": "sql-transacciones",
           "title": "Transacciones y disparadores"
+        },
+        {
+          "id": "sql-fabricantes",
+          "title": "El SQL de cada fabricante: Oracle, SQL Server y MySQL"
         }
       ]
     },
@@ -336,6 +372,18 @@
         {
           "id": "pg-principios",
           "title": "Principios de diseño: SOLID, GRASP, acoplamiento y cohesión"
+        },
+        {
+          "id": "pg-lenguajes",
+          "title": "Lenguajes para cada capa: sobrecarga, Python, Go y librerías de Java"
+        },
+        {
+          "id": "pg-pruebas",
+          "title": "Pruebas, calidad del código e integración continua"
+        },
+        {
+          "id": "pg-gestion",
+          "title": "Organizar el trabajo: Scrum, la matriz RACI e ITIL"
         }
       ]
     },
@@ -418,6 +466,18 @@
         {
           "id": "web-xpath",
           "title": "Consultas XPath"
+        },
+        {
+          "id": "web-frontend",
+          "title": "El frontal web: navegadores, frameworks, Angular y expresiones regulares"
+        },
+        {
+          "id": "web-seguridad",
+          "title": "Ataques a aplicaciones web y cómo se evitan"
+        },
+        {
+          "id": "web-accesibilidad",
+          "title": "Accesibilidad web: la norma, las pautas y los atributos ARIA"
         }
       ]
     },
@@ -461,6 +521,14 @@
         {
           "id": "sw-internet",
           "title": "Internet: organismos, servicios y protocolos"
+        },
+        {
+          "id": "sv-correo",
+          "title": "El correo electrónico y la composición de microservicios"
+        },
+        {
+          "id": "sv-cpd-almacenamiento",
+          "title": "El CPD, el almacenamiento y las copias de seguridad"
         }
       ]
     },
@@ -562,6 +630,14 @@
         {
           "id": "sg-ccn",
           "title": "Las herramientas del CCN-CERT"
+        },
+        {
+          "id": "sg-selinux",
+          "title": "SELinux, reglas enriquecidas y auditoría en RHEL"
+        },
+        {
+          "id": "sg-cripto",
+          "title": "Criptografía y firma: algoritmos, formatos y fortaleza mínima"
         }
       ]
     },
@@ -597,6 +673,10 @@
         {
           "id": "lg-procedimiento",
           "title": "El procedimiento administrativo y la Ley 39/2015"
+        },
+        {
+          "id": "lg-esquemas",
+          "title": "Los dos esquemas: seguridad (ENS) e interoperabilidad (ENI)"
         },
         {
           "id": "lg-sedes",

@@ -48,9 +48,9 @@ test('quien llega empieza por entender el examen; la fecha no atasca el siguient
 test('un paso de ruta enlaza con la primera lección que falta', () => {
   const r = ruta({ lessons: hechas(['f-ordenador', 'f-numeracion']) });
   const p = paso(r, 'ruta-fundamentos');
-  assert.deepEqual(p.progress, { n: 2, total: 7 });
+  assert.deepEqual(p.progress, { n: 2, total: 11 });
   assert.equal(p.action, 'Seguir');
-  assert.deepEqual(p.link, { path: 'aprende/fundamentos/f-bases' });
+  assert.deepEqual(p.link, { path: 'aprende/fundamentos/f-arquitectura' });
 });
 
 test('al elegir supuesto, sus rutas van antes y las del otro pasan al resto', () => {

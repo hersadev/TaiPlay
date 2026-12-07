@@ -6,6 +6,8 @@
 
 import { ranSql, returnsSame, dbHas, count, tableHas, hasForeignKey, allSql } from './_sqlHelpers.js';
 import { bdNormalizacion } from './_diseno.js';
+import { bdNoRelacionales } from './_bloque2.js';
+import { bdDisenoEr, sqlFabricantes } from './_bloque3.js';
 
 const SQLITE_NOTE =
   'El motor es SQLite: el SQL estándar que pide el examen funciona igual. Las diferencias (por ejemplo, Oracle usa VARCHAR2 o ALTER TABLE … ADD CONSTRAINT) se indican en cada lección.';
@@ -78,7 +80,9 @@ En las siguientes lecciones escribirás SQL de verdad sobre las tablas de los su
     ],
     exam: ['tai2025A-P38', 'tai2024A-P28', 'tai2024A-S1-4', 'tai2024A-P37', 'tai2025X-P33', 'tai2025X-P37'],
   },
+  bdDisenoEr,
   bdNormalizacion,
+  bdNoRelacionales,
   {
     id: 'sql-select',
     type: 'sql',
@@ -546,6 +550,7 @@ END;
       "CREATE TRIGGER validar_cambio BEFORE UPDATE ON SolicitudBeca FOR EACH ROW WHEN NEW.AñoConvocatoria < 2020 BEGIN SELECT RAISE(ABORT, 'Año de convocatoria no válido'); END;",
       'UPDATE SolicitudBeca SET AñoConvocatoria = 2010 WHERE IdSolicitudBeca = 1;',
     ],
-    exam: ['tai2025A-P43', 'tai2025A-P44', 'tai2024A-P39', 'tai2025X-P38', 'tai2025X-P39', 'tai2022-P33', 'tai2022-P42', 'tai2019-P42', 'tai2019-P43'],
+    exam: ['tai2025A-P43', 'tai2025A-P44', 'tai2024A-P39', 'tai2025X-P38', 'tai2025X-P39', 'tai2022-P33', 'tai2022-P42', 'tai2019-P42', 'tai2019-P43', 'tai2024A-S1-14'],
   },
+  sqlFabricantes,
 ];

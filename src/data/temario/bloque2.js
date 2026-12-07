@@ -6,7 +6,7 @@ export const bloque2 = [
     short: 'Informática básica y arquitectura',
     title:
       'Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.',
-    lessons: ['f-ordenador', 'f-numeracion', 'f-bases', 'f-almacenamiento'],
+    lessons: ['f-ordenador', 'f-numeracion', 'f-bases', 'f-almacenamiento', 'f-arquitectura'],
     body: `## Datos, información y sistemas de información
 Un **dato** es un hecho sin interpretar: el número «38,5», por ejemplo. La **información** es el dato procesado y puesto en contexto, de forma que tiene significado para alguien: «el paciente tiene 38,5 ºC de fiebre». La informática es, precisamente, el tratamiento **automático** de la información.
 
@@ -124,7 +124,7 @@ El ordenador trabaja internamente en **binario** (solo ceros y unos), porque sus
     short: 'Periféricos, impresión, almacenamiento y videoconferencia',
     title:
       'Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.',
-    lessons: ['f-ordenador', 'f-almacenamiento'],
+    lessons: ['f-ordenador', 'f-almacenamiento', 'f-perifericos'],
     body: `## Periféricos y conectividad
 Un **periférico** es cualquier dispositivo que se conecta al ordenador para introducir o sacar información. Se clasifican por el sentido de la información:
 - De **entrada**: llevan información al ordenador (teclado, ratón, escáner).
@@ -261,7 +261,7 @@ Por eso en la red se **prioriza este tráfico con QoS** (*Quality of Service*): 
     id: 'B2T03',
     short: 'Estructuras de datos, ficheros y algoritmos',
     title: 'Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.',
-    lessons: ['f-numeracion', 'f-programar'],
+    lessons: ['f-numeracion', 'f-programar', 'f-estructuras'],
     body: `## Tipos abstractos de datos (TAD)
 Un **tipo abstracto de datos** define **qué operaciones** ofrece un tipo de dato y qué hacen, con independencia de **cómo** se implementan por dentro. Por ejemplo, una pila se define por sus operaciones «apilar», «desapilar» y «consultar la cima», da igual si se guarda en un array o en una lista enlazada. Esta separación permite cambiar la implementación sin afectar a quien usa el tipo.
 
@@ -375,7 +375,7 @@ Describe cómo se colocan los registros dentro de un fichero, lo que determina c
     short: 'Sistemas operativos: Windows, Linux y móviles',
     title:
       'Sistemas operativos. Características y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.',
-    lessons: ['f-so', 'lx-terminal', 'lx-navegar', 'lx-permisos', 'win-basico', 'win-ad'],
+    lessons: ['f-so', 'lx-terminal', 'lx-navegar', 'lx-permisos', 'win-basico', 'win-ad', 'f-moviles'],
     body: `## Conceptos de sistemas operativos
 El **sistema operativo** es el software que gestiona los recursos del ordenador y hace de intermediario entre los programas y el hardware. Su parte central es el **kernel** (núcleo), que gestiona los **procesos**, la **memoria**, los **dispositivos** y el **sistema de ficheros**, reparte la CPU entre los programas (multitarea) y atiende sus **llamadas al sistema**. Ojo con la trampa: es el núcleo **del sistema operativo**, no «el núcleo del procesador». La interfaz gráfica o los servicios de red son programas que se ejecutan **encima** del kernel.
 
@@ -487,7 +487,7 @@ Las versiones de **macOS** llevan nombre de lugares de California; para ordenar 
     id: 'B2T05',
     short: 'Sistemas gestores de bases de datos',
     title: 'Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes.',
-    lessons: ['bd-modelo', 'sql-transacciones'],
+    lessons: ['bd-modelo', 'sql-transacciones', 'bd-no-relacionales'],
     body: `## SGBD
 Un **SGBD** (sistema gestor de bases de datos) es el software que permite crear, consultar y mantener bases de datos, y que se encarga de que los datos estén seguros, sean coherentes y puedan usarlos muchos usuarios a la vez. Oracle, SQL Server, MySQL o PostgreSQL son SGBD.
 
@@ -655,7 +655,7 @@ Tipos de red según el problema:
 - **RNN** (recurrentes) y su variante **LSTM**: para **secuencias** en las que importa el orden, como texto o series temporales.
 - **Transformers**: los presentó en 2017 el artículo «*Attention Is All You Need*». Se basan **únicamente** en el mecanismo de **atención**, sin recurrencia ni convoluciones, que permite al modelo fijarse en qué partes de la entrada son relevantes para cada palabra, sin procesarla en orden. Son la **base de los modelos de lenguaje actuales**.
 
-**Herramientas para programar IA** (la mayoría, en **Python**): **TensorFlow** (de Google) y **PyTorch** (de Meta) son las grandes librerías de *deep learning*; **Keras** es una interfaz de alto nivel para definir redes neuronales de forma sencilla (funciona sobre TensorFlow, entre otros); y **scikit-learn** reúne los algoritmos clásicos de *machine learning* (regresión, árboles de decisión, k-means). Se apoyan en **NumPy** y **pandas** para manejar los datos. Las que salen como opciones falsas son de otra cosa: **Yum** es un gestor de paquetes de Linux, **Mahotas** una librería de visión artificial y **openpyxl** sirve para leer y escribir ficheros de Excel.
+**Herramientas para programar IA** (la mayoría, en **Python**): **TensorFlow** (de Google) y **PyTorch** (creada por Meta y gestionada desde 2022 por la PyTorch Foundation, de la Linux Foundation) son las grandes librerías de *deep learning*; **Keras** es una interfaz de alto nivel para definir redes neuronales de forma sencilla (funciona sobre TensorFlow, entre otros); y **scikit-learn** reúne los algoritmos clásicos de *machine learning* (regresión, árboles de decisión, k-means). Se apoyan en **NumPy** y **pandas** para manejar los datos. Las que salen como opciones falsas son de otra cosa: **Yum** es un gestor de paquetes de Linux, **Mahotas** una librería de visión artificial y **openpyxl** sirve para leer y escribir ficheros de Excel.
 
 **PLN** (procesamiento del lenguaje natural): la rama que trabaja con el lenguaje humano: **traducción**, **resumen**, **análisis de sentimiento** (saber si un texto es positivo o negativo) y **chatbots**.
 

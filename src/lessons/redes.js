@@ -6,6 +6,7 @@
 import { drillGoal } from './_drillHelpers.js';
 import { iosRan, vlanNamed, accessPort, trunkPort, sviIs, stickyOn, routingOn, savedConfig } from './_iosHelpers.js';
 import { rdPuertosIpv6 } from './_calculos.js';
+import { rdAcceso } from './_bloque4.js';
 import { rdLanPractica, rdLan, rdComunicaciones, rdMonitor, rdSnmp, rdGestion } from './_gestionRed.js';
 
 export const redes = [
@@ -515,4 +516,5 @@ o el atajo clásico \`write memory\` (abreviado \`wr\`). Desde el modo de config
   rdMonitor,
   rdSnmp,
   rdGestion,
+  rdAcceso,
 ];

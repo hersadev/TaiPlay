@@ -7,6 +7,7 @@
 // exam: ids de preguntas reales relacionadas (se enlazan al final).
 
 import { fBases, fAlmacenamiento } from './_calculos.js';
+import { fArquitectura, fPerifericos, fEstructuras, fMoviles } from './_bloque2.js';
 
 export const fundamentos = [
   {
@@ -171,6 +172,8 @@ Una confusión que cae a menudo: la **velocidad** de una conexión se mide en **
     ],
     exam: ['tai2024A-P20'],
   },
+  fArquitectura,
+  fPerifericos,
   fBases,
   fAlmacenamiento,
   {
@@ -253,6 +256,7 @@ En la ruta de Linux aprenderás a moverte por este árbol con la terminal.`,
     ],
     exam: ['tai2024A-P26', 'tai2024A-P55', 'tai2025A-P31', 'tai2025A-P59', 'tai2025X-P25', 'tai2025X-P32', 'tai2022-P61'],
   },
+  fMoviles,
   {
     id: 'f-redes',
     type: 'concept',
@@ -502,4 +506,5 @@ En la ruta de Programación practicarás todo esto leyendo y ejecutando código 
     ],
     exam: ['tai2024A-P34', 'tai2024A-P35', 'tai2024A-P36', 'tai2025A-P40', 'tai2022-P38'],
   },
+  fEstructuras,
 ];

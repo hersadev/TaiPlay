@@ -2,11 +2,12 @@
 // ejercicios generados y bastionado real en la terminal), huellas hash,
 // el cortafuegos de RHEL y las herramientas del CCN-CERT.
 
-import { ranCmd, modeIs, exists, missing, all } from './_helpers.js';
+import { ranCmd, modeIs, exists, missing, all, serviceIs } from './_helpers.js';
 import { drillGoal } from './_drillHelpers.js';
 import { hostNode } from '../engine/terminal/shell.js';
 import { walk } from '../engine/terminal/vfs.js';
 import { sha256 } from '../engine/terminal/hash.js';
+import { sgCripto } from './_bloque4.js';
 
 const H = '/home/alumno';
 const D = `${H}/descargas`;
@@ -390,4 +391,73 @@ Para recordar el catálogo, agrúpalo por función: gestionar (LUCIA, INES, PILA
     ],
     exam: ['tai2024A-P67', 'tai2024A-P80', 'tai2024A-S2-12', 'tai2025X-P77', 'tai2025X-S2-16', 'tai2022-P17', 'tai2022-S2-18', 'tai2019-P77'],
   },
+  {
+    id: 'sg-selinux',
+    type: 'terminal',
+    title: 'SELinux, reglas enriquecidas y auditoría en RHEL',
+    summary: 'Un nginx que no arranca por SELinux (getenforce, sealert, restorecon), firewall-cmd con --zone y --add-rich-rule, y auditd para vigilar ficheros.',
+    body: `Alguien ha copiado la web de **web01** desde su carpeta personal a \`/var/www/html\`, y ahora **nginx no arranca**: el registro dice «Permission denied», aunque los permisos de los ficheros parecen correctos. Es exactamente el supuesto de 2025, y la culpa es de **SELinux**. Después vas a revisar el cortafuegos y a dejar vigilado un fichero crítico, otras tres preguntas de los mismos supuestos.
+
+## Qué es SELinux
+Los permisos normales de Linux (\`rwx\` para el propietario, el grupo y los demás) los decide el **dueño** de cada fichero: es un control de acceso **discrecional**. **SELinux** (*Security-Enhanced Linux*), activo por defecto en RHEL, añade encima un control de acceso **obligatorio**, que no depende de lo que decida cada usuario:
+- Cada proceso y cada fichero llevan una **etiqueta**, su **contexto**. La parte que importa es el **tipo**: nginx se ejecuta en el dominio \`httpd_t\`, y las páginas web deben tener el tipo \`httpd_sys_content_t\`.
+- Una **política** dice qué tipos pueden acceder a cuáles. Si el acceso no está permitido, se **deniega aunque los permisos rwx lo dejen**, y queda registrado en el log de auditoría, \`/var/log/audit/audit.log\`, como un mensaje **AVC** (*Access Vector Cache*).
+
+SELinux tiene tres modos, y \`getenforce\` dice cuál está activo: **Enforcing** (bloquea y registra), **Permissive** (solo registra, útil para diagnosticar) y **Disabled**. El problema típico es justo el de esta práctica: los ficheros creados en una carpeta personal tienen el tipo \`user_home_t\` y, si se **mueven** con \`mv\`, se lo llevan consigo; nginx no puede leerlos.
+
+## Diagnosticar: sealert
+La herramienta que **analiza la causa concreta** de un bloqueo es **\`sealert\`** (del paquete setroubleshoot). \`sealert -a /var/log/audit/audit.log\` lee las denegaciones AVC del log, explica en lenguaje claro qué se ha bloqueado y por qué, y **propone la solución**. Es la respuesta del examen. Las otras opciones eran herramientas de SELinux, pero no analizan nada:
+- **\`restorecon\`** **restaura el contexto** correcto de los ficheros según la política. Es la **solución** de este caso, no el análisis: \`restorecon -Rv /var/www/html\` (\`-R\` entra en las subcarpetas y \`-v\` cuenta qué cambia).
+- **\`semanage\`** define reglas permanentes, por ejemplo qué contexto le toca a una carpeta nueva o en qué puertos puede escuchar un servicio (la opción «semange» del examen era una errata).
+- **\`getsebool\`** y \`setsebool\` consultan y cambian los **booleanos**, interruptores de la política como \`httpd_can_network_connect\` (que nginx pueda abrir conexiones a otros equipos).
+
+Para ver los AVC en bruto se usa \`ausearch -m avc\`. Lo que **nunca** se debe hacer es desactivar SELinux para «arreglarlo»: se pierde toda la protección que da.
+
+## El cortafuegos por zonas
+firewalld agrupa sus reglas en **zonas** (lo viste en la práctica del cortafuegos). Para comprobar si **HTTPS está permitido en la zona pública**, la orden que lo verifica es **\`firewall-cmd --zone=public --list-services\`**: lista los servicios permitidos en esa zona. \`--list-ports\` solo enseña los puertos sueltos (y HTTPS, abierto como servicio, no saldría), \`--get-active-zones\` dice qué zonas están activas y en qué interfaces, y \`iptables -L -n nat\` mira otra tabla de otra herramienta.
+
+## Reglas enriquecidas
+Abrir un servicio lo abre **para todo el mundo**. Si la base de datos (puerto 3306) solo debe aceptar conexiones **desde la DMZ** 172.19.50.0/27, hace falta una **regla enriquecida** (*rich rule*), que combina origen, puerto y acción:
+\`\`\`
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port port="3306" protocol="tcp" accept'
+\`\`\`
+Se lee por partes: \`rule\`; la familia de direcciones, \`family="ipv4"\`; el **origen**, \`source address="…"\` (la palabra \`source\` es obligatoria); el **puerto**, \`port port="3306" protocol="tcp"\` (el elemento se llama port y su atributo también: no es «port number»); y la acción al final, \`accept\`. Toda la regla va **entre comillas simples**, porque lleva dentro comillas dobles y espacios. Con \`--permanent\` se guarda en la configuración, pero no se aplica hasta un \`firewall-cmd --reload\`. Las opciones falsas del examen usaban «--permanent-direct» (no existe), «rule ip=» o \`address=\` sin \`source\`.
+
+## Auditar accesos: auditd
+Para cumplir normativas de seguridad hay que poder saber **quién ha accedido o modificado** ficheros críticos y cuándo. El componente de RHEL diseñado para una **auditoría detallada** según unas reglas es **\`auditd\`**, el demonio de auditoría del kernel: registra cada evento en \`/var/log/audit/audit.log\`. Las reglas se ponen con \`auditctl\` y los eventos se buscan con \`ausearch\`:
+\`\`\`
+auditctl -w /etc/passwd -p wa -k cuentas   # vigila escrituras (w) y cambios de atributos (a)
+auditctl -l                                # lista las reglas
+ausearch -k cuentas                        # los eventos con esa clave
+\`\`\`
+\`-w\` es la ruta vigilada, \`-p\` los accesos que interesan (**r** lectura, **w** escritura, **x** ejecución, **a** atributos) y \`-k\` una **clave** para encontrar luego sus eventos. Lo primero que verás con ausearch es el propio alta de la regla (un evento CONFIG_CHANGE): auditd también registra los cambios en su configuración. \`journalctl\` lee los registros de los servicios y \`top\` muestra los procesos, pero ninguno audita accesos a ficheros. Para que las reglas sobrevivan al reinicio se escriben en \`/etc/audit/rules.d/\`.`,
+    setup: {
+      services: { nginx: { description: 'The nginx HTTP and reverse proxy server', active: false, enabled: true, port: 443, docroot: '/var/www/html' } },
+      setup: (sh) => {
+        sh.selinux.labels['/var/www/html'] = 'user_home_t';
+      },
+    },
+    objectives: [
+      { label: 'Comprueba en qué modo está SELinux', check: ranCmd('getenforce') },
+      { label: 'Intenta arrancar nginx y mira el error', check: ranCmd('systemctl', (a) => a.includes('nginx') && (a.includes('start') || a.includes('restart'))) },
+      { label: 'Analiza la causa concreta del bloqueo con la herramienta de SELinux', check: (sh) => sh.log.some((e) => e.code === 0 && e.cmds.some((a) => (a[0] === 'sudo' ? a[1] : a[0]) === 'sealert')) },
+      { label: 'Devuelve a /var/www/html la etiqueta que le corresponde', check: (sh) => sh.selinux.labels['/var/www/html'] === 'httpd_sys_content_t' },
+      { label: 'Arranca nginx', check: serviceIs('nginx', { active: true }) },
+      { label: 'Comprueba qué servicios permite la zona public', check: ranCmd('firewall-cmd', (a) => a.includes('--list-services') && a.includes('--zone=public')) },
+      { label: 'Deja guardada una regla que permita el 3306/tcp solo desde 172.19.50.0/27', check: (sh) => (sh.firewall.permanent.rich ?? []).includes('rule family="ipv4" source address="172.19.50.0/27" port port="3306" protocol="tcp" accept') },
+      { label: 'Vigila con auditd las escrituras en /etc/passwd, con la clave cuentas', check: (sh) => sh.audit.rules.some((r) => r.path === '/etc/passwd' && r.perms.includes('w') && r.key === 'cuentas') },
+      { label: 'Busca los eventos de la clave cuentas', check: (sh) => sh.log.some((e) => e.code === 0 && e.cmds.some((a) => (a[0] === 'sudo' ? a[1] : a[0]) === 'ausearch' && a.includes('cuentas'))) },
+    ],
+    hints: [
+      'getenforce · sudo systemctl start nginx',
+      'sudo sealert -a /var/log/audit/audit.log',
+      'sudo restorecon -Rv /var/www/html · sudo systemctl start nginx',
+      'firewall-cmd --zone=public --list-services',
+      `sudo firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.19.50.0/27" port port="3306" protocol="tcp" accept'`,
+      'sudo auditctl -w /etc/passwd -p wa -k cuentas · sudo ausearch -k cuentas',
+    ],
+    curiosity: 'Si la web estuviera en una carpeta que no es la estándar (por ejemplo /srv/web), restorecon no bastaría: primero hay que decirle a la política qué contexto le corresponde, con semanage fcontext -a -t httpd_sys_content_t "/srv/web(/.*)?", y después aplicar restorecon.',
+    exam: ['tai2025X-S2-15', 'tai2025A-S2-10', 'tai2025A-S2R1', 'tai2025A-S2-16'],
+  },
+  sgCripto,
 ];

@@ -145,6 +145,14 @@ const DEFAULT_RULES = () => [
   { name: 'Compartir archivos e impresoras (eco ICMPv4 de entrada)', dir: 'in', action: 'allow', protocol: 'ICMPv4', localport: 'Any', enabled: true },
 ];
 
+// El rol de servidor web: la característica, sus servicios y su carpeta.
+function installIis(st) {
+  st.iis.installed = true;
+  st.features['Web-Server'].installed = true;
+  st.services.W3SVC ??= { display: 'Servicio de publicación World Wide Web', status: 'Running' };
+  st.services.WAS ??= { display: 'Servicio de activación de procesos de Windows', status: 'Running' };
+}
+
 export function createPowerShell(setup = {}) {
   const server = setup.os !== 'win11';
   const user = setup.user ?? (server ? 'Administrador' : 'alumno');
@@ -173,6 +181,15 @@ export function createPowerShell(setup = {}) {
     // Política de cuentas local (net accounts).
     accounts: { forceLogoff: 'Nunca', minAge: 0, maxAge: 42, minLen: 0, history: 'Ninguna', lockout: 'Nunca', lockDuration: 30, lockWindow: 30, ...(setup.accounts ?? {}) },
     users: setup.users ?? (server ? ['Administrador', 'DefaultAccount', 'Invitado', 'krbtgt'] : ['Administrador', 'alumno', 'DefaultAccount', 'Invitado', 'WDAGUtilityAccount']),
+    // IIS: si está instalado, sus copias de configuración (appcmd) y cuántas
+    // veces se ha reiniciado (iisreset).
+    iis: { installed: Boolean(setup.iis), backups: [...(setup.iis?.backups ?? [])], resets: 0 },
+    // Rutas añadidas con route add (persistent: con -p) y caché ARP.
+    routes: [],
+    arp: (server
+      ? [['10.30.20.1', '00-15-5d-01-14-01'], ['10.30.20.10', '00-15-5d-01-14-0a'], ['10.30.20.30', '00-15-5d-01-14-1e']]
+      : [['10.30.16.1', '00-15-5d-01-10-01'], ['10.30.16.23', '3c-52-82-6a-91-17']]
+    ).map(([ip, mac]) => ({ ip, mac, type: 'dinámico' })),
     remote: {
       '10.30.20.10': { name: 'SRV-DC01', ports: [53, 88, 135, 389, 445, 3389] },
       '10.30.20.30': { name: 'db01', ports: [22, 3306] },
@@ -181,6 +198,7 @@ export function createPowerShell(setup = {}) {
       '10.30.20.1': { name: 'gw-servidores', ports: [] },
     },
   };
+  if (st.iis.installed) installIis(st);
   for (const d of setup.dirs ?? []) mkdirP(st, toSegs(st, d));
   for (const [p, spec] of Object.entries(setup.files ?? {})) {
     const segs = toSegs(st, p);
@@ -356,7 +374,7 @@ const CMDLETS = {
   'Restart-Computer': { params: [['Force', 'b']], aliases: [], synopsis: 'Reinicia el equipo.' },
 };
 
-const NATIVE = ['netsh', 'repadmin', 'dcdiag', 'netdom', 'nltest', 'sfc', 'dism', 'ipconfig', 'ping', 'tracert', 'whoami', 'hostname', 'chkdsk', 'gpupdate', 'robocopy', 'xcopy', 'net'];
+const NATIVE = ['netsh', 'repadmin', 'dcdiag', 'netdom', 'nltest', 'sfc', 'dism', 'ipconfig', 'ping', 'tracert', 'whoami', 'hostname', 'chkdsk', 'gpupdate', 'robocopy', 'xcopy', 'net', 'iisreset', 'appcmd', 'route', 'arp'];
 
 const ALIASES = {};
 for (const [name, def] of Object.entries(CMDLETS)) for (const a of def.aliases) ALIASES[a.toLowerCase()] = name;
@@ -514,7 +532,7 @@ function execute(ps, name, args, line, entry) {
     entry.cmds.push({ name: 'New-Item', params: { Path: args.filter((a) => !a.text.startsWith('-')).map((a) => a.text), ItemType: 'Directory' } });
     return cmdlets['New-Item'](st, { Path: args.filter((a) => !a.text.startsWith('-')).map((a) => a.text), ItemType: 'Directory' }, line);
   }
-  const exe = lower.replace(/\.exe$/, '');
+  const exe = lower.replace(/^.*[\\/]/, '').replace(/\.exe$/, '');
   if (NATIVE.includes(exe)) {
     const argv = args.map((a) => a.text);
     entry.cmds.push({ name: exe, args: argv });
@@ -795,6 +813,7 @@ const cmdlets = {
         done.push(st.features[f.tools].display);
       }
       if (key === 'DNS') st.services.DNS ??= { display: 'Servidor DNS', status: 'Running' };
+      if (key === 'Web-Server') installIis(st);
     }
     const list = done.length ? `{${done.join(', ')}}` : '{}';
     const warn = p.Name.some((n) => n.toLowerCase() === 'ad-domain-services') && !p.IncludeManagementTools
@@ -1062,7 +1081,8 @@ function resolveHost(st, h) {
 
 // ── Programas nativos (.exe) ────────────────────────────────────────────
 
-// net accounts | user | localgroup. Cambiar la política exige elevación.
+// net accounts | user | localgroup | start | stop. Cambiar la política o
+// arrancar y parar servicios exige elevación.
 function netExe(st, argv) {
   const [sub = '', ...rest] = argv;
   const done = 'Se ha completado el comando correctamente.';
@@ -1115,19 +1135,188 @@ function netExe(st, argv) {
       for (let i = 0; i < st.users.length; i += 3) cols.push(st.users.slice(i, i + 3).map((x) => x.padEnd(25)).join('').trimEnd());
       return ok(lines(['', `Cuentas de usuario de \\\\${st.host}`, '', '-'.repeat(79), ...cols, done, '']));
     }
+    case 'start':
+    case 'stop': {
+      // Sin argumentos, net start lista los servicios que están en marcha.
+      if (!rest.length) {
+        if (sub.toLowerCase() === 'stop') return { out: '', err: 'La sintaxis de este comando es:\n\nNET STOP\nservicio', code: 1 };
+        const running = Object.values(st.services).filter((x) => x.status === 'Running').map((x) => `   ${x.display}`).sort();
+        return ok(lines(['Se han iniciado estos servicios de Windows:', '', ...running, '', done, '']));
+      }
+      const name = rest.join(' ').replace(/^"|"$/g, '');
+      const key = Object.keys(st.services).find((k) => k.toLowerCase() === name.toLowerCase() || st.services[k].display.toLowerCase() === name.toLowerCase());
+      if (!key) return { out: '', err: 'El nombre de servicio no es válido.\n\nPuede obtener más ayuda escribiendo NET HELPMSG 2185.', code: 2 };
+      if (!st.elevated) return denied;
+      const svc = st.services[key];
+      const starting = sub.toLowerCase() === 'start';
+      if (starting === (svc.status === 'Running')) return { out: '', err: starting ? 'El servicio solicitado ya ha sido iniciado.\n\nPuede obtener más ayuda escribiendo NET HELPMSG 2182.' : `El servicio ${svc.display} no se ha iniciado.\n\nPuede obtener más ayuda escribiendo NET HELPMSG 3521.`, code: 2 };
+      svc.status = starting ? 'Running' : 'Stopped';
+      return ok(lines([`El servicio de ${svc.display} ${starting ? 'se ha iniciado' : 'se detuvo'} correctamente.`, '']));
+    }
     case 'localgroup':
       if (rest[0]) return ok(lines([`Nombre de alias     ${rest[0]}`, '', 'Miembros', '', '-'.repeat(79), 'Administrador', `${st.domain}\\Admins. del dominio`, done, '']));
       return ok(lines(['', `Alias para \\\\${st.host}`, '', '-'.repeat(79), '*Administradores', '*Invitados', '*Usuarios', '*Usuarios de escritorio remoto', done, '']));
     default:
-      return { out: '', err: 'La sintaxis de este comando es:\n\nNET\n    [ ACCOUNTS | COMPUTER | CONFIG | CONTINUE | FILE | GROUP | HELP |\n      HELPMSG | LOCALGROUP | PAUSE | SESSION | SHARE | START |\n      STATISTICS | STOP | TIME | USE | USER | VIEW ]\n\n(En el simulador: net accounts, net user y net localgroup.)', code: 1 };
+      return { out: '', err: 'La sintaxis de este comando es:\n\nNET\n    [ ACCOUNTS | COMPUTER | CONFIG | CONTINUE | FILE | GROUP | HELP |\n      HELPMSG | LOCALGROUP | PAUSE | SESSION | SHARE | START |\n      STATISTICS | STOP | TIME | USE | USER | VIEW ]\n\n(En el simulador: net accounts, net user, net localgroup, net start y net stop.)', code: 1 };
   }
 }
 
 const needAdminExe = (msg) => ({ out: '', err: msg, code: 1 });
 
+const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+const ipNum = (ip) => ip.split('.').reduce((n, o) => n * 256 + Number(o), 0);
+const validIp = (ip) => IPV4.test(ip ?? '') && ip.split('.').every((o) => Number(o) <= 255);
+
+// iisreset [/stop | /start | /restart | /status]
+function iisreset(st, argv) {
+  if (!st.iis.installed) return { out: '', err: notRecognized('iisreset', 'iisreset'), code: 1 };
+  const opt = (argv[0] ?? '/restart').toLowerCase().replace(/^-/, '/');
+  const w3 = st.services.W3SVC;
+  if (opt === '/status') return ok(lines([`Estado de W3SVC ( Servicio de publicación World Wide Web ) : ${w3.status === 'Running' ? 'En ejecución' : 'Detenido'}`, `Estado de WAS ( Servicio de activación de procesos de Windows ) : ${st.services.WAS.status === 'Running' ? 'En ejecución' : 'Detenido'}`]));
+  if (!['/restart', '/stop', '/start'].includes(opt)) return { out: '', err: lines([`Opción no válida: ${argv[0]}`, '', 'IISRESET.EXE (c) Microsoft Corp. 1998-2005', '', 'Uso:', 'iisreset [nombreDeEquipo]', '    /RESTART  Detiene y reinicia todos los servicios de Internet (es lo que hace sin opciones).', '    /START    Inicia todos los servicios de Internet.', '    /STOP     Detiene todos los servicios de Internet.', '    /STATUS   Muestra el estado de todos los servicios de Internet.']), code: 1 };
+  if (!st.elevated) return { out: '', err: 'Acceso denegado; debe ser administrador del equipo remoto para usar este comando. Cambie los permisos de la cuenta en el equipo remoto o use una consola de administrador (Start-Process powershell -Verb RunAs).', code: 1 };
+  const out = [];
+  if (opt !== '/start') {
+    out.push('', 'Intentando detener...', 'Servicios de Internet detenidos correctamente');
+    w3.status = st.services.WAS.status = 'Stopped';
+  }
+  if (opt !== '/stop') {
+    out.push(opt === '/start' ? '' : null, 'Intentando iniciar...', opt === '/start' ? 'Servicios de Internet iniciados correctamente' : 'Servicios de Internet reiniciados correctamente');
+    w3.status = st.services.WAS.status = 'Running';
+    if (opt === '/restart') st.iis.resets++;
+  }
+  return ok(lines(out.filter((x) => x !== null)));
+}
+
+// AppCmd, la línea de órdenes de IIS: verbo + objeto [+ identificador].
+// Los mensajes son los de AppCmd, que no está traducido.
+function appcmd(st, argv) {
+  if (!st.iis.installed) return { out: '', err: notRecognized('appcmd', 'appcmd'), code: 1 };
+  const [verbRaw, objRaw, ...rest] = argv;
+  const help = lines(['General purpose IIS command line administration tool.', '', 'APPCMD (command) (object-type) <identifier> </parameter1:value1 ...>', '', 'Supported object types (en el simulador):', '', '  SITE      Administration of virtual sites', '  APPPOOL   Administration of application pools', '  BACKUP    Administration of server configuration backups', '', 'Verbos: list, add, delete, restore (BACKUP); list, start, stop (SITE, APPPOOL).', '(Ejemplo: appcmd list site · appcmd add backup "Nombre")']);
+  if (!verbRaw || /^[/-]\?$/.test(verbRaw)) return ok(help);
+  if (!st.elevated) return { out: '', err: 'ERROR ( message:Cannot read configuration file due to insufficient permissions\n. )\n(Hace falta una consola de administrador: Start-Process powershell -Verb RunAs)', code: 5 };
+  const verb = verbRaw.toLowerCase();
+  const obj = (objRaw ?? '').toLowerCase().replace(/s$/, '');
+  const id = rest.join(' ').replace(/^"|"$/g, '');
+  const VERBS = { backup: ['list', 'add', 'delete', 'restore'], site: ['list', 'start', 'stop'], apppool: ['list', 'start', 'stop'] };
+  if (!VERBS[obj]) {
+    if (VERBS[verb.replace(/s$/, '')]) return { out: '', err: `ERROR ( message:Unknown object type "${objRaw}". )\n(En AppCmd va primero el verbo y luego el objeto: appcmd ${objRaw ?? 'list'} ${verbRaw}…)`, code: 1 };
+    return { out: '', err: `ERROR ( message:Unknown object type "${objRaw ?? ''}". )`, code: 1 };
+  }
+  if (!VERBS[obj].includes(verb)) return { out: '', err: `ERROR ( message:The verb "${verbRaw}" is not supported by the object "${obj.toUpperCase()}". Verbos de ${obj.toUpperCase()}: ${VERBS[obj].join(', ')}. )`, code: 1 };
+  if (obj === 'site') {
+    if (verb === 'list') return ok(lines(['SITE "Default Web Site" (id:1,bindings:http/*:80:,state:Started)']));
+    return ok(lines([`"Default Web Site" successfully ${verb === 'start' ? 'started' : 'stopped'}.`]));
+  }
+  if (obj === 'apppool') {
+    if (verb === 'list') return ok(lines(['APPPOOL "DefaultAppPool" (MgdVersion:v4.0,MgdMode:Integrated,state:Started)']));
+    return ok(lines([`"DefaultAppPool" successfully ${verb === 'start' ? 'started' : 'stopped'}.`]));
+  }
+  const b = st.iis.backups;
+  const found = b.find((x) => x.toLowerCase() === id.toLowerCase());
+  switch (verb) {
+    case 'list':
+      return ok(lines((id ? b.filter((x) => x.toLowerCase() === id.toLowerCase()) : b).map((x) => `BACKUP "${x}"`)));
+    case 'add': {
+      const name = id || '20261207T101502';
+      if (b.some((x) => x.toLowerCase() === name.toLowerCase())) return { out: '', err: `ERROR ( message:Cannot add duplicate collection entry of type "BACKUP" with unique key attribute "name" set to "${name}". )`, code: 183 };
+      b.push(name);
+      return ok(lines([`BACKUP object "${name}" added`]));
+    }
+    case 'restore':
+      if (!found) return { out: '', err: `ERROR ( message:Cannot find BACKUP object with identifier "${id}". )`, code: 1168 };
+      st.iis.restored = found;
+      return ok(lines([`Restored configuration from backup "${found}"`]));
+    default:
+      if (!found) return { out: '', err: `ERROR ( message:Cannot find BACKUP object with identifier "${id}". )`, code: 1168 };
+      st.iis.backups = b.filter((x) => x !== found);
+      return ok(lines([`BACKUP object "${found}" deleted`]));
+  }
+}
+
+// route print | [-p] add destino mask máscara puerta [metric n] | delete destino
+function route(st, argv) {
+  const usage = { out: '', err: lines(['Manipula las tablas de enrutamiento de red.', '', 'ROUTE [-f] [-p] [-4|-6] comando [destino] [MASK máscara] [puerta_de_enlace] [METRIC métrica]', '', '  -p       Con ADD, hace la ruta persistente: sobrevive a los reinicios.', '  comando  PRINT (muestra una ruta), ADD (agrega), DELETE (elimina), CHANGE (modifica).', '', 'Ejemplos:', '  route print', '  route -p add 10.0.5.0 mask 255.255.255.0 10.30.20.150', '(«route show» o «ip route» son de Linux: en Windows es route print.)']), code: 1 };
+  const persistent = argv.some((a) => a.toLowerCase() === '-p');
+  const args = argv.filter((a) => !/^-[p46f]$/i.test(a));
+  const cmd = (args[0] ?? '').toLowerCase();
+  if (cmd === 'print') {
+    const pad = (a, b, c, d, e) => `${a.padStart(17)}${b.padStart(17)}${c.padStart(17)}${d.padStart(16)}${e.padStart(7)}`;
+    const net = ipNum(st.net.ip) - (ipNum(st.net.ip) % (2 ** 32 - ipNum(st.net.mask)));
+    const netIp = [24, 16, 8, 0].map((sh) => (net >>> sh) & 255).join('.');
+    const persist = st.routes.filter((r) => r.persistent);
+    return ok(lines([
+      '='.repeat(75),
+      'Lista de interfaces',
+      ' 12...00 15 5d 01 14 0c ......Microsoft Hyper-V Network Adapter',
+      '  1...........................Software Loopback Interface 1',
+      '='.repeat(75),
+      '',
+      'IPv4 Tabla de enrutamiento',
+      '='.repeat(75),
+      'Rutas activas:',
+      'Destino de red        Máscara de red   Puerta de enlace   Interfaz  Métrica',
+      pad('0.0.0.0', '0.0.0.0', st.net.gw, st.net.ip, '25'),
+      ...st.routes.map((r) => pad(r.dest, r.mask, r.gw, st.net.ip, String(r.metric))),
+      pad(netIp, st.net.mask, 'En vínculo', st.net.ip, '281'),
+      pad('127.0.0.0', '255.0.0.0', 'En vínculo', '127.0.0.1', '331'),
+      '='.repeat(75),
+      'Rutas persistentes:',
+      ...(persist.length ? ['  Dirección de red  Máscara de red  Dirección de puerta de enlace  Métrica', ...persist.map((r) => `${r.dest.padStart(18)}${r.mask.padStart(16)}${r.gw.padStart(31)}  ${r.metricSet ? r.metric : 'Predeterminada'}`)] : ['  Ninguno']),
+      '='.repeat(75),
+    ]));
+  }
+  if (cmd === 'add' || cmd === 'change') {
+    const [, dest, maskWord, mask, gw, metricWord, metric] = args;
+    if (!validIp(dest) || (maskWord ?? '').toLowerCase() !== 'mask' || !validIp(mask) || !validIp(gw)) return usage;
+    if (metricWord && (metricWord.toLowerCase() !== 'metric' || !/^\d+$/.test(metric ?? ''))) return usage;
+    if (!st.elevated) return { out: '', err: 'La operación solicitada requiere elevación.\n(Abre una consola de administrador: Start-Process powershell -Verb RunAs)', code: 1 };
+    const m = ipNum(mask);
+    if ((ipNum(dest) & m) >>> 0 !== ipNum(dest)) return { out: '', err: 'Error en la adición de ruta: La máscara de subred y la dirección de destino no coinciden (la dirección no es la de red).', code: 1 };
+    const local = ipNum(st.net.mask);
+    if (((ipNum(gw) & local) >>> 0) !== ((ipNum(st.net.ip) & local) >>> 0)) return { out: '', err: `Error en la adición de ruta: El parámetro no es correcto. (La puerta de enlace ${gw} tiene que estar en la red del equipo, ${st.net.ip}/${st.net.mask}.)`, code: 1 };
+    st.routes = st.routes.filter((r) => r.dest !== dest);
+    st.routes.push({ dest, mask, gw, metric: metric ? Number(metric) : 26, metricSet: Boolean(metric), persistent: persistent || (cmd === 'change' && st.routes.find((r) => r.dest === dest)?.persistent) });
+    return ok(' Correcto\n');
+  }
+  if (cmd === 'delete') {
+    if (!validIp(args[1])) return usage;
+    if (!st.elevated) return { out: '', err: 'La operación solicitada requiere elevación.', code: 1 };
+    if (!st.routes.some((r) => r.dest === args[1])) return { out: '', err: 'Error en la eliminación de ruta: No se encontró el elemento.', code: 1 };
+    st.routes = st.routes.filter((r) => r.dest !== args[1]);
+    return ok(' Correcto\n');
+  }
+  return usage;
+}
+
+// arp -a | -d [ip | *]
+function arp(st, argv) {
+  const opt = (argv[0] ?? '').toLowerCase().replace(/^\//, '-');
+  if (opt === '-a' || opt === '-g') {
+    if (!st.arp.length) return ok('No se encontraron entradas ARP.\n');
+    return ok(lines(['', `Interfaz: ${st.net.ip} --- 0xc`, '  Dirección de Internet          Dirección física      Tipo', ...st.arp.map((e) => `  ${e.ip.padEnd(23)}${e.mac.padEnd(22)}${e.type}`), '']));
+  }
+  if (opt === '-d') {
+    const target = argv[1];
+    if (target && target !== '*' && !validIp(target)) return { out: '', err: `Error al analizar la dirección IP ${target}.`, code: 1 };
+    if (!st.elevated) return { out: '', err: 'No se pudo eliminar la entrada ARP: La operación solicitada requiere elevación.', code: 1 };
+    if (target && target !== '*') {
+      if (!st.arp.some((e) => e.ip === target)) return { out: '', err: 'No se pudo eliminar la entrada ARP: No se encontró el elemento.', code: 1 };
+      st.arp = st.arp.filter((e) => e.ip !== target);
+    } else st.arp = [];
+    return ok();
+  }
+  return { out: '', err: lines(['Muestra y modifica las tablas de traducción de direcciones IP a direcciones físicas (MAC) que usa el protocolo ARP.', '', 'ARP -a                Muestra las entradas ARP actuales.', 'ARP -d [dir_inet]     Elimina la entrada de esa IP; sin IP (o con *), todas.', 'ARP -s dir_inet dir_eth  Agrega una entrada estática.']), code: 1 };
+}
+
 const natives = {
   whoami: (st) => ok(`${st.domain.toLowerCase()}\\${st.user.toLowerCase()}\n`),
   net: (st, argv) => netExe(st, argv),
+  iisreset: (st, argv) => iisreset(st, argv),
+  appcmd: (st, argv) => appcmd(st, argv),
+  route: (st, argv) => route(st, argv),
+  arp: (st, argv) => arp(st, argv),
   hostname: (st) => ok(`${st.host}\n`),
 
   ipconfig: (st, argv) => {
@@ -1170,11 +1359,16 @@ const natives = {
   ping: (st, argv) => {
     const nIdx = argv.findIndex((a) => a.toLowerCase() === '-n');
     const count = nIdx >= 0 ? Number(argv[nIdx + 1]) : 4;
-    const host = argv.filter((a, i) => !a.startsWith('-') && i !== nIdx + 1)[0];
+    const host = argv.filter((a, i) => !a.startsWith('-') && (nIdx < 0 || i !== nIdx + 1))[0];
     if (!host) return { out: '', err: 'Debe especificarse la dirección IP o el nombre de host.', code: 1 };
     const ip = resolveHost(st, host);
     if (!ip) return { out: `La solicitud de ping no pudo encontrar el host ${host}. Compruebe el nombre y vuelva a intentarlo.\n`, err: '', code: 1 };
     const r = st.remote[ip];
+    // Para llegar a un equipo de su red, Windows pregunta su MAC por ARP y la
+    // guarda en la caché.
+    const local = ipNum(st.net.mask);
+    if (r && ((ipNum(ip) & local) >>> 0) === ((ipNum(st.net.ip) & local) >>> 0) && !st.arp.some((e) => e.ip === ip))
+      st.arp.push({ ip, mac: `00-15-5d-01-14-${Number(ip.split('.')[3]).toString(16).padStart(2, '0')}`, type: 'dinámico' });
     const out = ['', `Haciendo ping a ${host === ip ? ip : `${host} [${ip}]`} con 32 bytes de datos:`];
     for (let i = 0; i < count; i++) out.push(r ? `Respuesta desde ${ip}: bytes=32 tiempo<1m TTL=127` : 'Tiempo de espera agotado para esta solicitud.');
     out.push('', `Estadísticas de ping para ${ip}:`, `    Paquetes: enviados = ${count}, recibidos = ${r ? count : 0}, perdidos = ${r ? 0 : count}`, `    (${r ? 0 : 100}% perdidos),`);

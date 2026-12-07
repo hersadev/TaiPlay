@@ -736,7 +736,7 @@ Su enfoque se **basa en el riesgo**: cuanto más daño puede causar un uso de la
     short: 'Procedimiento electrónico, ENS y ENI',
     title:
       'Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.',
-    lessons: ['lg-procedimiento', 'lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn'],
+    lessons: ['lg-procedimiento', 'lg-test-electronica', 'lg-repaso', 'sg-conceptos', 'sg-ccn', 'lg-esquemas'],
     body: `## Normas
 El procedimiento administrativo electrónico se apoya en dos leyes de 2015 que se reparten el terreno:
 - **Ley 39/2015**, del **Procedimiento Administrativo Común** de las Administraciones Públicas: regula la relación **hacia fuera**, entre la Administración y los ciudadanos (cómo se presentan solicitudes, plazos, notificaciones, recursos…).

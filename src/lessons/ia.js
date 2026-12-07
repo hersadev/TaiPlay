@@ -148,7 +148,7 @@ import numpy as np
 \`\`\`
 
 Las que hay que reconocer:
-- **TensorFlow** (de Google) y **PyTorch** (de Meta): los grandes **frameworks de aprendizaje profundo**, para definir y entrenar redes neuronales.
+- **TensorFlow** (de Google) y **PyTorch** (creada por Meta, hoy en la PyTorch Foundation): los grandes **frameworks de aprendizaje profundo**, para definir y entrenar redes neuronales.
 - **Keras**: una API de **alto nivel** para redes neuronales, que simplifica mucho definirlas y entrenarlas. Nació sobre TensorFlow (se usa como \`tf.keras\`) y, desde Keras 3, también funciona sobre PyTorch y JAX. En el examen de 2019 era la respuesta a «una librería válida para Machine Learning en Python».
 - **scikit-learn**: el aprendizaje automático **clásico**: regresión, clasificación, clustering, árboles de decisión…
 - **pandas**: manejar **tablas de datos** (los *DataFrame*): leer un CSV, filtrar, agrupar. Es el primer paso de casi cualquier análisis.
@@ -174,7 +174,7 @@ No hay que confundirlo con otras piezas de SQL Server: la **replicación** copia
     pairs: [
       { left: 'TensorFlow', right: 'Framework de Google para definir y entrenar redes neuronales' },
       { left: 'Keras', right: 'API de alto nivel para definir redes neuronales de forma sencilla' },
-      { left: 'PyTorch', right: 'Framework de aprendizaje profundo de Meta' },
+      { left: 'PyTorch', right: 'Framework de aprendizaje profundo creado por Meta' },
       { left: 'scikit-learn', right: 'Aprendizaje automático clásico: regresión, clasificación y clustering' },
       { left: 'pandas', right: 'Tablas de datos (DataFrame): leer, filtrar y agrupar' },
       { left: 'Mahotas', right: 'Visión artificial y procesamiento de imágenes' },

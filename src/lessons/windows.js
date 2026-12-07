@@ -495,4 +495,64 @@ Cada herramienta repara una capa distinta del sistema:
     curiosity: 'sfc deja un registro detallado de cada fichero que revisa en C:\\Windows\\Logs\\CBS\\CBS.log. Es enorme: lo habitual es filtrar las líneas con «[SR]» para ver solo las de sfc.',
     exam: ['tai2024A-P56'],
   },
+  {
+    id: 'win-iis',
+    type: 'powershell',
+    title: 'El servidor web IIS y la red desde la consola',
+    summary: 'net start, iisreset y las copias de configuración con appcmd; route print, rutas persistentes con route -p y la caché ARP.',
+    body: `Estás en **SRV-WEB01**, un Windows Server que publica la intranet con **IIS** (*Internet Information Services*, el servidor web de Microsoft). Los supuestos de sistemas preguntan casi siempre la orden exacta de tareas como estas: ver qué servicios están en marcha, reiniciar IIS, guardar su configuración antes de tocarla y revisar la red del servidor. Las vas a hacer todas.
+
+## Qué servicios están en marcha: net start
+Un **servicio** de Windows es un programa que funciona en segundo plano, sin ventana, y que normalmente arranca con el equipo: el cliente DNS, el cortafuegos o el propio servidor web. La orden clásica **\`net start\`**, **sin nada detrás**, **lista los servicios que están en ejecución**. Con un nombre detrás, \`net start W3SVC\`, arranca ese servicio, y \`net stop W3SVC\` lo para (las dos cosas, como administrador). En el examen, las opciones falsas eran «net view services», «net start process» y «net start all»: ninguna existe. En PowerShell, lo mismo se ve con \`Get-Service\`, que además enseña los parados.
+
+IIS funciona con dos servicios: **W3SVC** (el **servicio de publicación World Wide Web**, el que atiende las peticiones HTTP) y **WAS** (el servicio de activación de procesos, que arranca los procesos que ejecutan cada aplicación).
+
+## Reiniciar IIS: iisreset
+Después de cambiar la configuración, o cuando una aplicación se queda colgada, se reinicia IIS con **\`iisreset\`**, todo junto y sin espacios (ni «IIS RESET», ni «RESET IIS», ni «RESETIIS»). Sin opciones **detiene y vuelve a arrancar** todos sus servicios. Con \`/stop\` solo los para, con \`/start\` solo los arranca y con \`/status\` dice en qué estado están. Como todo lo que toca servicios, necesita una consola de administrador.
+
+## Copias de la configuración: AppCmd
+Toda la configuración de IIS (los sitios, sus enlaces y puertos, los grupos de aplicaciones) se guarda en ficheros XML, sobre todo \`applicationHost.config\`. Antes de tocarla conviene hacer una **copia de seguridad de la configuración**, para poder volver atrás si algo sale mal. Se hace con **AppCmd** (\`appcmd.exe\`), la herramienta de línea de órdenes de IIS, que está en \`C:\\Windows\\System32\\inetsrv\` (en el simulador, esa carpeta está en el PATH, como suelen dejarla los administradores).
+
+Todas las órdenes de AppCmd tienen la misma forma: **primero el verbo y después el objeto**, \`appcmd verbo objeto [nombre]\`. Los verbos son siempre los mismos (**list**, **add**, **delete**, **set**…) y los objetos son las piezas de IIS (**site**, **apppool**, **backup**…). Así:
+\`\`\`
+appcmd add backup "BackupManual"      # crea la copia
+appcmd list backup                    # lista las copias que hay
+appcmd restore backup "BackupManual"  # vuelve a esa configuración
+appcmd list site                      # los sitios web
+\`\`\`
+Por eso, en el examen, la copia se crea con **\`appcmd add backup\`** y se listan con **\`appcmd list backup\`**: «create», «new», «show», «get» o «enumerate» no son verbos de AppCmd, y «backup add» tiene el orden al revés. El objeto se puede escribir en singular o en plural: la documentación de Microsoft usa \`list backups\`. Si se prefiere PowerShell, el módulo WebAdministration ofrece \`Backup-WebConfiguration\` y \`Restore-WebConfiguration\`.
+
+## La tabla de rutas: route print
+Cada equipo tiene una **tabla de enrutamiento**: la lista de redes que conoce y por qué **puerta de enlace** (*gateway*) se llega a cada una. Lo que no está en la tabla sale por la **ruta por defecto** (destino 0.0.0.0). En Windows se consulta con **\`route print\`** (o con \`netstat -r\`, que enseña lo mismo). En Linux es \`ip route\`, así que «route show», «ip route ls» o «ip route print» no valen en Windows.
+
+Para llegar a una red que no está en la tabla, se añade una ruta con **\`route add\`**: la red de destino, su máscara detrás de la palabra \`mask\` y la puerta de enlace, que tiene que estar en la misma red que el equipo. Una ruta así **se pierde al reiniciar**; con **\`-p\`** (*persistent*) se guarda y sobrevive a los reinicios:
+\`\`\`
+route -p add 10.0.5.0 mask 255.255.255.0 10.30.20.150
+\`\`\`
+Las rutas persistentes salen al final de \`route print\`, en su propio apartado. En **Solaris** la idea es la misma con otra sintaxis, y es otra pregunta de examen: \`route -p add -net 10.0.5.0/24 -gateway 10.0.5.150\` añade una ruta **persistente** (\`-p\`) a la red (\`-net\`) a través de esa puerta de enlace (\`-gateway\`); «-static» o «route new» no existen.
+
+## La caché ARP: arp -d
+Dentro de una red local, los equipos no se envían las tramas por IP sino por la **dirección física** de la tarjeta de red, la **MAC**. Para averiguar la MAC que corresponde a una IP se usa el protocolo **ARP**, y cada equipo guarda las respuestas en su **caché ARP**. Si se cambia un equipo de la red por otro con la misma IP, la caché puede seguir apuntando a la MAC antigua y no habrá comunicación hasta que se borre.
+
+\`arp -a\` **muestra** la caché, y **\`arp -d\`** **borra** sus entradas: con una IP detrás, solo esa; sin nada o con \`*\`, todas (hace falta ser administrador). En el examen, las opciones falsas eran «ip delete cache», «iptables -d mac» e «ip flush». En Linux moderno se hace con \`ip neigh flush all\`. La caché se vuelve a llenar sola en cuanto el equipo necesita hablar con alguien: lo verás si haces un \`ping\` después.`,
+    setup: { host: 'SRV-WEB01', iis: {} },
+    objectives: [
+      { label: 'Lista los servicios que están en marcha con la orden clásica net', check: psRan('net', (c) => /^start$/i.test(c.args?.[0] ?? '') && c.args.length === 1) },
+      { label: 'Reinicia IIS desde la línea de órdenes', check: (ps) => ps.state.iis.resets > 0 },
+      { label: 'Guarda una copia de la configuración de IIS llamada BackupManual', check: (ps) => ps.state.iis.backups.includes('BackupManual') },
+      { label: 'Lista las copias de configuración de IIS', check: psRan('appcmd', (c) => /^list$/i.test(c.args?.[0] ?? '') && /^backups?$/i.test(c.args?.[1] ?? ''), { ok: true }) },
+      { label: 'Consulta la tabla de rutas del servidor', check: psRan('route', (c) => /\bprint\b/.test(args(c))) },
+      { label: 'Añade una ruta persistente a 10.0.5.0/24 a través de 10.30.20.150', check: (ps) => ps.state.routes.some((r) => r.dest === '10.0.5.0' && r.mask === '255.255.255.0' && r.gw === '10.30.20.150' && r.persistent) },
+      { label: 'Borra la caché ARP del servidor', check: psRan('arp', (c) => /^[-/]d$/i.test(c.args?.[0] ?? ''), { ok: true }) },
+    ],
+    hints: [
+      'net start (sin nada detrás)',
+      'iisreset',
+      'appcmd add backup "BackupManual" · appcmd list backup',
+      'route print · route -p add 10.0.5.0 mask 255.255.255.0 10.30.20.150',
+      'arp -a · arp -d',
+    ],
+    curiosity: 'iisreset reinicia todo IIS de golpe, y con él todas las aplicaciones del servidor. Si solo falla una, es más fino reciclar su grupo de aplicaciones (appcmd recycle apppool /apppool.name:"NombreDelGrupo"), que no toca a las demás.',
+    exam: ['tai2019-P64', 'tai2022-S2-14', 'tai2025X-S2-6', 'tai2025X-S2-7', 'tai2022-S2-20', 'tai2019-S2-6', 'tai2022-S2-6'],
+  },
 ];

@@ -179,7 +179,19 @@ export const commands = {
 
   whoami: (_sh, ctx) => ok(ctx.user + '\n'),
 
-  hostname: (_sh, ctx) => ok(ctx.host + '\n'),
+  // -f: nombre completo (FQDN); -s: corto; -d: solo el dominio; -I: sus IP.
+  // En un contenedor no hay dominio: solo el nombre.
+  hostname: (sh, ctx, argv) => {
+    const opt = argv[1];
+    const domain = ctx === sh.hostCtx ? 'tai.local' : '';
+    if (!opt) return ok(ctx.host + '\n');
+    if (opt === '-f' || opt === '--fqdn' || opt === '--long') return ok((domain ? `${ctx.host}.${domain}` : ctx.host) + '\n');
+    if (opt === '-s' || opt === '--short') return ok(ctx.host.split('.')[0] + '\n');
+    if (opt === '-d' || opt === '--domain') return ok(domain + '\n');
+    if (opt === '-I' || opt === '--all-ip-addresses') return ok(sh.net.ifaces.filter((i) => i.name !== 'lo').map((i) => i.addr.split('/')[0]).join(' ') + ' \n');
+    if (opt.startsWith('-')) return fail(`hostname: opción no válida -- '${opt.replace(/^-+/, '')}'\nUso: hostname [-f | -s | -d | -I]`);
+    return fail('hostname: no tienes permiso para cambiar el nombre del equipo (hace falta root y, mejor, hostnamectl set-hostname)');
+  },
 
   date: () => ok(new Date().toString() + '\n'),
 
@@ -516,6 +528,20 @@ export const commands = {
           journalAdd(sh, unit, `bind() to 0.0.0.0:${s.port} failed (98: Address already in use)`, 3, `${unit}[${sh.nextPid++}]`);
           journalAdd(sh, unit, `${unit}.service: Main process exited, code=exited, status=1/FAILURE`, 4, 'systemd[1]');
           journalAdd(sh, unit, `${unit}.service: Failed with result 'exit-code'.`, 4, 'systemd[1]');
+          journalAdd(sh, unit, `Failed to start ${s.description}.`, 3, 'systemd[1]');
+          return fail(`Job for ${unit}.service failed because the control process exited with error code.\nSee "systemctl status ${unit}.service" and "journalctl -xeu ${unit}.service" for details.`);
+        }
+        // SELinux en modo enforcing: si la carpeta que sirve el servicio no
+        // tiene la etiqueta httpd_sys_content_t, el kernel le niega el acceso
+        // aunque los permisos normales lo permitan, y queda una AVC en el log.
+        const label = s.docroot && sh.selinux?.labels[s.docroot];
+        if (label && label !== 'httpd_sys_content_t' && sh.selinux.mode === 'Enforcing') {
+          s.active = false;
+          s.failed = true;
+          if (!sh.selinux.denials.some((d) => d.path === s.docroot)) sh.selinux.denials.push({ comm: unit, path: s.docroot, label });
+          journalAdd(sh, unit, `Starting ${s.description}...`, 6, 'systemd[1]');
+          journalAdd(sh, unit, `[emerg] open() "${s.docroot}/index.html" failed (13: Permission denied)`, 3, `${unit}[${sh.nextPid++}]`);
+          journalAdd(sh, unit, `${unit}.service: Control process exited, code=exited, status=1/FAILURE`, 4, 'systemd[1]');
           journalAdd(sh, unit, `Failed to start ${s.description}.`, 3, 'systemd[1]');
           return fail(`Job for ${unit}.service failed because the control process exited with error code.\nSee "systemctl status ${unit}.service" and "journalctl -xeu ${unit}.service" for details.`);
         }

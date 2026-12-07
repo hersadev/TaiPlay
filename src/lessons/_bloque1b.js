@@ -72,6 +72,11 @@ La **Ley 19/2013, de transparencia, acceso a la información pública y buen gob
 
 **Plazos**. La Administración tiene **un mes** para resolver, ampliable **otro mes** si la información es voluminosa o compleja (art. 20.1). Si no contesta, la solicitud se entiende **desestimada** (art. 20.4). Contra la respuesta, o contra el silencio, se puede presentar una **reclamación** ante el **Consejo de Transparencia y Buen Gobierno** en un mes, y el Consejo tiene **tres meses** para resolverla; si no lo hace, también se entiende desestimada (art. 24). En su **Comisión** se sientan, además del Presidente, un diputado, un senador y representantes del **Tribunal de Cuentas**, el **Defensor del Pueblo**, la **AEPD**, la **Secretaría de Estado de Administraciones Públicas** y la **AIReF**. Ojo con la trampa: es la Secretaría de Estado, no una «Subsecretaría».
 
+## El Gobierno Abierto
+**Gobierno abierto** es una forma de gobernar basada en la **transparencia**, la **participación** de los ciudadanos y la **rendición de cuentas**. España forma parte de la **Alianza para el Gobierno Abierto** (OGP, *Open Government Partnership*), que pide a cada país **planes de acción** con compromisos concretos y medibles.
+
+El **IV Plan de Gobierno Abierto (2020-2024)** recogió **10 compromisos**, agrupados en cuatro ejes: transparencia y rendición de cuentas, participación, integridad, y sensibilización y formación. Tres de ellos caen en el examen: la **reforma del marco regulatorio** (cambiar la Ley 19/2013 de transparencia), la **huella normativa** (poder conocer qué aportaciones e influencias recibió una norma mientras se elaboraba) y la **protección de denunciantes** (los que avisan de irregularidades, que acabó en la Ley 2/2023). La «participación de los jóvenes en políticas públicas» **no** era uno de sus compromisos: fue la opción falsa.
+
 ## La Agenda 2030
 El tema termina con la **Agenda 2030**, el plan que aprobó la **Asamblea General de la ONU en 2015**: **17 Objetivos de Desarrollo Sostenible** (ODS), desglosados en **169 metas**. El **ODS 1 es acabar con la pobreza**. Las preguntas suelen pedir el número de un ODS o colar uno que no existe: por ejemplo, el 6 es «agua limpia y saneamiento», no «aguas residuales». La ficha del tema los lista todos.`,
   quiz: [
@@ -107,6 +112,7 @@ El tema termina con la **Agenda 2030**, el plan que aprobó la **Asamblea Genera
     },
   ],
   exam: [
+    'tai2022-P7',
     'tai2025A-P8',
     'tai2022-P8',
     'tai2025X-P9',
@@ -281,7 +287,12 @@ El real decreto regula también una **versión digital** del DNI en el móvil, q
 Completan el tema:
 - La **LSSI** (Ley 34/2002), que fija las obligaciones de quien presta servicios por internet: identificarse en la web, no enviar publicidad por correo sin consentimiento, y las reglas de la contratación electrónica.
 - La **Ley 56/2007**, que regula, entre otras cosas, la **factura electrónica**: sus formatos estructurados permiten verla y emitirla en las distintas **lenguas oficiales**.
-- La **agenda digital**: **España Digital 2025** tenía **10 ejes**, y su actualización, **España Digital 2026**, se organiza en ejes de **infraestructuras**, **economía** y **personas**.`,
+- La **agenda digital**: **España Digital 2025** tenía **10 ejes**, y su actualización, **España Digital 2026**, se organiza en ejes de **infraestructuras**, **economía** y **personas**. De ella cuelgan planes que también se preguntan: la **Estrategia de Inteligencia Artificial**, con el proyecto **ALIA** (modelos de lenguaje públicos en castellano y en las lenguas cooficiales, coordinado por el **Barcelona Supercomputing Center**, no por la agencia de supervisión de la IA), y la **Estrategia de Tecnologías Cuánticas**, una de cuyas prioridades es **demostrar el impacto de la sensórica y la metrología cuánticas** (sensores y medidas de altísima precisión basados en efectos cuánticos).
+
+## Qué algoritmos usa una firma
+Firmar exige dos algoritmos distintos, y el examen los mezcla en las opciones:
+- Un **algoritmo de huella** (*hash*), que resume el documento. Hoy se usa la familia **SHA-2**: **SHA-256**, **SHA-384** y **SHA-512**. Son los que admite **AutoFirma**, la aplicación de firma de la Administración, por eso en el supuesto de 2022 la respuesta era **SHA384**. **MD5** y **SHA-1** están **obsoletos**: se han encontrado formas de fabricar dos documentos con la misma huella.
+- Un **algoritmo de firma**, que cifra esa huella con la clave privada: **RSA**, **DSA** o **ECDSA** (la versión con curvas elípticas). No son algoritmos de huella, aunque aparezcan como opción.`,
   quiz: [
     {
       q: 'Para firmar electrónicamente un documento, ¿qué se cifra con la clave privada?',
@@ -315,6 +326,8 @@ Completan el tema:
     },
   ],
   exam: [
+    'tai2022-S2-11',
+    'tai2025A-PR1',
     'tai2025X-P12',
     'tai2025A-P13',
     'tai2022-P12',
@@ -509,4 +522,108 @@ Y otros servicios comunes que se preguntan sueltos: **NEDAES**, para la **nómin
   ],
   exam: ['tai2024A-P17', 'tai2025X-P17', 'tai2024A-P18', 'tai2024A-P11', 'tai2025A-P21', 'tai2019-P23', 'tai2025X-P18', 'tai2025X-P15', 'tai2019-P24', 'tai2022-P18'],
   temas: ['B1T09'],
+};
+
+// ENS y ENI (B1T08): los dos esquemas que se preguntan cada año, con las
+// normas técnicas de interoperabilidad y el portfolio SCSP (B1T09). Los datos
+// salen de las fichas B1T08 y B1T09, ya contrastadas con el BOE (RD 311/2022 y
+// RD 4/2010) y con el PAe.
+export const esquemas = {
+  id: 'lg-esquemas',
+  type: 'concept',
+  title: 'Los dos esquemas: seguridad (ENS) e interoperabilidad (ENI)',
+  summary: 'Categorías y dimensiones del ENS, sus roles y sus tres marcos de medidas; las normas técnicas del ENI y el intercambio de datos con SCSP.',
+  body: `La administración electrónica se apoya en dos reales decretos que caen todos los años, casi siempre en forma de «¿cuál de estas NO es…?»: el **Esquema Nacional de Seguridad** (ENS, **RD 311/2022**), que dice cómo proteger los sistemas, y el **Esquema Nacional de Interoperabilidad** (ENI, **RD 4/2010**), que dice cómo deben entenderse entre sí. Esta lección te da su estructura, que es lo que permite descartar las opciones inventadas.
+
+## El ENS: proteger según lo que está en juego
+El ENS se aplica a los sistemas de información de todo el **sector público** y a los de las empresas que le prestan servicios. No pide lo mismo a todos: primero se valora **qué daño causaría un incidente** y, según eso, se exigen más o menos medidas.
+
+Ese daño se mide en cinco **dimensiones de la seguridad**, que se recuerdan con **C-I-T-A-D**:
+- **Confidencialidad**: que la información solo la conozca quien debe.
+- **Integridad**: que nadie la altere sin permiso.
+- **Trazabilidad**: poder saber **quién hizo qué y cuándo**.
+- **Autenticidad**: que cada uno sea quien dice ser, y la información venga de quien dice venir.
+- **Disponibilidad**: que esté accesible cuando se necesita.
+
+Cada dimensión se valora como **baja, media o alta**, y la **categoría del sistema** (**BÁSICA, MEDIA o ALTA**) la marca **la dimensión con el nivel más alto**.
+
+Las preguntas emparejan medidas con dimensiones. Basta con pensar qué protege cada una:
+- La **criptografía** (cifrar) impide que otro lea la información: **confidencialidad**.
+- Los **sellos de tiempo** prueban **cuándo** ocurrió algo, y el **registro de la actividad** **quién** lo hizo: **trazabilidad**.
+- La **firma electrónica** prueba quién firma y que el documento no ha cambiado: **autenticidad** e **integridad**.
+- Las **copias de seguridad** sirven para recuperar la información: **disponibilidad** (y algo de integridad).
+
+**Compromiso de la seguridad** es el término del glosario para el incidente en el que, por un fallo de las medidas técnicas u organizativas, una información o un servicio quedan **expuestos, o potencialmente expuestos, a un acceso no autorizado**. No es lo mismo que un ciberincidente (cualquier suceso que afecte a la seguridad) ni que un ciberataque (un intento deliberado).
+
+## Quién hace qué
+El ENS separa **quién decide qué hay que proteger** de **quién decide cómo** y de **quién lo lleva a la práctica**:
+- El **responsable de la información** y el **responsable del servicio** fijan los **requisitos de seguridad** de la información que manejan y de los servicios que prestan.
+- El **responsable de la seguridad** toma las **decisiones** para cumplir esos requisitos.
+- El **responsable del sistema** (art. 13) **desarrolla la forma concreta de implementar la seguridad** en el sistema y **supervisa su operación diaria**, por sí mismo o con personal propio o contratado.
+
+## Las medidas: tres marcos
+El anexo II reúne las medidas de seguridad en tres grupos, cada uno con un prefijo que aparece en los códigos de las medidas:
+- **Marco organizativo** (**org**): la política de seguridad, la normativa y los procedimientos. Es el papel que dice cómo se trabaja.
+- **Marco operacional** (**op**): cómo se **opera** el sistema día a día: planificación, control de acceso, explotación, servicios externos, monitorización… La **protección frente a código dañino** (el *malware*) está aquí, porque es parte de la explotación diaria.
+- **Medidas de protección** (**mp**): protegen **activos concretos**: las instalaciones, el personal, los equipos (como los **dispositivos portátiles**), las comunicaciones, los soportes, las aplicaciones, la información (con la **integridad y autenticidad** de los documentos) y los servicios (como el **correo electrónico**).
+
+El CCN desarrolla todo esto en sus **guías CCN-STIC de la serie 800**.
+
+## El ENI: que las Administraciones se entiendan
+La **interoperabilidad** es la capacidad de los sistemas y de las organizaciones de **intercambiar información y usarla**. Gracias a ella, una Administración puede consultar un dato que ya tiene otra en lugar de pedírselo al ciudadano. El ENI la trabaja en varias **dimensiones**: **organizativa** (ponerse de acuerdo en procesos y responsabilidades), **semántica** (que los datos **signifiquen lo mismo** para todos), **técnica** (que los sistemas puedan conectarse) y **temporal** (que la información siga siendo legible con el paso de los años).
+
+Para comprobar si un organismo lo cumple existe una **guía de auditoría del ENI**, que agrupa sus controles en **marco organizativo**, **marco operacional** y **medidas técnicas**. Ojo: el ENS dice «medidas de **protección**» y el ENI, «medidas **técnicas**»; el examen de 2019 jugaba con esa diferencia.
+
+## Las Normas Técnicas de Interoperabilidad
+El ENI se concreta en **Normas Técnicas de Interoperabilidad** (NTI), de obligado cumplimiento. Hay que reconocerlas por su nombre: documento electrónico, **expediente electrónico**, **digitalización** de documentos, procedimientos de copiado auténtico y conversión, política de firma, estándares (**catálogo de estándares**), protocolos de **intermediación de datos**, relación de modelos de datos, política de gestión de documentos electrónicos, requisitos de conexión a la **Red SARA**, **modelo de datos para el intercambio de asientos** entre las entidades registrales, **reutilización de activos** en modo producto y en modo servicio, **plan de direccionamiento** e interconexión de redes y **sistema de referencia de documentos y repositorios de confianza**.
+
+Las opciones falsas que han salido suenan parecido, pero no existen: «Plan de seguridad para gestión de ciberataques» (la seguridad es del ENS, no del ENI) y «Protocolo de gestión de recursos de la Administración».
+
+Tres NTI tienen detalles que se preguntan:
+- **Digitalización**: la imagen de un papel escaneado debe tener una resolución mínima de **200 ppp** (puntos por pulgada), **igual en blanco y negro que en color o escala de grises**.
+- **Catálogo de estándares**: lista los formatos y protocolos que deben usar las Administraciones. En «Formatos de ficheros - Imagen y/o texto» están **JPEG, PNG, TIFF, SVG, PDF y CSS**, pero **no BMP**, un formato de Windows sin compresión.
+- **Protocolos de intermediación de datos**: los intercambios de datos entre Administraciones **se pueden hacer mediante servicios web**, con la versión **3** del protocolo **SCSP**, y tanto quien da los datos (el emisor) como quien los pide (el requirente) **deben guardar la trazabilidad** de cada intercambio.
+
+## SCSP: el certificado que ya no hace falta
+**SCSP** (*Sustitución de Certificados en Soporte Papel*) es el protocolo con el que una Administración consulta a otra un dato (si estás al corriente con Hacienda, tu título, tu residencia) **en lugar de pedirte un certificado en papel**. Va por la Red SARA y se apoya en la **Plataforma de Intermediación de Datos** (PID). Para conectarse, el **portfolio SCSPv3** ofrece las **librerías SCSPv3**, el **cliente ligero SCSPv3** y el **recubrimiento de servicios web (SCSP-WS)**, entre otros productos. «SCSP-SOAP» no es uno de ellos.`,
+  quiz: [
+    {
+      q: 'Un sistema tiene la confidencialidad en nivel MEDIO, la integridad en BAJO y la disponibilidad en ALTO. ¿Qué categoría tiene?',
+      options: ['BÁSICA', 'MEDIA', 'ALTA', 'Depende de cuántas dimensiones haya en cada nivel'],
+      answer: 2,
+      why: 'La categoría la marca la dimensión con el nivel más alto.',
+    },
+    {
+      q: '¿Qué dimensión de la seguridad protegen los sellos de tiempo?',
+      options: ['La confidencialidad', 'La trazabilidad', 'La disponibilidad', 'Ninguna'],
+      answer: 1,
+      why: 'Dejan constancia fehaciente de cuándo ocurrió algo.',
+    },
+    {
+      q: 'Según el ENS, ¿quién desarrolla la forma concreta de implementar la seguridad y supervisa la operación diaria del sistema?',
+      options: ['El responsable de la información', 'El responsable del servicio', 'El responsable de la seguridad', 'El responsable del sistema'],
+      answer: 3,
+      why: 'Art. 13 del RD 311/2022.',
+    },
+    {
+      q: 'La protección frente a código dañino pertenece al…',
+      options: ['marco organizativo', 'marco operacional', 'grupo de medidas de protección', 'ENI'],
+      answer: 1,
+      why: 'Forma parte de la explotación diaria del sistema (op).',
+    },
+    {
+      q: '¿Cuál de estas NO es una Norma Técnica de Interoperabilidad?',
+      options: ['Digitalización de documentos', 'Catálogo de estándares', 'Plan de seguridad para gestión de ciberataques', 'Reutilización de activos'],
+      answer: 2,
+      why: 'La seguridad es materia del ENS, no hay una NTI sobre ella.',
+    },
+    {
+      q: '¿Qué resolución mínima exige la NTI de digitalización para una imagen en color?',
+      options: ['150 ppp', '200 ppp', '300 ppp', 'No fija ninguna'],
+      answer: 1,
+      why: 'Son 200 ppp, igual que en blanco y negro.',
+    },
+  ],
+  exam: ['tai2025A-P17', 'tai2025A-P18', 'tai2025A-P19', 'tai2025X-P16', 'tai2025X-P20', 'tai2025X-PR2', 'tai2022-P15', 'tai2022-P16', 'tai2019-P19', 'tai2019-P21', 'tai2019-P22', 'tai2025X-P19'],
+  temas: ['B1T08', 'B1T09'],
 };

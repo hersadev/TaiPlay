@@ -45,6 +45,7 @@ export const LECCIONES_B1 = [
   'lg-firma',
   'lg-datos',
   'lg-procedimiento',
+  'lg-esquemas',
   'lg-sedes',
 ];
 
@@ -185,7 +186,7 @@ export function rutaRecomendada(ctx) {
         pasoLecciones(
           'lecciones-b1',
           'Empieza el bloque I desde cero',
-          'Una lección por tema para quien nunca ha estudiado Derecho: la Constitución y quién es quién en el Estado, el empleo público, la igualdad, la firma electrónica, la protección de datos y la IA, el procedimiento de la Ley 39/2015 y cómo es un trámite por internet. Léela antes que la ficha de su tema.',
+          'Una lección por tema para quien nunca ha estudiado Derecho: la Constitución y quién es quién en el Estado, el empleo público, la igualdad, la firma electrónica, la protección de datos y la IA, el procedimiento de la Ley 39/2015, los esquemas de seguridad e interoperabilidad y cómo es un trámite por internet. Léela antes que la ficha de su tema.',
           LECCIONES_B1,
           lessons,
           (falta) => ({ path: falta ? `aprende/legislacion/${falta}` : 'aprende/legislacion' }),

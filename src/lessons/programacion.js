@@ -18,6 +18,7 @@
 
 import { RETOS } from './_retos.js';
 import { pgUmlDiagramas, pgUmlRelaciones, pgPatrones, pgPrincipios } from './_diseno.js';
+import { pgLenguajes, pgPruebas, pgGestion } from './_bloque3.js';
 
 const JS_NOTE = 'Responde primero. Después podrás pulsar **▶ Ejecutar** para verlo de verdad, cambiar el código y volver a probar.';
 
@@ -884,4 +885,4 @@ Console.WriteLine(lista[2]);`,
 
 // Cada lección de código termina con sus retos de programar (ver _retos.js).
 // Al final, el diseño orientado a objetos: UML, patrones y principios.
-export const programacion = [...lecciones.map((l) => ({ ...l, challenges: RETOS[l.id] ?? [] })), pgUmlDiagramas, pgUmlRelaciones, pgPatrones, pgPrincipios];
+export const programacion = [...lecciones.map((l) => ({ ...l, challenges: RETOS[l.id] ?? [] })), pgUmlDiagramas, pgUmlRelaciones, pgPatrones, pgPrincipios, pgLenguajes, pgPruebas, pgGestion];

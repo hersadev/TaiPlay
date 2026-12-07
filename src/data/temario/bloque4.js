@@ -6,7 +6,7 @@ export const bloque4 = [
     short: 'Administración del sistema operativo',
     title:
       'Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.',
-    lessons: ['lx-sistema', 'lx-leer', 'lx-permisos', 'lx-procesos', 'lx-disco', 'lx-lvm', 'lx-cron', 'lx-paquetes', 'win-dc', 'win-replicacion', 'win-sfc'],
+    lessons: ['lx-sistema', 'lx-leer', 'lx-permisos', 'lx-procesos', 'lx-disco', 'lx-lvm', 'lx-cron', 'lx-paquetes', 'win-dc', 'win-replicacion', 'win-sfc', 'win-iis'],
     body: `## Funciones del administrador
 El **administrador de sistemas** se encarga de que los servidores y equipos de la organización funcionen de forma segura y continua. Sus tareas habituales son:
 - **Gestionar usuarios y permisos**: dar de alta y de baja cuentas y decidir quién puede acceder a qué.
@@ -90,7 +90,7 @@ Un detalle importante: **XFS se puede ampliar, pero no reducir**.
 - **Usuarios locales**: \`net user Infocentro\` muestra la información de la cuenta local Infocentro (en PowerShell, \`Get-LocalUser Infocentro\`); \`net user\` sin nombre las lista todas.
 
 **Servidores web**:
-- **IIS** (*Internet Information Services*) es el servidor web de Windows. **\`iisreset\`** **reinicia** todos sus servicios desde la línea de órdenes (\`iisreset /stop\` y \`/start\` los paran y arrancan). Su configuración se administra con **AppCmd** (\`%windir%\\system32\\inetsrv\\appcmd.exe\`), cuyas órdenes tienen la forma **verbo + objeto**: **\`appcmd add backup "BackupManual"\`** guarda una **copia de la configuración**, **\`appcmd list backup\`** **lista** las copias que hay (AppCmd usa siempre \`list\` para listar) y \`appcmd restore backup "BackupManual"\` la restaura.
+- **IIS** (*Internet Information Services*) es el servidor web de Windows. **\`iisreset\`** **reinicia** todos sus servicios desde la línea de órdenes (\`iisreset /stop\` y \`/start\` los paran y arrancan). Su configuración se administra con **AppCmd** (\`%windir%\\system32\\inetsrv\\appcmd.exe\`), cuyas órdenes tienen la forma **verbo + objeto**: **\`appcmd add backup "BackupManual"\`** guarda una **copia de la configuración**, **\`appcmd list backup\`** **lista** las copias que hay (AppCmd usa siempre \`list\` para listar, y admite el objeto en singular o en plural: la documentación de Microsoft escribe \`list backups\`) y \`appcmd restore backup "BackupManual"\` la restaura.
 - En **Apache 2.4**, para que un mismo servidor sirva **varios dominios** se usan **hosts virtuales**: un bloque **\`<VirtualHost *:80>\`** por sitio, con su \`ServerName\` (el dominio) y su \`DocumentRoot\` (la carpeta de sus páginas). Apache elige el bloque según el nombre que pide el navegador.`,
     quiz: [
       {
@@ -118,7 +118,7 @@ Un detalle importante: **XFS se puede ampliar, pero no reducir**.
     short: 'Bases de datos, almacenamiento y backup',
     title:
       'Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.',
-    lessons: ['dk-conceptos', 'f-almacenamiento', 'lx-disco', 'lx-lvm', 'lx-sistema'],
+    lessons: ['dk-conceptos', 'f-almacenamiento', 'lx-disco', 'lx-lvm', 'lx-sistema', 'sv-cpd-almacenamiento'],
     body: `## El administrador de bases de datos (DBA)
 El **DBA** (*Database Administrator*) es el responsable de que las bases de datos estén disponibles, sean rápidas y estén protegidas. Sus funciones son:
 - **Instalar y configurar** el SGBD.
@@ -219,7 +219,7 @@ El estándar **ANSI/TIA-942** (antes EIA/TIA 942) clasifica los CPD según su di
     short: 'Correo, contenedores y cloud',
     title:
       'Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.',
-    lessons: ['dk-conceptos', 'dk-imagenes', 'dk-primer', 'dk-servicios', 'dk-parar', 'dk-exec', 'dk-build', 'dk-compose', 'dk-k8s'],
+    lessons: ['dk-conceptos', 'dk-imagenes', 'dk-primer', 'dk-servicios', 'dk-parar', 'dk-exec', 'dk-build', 'dk-compose', 'dk-k8s', 'sv-correo'],
     body: `## Correo electrónico
 El correo usa protocolos distintos para **enviar** y para **leer**:
 - **SMTP** (*Simple Mail Transfer Protocol*) **envía** el correo: desde el cliente al servidor y **entre servidores**. Usa el puerto **25** entre servidores, el **587** (*submission*) para que los clientes entreguen su correo con autenticación, y el **465** para SMTP directamente sobre TLS.
@@ -468,7 +468,7 @@ Según **de quién es el dispositivo**, hay varias modalidades:
     short: 'Seguridad: conceptos, amenazas y criptografía',
     title:
       'Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.',
-    lessons: ['sg-conceptos', 'sg-hashes', 'sg-permisos-calc', 'sg-bastionado', 'sg-ccn'],
+    lessons: ['sg-conceptos', 'sg-hashes', 'sg-permisos-calc', 'sg-bastionado', 'sg-ccn', 'sg-cripto', 'web-seguridad', 'sg-selinux'],
     body: `## Dimensiones de la seguridad
 La seguridad de la información se mide en varias **dimensiones** (las mismas que usa el ENS):
 - **Confidencialidad**: que solo accedan a la información las personas autorizadas.
@@ -780,7 +780,7 @@ La alternativa clásica a SIP es la familia **H.323** de la UIT, que reúne vari
     short: 'Modelos OSI y TCP/IP, direccionamiento IP',
     title:
       'El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO. Protocolos TCP/IP.',
-    lessons: ['f-redes', 'rd-subnet-basico', 'rd-subnet-dividir', 'rd-protocolos', 'rd-puertos-ipv6'],
+    lessons: ['f-redes', 'rd-subnet-basico', 'rd-subnet-dividir', 'rd-protocolos', 'rd-puertos-ipv6', 'rd-acceso-seguro'],
     body: `## OSI: 7 capas (ISO/IEC 7498-1:1994)
 El **modelo OSI** es un modelo de referencia que divide la comunicación en red en **siete capas**, cada una con una función y que solo habla con la de encima y la de debajo. Al enviar, cada capa añade su propia cabecera a lo que recibe de la superior (**encapsulación**); al recibir, cada capa quita la suya.
 
@@ -952,7 +952,7 @@ DNS usa el **puerto 53** por **UDP** para las consultas normales, pero también 
 - **FTPS** es **FTP sobre TLS**: el mismo FTP, con **dos canales**, pero cifrado. Se autentica por **usuario y contraseña** o por **certificado**.
 - **SFTP** **no es FTP**: es un protocolo distinto que funciona **sobre SSH**, por el **puerto 22** y con **un único canal**.
 
-**Protocolos de usuario y de soporte**: entre los protocolos de aplicación de TCP/IP, los **de usuario** son los que usa directamente la persona para un servicio (**FTP**, **HTTP**, SMTP, Telnet), y los **de soporte** son los que trabajan por debajo para que los demás funcionen (**DNS**, DHCP, SNMP). Es la división que hace el RFC 1122 (requisitos de los equipos de internet). **Telnet** (puerto **23**) da una sesión remota de línea de órdenes, pero **sin cifrar nada**, ni siquiera la contraseña; por eso lo sustituyó **SSH**.
+**Protocolos de usuario y de soporte**: entre los protocolos de aplicación de TCP/IP, los **de usuario** son los que usa directamente la persona para un servicio (**FTP**, **HTTP**, SMTP, Telnet), y los **de soporte** son los que trabajan por debajo para que los demás funcionen (**DNS**, DHCP, SNMP). Es la división que hace el RFC 1122 (requisitos de los equipos de internet), que deja los requisitos de cada uno de estos protocolos a su compañero, el RFC 1123. **Telnet** (puerto **23**) da una sesión remota de línea de órdenes, pero **sin cifrar nada**, ni siquiera la contraseña; por eso lo sustituyó **SSH**.
 
 **Proxy-caché**: un **proxy** es un intermediario por el que pasan las peticiones web de los usuarios hacia internet. Si además es **caché**, guarda las páginas y ficheros pedidos y los sirve él mismo a los siguientes que los pidan, lo que ahorra ancho de banda y acelera el acceso; también permite filtrar y registrar la navegación. El más conocido es **Squid** (software libre, para HTTP, HTTPS y FTP, puerto **3128** por defecto). InfluxDB es una base de datos de series temporales, y Grafana y Checkmk son de monitorización.
 
@@ -1026,7 +1026,7 @@ Los certificados siguen el estándar **X.509**, y sus **extensiones** se pregunt
     short: 'Seguridad en redes: perímetro, VPN y wifi',
     title:
       'Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.',
-    lessons: ['sg-firewall', 'win-firewall', 'lx-red', 'rd-ios-svi'],
+    lessons: ['sg-firewall', 'win-firewall', 'lx-red', 'rd-ios-svi', 'sg-selinux', 'rd-acceso-seguro'],
     body: `## Seguridad perimetral
 La **seguridad perimetral** protege la frontera entre la red de la organización e internet (u otras redes no confiables), controlando qué tráfico entra y sale.
 
