@@ -169,7 +169,11 @@ Un subprograma es un bloque de código con nombre que se puede llamar desde otra
 Una operación **asíncrona** es la que tarda (leer un fichero, llamar a una API) y no bloquea el programa mientras tanto: el programa sigue con otras cosas y recoge el resultado cuando llega.
 - **C#**: un método asíncrono se declara \`async\` y devuelve \`Task\` (si no devuelve nada) o \`Task<T>\` (si devuelve un valor de tipo T). Dentro, \`await\` espera el resultado sin bloquear el hilo.
 - **JavaScript**: una **Promesa** representa un valor que llegará en el futuro. Se puede usar con \`.then()\` o con \`async/await\`. Ejemplo típico: \`fetch(url).then(r => r.json())\` pide una URL y, cuando llega la respuesta, la convierte de JSON.
-- **Python**: \`import tensorflow as tf\` es la forma de **importar una librería con un alias**, para escribir \`tf.algo\` en lugar del nombre completo.`,
+- **Python**: \`import tensorflow as tf\` es la forma de **importar una librería con un alias**, para escribir \`tf.algo\` en lugar del nombre completo.
+
+**Colecciones en Python**: una **lista** va entre corchetes (\`[27, 36, 12]\`) y sus posiciones empiezan a contar en **0**; un **diccionario** guarda pares **clave: valor** entre llaves (\`{'nombre': 'Sandra', 'notas': [27, 36, 12]}\`), y a cada valor se llega escribiendo su clave entre corchetes. Por eso \`opositor['notas'][1]\` vale **36**: \`['notas']\` devuelve la lista y \`[1]\` su **segundo** elemento. La notación con punto (\`opositor.notas\`) es la de los atributos de un objeto, no la de un diccionario.
+
+**El ecosistema de Python**, que se mezcla en las opciones: **Django** y **Flask** son *frameworks* de desarrollo **web**; **NumPy** (cálculo numérico con matrices) y **pandas** (tablas de datos) son de análisis; **TensorFlow**, **Keras**, **PyTorch** y **scikit-learn** son de *machine learning* (se explican en el tema 6 del bloque II); y **pip** es el **gestor de paquetes** con el que se instala todo lo anterior.`,
     quiz: [
       {
         q: '¿Qué bucle se ejecuta siempre al menos una vez?',
@@ -216,6 +220,14 @@ SELECT nombre FROM Alumno WHERE dni LIKE '0%' ORDER BY nombre;
 - \`TRUNCATE\`: **vacía todos los datos** pero deja la tabla. Es DDL y no admite WHERE.
 - \`DELETE\`: borra **filas**, y admite WHERE para elegir cuáles. Es DML.
 
+**Modificar una tabla ya creada**: \`ALTER TABLE\` cambia su estructura. Sirve para añadir una columna (\`ALTER TABLE Alumno ADD email VARCHAR(100)\`) o una restricción con nombre: \`ALTER TABLE ALUMNO ADD CONSTRAINT dni_unique UNIQUE (dni);\` impide que se repita el DNI. Darle nombre a la restricción permite quitarla después con \`DROP CONSTRAINT dni_unique\`. Cuidado con las opciones parecidas: \`CREATE INDEX\` acelera las búsquedas pero **no impide duplicados**, y convertir el DNI en **clave primaria** no tiene sentido si la tabla ya tiene la suya (\`id_alumno\`).
+
+**Tipos de datos** que aparecen en los enunciados: \`INT\` y **\`BIGINT\`** (enteros; BIGINT admite valores mucho mayores, por eso se usa en identificadores), \`VARCHAR(n)\` (texto de **longitud variable**, hasta n caracteres), \`CHAR(n)\` (texto de **longitud fija**: un DNI ocupa siempre 9), \`DECIMAL(p,s)\` (números exactos, como importes) y \`DATE\` o \`TIMESTAMP\` (fechas). La sintaxis de creación es siempre \`CREATE TABLE nombre (columna tipo, …);\`: ni «CREATE NEW TABLE», ni \`AS\` antes del paréntesis (\`CREATE TABLE … AS SELECT\` existe, pero sirve para crear una tabla **a partir de una consulta**).
+
+**Actualizar con una expresión**: el valor nuevo puede calcularse a partir del antiguo. \`UPDATE Ejercicio SET Duracion = Duracion * 1.1\` sube un **10 %** la duración de **todas** las filas, porque no hay WHERE. La forma es siempre \`UPDATE tabla SET columna = valor [WHERE …]\`: no lleva \`TABLE\`, ni \`FROM\` detrás del SET, ni operadores como \`*=\`.
+
+**Identificadores que se numeran solos**: para no inventar a mano el número de cada fila, la base de datos puede generarlo. En **MySQL** se declara con **\`AUTO_INCREMENT\`** (\`id INT NOT NULL PRIMARY KEY AUTO_INCREMENT\`), en **SQL Server** con **\`IDENTITY(1,1)\`** (empieza en 1 y suma 1) y en Oracle o el estándar con \`GENERATED … AS IDENTITY\` o con una **secuencia**. Si el contador se desajusta (por ejemplo, tras pruebas en preproducción), SQL Server lo revisa con **\`DBCC CHECKIDENT('Tabla')\`**: compara el valor actual con el máximo de la columna y, si hace falta, lo corrige. Con la opción \`NORESEED\` **solo informa**, sin cambiar nada, y con \`RESEED, n\` lo fija en n. «DBCC RESETIDENT» no existe.
+
 ## Consultas
 **JOIN** (unir tablas por una columna común):
 - \`INNER JOIN\` devuelve **solo las filas que casan en ambas tablas**: los alumnos que tienen alguna matrícula.
@@ -245,6 +257,25 @@ FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
 
 Esto explica, por ejemplo, por qué en el WHERE no se puede usar un alias definido en el SELECT: cuando se evalúa el WHERE, el SELECT aún no se ha ejecutado. En cambio, **ORDER BY** va después del SELECT y **sí** puede usar el alias.
 
+**Las primeras N filas**: cada SGBD lo escribe a su manera: \`SELECT TOP(10) …\` en **SQL Server**, \`LIMIT 10\` al final en **MySQL** y PostgreSQL, y \`FETCH FIRST 10 ROWS ONLY\` en el estándar y en Oracle. Siempre van con un **ORDER BY** que diga cuáles son «las primeras». Los **10 últimos usuarios dados de alta** son los de fecha **más reciente**, así que se ordena de forma **descendente**: \`SELECT TOP(10) Nombre FROM Usuarios ORDER BY FechaCreacion DESC\`. Con \`ASC\` (el orden por defecto) saldrían los diez más antiguos, y un WHERE con una fecha concreta no garantiza que sean los últimos.
+
+**Condiciones dentro del SELECT: CASE**. Para mostrar un texto u otro según el valor de una columna se usa \`CASE\`, que es SQL estándar (ANSI):
+\`\`\`
+SELECT IdProceso,
+  CASE IdFormaAcceso WHEN 'L' THEN 'Ingreso Libre'
+                     WHEN 'P' THEN 'Promoción Interna' END AS FormaAcceso
+FROM Proceso;
+\`\`\`
+Se cierra siempre con \`END\` y admite un \`ELSE\` para el resto de valores. Las alternativas que salen como opciones falsas son propias de un fabricante o inventadas: \`IIF(…)\` es de SQL Server, \`DECODE\` de Oracle, y \`IF … ENDIF\` o \`SWITCH\` no son SQL estándar. El \`AS\` da un **alias**, un nombre para la columna calculada (también se usa con las tablas: \`FROM Alumno a\`).
+
+**Vistas**: una **vista** es una **consulta guardada con nombre** que se usa como si fuera una tabla, aunque **no guarda datos propios**: cada vez que se consulta, se ejecuta su SELECT. Sirven para simplificar consultas complejas y para la **seguridad** (se da permiso sobre una vista que enseña solo algunas columnas, no sobre la tabla). Se crean con \`CREATE VIEW nombre AS SELECT …\` y se borran con \`DROP VIEW\`. Por ejemplo, cuántos expedientes ha tramitado cada usuario:
+\`\`\`
+CREATE VIEW ExpTramitados AS
+SELECT IdUsuarioTramitador, COUNT(IdExpediente) AS Total
+FROM Expedientes GROUP BY IdUsuarioTramitador;
+\`\`\`
+Es la regla de oro del GROUP BY: **toda columna del SELECT que no esté dentro de una función de agregado tiene que aparecer en el GROUP BY**. Por eso \`SELECT IdUsuarioTramitador, IdExpediente … GROUP BY IdUsuarioTramitador\` es incorrecto, un \`COUNT\` sin GROUP BY da un único total de toda la tabla y \`SUM(IdExpediente)\` sumaría identificadores en vez de contarlos. (En SQL Server, las columnas calculadas de una vista necesitan además un alias, como \`AS Total\`.)
+
 ## Restricciones e índices
 Las **restricciones** son reglas que el SGBD obliga a cumplir a los datos:
 - **PRIMARY KEY**: identifica cada fila; no admite repetidos ni nulos.
@@ -270,8 +301,22 @@ Un **índice** (\`CREATE INDEX\`) es una estructura auxiliar, como el índice de
 - **Disparador (trigger)**: un código que **se ejecuta solo, automáticamente**, cuando ocurre un evento (**INSERT, UPDATE o DELETE**) sobre una tabla, **antes** (**BEFORE**) o **después** (**AFTER**) de la operación. Se usa, por ejemplo, para guardar un registro de auditoría de cada cambio. Sintaxis ANSI: \`CREATE TRIGGER nombre BEFORE UPDATE ON tabla …\`, o \`BEFORE UPDATE OF columna ON tabla\` si solo interesa el cambio de una columna concreta (por ejemplo, \`CREATE TRIGGER Validar_salario BEFORE UPDATE OF Salario ON Empleados\`). La tabla va siempre tras **ON**, no tras «OF TABLE» ni «IN». Si el trigger falla, **se cancela automáticamente la operación que lo disparó**, sin necesidad de programarlo.
 - **SQL Server** tiene tres tipos de desencadenadores: **DML** (saltan con INSERT, UPDATE o DELETE), **DDL** (con CREATE, ALTER o DROP) y de **LOGON** (al iniciar sesión un usuario).
 
+**El lenguaje procedimental de cada SGBD**: SQL por sí solo no tiene variables, condiciones ni bucles, así que cada fabricante lo amplía con un lenguaje **procedimental** en el que se escriben los procedimientos almacenados y los disparadores. El de **Oracle** es **PL/SQL**: mezcla sentencias SQL con variables, \`IF\`, bucles y tratamiento de excepciones, y su código se **guarda compilado dentro de la base de datos**. El de **SQL Server** es **Transact-SQL** (T-SQL) y el de PostgreSQL, **PL/pgSQL**. FORTRAN y COBOL son lenguajes de programación generales, no de un SGBD.
+
+Dentro de un procedimiento se usan **variables** (\`DECLARE\`), **parámetros** de entrada y de salida (IN y OUT), instrucciones de control de flujo y **cursores**: un **cursor** recorre **fila a fila** el resultado de una consulta (se abre, se lee cada fila con \`FETCH\` y se cierra), para tratar cada una por separado.
+
+**Ventajas e inconvenientes de los procedimientos**: mejoran el rendimiento (ya están compilados y viajan menos datos por la red), centralizan las reglas de negocio en un solo sitio y refuerzan la seguridad (se da permiso para **ejecutar** el procedimiento, no sobre las tablas). A cambio, atan la aplicación a un SGBD concreto, porque cada uno usa su propio lenguaje.
+
 ## Funciones de cadena
-Cada SGBD trae funciones para trabajar con textos. En **Oracle**, \`INSTR(cadena, subcadena, inicio, aparición)\` devuelve la **posición** en que aparece la subcadena, empezando a buscar en la posición *inicio* y contando la aparición número *aparición*. Por ejemplo, en \`INSTR('Corporate Floor', 'or', 3, 2)\`, «or» está en las posiciones 2, 5 y 14; buscando desde la 3, la primera aparición es la 5 y la **segunda, la 14**. Las posiciones empiezan a contar en 1. Las consultas que no leen ninguna tabla se hacen en Oracle sobre la tabla ficticia **DUAL**.`,
+Cada SGBD trae funciones para trabajar con textos. En **Oracle**, \`INSTR(cadena, subcadena, inicio, aparición)\` devuelve la **posición** en que aparece la subcadena, empezando a buscar en la posición *inicio* y contando la aparición número *aparición*. Por ejemplo, en \`INSTR('Corporate Floor', 'or', 3, 2)\`, «or» está en las posiciones 2, 5 y 14; buscando desde la 3, la primera aparición es la 5 y la **segunda, la 14**. Las posiciones empiezan a contar en 1. Las consultas que no leen ninguna tabla se hacen en Oracle sobre la tabla ficticia **DUAL**.
+
+## SQL desde los programas
+Una aplicación no habla directamente con la base de datos, sino a través de una **interfaz estándar de conectividad**. Así puede cambiar de SGBD cambiando solo el **driver**, el componente que traduce sus llamadas al protocolo de cada fabricante:
+- **ODBC** (*Open Database Connectivity*): la interfaz estándar creada por Microsoft, válida para cualquier lenguaje y cualquier SGBD que tenga un driver ODBC.
+- **JDBC** (*Java Database Connectivity*): su equivalente para **Java** (sus cuatro tipos de driver están en el tema 5).
+- **SQL embebido**: sentencias SQL escritas **dentro del código** de un lenguaje anfitrión (C, COBOL), que un **precompilador** convierte en llamadas a la base de datos antes de compilar.
+
+Cuando la sentencia se construye mientras el programa se ejecuta (por ejemplo, juntando textos que escribe el usuario), se habla de **SQL dinámico**. Es justo lo que abre la puerta a la **inyección SQL**: si el usuario escribe \`100 OR 1=1\` en un campo y el programa lo pega tal cual en \`WHERE numero = …\`, la condición pasa a ser **siempre cierta** y la consulta devuelve todos los registros. Se evita con **consultas parametrizadas** (el \`PreparedStatement\` de Java), que tratan lo que escribe el usuario siempre como un dato y nunca como código SQL.`,
     quiz: [
       {
         q: '¿Qué cláusula filtra después de agrupar?',
@@ -323,6 +368,9 @@ En la **programación orientada a objetos** el programa se organiza en objetos q
 La agregación y la composición son los dos tipos especiales de asociación de UML; la «dispersión», que apareció como opción falsa, no lo es. En la **generalización**, la subclase hereda las **propiedades, el comportamiento y las relaciones** de la superclase, y puede añadir los suyos.
 
 **Visibilidad**: en un diagrama de clases, el símbolo delante de cada atributo o método indica quién puede usarlo: **+** público (*public*), **−** **privado** (*private*, solo la propia clase), **#** protegido (*protected*, la clase y sus subclases) y **~** de paquete (*package*).
+**Constructores**: un **constructor** es un método especial que se ejecuta **al crear el objeto** (con \`new\`) para darle sus valores iniciales. Se llama **igual que la clase**, no devuelve nada y puede estar sobrecargado (varios constructores con parámetros distintos).
+
+**Herencia simple y múltiple**: en la **herencia múltiple** una clase hereda de **varias** superclases a la vez. **C++** y **Python** la permiten; **Java** y **C#** no (una clase solo puede extender **una**), para evitar ambigüedades cuando dos padres tienen un método con el mismo nombre, pero a cambio permiten implementar **varias interfaces**.
 
 ## Diseño modular: acoplamiento y principios
 Un buen diseño busca **alta cohesión** (cada módulo hace una sola cosa bien definida) y **bajo acoplamiento** (los módulos dependen poco unos de otros). Los tipos de **acoplamiento**, del mejor (más débil) al peor (más fuerte):
@@ -350,6 +398,12 @@ Los patrones **GRASP** (*General Responsibility Assignment Software Patterns*) s
 - **Actividad**: un flujo de trabajo paso a paso, parecido a un diagrama de flujo.
 - **Estados** (o **máquina de estados**): los estados por los que pasa un objeto a lo largo de su vida y las **transiciones** que provocan los eventos (una solicitud: presentada, en trámite, resuelta).
 - De **interacción**: el de **secuencia**, que muestra la interacción entre objetos o participantes mediante los **mensajes** que se intercambian, **ordenados en el tiempo** (de arriba abajo), y el de **comunicación** (o colaboración), que muestra los mismos mensajes poniendo el foco en qué objetos están conectados. En **Métrica v3**, el **diagrama de interacción** es el que **describe en detalle un escenario concreto de un caso de uso**.
+
+**Versión**: UML lo mantiene el **OMG** (*Object Management Group*) y su última versión es la **2.5** (la revisión 2.5.1, de 2017). «UML 3.0» no existe.
+
+**Multiplicidad**: en un diagrama de clases, los números de cada extremo de una asociación dicen **cuántos objetos de esa clase** se relacionan con **uno** de la otra: \`1\` (exactamente uno), \`0..1\` (ninguno o uno), \`0..*\` o \`0..N\` (cualquier número, incluso ninguno) y \`1..*\` (al menos uno). Se escribe **junto a la clase que se cuenta**. Por ejemplo, si cada solicitud de representación es para **un** trámite y un trámite puede tener **cualquier número** de solicitudes, junto a Trámite va **1** y junto a Solicitud va **0..N**.
+
+Tres diagramas estructurales que salen juntos en las opciones: el de **componentes** muestra cómo se divide el software en **componentes y las dependencias** entre ellos; el de **despliegue**, el **hardware** (los nodos) y qué componentes se ejecutan en cada uno; y el de **objetos**, una vista de la estructura **en un momento concreto**. Para representar un **flujo de acciones** entre participantes (autenticarse, firmar, guardar, registrar y emitir un justificante, en ese orden) se usa el de **secuencia**; el de entidad/relación no es de UML.
 
 ## Patrones de diseño (GoF)
 Un **patrón de diseño** es una solución probada a un problema de diseño que se repite. Los clásicos son los **23 patrones** del libro de 1994 de la «banda de los cuatro» (**GoF**, *Gang of Four*), agrupados en tres familias:
@@ -421,6 +475,10 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
 - Desde **Java 8**, una **interfaz** puede incluir **métodos \`default\`** (con cuerpo, que las clases heredan si no los redefinen) y **métodos \`static\`**. Sus atributos siguen siendo **constantes** (\`public static final\`) y no puede tener constructores.
 - **Excepciones**: las **comprobadas** (*checked*, como \`IOException\`: subclases de \`Exception\` que no lo son de \`RuntimeException\`) **obligan a capturarlas con \`try/catch\` o a declararlas con \`throws\`**; si no, el código no compila. Las **no comprobadas** (\`RuntimeException\`, como \`NullPointerException\`) no lo exigen, y los **\`Error\`** son fallos graves de la JVM.
 - El operador **\`^\`** no es la potencia, sino el **XOR bit a bit**: con \`x = 6\` (110 en binario) e \`y = 3\` (011), \`x ^ y\` da 101, es decir, **5**. La potencia se calcula con \`Math.pow\`.
+- **Modificadores de acceso**, de más abierto a más cerrado: **\`public\`** (accesible desde **cualquier** clase), **\`protected\`** (desde el mismo paquete y desde las subclases), **sin modificador** (solo desde el mismo **paquete**) y **\`private\`** (solo desde la propia clase). Para que cualquier otro objeto lea un atributo **directamente**, sin getters ni setters, tendría que ser \`public\`; lo recomendable, por la encapsulación, es \`private\` con métodos de acceso.
+- **Colecciones** (paquete \`java.util\`): **\`List\`** guarda los elementos **en orden y admite repetidos** (ArrayList); **\`Set\`** **no admite duplicados** (HashSet, o TreeSet si se quieren ordenados); **\`Map\`** guarda pares **clave-valor** (HashMap); y **\`Stack\`** es una pila. **\`Collection\`** es la interfaz raíz de List y Set y, por sí sola, no impide duplicados.
+- **Streams** (desde Java 8): procesan una colección **encadenando operaciones**. \`asientos.stream().filter(a -> a.getAñoPresentacion() == 2026).count()\` cuenta los asientos de 2026: \`stream()\` crea el flujo, \`filter\` se queda con los elementos que cumplen la condición (escrita como una **lambda**, \`parámetro -> expresión\`) y \`count()\` los cuenta. Otras operaciones: \`map\` (transformar cada elemento), \`sorted\` y \`collect\` (reunir el resultado en una lista). Las colecciones no tienen métodos \`collection()\`, \`list()\` ni \`set()\`, y contar no es \`sum()\`.
+- **\`StringBuilder\`**: en Java los \`String\` son **inmutables**, de modo que cada concatenación con \`+\` crea un objeto nuevo. En un bucle que junta miles de cadenas eso es muy lento; **\`StringBuilder\`** (de \`java.lang\`) va añadiendo sobre **un mismo búfer modificable** (\`sb.append(texto)\`) y al final \`sb.toString()\` da el resultado.
 
 **Jakarta EE** es el nuevo nombre de **Java EE**, la plataforma de Java para aplicaciones empresariales (servidores, web, servicios), desde que pasó a la Fundación Eclipse. Con **Jakarta EE 9** el espacio de nombres de sus API cambió de **\`javax.*\`** a **\`jakarta.*\`** (por ejemplo, \`jakarta.servlet\` o \`jakarta.persistence\`), así que migrar una aplicación antigua obliga a cambiar los \`import\`. Sus piezas principales:
 - **Componentes web**: los **Servlets** (clases Java que reciben peticiones HTTP en métodos como \`doGet\` o \`doPost\` y generan la respuesta; los ejecuta un **contenedor web**, como Tomcat, que gestiona su ciclo de vida, y sobre ellos se construyen JSP, JSF o JAX-RS), las **JSP** (páginas HTML con código Java incrustado) y **JSF** (un framework de interfaces web basado en componentes).
@@ -444,6 +502,12 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
 
 **Herramientas**: **Maven** y **Gradle** (construcción: compilan, gestionan las dependencias y empaquetan), **Apache CXF** (framework para crear servicios web y sus clientes) y **JUnit** (pruebas unitarias). La **Apache Software Foundation** publica además librerías Java muy usadas, como **Log4j** (registro de trazas), **HttpClient** (cliente HTTP) y **Commons IO** (utilidades de ficheros); «Mockete» no existe.
 
+**Maven** describe cada proyecto en el fichero **\`pom.xml\`** (*Project Object Model*): su identificador (\`groupId\` y \`artifactId\`), su **versión** (la etiqueta \`<version>\`, que es lo que se cambia al publicar una versión nueva de la API) y sus **dependencias**, que descarga solo de un repositorio. Sus equivalentes en otros entornos son el **package.json** de npm (JavaScript, con su package-lock.json) y el **.csproj** de .NET.
+
+**La conexión a la base de datos en un servidor de aplicaciones**: en vez de poner el usuario y la contraseña en el código, el servidor define un **DataSource** (un conjunto de conexiones ya configurado y reutilizable, el *pool*) y le da un nombre. La aplicación lo **busca por ese nombre** con **JNDI** (*Java Naming and Directory Interface*, paquete **\`javax.naming\`**) y lo usa a través de la interfaz \`DataSource\` del paquete **\`javax.sql\`**. Los dos son de Java SE, así que conservan el nombre \`javax\` también con Jakarta EE. «java.database» no existe.
+
+**MicroProfile** es una especificación de la comunidad (bajo la Fundación Eclipse) para crear **microservicios** con Java empresarial, **alineada con el Jakarta EE Core Profile**, el subconjunto mínimo de Jakarta EE pensado precisamente para microservicios. Añade lo que estos necesitan: configuración externa, comprobaciones de salud (*health*), métricas, tolerancia a fallos o autenticación con JWT. Lo implementan, por ejemplo, Quarkus, Open Liberty y Helidon. Jakarta Batch (procesos por lotes), Jakarta Connectors (conexión con sistemas heredados) y Jakarta Authentication no son para eso.
+
 **ORM** en otros lenguajes, por si aparecen como opciones: **Hibernate** (Java), **NHibernate** (su versión para .NET), **Entity Framework** (.NET) y **ActiveRecord** (Ruby). «Ruby Hibernation» es inventado.
 
 ## .NET
@@ -460,6 +524,9 @@ Un patrón **arquitectónico** (a mayor escala, de toda la aplicación) es **MVC
 - **C#: \`struct\` y \`class\`**. Un \`struct\` es un **tipo por valor**: al asignarlo se **copia entero**. Una \`class\` es un **tipo por referencia**: al asignarla se copia la referencia y las dos variables apuntan al **mismo objeto**. Los dos pueden tener métodos, propiedades y constructores.
 - **C#: la instrucción \`using\`**. \`using (var con = new SqlConnection(cadena)) { … }\` garantiza que se llame a **\`Dispose()\`** al salir del bloque, **aunque haya una excepción**, y así se liberan recursos como conexiones o ficheros. No confundirla con la **directiva** \`using\`, que importa espacios de nombres.
 - **NuGet** es el **gestor de paquetes** (librerías de terceros): \`dotnet add package Nombre\`.
+- **La CLI \`dotnet\`**: \`dotnet new\` crea un proyecto, \`dotnet build\` lo compila, \`dotnet run\` lo ejecuta y \`dotnet test\` pasa sus pruebas. Para añadir un paquete NuGet, la forma clásica es **\`dotnet add package Nombre\`** (por ejemplo, \`dotnet add package iText\`). Desde **.NET 10**, la CLI ordena sus órdenes como **sustantivo-verbo** y la forma preferida pasa a ser **\`dotnet package add Microsoft.EntityFrameworkCore\`** (la antigua sigue funcionando). «dotnet install» no existe.
+- **LINQ con métodos y Entity Framework Core**: además de la sintaxis de consulta, LINQ se escribe **encadenando métodos** con lambdas (\`parámetro => expresión\`). \`await context.Usuarios.Where(u => u.Apellido1.Contains(texto)).ToListAsync();\` trae los usuarios cuyo primer apellido **contiene** el texto: \`context\` es el **DbContext** (la sesión con la base de datos), \`Usuarios\` es un **DbSet** (una tabla), \`Where\` filtra (EF Core lo traduce a \`LIKE '%texto%'\`) y la consulta no se ejecuta hasta **\`ToListAsync()\`**, que lo hace de forma asíncrona, por eso va precedida de \`await\`. Las cadenas no tienen un método «Like» y \`context.Usuarios\` no se llama como una función.
+- **Arrays en C#**: los corchetes van **detrás del tipo**: \`int[] numeros = new int[] {1, 2, 3};\`, o más corto \`new[] {1, 2, 3}\` (el compilador deduce el tipo), o directamente \`int[] numeros = {1, 2, 3};\`. Escribir \`int numeros[]\` es la sintaxis de C, no la de C#.
 - **.NET MAUI** crea **apps nativas multiplataforma** (Android, iOS, macOS y Windows) con C# y XAML.
 - **Registro de trazas** (*logging*) con la interfaz **ILogger**, con un método por nivel de gravedad: \`LogInformation\`, \`LogWarning\` y \`LogError\`.
 
@@ -543,6 +610,7 @@ Un **servicio web** es un servicio que se ofrece a través de la red usando prot
 - Los servicios SOAP se describen con **WSDL** (*Web Services Description Language*), un documento XML que hace de **contrato**: qué operaciones ofrece, qué parámetros reciben y dónde está el servicio. WSDL 2.0 describe el servicio partiendo de un **modelo abstracto** de lo que ofrece (interfaces y operaciones) y lo concreta después con los protocolos y direcciones reales. Respecto a WSDL 1.1 cambiaron los nombres: **portType** pasó a llamarse **interface** (las operaciones abstractas) y **port** pasó a ser **endpoint** (la dirección concreta); **binding** sigue indicando el protocolo y el formato, y el elemento **message** desapareció (los mensajes se describen con tipos de XML Schema).
 - En su día se publicaban en **UDDI**, un registro de servicios que hoy apenas se usa. UDDI es cosa de SOAP, **no de REST**. Como alternativa más sencilla y descentralizada a UDDI para **descubrir** servicios surgió **WSIL** (*Web Services Inspection Language*): cada sitio publica un fichero con la lista de sus servicios.
 - Su seguridad se apoya en **WS-Security**, que permite **firmar y cifrar** los propios mensajes (no solo el canal).
+- **Generar el código a partir del WSDL**: no hace falta programar a mano el cliente de un servicio SOAP. En Java, **\`wsimport -p paquete fichero.wsdl\`** genera las clases cliente de **JAX-WS** a partir del WSDL (\`-p\` indica el paquete Java; la herramienta venía en el JDK hasta la versión 8). Sus «primas», que salen como opciones falsas: **\`wsgen\`** hace lo contrario (genera los artefactos a partir de una **clase Java**), **\`xjc\`** genera clases JAXB a partir de un **XSD** y **\`schemagen\`** genera un XSD a partir de clases. Frameworks como **Apache CXF** (crear y consumir servicios SOAP y REST en Java) hacen lo mismo con sus propias herramientas. Apache Flink (procesamiento de flujos de datos), Xalan (XSLT) y Xerces (analizador XML) no generan clientes.
 - Alrededor de SOAP hay toda una familia de especificaciones cuyo nombre empieza por **WS-**, muchas de **OASIS** (un consorcio de estándares): **WS-SecureConversation** establece y comparte **contextos de seguridad** entre las partes y obtiene de ellos las **claves** para proteger muchos mensajes seguidos; **WS-Addressing** indica a quién va dirigido cada mensaje y adónde responder; **WS-Policy** expresa las políticas (requisitos) de un servicio.
 - Para enviar datos **binarios** (una imagen, un PDF) sin convertirlos a texto, existe **XOP** (*XML-binary Optimized Packaging*): el documento XML y sus partes binarias viajan juntos en un **XOP Package**, y en el XML queda solo una referencia a cada parte. **MTOM** es su aplicación a SOAP.
 
@@ -558,6 +626,9 @@ REST lo definió **Roy Fielding** (en su tesis de 2000) como un conjunto de **re
 Dentro de la interfaz uniforme está **HATEOAS** (*Hypermedia As The Engine Of Application State*): las respuestas incluyen **enlaces** a las acciones y recursos relacionados, y el cliente navega por la API siguiéndolos, sin conocer de antemano todas las URL.
 
 **Documentación de APIs**: **OpenAPI/Swagger** (el estándar actual para APIs REST), **RAML** y **WSDL** (para SOAP). Trampa habitual: **REST no es un lenguaje de documentación**.
+Una especificación **OpenAPI** se escribe en **YAML o en JSON** (no en HTML ni en XML), y a partir de ella herramientas como Swagger UI generan una página web para leer y probar la API.
+
+**Probar una API con Postman**: en la pestaña *Body* de la petición se elige cómo va el cuerpo. Un **JSON** se envía como **raw**, eligiendo «JSON» en el desplegable, lo que añade la cabecera \`Content-Type: application/json\`. *form-data* y *x-www-form-urlencoded* son para datos de formulario, *GraphQL* para consultas GraphQL y *none*, sin cuerpo.
 
 ## Métodos y códigos HTTP
 Dos propiedades de los métodos HTTP que se preguntan:
@@ -589,7 +660,9 @@ Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: enví
 - **GraphQL**: un lenguaje de consultas para APIs en el que el **cliente pide exactamente los campos que necesita**, en una sola petición.
 - **gRPC**: llamadas remotas de alto rendimiento, con mensajes binarios, **sobre HTTP/2**.
 - **WebSocket**: una conexión **bidireccional y permanente**, en la que el servidor también puede enviar datos sin que se los pidan; ideal para chats o datos **en tiempo real**.
-- **JWT** (*JSON Web Token*): un formato de **token** firmado que contiene datos del usuario (quién es, qué permisos tiene, cuándo caduca) y que se envía en cada petición a una API. Tiene **tres partes**, codificadas en **Base64url** y separadas por **puntos**: la **cabecera** (el algoritmo de firma), la **carga útil** con las afirmaciones o *claims* (el usuario, los permisos, la caducidad) y la **firma**. Va firmado pero **no cifrado**: cualquiera puede leer la carga útil, así que no debe llevar secretos.`,
+- **JWT** (*JSON Web Token*): un formato de **token** firmado que contiene datos del usuario (quién es, qué permisos tiene, cuándo caduca) y que se envía en cada petición a una API. Tiene **tres partes**, codificadas en **Base64url** y separadas por **puntos**: la **cabecera** (el algoritmo de firma), la **carga útil** con las afirmaciones o *claims* (el usuario, los permisos, la caducidad) y la **firma**. Va firmado pero **no cifrado**: cualquiera puede leer la carga útil, así que no debe llevar secretos.
+- Se envía en la cabecera **\`Authorization: Bearer <token>\`**. Si el token tiene **tres trozos en Base64url separados por puntos** y empieza por «eyJ» (que es \`{"\` codificado en Base64), es un **JWT**. Las otras formas de autenticarse con una API se reconocen también por la cabecera: la **básica** envía \`Authorization: Basic\` con usuario y contraseña en Base64; una **API Key** suele ir en una cabecera propia, como \`X-API-Key\`; y una sesión con **cookie** va en la cabecera \`Cookie\`.
+- **Notificaciones push**: para que una app **nativa** del móvil reciba avisos aunque esté cerrada, el servidor no se conecta al teléfono, sino que envía el aviso al servicio de push del fabricante: **APNs** (*Apple Push Notification service*) en iOS y **FCM** (*Firebase Cloud Messaging*) en Android, que lo hacen llegar al dispositivo. Es la tecnología **mobile push**; WebView (mostrar una web dentro de una app), CDMA o Wi-Fi no tienen nada que ver.`,
     quiz: [
       {
         q: '¿Cuál de estos métodos HTTP es idempotente pero no seguro?',
@@ -633,6 +706,17 @@ Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: enví
 - \`required\` hace el campo obligatorio y \`type="email"\` comprueba que el valor tenga forma de correo. El navegador **valida** antes de enviar.
 - \`<label for="dni">\` se asocia al campo cuyo **\`id\`** es \`dni\` (no con su \`name\`, que es el nombre con el que se envía el valor). Así, al pulsar la etiqueta el campo recibe el foco, y los lectores de pantalla saben qué etiqueta corresponde a cada campo.
 
+**Tablas**: \`<table>\` contiene **filas** (\`<tr>\`, *table row*), y cada fila sus **celdas**: \`<td>\` para las de datos y **\`<th>\`** para las de **encabezado**, que el navegador muestra en **negrita y centradas** y que los lectores de pantalla usan para saber a qué columna pertenece cada dato. Etiquetas como «tableheader» o «tableh» no existen (\`<thead>\` sí existe, pero agrupa las filas de cabecera; no es una celda).
+
+**Listas**: \`<ul>\` es una lista **sin numerar** (con viñetas) y \`<ol>\` una **numerada**; cada elemento va en un \`<li>\`. Una lista **anidada** se escribe **dentro del \`<li>\`** del elemento del que cuelga, antes de cerrarlo:
+\`\`\`
+<ul><li>Opositor
+  <ul><li>Nota 1</li><li>Nota 2</li></ul>
+</li></ul>
+\`\`\`
+
+**Vídeo y audio**: \`<video controls>\` muestra un vídeo con sus controles. Puede llevar **varias \`<source>\`** con el mismo vídeo en distintos formatos: el navegador usa **la primera que sabe reproducir** (si soporta MP4, \`movie.mp4\`; si no, prueba la siguiente). El texto que se escribe dentro de \`<video>\` solo aparece en los navegadores que **no soportan** la etiqueta.
+
 **Imágenes**: el atributo **\`alt\`** de \`<img>\` es el **texto alternativo**: lo leen los lectores de pantalla y se muestra si la imagen no carga. Si la imagen es puramente decorativa se pone \`alt=""\` para que se ignore. El texto que aparece al pasar el ratón es otro atributo, **\`title\`**.
 
 **Eventos**: atributos que ejecutan código JavaScript cuando el usuario hace algo: \`onclick\` (al hacer clic), **\`onmouseover\`** (al **pasar el puntero por encima**), \`onmouseout\` (al salir), \`onchange\` (al cambiar el valor de un campo), \`onsubmit\` (al enviar un formulario)…
@@ -643,6 +727,7 @@ Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: enví
 **XML** es un lenguaje de marcas para **estructurar datos** con etiquetas que define el propio usuario (\`<alumno>\`, \`<nota>\`). Hay dos niveles de corrección:
 - **Bien formado**: cumple las reglas de sintaxis de XML: tiene un **único elemento raíz** que contiene a todos los demás, las etiquetas **se cierran en orden** (la última abierta es la primera en cerrarse) y los atributos van **entre comillas** (\`<alumno id="10">\`). Los **comentarios** se escriben igual que en HTML: \`<!-- Aquí va el comentario -->\`.
 - **Válido**: además de bien formado, **cumple un esquema** que dice qué elementos y atributos se permiten: un **DTD** (el formato antiguo) o un **XSD** (XML Schema, más potente, con tipos de datos).
+Dos reglas de «bien formado» que caen mucho: XML **distingue mayúsculas de minúsculas** (\`<Nota1>\` no se cierra con \`</nota1>\`), y un **elemento vacío** se puede escribir con una sola etiqueta que se cierra a sí misma, \`<Nota1/>\`. Tampoco vale cerrar con \`</>\` ni cruzar las etiquetas (\`<a><b></a></b>\`). Los atributos van **dentro de la etiqueta de apertura**, con la forma \`nombre="valor"\` y **siempre entre comillas**: \`<alumno id_alumno="10">\`; \`id_alumno:"10"\` o \`id_alumno=10\` no son válidos.
 
 **Tecnologías de la familia XML**:
 - **XSD**: define esquemas, como se acaba de ver.
@@ -661,6 +746,10 @@ Otros métodos: **PATCH** (RFC 5789) aplica una **modificación parcial**: enví
 
 Se comparan primero las a, luego las b y luego las c. Por ejemplo, \`input:required\` tiene un elemento y una pseudoclase: **0-1-1**. Si dos reglas empatan, gana la que aparece **después**.
 
+**Selectores**: eligen a qué elementos se aplica una regla. \`li\` selecciona todos los \`<li>\`; \`.aviso\`, los que tienen la **clase** «aviso»; \`#principal\`, el que tiene ese **id**; y se pueden combinar sin espacio (\`div#principal\` es el div con ese id; \`li.a\` sería el li con la clase «a»). Los **combinadores** relacionan dos elementos: **\`li > a\`** selecciona los \`<a>\` que son **hijos directos** de un \`<li>\`, mientras que \`li a\` (con un espacio) selecciona los que están **dentro a cualquier profundidad**. Una regla completa se escribe \`li > a { color: green; }\`.
+
+**Propiedades que se preguntan**: \`text-align: center\` centra el **texto**, \`font-weight: bold\` lo pone en **negrita**, \`background-color\` colorea el **fondo de la caja**, **\`border-radius\`** **redondea las esquinas** (la caja sigue siendo un rectángulo, solo que con las esquinas curvas) y **\`box-shadow\`** da sombra **a la caja**; la sombra **del texto** es otra propiedad, **\`text-shadow\`**.
+
 **Unidades**:
 - **Relativas** (dependen de otra cosa): **em** (relativa al tamaño de letra del elemento), **rem** (al tamaño de letra del elemento raíz), **%** (al elemento contenedor), **vw** y **vh** (1 % del ancho y del alto de la ventana), **ex** (la altura de la letra x) y **ch** (el ancho del carácter «0»).
 - **Absolutas** (tamaño fijo): **px** (píxel), **cm**, **mm**, **Q** (cuarto de milímetro), **in** (pulgada) y **pt** (punto tipográfico, 1/72 de pulgada).
@@ -674,9 +763,11 @@ Se comparan primero las a, luego las b y luego las c. Por ejemplo, \`input:requi
 - \`fixed\`: fijo **en la ventana**, aunque se haga scroll.
 
 **Maquetación**: **Flexbox** coloca elementos en **una dimensión** (una fila o una columna) y **Grid**, en **dos** (filas y columnas a la vez). El **diseño adaptable** (*responsive*) hace que la página se ajuste a cualquier pantalla, usando ***media queries***: reglas que solo se aplican según el ancho de la pantalla u otras características. \`@media (max-width: 600px) { … }\` se aplica cuando el ancho es **de 600 píxeles o menos** (los móviles); \`min-width\` es lo contrario, a partir de ese ancho, y \`@media print\`, al imprimir.
+Flexbox se activa poniendo **\`display: flex\`** en el **contenedor** (\`div#principal { display: flex; }\`), y a partir de ahí sus hijos se colocan en fila. Valores como «flexbox», «flexible» o «flex-container» no existen. Grid se activa igual, con \`display: grid\`.
 
 ## JavaScript y el navegador
 **JavaScript** es el **único lenguaje que los navegadores ejecutan de forma nativa** (además de **WebAssembly**, un formato binario al que se compilan otros lenguajes). Con él la página se vuelve interactiva. Para llamar a APIs desde la página se usa \`fetch\`.
+Su especificación oficial se llama **ECMAScript** (la publica Ecma International, una versión al año: ECMAScript 2022, 2023…), así que «JavaScript ECMAScript 2022» es simplemente una versión de JavaScript. Python, Java o SQL no se ejecutan en el navegador. La llamada típica a una API REST desde la página es \`fetch("http://localhost:8080/alumnos").then(response => response.json()).then(data => console.log(data))\`: \`fetch\` hace la petición y devuelve una promesa, el primer \`then\` convierte la respuesta de JSON y el segundo recibe los datos ya convertidos. Funciones como «get()» o «http.get()» no existen de forma nativa.
 
 Pese al nombre, JavaScript **no tiene nada que ver con la plataforma Java**. Sus características: es **imperativo**, **dinámico** y **débilmente tipado**, está **basado en prototipos** (los objetos heredan directamente de otros objetos, sin clases en su origen) y sus funciones son **de primera clase**: se pueden guardar en variables, pasar como argumento y devolver desde otras funciones (que sean «de segunda clase» es la opción falsa típica). Dos detalles que caen:
 - \`==\` **convierte los tipos** antes de comparar, así que \`123 == '123'\` es **true**; \`===\` compara **sin convertir**, y \`123 === '123'\` es false.
@@ -684,12 +775,26 @@ Pese al nombre, JavaScript **no tiene nada que ver con la plataforma Java**. Sus
 - **Declarar variables**: \`let\` y \`const\` tienen **ámbito de bloque** (solo existen dentro de las llaves donde se declaran); \`var\` tiene **ámbito de función** y se «eleva» al principio de ella. La que **no se puede reasignar** es \`const\`.
 - **JSON**: \`JSON.stringify()\` convierte un objeto en **texto JSON** (para enviarlo o guardarlo) y \`JSON.parse()\` hace lo contrario.
 - **Guardar datos en el navegador**: \`sessionStorage\` dura lo que **la pestaña** (sobrevive a recargarla, pero no a cerrarla) y \`localStorage\` **persiste** hasta que se borra. Los dos guardan cadenas de texto y **ninguno se envía al servidor**; lo que viaja en cada petición son las **cookies**.
+- **El operador de propagación** (*spread*), tres puntos: \`[...menuAdministrador, ...menuGestor]\` crea un **array nuevo** con los elementos del primero seguidos de los del segundo, **sin modificar** los originales y **sin quitar repetidos**. También sirve para copiar objetos: \`{...usuario, activo: true}\`.
+- **Leer la página desde JavaScript (el DOM)**: el navegador representa la página como un árbol de **nodos**. \`document.getElementById("titulo")\` devuelve el elemento con ese id; su texto es a su vez un nodo hijo, así que \`.firstChild.nodeValue\` devuelve la cadena «Primer ejercicio TAI». Lo mismo se consigue con \`.textContent\` o \`.innerText\` (en minúscula la primera letra: «InnerHTML» con mayúscula no existe).
+- **Expresiones regulares**: patrones para validar textos, como un teléfono. Lo que hay entre **corchetes** es una **clase de caracteres**: \`[0-9]\` es un dígito y \`[+34]\` es **un solo carácter** que puede ser \`+\`, \`3\` o \`4\` (no la cadena «+34»; para alternativas se usan paréntesis y barra: \`(\\+34|34)\`). \`{8}\` repite lo anterior ocho veces, \`*\` cero o más veces y \`?\` lo hace opcional. Si no se ancla con \`^\` al principio y \`$\` al final, basta con que el patrón aparezca **en algún punto** del texto.
+- **Seguir un bucle a mano**: en \`var i = 1, j = 0; while (i < 7) { j += i; i += 2; }\`, \`i\` vale 1, 3 y 5 (con 7 ya no entra), así que \`j\` acaba valiendo 1 + 3 + 5 = **9**. \`j += i\` es una abreviatura de \`j = j + i\`.
 
 Alrededor de JavaScript hay muchas herramientas que el examen mezcla en las opciones:
 - **jQuery** es una **biblioteca** de JavaScript (simplifica manipular la página), **no un lenguaje**. **React** también es una biblioteca de interfaces, y **Angular** y **Vue**, frameworks. **Bootstrap** es un framework de interfaz (CSS y JS). **JDBC**, en cambio, es la API de **Java** para bases de datos, nada que ver.
 - **Sass**, **Less** y **Stylus** son **preprocesadores de CSS**: añaden variables, anidamiento o funciones y generan CSS normal.
 - **Node.js** ejecuta JavaScript **en el servidor** usando el motor **V8** de Chrome. **Postman** sirve para **probar APIs REST**.
 - En otros lenguajes, **Ruby on Rails** es un framework de aplicaciones web escrito en Ruby que sigue el patrón **MVC**.
+
+**Angular** (de Google) escribe sus plantillas en HTML con una sintaxis propia para **enlazar datos** (*data binding*) entre la vista y el componente, que es la clase TypeScript con los datos:
+- **Interpolación**, con **dobles llaves**: \`{{ nombre }}\` muestra el valor de una propiedad.
+- **Enlace de propiedad**, con corchetes: \`[ngModel]="email"\` lleva el dato **del componente a la vista**, en un solo sentido.
+- **Enlace de evento**, con paréntesis: \`(click)="guardar()"\` va **de la vista al componente**.
+- **Enlace bidireccional**, con los dos a la vez: **\`[(ngModel)]="email"\`** (la «banana en una caja»): lo que se escribe en el campo actualiza la propiedad y viceversa.
+- Los **pipes** transforman un valor al mostrarlo: \`{{ fechaHora | date: 'dd/MM/yyyy HH:mm' }}\` lo enseña como 12/04/2026 19:32. En el formato, \`dd\` es el día, **\`MM\`** el **mes** (en minúscula, \`mm\` son los **minutos**), \`yyyy\` el año y **\`HH\`** la hora **de 0 a 23** (\`hh\` va de 1 a 12). El formato va **entre comillas**.
+- Las pruebas unitarias de cada componente van en su fichero **\`*.spec.ts\`** (se ve en el tema 9).
+
+**PHP** es un lenguaje que se ejecuta **en el servidor** y genera el HTML. Los datos de la **sesión** de un usuario (quién ha iniciado sesión) se guardan en la variable superglobal **\`$_SESSION\`**, después de llamar a \`session_start()\`. Otras superglobales: \`$_GET\` y \`$_POST\` (los datos recibidos en la petición) y \`$_COOKIE\`.
 
 **Motores de los navegadores** (la parte que dibuja la página): **Gecko** es el de **Mozilla** (Firefox), **WebKit** el de Safari y **Blink** el de Chrome y Edge.
 
@@ -702,6 +807,8 @@ Alrededor de JavaScript hay muchas herramientas que el examen mezcla en las opci
 - **CORS** (*Cross-Origin Resource Sharing*): por defecto, una página solo puede llamar a APIs de su mismo origen (es la **política del mismo origen**). El **origen** es la combinación de **esquema** (http o https), **host** y **puerto**: \`https://becas.example\` y \`http://becas.example\` son orígenes distintos. Con CORS, el servidor de la API indica **qué otros orígenes pueden llamarla**.
 - **CSP** (*Content Security Policy*): una cabecera con la que el servidor dice **de qué fuentes** puede cargar la página scripts, estilos o imágenes, lo que dificulta inyectar código.
 - **HSTS**: obliga al navegador a conectarse siempre por **HTTPS** a ese sitio.
+- **Cabeceras de seguridad** que el servidor añade a sus respuestas: **\`X-Content-Type-Options: nosniff\`** prohíbe al navegador **«adivinar» el tipo MIME** de un fichero (el *MIME sniffing*), con lo que evita que ejecute como script algo que se sirvió como texto o imagen, un truco usado en ataques XSS; **\`X-Frame-Options: DENY\`** impide que la página se cargue dentro de un marco de otra web (protege del ***clickjacking***); y \`X-XSS-Protection: 0\` desactiva el antiguo filtro XSS de los navegadores, hoy desaconsejado.
+- **CSRF** (*Cross-Site Request Forgery*, falsificación de petición en sitios cruzados): una web maliciosa hace que el navegador de un usuario **que tiene la sesión abierta** en otra aplicación envíe a esta peticiones que él no quería (una transferencia, un cambio de contraseña), aprovechando que el navegador añade solo las cookies de sesión. Se evita con **tokens anti-CSRF** en los formularios y con el atributo **SameSite** de las cookies (tema 8 del bloque IV).
 - **XSS** (*Cross-Site Scripting*): un ataque que **inyecta scripts** en una página para que se ejecuten en el navegador de otros usuarios. Se previene **validando las entradas** y **escapando las salidas** (convirtiendo \`<\` en \`&lt;\`, para que el texto no se interprete como código).
 - La práctica que previene **de forma directa** las inyecciones, tanto el XSS como la **inyección SQL** (SQLi, colar órdenes SQL en un campo de un formulario), es la **validación y el saneamiento de las entradas** del usuario, junto con las consultas parametrizadas.
 
@@ -780,6 +887,10 @@ Tienen tres **niveles de conformidad**, de menos a más exigente: **A** (lo mín
 - **\`aria-live\`**: marca una **región que se actualiza** sola y cuyos cambios el lector de pantalla **debe anunciar** (un mensaje de error que aparece).
 - \`role\`: indica **qué es** un elemento (\`role="button"\`, \`role="dialog"\`).
 
+**Estructura accesible en HTML**: los lectores de pantalla navegan por la estructura de la página, así que WCAG (pauta **1.3.1, Información y relaciones**) pide que esa estructura esté en el propio código:
+- Usar las **etiquetas semánticas de HTML5**, \`<header>\`, \`<nav>\`, \`<main>\`, \`<section>\`, \`<article>\` y \`<footer>\`, en lugar de construirlo todo con \`<div>\` y clases, o con tablas de maquetación, o de marcar la estructura solo con estilos CSS.
+- Respetar la **jerarquía de los encabezados**: tras un \`<h1>\` viene un \`<h2>\`, y no se salta directamente a un \`<h3>\`, porque el lector de pantalla los usa como índice de la página. Usar \`<strong>\` en vez de \`<b>\` es correcto: aporta **énfasis semántico**, no solo negrita.
+
 ## Diseño universal: 7 principios
 El **diseño universal** busca crear productos y entornos que pueda usar **todo el mundo** sin necesidad de adaptarlos. El **RDL 1/2013** (art. 2.l) lo define como concebir **desde el origen** entornos, productos y servicios para que los puedan usar todas las personas en la mayor medida posible, **sin necesidad de adaptación ni diseño especializado**. Las adaptaciones que se hacen después, en un caso concreto, son otra cosa: los **ajustes razonables**. Sus siete principios son:
 1. **Uso equitativo**: útil para personas con capacidades diversas.
@@ -795,6 +906,8 @@ El **diseño universal** busca crear productos y entornos que pueda usar **todo 
 - **Lectores de pantalla**: leen en voz alta el contenido para personas ciegas: **JAWS**, **NVDA** (gratuito, para Windows), **VoiceOver** (de Apple) y **TalkBack** (de Android).
 
 **Ninguna herramienta automática sustituye a la revisión manual**: pueden detectar que falta un texto alternativo, pero no si el que hay describe bien la imagen.
+
+**Sistemas de diseño**: **Material Design** es el sistema de diseño de **Google**, un conjunto de pautas, componentes y herramientas para crear interfaces coherentes (el de Apple son sus *Human Interface Guidelines*). No es una norma de accesibilidad como WCAG o WAI-ARIA, aunque incluye pautas de accesibilidad.
 
 ## Usabilidad
 La **usabilidad** es la facilidad con la que un usuario consigue lo que quiere en un sistema. Se mide con:
@@ -904,6 +1017,9 @@ Un **sistema de control de versiones** guarda el **historial de cambios** de los
 - **\`fetch\`**: **descarga** los cambios del remoto y actualiza las **ramas de seguimiento** (\`origin/main\`…), **sin tocar tu rama** de trabajo.
 - \`pull\`: equivale a **fetch + merge**: descarga y además integra los cambios en tu rama.
 - \`branch\` (crear y listar ramas), \`merge\` (fusionar una rama en otra), \`rebase\` (reaplicar los commits de una rama encima de otra, dejando un historial lineal) y \`tag\` (poner una etiqueta a un commit, como una versión «v1.0»).
+- **\`log\`**: muestra el **historial de commits** (quién, cuándo y con qué mensaje); \`git status\`, en cambio, enseña el estado actual de los ficheros.
+- **\`cherry-pick <commit>\`**: aplica **un commit concreto** de otra rama sobre la rama actual, sin traerse el resto. Sirve para llevar una corrección suelta o, como en el examen, para aislar en una rama aparte un commit sospechoso e investigarlo.
+- **\`init\`** crea un repositorio **vacío** en la carpeta actual, mientras que **\`clone\`** **copia uno que ya existe** en un remoto (es lo que se hace al estrenar ordenador). «git create» no existe.
 
 **Modelo de datos de Git**, que se ha preguntado:
 - **Objects**: los **blob** (el contenido de un fichero), los **tree** (un directorio: qué ficheros y subdirectorios contiene), los **commit** (una instantánea, con autor, fecha, mensaje y el commit anterior) y los **tag**.
@@ -990,6 +1106,8 @@ Métrica v3 define con precisión las de **integración**: verifican el **correc
 
 **Herramientas**:
 - **JUnit**: pruebas unitarias en Java. Con \`assertThrows\` se verifica que un código **lanza la excepción** esperada.
+- **NUnit** (y **xUnit** y MSTest) son su equivalente en **.NET**. En NUnit, la clase de pruebas se marca con el atributo **\`[TestFixture]\`** y cada método de prueba con **\`[Test]\`**; \`[TestCase(…)]\` sirve para pruebas **parametrizadas** (el mismo método con varios datos) y \`[TestCaseSource]\`, para sacar esos datos de otra fuente.
+- **Jest** es un framework de **pruebas para JavaScript**; en **Angular**, las pruebas unitarias de un componente van en su fichero **\`*.spec.ts\`** (por ejemplo, \`usuarios.component.spec.ts\`, junto al \`usuarios.component.ts\`).
 - **Selenium**: automatiza pruebas en el **navegador**, simulando a un usuario que hace clic y escribe.
 - **Cucumber**: pruebas **BDD** (*Behavior-Driven Development*), escritas en un lenguaje casi natural del tipo «Dado… Cuando… Entonces…».
 - **TestLink**: **gestión** de los casos de prueba y sus resultados.
@@ -998,6 +1116,7 @@ Métrica v3 define con precisión las de **integración**: verifican el **correc
 - **Mockito** (objetos simulados, *mocks*) y **Cactus**: ayudas para las pruebas **unitarias** en Java.
 - Ojo con los intrusos: **OneTrust** no es de pruebas, sino una plataforma de **privacidad y cumplimiento normativo**. **GitLab**, **GitHub** y **Subversion** son de control de versiones, no de pruebas.
 - Para la **calidad del código**: **SonarQube**, **PMD** y los ***linters*** (analizadores que señalan errores de estilo y fallos probables).
+- Un **formateador** como **Prettier** solo **da formato** al código (sangrías, comillas, saltos de línea) para que todo el equipo lo escriba igual; no busca errores. SonarQube, PMD y los linters, en cambio, hacen **análisis estático** de calidad. **Quokka** es un entorno para probar JavaScript en vivo dentro del editor.
 - Para la **seguridad**, durante todo el ciclo de vida se hacen análisis **SAST** (estático), **DAST** (dinámico) y **SCA** (de componentes de terceros), explicados en el tema 8. **S-SDLC** no es un análisis, sino el **ciclo de vida de desarrollo seguro** (*Secure SDLC*); «Secure Software Development Liability Control» es inventado.
 
 Ya en la fase de explotación, la gestión de los servicios TI se apoya en **ITIL**, una **colección de buenas prácticas** para gestionar servicios de tecnologías de la información (se ve en el tema 5 del bloque IV).

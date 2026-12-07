@@ -16,6 +16,8 @@ El **administrador de sistemas** se encarga de que los servidores y equipos de l
 - **Automatizar tareas** repetitivas con scripts y tareas programadas.
 - **Documentar todos los cambios**, para que cualquier compañero sepa qué se hizo y pueda deshacerlo.
 
+**Gestión de cambios**: en un sistema en producción, cualquier cambio (instalar un parche, tocar la configuración de un servidor) puede provocar una caída. Por eso los cambios siguen un **proceso de control**: se **registran**, se **evalúan** (riesgo, impacto, plan de vuelta atrás), se **aprueban**, se aplican en una ventana acordada y se revisan después. Quien aprueba los cambios importantes es el **comité de control de cambios** (**CAB**, *Change Advisory Board* en ITIL), con representantes técnicos y de negocio. ITIL distingue los cambios **estándar** (de bajo riesgo y ya **preautorizados**, como dar de alta un usuario), los **normales** (pasan por el CAB) y los **de emergencia** (urgentes, con una aprobación rápida).
+
 ## Linux: chuleta de examen
 Estas son las órdenes que más se preguntan. Debajo de la tabla se explica lo que no es evidente.
 
@@ -49,6 +51,21 @@ Estas son las órdenes que más se preguntan. Debajo de la tabla se explica lo q
 
 **Cron** es el programador de tareas de Linux: ejecuta órdenes automáticamente en los momentos indicados. Cada línea del fichero *crontab* empieza por **cinco campos**: **minuto**, **hora**, **día del mes**, **mes** y **día de la semana**, seguidos de la orden. Un \`*\` significa «cualquiera». Por ejemplo, \`0 5 8 11 *\` significa minuto 0, hora 5, día 8, mes 11 y cualquier día de la semana: **el 8 de noviembre a las 05:00**. En Windows, el equivalente de cron es el **Programador de tareas** (\`schtasks\` desde la línea de órdenes).
 
+**Ficheros, permisos y usuarios**:
+- \`mkdir nombre\` **crea un directorio** (\`mkdir -p a/b/c\` crea también los intermedios). \`touch fichero\` crea un **fichero vacío** (o actualiza su fecha), y \`md\` es la orden de la consola de **Windows**.
+- **\`chmod\`** cambia los permisos, en **octal** (explicado en el tema 4 del bloque II) o en **modo simbólico**: a **quién** (\`u\` el propietario, \`g\` el grupo, \`o\` los otros, \`a\` todos), **qué** se hace (\`+\` añade, \`-\` quita, \`=\` fija) y **qué permiso** (\`r\`, \`w\`, \`x\`). Así, **\`chmod u+x script.sh\`** hace el script ejecutable **solo para el propietario**: de \`-rw-r--r--\` pasa a \`-rwxr--r--\`, sin tocar el grupo ni los otros. \`chmod +x\` o \`a+x\` lo darían a todos, y \`chmod 755\` cambiaría además los permisos del grupo y los otros (\`r-x\`).
+- Las cuentas de usuario están en **\`/etc/passwd\`** (legible por todos), pero las **contraseñas cifradas** (sus *hash*) están en **\`/etc/shadow\`**, que **solo puede leer root**. Los grupos, en \`/etc/group\`.
+
+**Saber qué sistema es**:
+- \`cat /etc/redhat-release\` muestra la **versión de RHEL** (o de CentOS, Rocky o Alma). En cualquier distribución moderna vale también \`cat /etc/os-release\` o \`hostnamectl\`.
+- \`hostname\` muestra el nombre del equipo: **\`hostname -f\`** el **FQDN** (*Fully Qualified Domain Name*, el nombre completo con el dominio, como web01.ministerio.es), \`hostname -s\` el nombre **corto** (web01) e \`hostname -I\` sus direcciones IP.
+
+**Servicios y registros**:
+- \`systemctl restart servicio\` lo **reinicia** (\`stop\` + \`start\`). El nombre es el de su **unidad** de systemd, que pone el paquete al instalarse: si el servicio está registrado como \`tomcat9.service\`, la orden es **\`systemctl restart tomcat9\`** (el sufijo .service es opcional). \`systemctl list-units --type=service\` muestra los nombres.
+- **\`journalctl -u nginx -n 50\`** enseña las **50 últimas líneas** del diario de la unidad nginx: \`-u\` elige la unidad y **\`-n\`** el número de líneas (con \`-f\` se siguen en directo).
+
+**Rutas persistentes**: una ruta añadida con \`ip route add\` se pierde al reiniciar. En **Solaris**, \`route -p add -net 10.0.5.0/24 -gateway 10.0.5.150\` la añade de forma **persistente** (\`-p\`). En **Windows** existe la misma opción: \`route -p add 10.0.5.0 mask 255.255.255.0 10.0.5.150\`. En Linux moderno se guarda en la configuración de NetworkManager (\`nmcli\`).
+
 ## LVM (gestión de volúmenes)
 Con particiones normales, el tamaño de cada una queda fijado en el disco y es difícil cambiarlo. **LVM** (*Logical Volume Manager*) añade una capa intermedia que permite **juntar varios discos y repartir el espacio con flexibilidad**. Tiene tres niveles:
 1. **PV** (*Physical Volume*, volumen físico): un disco o una partición que se pone a disposición de LVM.
@@ -67,7 +84,14 @@ Un detalle importante: **XFS se puede ampliar, pero no reducir**.
 - En la consola clásica de Windows, \`net start\` **sin argumentos lista los servicios en ejecución** (con un nombre, arranca ese servicio; \`net stop\` lo para).
 - **PowerShell** es la consola de administración de Windows. Sus órdenes (*cmdlets*) siguen la forma **verbo-sustantivo**:
   - \`Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools\` **instala el rol** de Servicios de dominio de Active Directory, junto con sus herramientas de administración.
-  - \`Copy-Item -Path origen -Destination destino -Recurse\` **copia de forma recursiva**, es decir, una carpeta con todo su contenido.`,
+  - \`Copy-Item -Path origen -Destination destino -Recurse\` **copia de forma recursiva**, es decir, una carpeta con todo su contenido.
+
+- **Filtrar con PowerShell**: los cmdlets devuelven **objetos**, no texto, y se encadenan con la tubería \`|\`. **\`Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name\`** obtiene los servicios **en ejecución**: \`Get-Service\` lista todos, \`Where-Object\` se queda con los que cumplen la condición (\`$_\` es el objeto que pasa por la tubería y \`-eq\` significa «igual a») y \`Select-Object Name\` muestra solo su nombre. El estado de un servicio en marcha es **Running** (otros: **Stopped**, **Paused**); «Enabled», «Started» o «Active» no son estados válidos.
+- **Usuarios locales**: \`net user Infocentro\` muestra la información de la cuenta local Infocentro (en PowerShell, \`Get-LocalUser Infocentro\`); \`net user\` sin nombre las lista todas.
+
+**Servidores web**:
+- **IIS** (*Internet Information Services*) es el servidor web de Windows. **\`iisreset\`** **reinicia** todos sus servicios desde la línea de órdenes (\`iisreset /stop\` y \`/start\` los paran y arrancan). Su configuración se administra con **AppCmd** (\`%windir%\\system32\\inetsrv\\appcmd.exe\`), cuyas órdenes tienen la forma **verbo + objeto**: **\`appcmd add backup "BackupManual"\`** guarda una **copia de la configuración**, **\`appcmd list backup\`** **lista** las copias que hay (AppCmd usa siempre \`list\` para listar) y \`appcmd restore backup "BackupManual"\` la restaura.
+- En **Apache 2.4**, para que un mismo servidor sirva **varios dominios** se usan **hosts virtuales**: un bloque **\`<VirtualHost *:80>\`** por sitio, con su \`ServerName\` (el dominio) y su \`DocumentRoot\` (la carpeta de sus páginas). Apache elige el bloque según el nombre que pide el navegador.`,
     quiz: [
       {
         q: '¿Qué orden hace que un servicio arranque al encender el servidor?',
@@ -109,6 +133,11 @@ Ficheros de una base de datos **Oracle** que se preguntan: los **redo log** regi
 
 **Puertos por defecto** de los SGBD: **PostgreSQL 5432**, **MySQL/MariaDB 3306**, **SQL Server 1433** y el *listener* de **Oracle 1521**.
 
+**Tareas del DBA en la consola** que han caído:
+- Crear el usuario con el que se conectará una aplicación: en **Oracle**, \`CREATE USER EDUCA_USER IDENTIFIED BY clave;\` (después se le conceden permisos con GRANT, como se ve en el tema 3 del bloque III).
+- Saber **quién puede conectarse y desde dónde** en **MySQL**: los usuarios están en la tabla del sistema \`mysql.user\`, y **\`SELECT user, host FROM mysql.user\`** los lista con el **equipo o IP** desde el que se les permite entrar (en MySQL, una cuenta es la pareja \`'usuario'@'host'\`).
+- Conocer la **versión de Oracle**: \`SELECT * FROM V$VERSION\`. Las vistas que empiezan por **V$** son las **vistas dinámicas** de rendimiento, que muestran el estado de la instancia.
+
 ## Almacenamiento
 Hay tres formas de conectar el almacenamiento a los servidores, y la diferencia clave es **qué ve el servidor**: ficheros o bloques. Un *bloque* es un trozo de disco en bruto, sin estructura; el servidor que lo recibe le pone su propio sistema de ficheros, como si fuera un disco local.
 - **DAS** (*Direct Attached Storage*): discos **conectados directamente** al servidor (dentro o por cable). Simple, pero no se comparte.
@@ -126,6 +155,8 @@ El **thin provisioning** (aprovisionamiento ligero) es un método de **virtualiz
 
 Un RAID **no es una copia de seguridad**: si se borra un fichero por error o lo cifra un ransomware, el cambio se aplica a todos los discos a la vez.
 
+**Ampliar un volumen sin parar el servicio**: si el sistema de ficheros está sobre **LVM** y hay espacio libre en el grupo de volúmenes, basta con **extender el volumen lógico** (\`lvextend\`) y después **ampliar en línea el sistema de ficheros** (\`xfs_growfs\` en XFS), sin desmontarlo, sin crear volúmenes nuevos ni añadir discos (el detalle está en el tema 1 de este bloque).
+
 ## Copias de seguridad
 **Tipos de copia**. Lo que se pregunta es desde cuándo copia cada una:
 - **Completa**: copia **todo**. Es la más lenta de hacer y la que más ocupa, pero para restaurar basta con ella.
@@ -134,6 +165,8 @@ Un RAID **no es una copia de seguridad**: si se borra un fichero por error o lo 
 - **Espejo**: una réplica exacta y continua de los datos tal como están ahora; si se borra algo en el original, también desaparece del espejo.
 
 Ejemplo: completa el domingo y una copia cada día. Si el jueves hay que restaurar, con incrementales se necesitan la del domingo y las de lunes, martes y miércoles; con diferenciales, solo la del domingo y la del miércoles.
+
+**Soportes de copia**: las **cintas** (LTO) siguen siendo baratas y duraderas para guardar copias fuera de línea. Una **VTL** (*Virtual Tape Library*, librería de cintas virtual) **emula una librería de cintas sobre discos**: el software de copias cree que escribe en cintas, de modo que se pueden **eliminar las cintas físicas** sin cambiarlo, y las copias y restauraciones son más rápidas. No confundir con **VDI** (*Virtual Desktop Infrastructure*, escritorios virtuales).
 
 **Regla 3-2-1**: tener **3** copias de los datos (la original y dos más), en **2** soportes distintos (por ejemplo, disco y cinta, o disco y nube) y con **1** de ellas **fuera de la sede** (o fuera de la organización), para sobrevivir a un incendio o a un ataque que afecte a todo el edificio.
 
@@ -197,10 +230,23 @@ Ojo con los intrusos: **Outlook** o Thunderbird son **clientes** de correo (prog
 
 **Servidores de correo**: **Postfix** (el más común en Linux; se configura en \`/etc/postfix/main.cf\`, y el nombre con el que se presenta a otros servidores en el saludo HELO se fija con \`smtp_helo_name\`), **Sendmail**, **Exim** y **Exchange** (de Microsoft).
 
+**Los agentes del correo**: un mensaje pasa por varios programas, cada uno con su papel:
+- El **MUA** (*Mail User Agent*): el **cliente** con el que el usuario escribe y lee (Outlook, Thunderbird, la app del móvil). El **webmail** es un MUA dentro del navegador (Outlook en la web, Roundcube, Gmail), sin instalar nada.
+- El **MTA** (*Mail Transfer Agent*): el **servidor** que recibe el correo y lo **reenvía** por SMTP hacia el servidor del destinatario (Postfix, Sendmail, Exim, Microsoft Exchange). Para saber a qué servidor entregarlo, consulta el registro **MX** del dominio de destino en el DNS.
+- El **MDA** (*Mail Delivery Agent*): el que **deja el mensaje en el buzón** del destinatario, de donde el cliente lo recoge luego por POP3 o IMAP (Dovecot, por ejemplo).
+
+**Microsoft Exchange** es el servidor de correo y colaboración de Microsoft (correo, calendarios, contactos compartidos); en la nube se ofrece como **Exchange Online**, dentro de Microsoft 365, donde las aplicaciones envían correo autenticado por \`smtp.office365.com\`, puerto **587** con STARTTLS.
+
 **Antispam y autenticación del remitente**: el correo se puede falsificar fácilmente, así que se usan tres mecanismos que se publican en el DNS del dominio:
 - **SPF**: lista **qué servidores pueden enviar** correo en nombre del dominio.
 - **DKIM**: el servidor que envía **firma** cada mensaje; el receptor comprueba la firma con una clave pública publicada en el DNS, lo que garantiza que el mensaje no se ha alterado.
 - **DMARC** (RFC 7489): se apoya en SPF y DKIM e indica **qué hacer** con los mensajes que no los superan, y a quién enviar informes. Su política **p** tiene tres valores: **none** (solo supervisar), **quarantine** (tratar como sospechoso, por ejemplo enviarlo a spam) y **reject** (rechazarlo). *Pass*, *fail* y *softfail* son otra cosa: resultados de SPF.
+
+**Correo cifrado y firmado de extremo a extremo**: TLS protege el correo mientras viaja entre servidores, pero en cada servidor queda en claro. Para proteger **el propio mensaje** hay dos estándares:
+- **S/MIME**: firma y cifra los correos usando **certificados X.509**, emitidos por una **autoridad de certificación** (la misma PKI de la firma electrónica). Lo integran Outlook y la mayoría de clientes corporativos.
+- **PGP** (y su versión abierta, **OpenPGP**, que implementa **GnuPG**): hace lo mismo, pero **sin autoridad central**: los usuarios firman las claves de los demás y forman una **red de confianza** (*web of trust*).
+
+En los dos casos la **firma** garantiza la **autenticidad y la integridad** (se hace con la clave privada del remitente) y el **cifrado**, la **confidencialidad** (se hace con la clave pública del destinatario, que es el único que puede descifrar).
 
 ## Contenedores
 Un **contenedor** empaqueta una aplicación con **todo lo que necesita** (librerías, configuración) para que funcione igual en cualquier sitio. A diferencia de una máquina virtual, **no lleva un sistema operativo completo**: comparte el kernel del anfitrión, así que es mucho más ligero y arranca en segundos. Una máquina virtual, en cambio, necesita un **hipervisor**: el de **tipo 1** se ejecuta **directamente sobre el hardware**, sin sistema operativo anfitrión (ESXi, Hyper-V, KVM), y el de **tipo 2**, como un programa sobre un sistema operativo (VirtualBox). Se explica en el tema 2 de este bloque.
@@ -333,6 +379,8 @@ En el **sector público**, los servicios en la nube deben cumplir el **ENS**: el
 - \`repadmin /replsummary\`: un **resumen de la replicación** entre controladores de dominio (los controladores se copian los cambios entre sí, y conviene comprobar que lo hacen bien).
 - \`dcdiag\`: **diagnóstico** de un controlador de dominio.
 - \`gpupdate /force\`: **vuelve a aplicar todas las directivas** en ese momento, sin esperar al refresco periódico. \`gpresult /r\` muestra **cuáles se están aplicando** (el conjunto resultante).
+- **Sitios**: un **sitio** de AD representa una **ubicación física** (una sede, con sus subredes); sirve para que los equipos inicien sesión en un controlador cercano y para controlar la **replicación** entre sedes. Se administran en la consola *Sitios y servicios de Active Directory* (\`dssite.msc\`) o con PowerShell: **\`New-ADReplicationSite PLANI\`** crea el sitio PLANI (el nombre es el primer parámetro, \`-Name\`). «New-ADSite» no existe.
+- **Cuentas locales** de un equipo, desde la consola: \`net localgroup administradores\` lista los **miembros del grupo de administradores locales** (en un Windows en español el grupo se llama así); \`net localgroup\` sin más lista los grupos, y **\`net accounts\`** muestra la **política de cuentas y contraseñas** del equipo: longitud mínima, caducidad, historial y bloqueo.
 
 Normalmente un dominio tiene **una sola política de contraseñas**. Los **PSO** (*Password Settings Objects*, o directivas de contraseña específicas) permiten aplicar **políticas de contraseña distintas** a usuarios o grupos concretos dentro del mismo dominio (por ejemplo, contraseñas más largas para los administradores).
 
@@ -341,10 +389,15 @@ Normalmente un dominio tiene **una sola política de contraseñas**. Los **PSO**
 - **RADIUS**: un servidor central de **autenticación** al que preguntan los equipos de red (puntos de acceso wifi, switches, VPN) si un usuario puede entrar. Usa los puertos UDP **1812** (autenticación y autorización) y **1813** (**contabilidad**, *accounting*). No confundir con Kerberos (88 y 464) ni con SNMP (161 y 162).
 - **802.1X**: un estándar de **control de acceso a la red por puerto**: un dispositivo que se conecta a un switch o a una wifi no obtiene acceso hasta que se **autentica**, normalmente contra un servidor RADIUS. Intervienen tres papeles: el **suplicante** (el equipo que quiere conectarse), el **autenticador** (el switch o el punto de acceso, que le abre o no el puerto) y el **servidor de autenticación** (normalmente RADIUS, que decide si las credenciales valen).
 
+**Recursos compartidos de la red**: además de las cuentas, el administrador gestiona:
+- La **impresión**: un **servidor de impresión** publica las impresoras en la red y gestiona sus **colas** (los trabajos esperan su turno en el *spooler*), de modo que se pueden pausar, reordenar o cancelar, y se controla quién imprime y cuánto.
+- Los **ficheros**: carpetas compartidas con sus **permisos** (de recurso compartido y NTFS) y **cuotas de disco**, que limitan el espacio que puede ocupar cada usuario. Para revisar quién accede a qué, se activa la **auditoría** de acceso a objetos y se consulta el registro de **Seguridad** del Visor de eventos.
+
 ## Dispositivos (Cisco IOS)
 Una **VLAN** (red de área local virtual) divide un switch físico en varias redes lógicas separadas: los equipos de la VLAN 10 no ven a los de la VLAN 20 aunque estén en el mismo switch. Hay dos tipos de puerto:
 - **De acceso**: pertenece a **una sola VLAN** y se conecta a un equipo final. Se configura dentro de la interfaz con \`switchport access vlan 10\`.
 - **Troncal** (*trunk*): lleva **varias VLAN** a la vez, marcando cada trama con su número (estándar 802.1Q). Se usa entre switches o hacia un router, y se configura con \`switchport mode trunk\`.
+- En los switches de otros fabricantes los puertos se describen como **tagged** y **untagged**: en un puerto **tagged** (etiquetado), las tramas llevan la **etiqueta 802.1Q con el VLAN ID**, como en un troncal; en uno **untagged**, viajan **sin etiqueta**, como en un puerto de acceso. Un PC de la VLAN 10 se conecta, por tanto, a un puerto de acceso: \`switchport mode access\` y \`switchport access vlan 10\` (los modos *trunk* y *dynamic desirable* son para enlaces entre switches).
 
 **Port-security**: **limita las direcciones MAC** (el identificador físico de cada tarjeta de red) que pueden conectarse a un puerto, para impedir que alguien enchufe un equipo no autorizado. Con la opción **sticky**, el switch **aprende** las MAC que se conectan y las añade a la **running-config** (la configuración activa, en memoria); de ahí se pueden **guardar** en la startup-config para que sobrevivan a un reinicio.
 
@@ -373,9 +426,11 @@ Según **de quién es el dispositivo**, hay varias modalidades:
 **Herramientas**:
 - **Nagios**: vigila servicios y equipos y avisa cuando algo falla. \`nagios -v nagios.cfg\` **verifica** que la configuración no tiene errores antes de aplicarla.
 - **Zabbix** y **PRTG**: otras plataformas de monitorización.
+- **Checkmk** (antes **Check_MK**): sistema de monitorización para Linux nacido como complemento de Nagios. **Icinga** es otra bifurcación de Nagios. **Nagstamon** solo es un visor de escritorio de las alertas de Nagios, **Grafana** dibuja paneles con métricas y **InfluxDB** es una base de datos de series temporales. Jenkins (CI/CD) y Redis (base de datos en memoria) no monitorizan.
 - **Datadog**: una plataforma en la nube (SaaS) que integra **monitorización y seguridad**, incluida la **monitorización del rendimiento de las aplicaciones** (**APM**). Voldemort y CockroachDB, que aparecieron como opciones, son bases de datos.
 - Las herramientas **ITSM** (*IT Service Management*, gestión de servicios TI) llevan las incidencias, peticiones y cambios: **BMC Remedy** (hoy **BMC Helix**), ServiceNow o GLPI. No confundir con RabbitMQ (un gestor de colas de mensajes), Hibernate (un ORM) o Snort (un detector de intrusiones).
 - **Wireshark**: **captura y analiza el tráfico** de red paquete a paquete.
+- **\`tcpdump\`**: el capturador de la **línea de órdenes** en Linux. **\`tcpdump -i eth1 -w fichero.out\`** captura el tráfico de la interfaz **eth1** (\`-i\`) y lo **escribe** en un fichero (\`-w\`) para analizarlo después, por ejemplo con Wireshark; \`tcpdump -r fichero.out\` lo **lee**. En **Solaris** su equivalente es \`snoop\` (allí el fichero se indica con \`-o\`).
 - **NetFlow/sFlow**: los routers y switches envían **estadísticas de los flujos** de tráfico (quién habla con quién y cuánto), para analizar el uso de la red.
 
 **Diagnóstico de red**:
@@ -383,7 +438,10 @@ Según **de quién es el dispositivo**, hay varias modalidades:
 - \`traceroute\` (Linux) / \`tracert\` (Windows): muestra **los saltos** (los routers) por los que pasa el tráfico hasta un destino, para ver dónde se corta.
 - \`nslookup\` / \`dig\`: consultan el **DNS** (qué IP tiene un nombre).
 - \`nc -vz host puerto\`: **prueba si un puerto TCP responde** en un equipo, sin enviar datos.
-- \`nmap\`: **escanea los puertos abiertos** de un servidor (y los servicios que hay detrás). No confundir con \`ntpq\`, que consulta el servicio de hora NTP.`,
+- \`nmap\`: **escanea los puertos abiertos** de un servidor (y los servicios que hay detrás). No confundir con \`ntpq\`, que consulta el servicio de hora NTP.
+
+- **\`nc\`** (netcat) recibe primero el **equipo** y después el **puerto**: \`nc -v 10.0.4.22 422\` intenta conectar y dice si el puerto está abierto; con \`-z\` solo lo comprueba, sin enviar datos. Formas como \`nc -v 10.0.4.22:422\` o con el puerto delante no valen.
+- **Caché DNS de Windows**: el equipo guarda las respuestas DNS recientes para no repetir consultas; si un nombre cambió de IP, la caché puede llevar al sitio antiguo. **\`ipconfig /flushdns\`** la **vacía** (también desde PowerShell, o con el cmdlet \`Clear-DnsClientCache\`) e \`ipconfig /displaydns\` la muestra. \`ifconfig\` es una orden de Unix, y «/dnsflush» o «/cleardns» no existen.`,
     quiz: [
       {
         q: '¿Qué comando de Cisco IOS reenvía las peticiones DHCP a otra red?',
@@ -420,8 +478,21 @@ La seguridad de la información se mide en varias **dimensiones** (las mismas qu
 - **Trazabilidad**: poder saber quién hizo qué y cuándo.
 
 Un ejemplo de examen: una base de datos **corrupta e inaccesible** afecta a la **integridad** (los datos están dañados) y a la **disponibilidad** (no se puede acceder a ellos).
+La **trazabilidad** se consigue registrando lo que pasa. En Linux (RHEL), el componente diseñado para una **auditoría detallada** de los accesos y modificaciones de ficheros y directorios, según unas **reglas** configuradas, es **\`auditd\`**, el demonio de auditoría del kernel (las reglas se definen con \`auditctl\` y se consultan con \`ausearch\`). \`journalctl\` lee los registros de los servicios y \`top\` muestra los procesos; ninguno audita accesos.
+
+**Formas de clasificar la seguridad**:
+- **Física** (protege el hardware y las instalaciones: control de acceso al CPD, cámaras, extinción de incendios) y **lógica** (protege los datos y el software: contraseñas, permisos, cifrado, antivirus).
+- **Activa** (**evita** que ocurran los incidentes: contraseñas robustas, cortafuegos, cifrado, antivirus) y **pasiva** (**reduce los daños** cuando ya han ocurrido: copias de seguridad, RAID, SAI).
 
 ## Amenazas y ataques
+**Los ataques según su efecto** sobre la información que viaja de un origen a un destino:
+- **Interrupción**: la información **no llega** (se corta un cable, un DoS). Ataca la **disponibilidad**.
+- **Intercepción**: alguien **no autorizado accede** a ella (escuchar el tráfico). Ataca la **confidencialidad**.
+- **Modificación**: alguien la **captura y la altera** antes de que llegue. Ataca la **integridad**.
+- **Fabricación**: alguien **inventa** información y la hace pasar por auténtica. Ataca la **autenticidad**.
+
+La intercepción es un ataque **pasivo** (solo observa, no cambia nada, y por eso es difícil de detectar); los otros tres son **activos**.
+
 **Ingeniería social**: ataques que **engañan a las personas** en lugar de a las máquinas. Se distinguen por el canal o por la víctima:
 - **Phishing**: por **correo** electrónico, suplantando a alguien de confianza (un banco, la propia organización) para robar credenciales o colar malware.
 - **Smishing**: lo mismo por **SMS**. **Vishing**: por **teléfono** (voz).
@@ -471,6 +542,7 @@ La **MFA** (autenticación multifactor) combina factores de **categorías distin
 **Cifrado asimétrico**: cada persona tiene **dos claves** relacionadas: una **pública**, que puede conocer cualquiera, y una **privada**, que solo tiene ella. Lo que se cifra con una solo se descifra con la otra. Resuelve el problema del reparto de claves, pero es **mucho más lento**. Ejemplos: **RSA** (un criptosistema **de clave pública** cuya seguridad se basa en lo difícil que es **factorizar** números muy grandes), **ElGamal** y **ECC** (criptografía de curva elíptica). **ECDSA** (*Elliptic Curve Digital Signature Algorithm*) es un **algoritmo de firma** digital basado en curvas elípticas. En la práctica se combinan: con el asimétrico se intercambia una clave simétrica y con ella se cifra todo lo demás (es lo que hace TLS).
 
 **Hash**: una función que calcula, a partir de cualquier dato, una **huella** de tamaño fijo. Es **irreversible** (de la huella no se puede obtener el dato) y cualquier cambio mínimo en el dato cambia la huella por completo. Por eso sirve para **comprobar la integridad**: si la huella coincide, el fichero no se ha modificado. Los algoritmos actuales son **SHA-256** y **SHA-3**; **MD5** y **SHA-1** están **obsoletos**, porque se han encontrado formas de generar dos datos distintos con la misma huella.
+Por eso las webs que ofrecen descargas publican el **hash del fichero** junto al enlace (como hace el CCN-CERT con sus herramientas): se calcula el hash de lo descargado (\`sha256sum fichero\` en Linux, \`Get-FileHash\` en PowerShell) y, si **no coincide** con el publicado, el fichero se ha **alterado o corrompido** y no debe usarse. Es una medida de **integridad**: no limpia el malware ni certifica el producto (eso lo haría una firma digital del fabricante).
 
 **Firma digital**: se calcula el **hash del documento** y se **cifra con la clave privada** del firmante. Cualquiera puede **verificarla con su clave pública**: si al descifrarla sale el mismo hash que el del documento, queda probado que lo firmó el titular de esa clave (**autenticidad**) y que no se ha modificado después (**integridad**). Ojo: la firma **no cifra el documento** y, por tanto, **no aporta confidencialidad**; lo que se cifra es solo el **resumen**. Si además se quiere que nadie lo lea, hay que cifrarlo aparte.
 
@@ -482,6 +554,8 @@ El **CCN-CERT**, en sus guías de configuración segura, solo autoriza métodos 
 - Las **autoridades de certificación** (CA), entidades de confianza que emiten los certificados.
 - Los **certificados X.509**, el formato estándar de certificado: vinculan una clave pública con una identidad y van firmados por la CA.
 - Los mecanismos de **revocación**, para anular certificados antes de que caduquen (por ejemplo, si se roba la clave privada): las **CRL** (listas de certificados revocados que se descargan) y **OCSP** (una consulta en línea del estado de un certificado concreto).
+
+**Cifrado de discos**: si un portátil o un disco se pierde, el cifrado completo impide leer los datos. En Windows lo hace **BitLocker** (que guarda la clave en el chip **TPM** del equipo); en Linux, **LUKS**, y en macOS, **FileVault**. Para recuperar o restaurar los datos de un disco cifrado con BitLocker fuera de su equipo, o tras un fallo, hace falta su **clave de recuperación** (48 dígitos), que conviene custodiar, por ejemplo, en el Directorio Activo.
 
 ## CPD y su infraestructura
 El **CPD** (centro de proceso de datos) es la sala o el edificio donde están los servidores. Su diseño se rige por la norma **TIA-942**, que define cuatro niveles de disponibilidad, **Tier I a IV**, de menor a mayor redundancia (desde 2014 la TIA los llama **Rated 1 a 4**, porque «Tier» es también la clasificación del Uptime Institute; el examen usa «Tier»):
@@ -508,6 +582,7 @@ La norma organiza el CPD en **zonas** según el cableado: la **MDA** (*Main Dist
 - **CARMEN**: **detección de amenazas** avanzadas en el tráfico de la red.
 - **PILAR**: **análisis de riesgos**.
 - **MARIA**: **análisis estático de código dañino** con **múltiples motores antivirus** y antimalware, para Windows y Linux.
+- **ADA**: plataforma de **análisis avanzado de malware**, que estudia de forma automatizada (también ejecutándolo en un entorno aislado) cómo se comporta un fichero sospechoso.
 - **CLARA**: comprobación del **cumplimiento del ENS** en los equipos. **REYES**: intercambio de información de **ciberamenazas** (ciberinteligencia).
 - **INES**: **informe del estado de seguridad** del ENS.
 - **ATENEA**: **formación** (retos de ciberseguridad).
@@ -622,12 +697,26 @@ En los CPD, el cable que va por el **plenum** debe ser de un tipo especial, que 
 - **Semidúplex** (*half-duplex*): en **los dos sentidos, pero por turnos** (un walkie-talkie).
 - **Dúplex** (*full-duplex*): en **los dos sentidos a la vez** (una llamada telefónica).
 
+**Cómo se envían los bits**:
+- **Serie** (los bits van **uno detrás de otro** por una sola línea: USB, SATA, Ethernet) o **paralelo** (varios bits **a la vez** por varias líneas, como el antiguo puerto de impresora). A altas velocidades se impuso la transmisión en serie, porque en paralelo los bits llegan desacompasados.
+- **Asíncrona** (cada carácter va **por separado**, con un **bit de arranque** y otro **de parada** que avisan al receptor; así funcionaba el puerto serie RS-232) o **síncrona** (emisor y receptor **comparten el reloj** y se envían **bloques** continuos de datos, más eficiente).
+
+**Señales analógicas y digitales**: una señal **analógica** varía de forma **continua** (la voz en la línea telefónica clásica); una **digital** solo toma unos pocos **valores discretos** (los 0 y 1). Para enviar datos digitales por un medio analógico se **modula** una onda portadora, cambiando su **amplitud** (**ASK**), su **frecuencia** (**FSK**) o su **fase** (**PSK**), o amplitud y fase a la vez (**QAM**). El **módem** (modulador-demodulador) hace esa conversión.
+
+**Equipos de una comunicación de datos**: el **ETD** (equipo terminal de datos, en inglés **DTE**) es el que **genera o recibe los datos** (un ordenador, un terminal); el **ETCD** (equipo terminal del circuito de datos, **DCE**) es el que **adapta la señal a la línea** (un módem, un router de acceso). Entre los dos ETCD va la **línea** o circuito de datos.
+
 **Multiplexación**: técnicas para que **varias comunicaciones compartan el mismo medio**:
 - **FDM** (por división de **frecuencia**): cada comunicación usa una frecuencia distinta, como las emisoras de radio.
 - **TDM** (por división de **tiempo**): cada comunicación usa el medio durante un pequeño turno, por rotación.
 - **WDM** (por división de **longitud de onda**): la versión de FDM para la fibra óptica: cada comunicación viaja en un «color» de luz distinto. Tiene dos variantes:
   - **DWDM** (*dense*, densa): canales **muy juntos** (rejilla de 100 o 50 GHz, ITU-T G.694.1), **muchos canales** por fibra y **largas distancias** con amplificación.
   - **CWDM** (*coarse*, gruesa): canales separados **20 nm** (G.694.2): menos canales, distancias menores y equipos más baratos.
+
+**Acceso múltiple**, las técnicas para que muchos usuarios compartan un mismo canal **de radio**:
+- **FDMA** y **TDMA**: cada usuario tiene su **frecuencia** o su **turno de tiempo** (la telefonía 2G, GSM, usaba TDMA).
+- **CDMA** (por división de **código**): todos transmiten **a la vez y en la misma banda de frecuencia**, pero cada uno **multiplica sus bits por un código propio**, una secuencia de *chips* mucho más rápida, y el receptor separa cada señal con ese código. Lo usó la telefonía 3G.
+- **OFDM**: divide el canal en muchas **subportadoras ortogonales** (que no se interfieren aunque se solapen), cada una con una parte de los datos. Es la base de la wifi, el 4G y el 5G; su variante **OFDMA** reparte esas subportadoras entre varios usuarios.
+- **CSMA**: cada equipo **escucha** si el medio está libre **antes de transmitir** (en Ethernet, **CSMA/CD**; en la wifi, **CSMA/CA**). Es un método de acceso al medio, no una multiplexación.
 
 **Capacidad de un canal**. Dos fórmulas que se preguntan:
 - **Nyquist**, para un canal **sin ruido**: C = 2B · log2 M, donde B es el ancho de banda y M el número de niveles de la señal.
@@ -655,12 +744,14 @@ Se clasifican según la **capa del modelo OSI** en la que trabajan (ver el tema 
 El organismo de la **ONU** especializado en telecomunicaciones es la **UIT** (en inglés, **ITU**, *International Telecommunication Union*): regula las telecomunicaciones internacionales entre administraciones y operadores, y su sector de normalización (UIT-T) publica las recomendaciones de la serie H, G, X…
 
 **Generaciones de telefonía móvil**: **2G** (GSM, voz y SMS digitales), **3G** (UMTS, datos móviles), **4G** (LTE, banda ancha móvil) y **5G** (más velocidad, menos latencia y muchos más dispositivos conectados).
+**Redes inalámbricas por alcance**: **WPAN** (personal, de unos metros: **Bluetooth**, Zigbee, de la familia IEEE 802.15), **WLAN** (local: la **wifi**, IEEE 802.11), **WMAN** (metropolitana: **WiMAX**, IEEE 802.16) y **WWAN** (de área amplia: las **redes móviles** 4G y 5G).
 
 **Wi-Fi** (IEEE 802.11). La Wi-Fi Alliance les puso nombres comerciales a sus versiones: **Wi-Fi 4 = 802.11n**, **Wi-Fi 5 = 802.11ac**, **Wi-Fi 6 = 802.11ax** (en la banda de 6 GHz se llama **Wi-Fi 6E**) y **Wi-Fi 7 = 802.11be**. Para acceder al medio usa **CSMA/CA** (*collision avoidance*): una estación de radio no puede escuchar mientras transmite, así que en lugar de **detectar** las colisiones **las evita**, con esperas aleatorias y confirmaciones (y, opcionalmente, el intercambio RTS/CTS). El **CSMA/CD** (*collision detection*) era el de la Ethernet antigua semidúplex.
 
 **LPWAN** (*Low Power Wide Area Network*, redes de área amplia y bajo consumo): pensadas para el **IoT** (internet de las cosas: sensores, contadores), que envían pocos datos, a gran distancia y con baterías que duran años. Ejemplos: **LoRaWAN**, **Sigfox** y **NB-IoT**. En cambio, **Bluetooth LE** (*Low Energy*) es de **corto** alcance: tiene **40 canales**, **3** de ellos **de anuncio primario** (los que usan los dispositivos para darse a conocer). El **Extended Advertising** de Bluetooth 5.0 usa **los 40**: empieza el anuncio en los 3 primarios y lo continúa en los **37 secundarios**, que antes solo servían para datos.
 
 **VoIP** (voz sobre IP): las llamadas telefónicas por redes de datos. Se establecen con **SIP**, que usa por defecto el puerto **5060**, **tanto en TCP como en UDP** (y el **5061** con TLS), y la voz viaja por **RTP**.
+**SIP y el NAT**: SIP escribe **direcciones IP y puertos dentro de sus propios mensajes** (en la descripción de la sesión, SDP), para decir a dónde debe enviarse el audio. El **NAT** de la salida a internet cambia las direcciones de las **cabeceras** de los paquetes, pero **no las que van dentro del mensaje**, así que el otro extremo intenta enviar el audio a una dirección privada que no alcanza. Por eso las llamadas **con usuarios externos** se cortan, se congelan o se oyen en un solo sentido, mientras que **entre usuarios internos**, sin NAT por medio, funcionan bien. Se resuelve con técnicas como **STUN**, **TURN** o **ICE**, con un **SBC** (*Session Border Controller*) en la frontera o con un ALG de SIP en el router.
 
 La alternativa clásica a SIP es la familia **H.323** de la UIT, que reúne varios protocolos: **H.225.0** para la **señalización de las llamadas** y el registro, y **H.245** como **protocolo de control para la comunicación multimedia** (negocia las capacidades de cada extremo, como los códecs, y abre los canales lógicos por los que irán el audio y el vídeo). El **NAT** (la traducción de direcciones privadas a públicas que hace el router) **da problemas** porque **SIP lleva las direcciones IP dentro del propio mensaje**: el router cambia la dirección de la cabecera, pero no la del contenido, y el otro extremo intenta enviar la voz a una dirección privada a la que no puede llegar.`,
     quiz: [
@@ -752,6 +843,14 @@ Como las IPv4 públicas escasean, muchos operadores aplican **CG-NAT** (*Carrier
 - \`ping\` envía mensajes **Echo Request** (tipo 8) y espera **Echo Reply** (tipo 0). Si no se puede llegar, un router avisa con **Destination Unreachable**.
 - \`traceroute\` descubre los routers del camino enviando paquetes con un **TTL que va creciendo** (1, 2, 3…). Cada router **resta 1 al TTL** y, si llega a **0**, descarta el paquete y avisa con **ICMP Time Exceeded**: con TTL 1 responde el primer router, con TTL 2 el segundo, y así se dibuja el camino.
 
+**Dividir una red en subredes iguales**: para partir 10.30.24.0/21 en **4 subredes** hacen falta **2 bits** más (2^2 = 4), así que cada una es un **/23**. Un /23 deja libres 9 bits (512 direcciones), que en el **tercer octeto** son **saltos de 2**: las subredes son 10.30.**24**.0, .**26**.0, .**28**.0 y .**30**.0, y la **tercera** es **10.30.28.0/23**. Del mismo modo, para 4 subredes a partir de un /24 se usa un **/26 = 255.255.255.192** (bloques de 64). Y al revés: para que cada subred tenga **al menos 100 hosts** hacen falta **7 bits de host** (2^7 - 2 = 126; con 6 bits solo hay 62), es decir, un **/25**.
+
+**Rango de una red**: la primera dirección es la **de red**, la última la **de difusión**, y los hosts van entre medias. 10.20.30.0/26 va de .0 (red) a **.63** (difusión); la tercera /26, 10.20.30.**128**/26, va de .128 a .191, así que su **último host válido** (el que se suele dar a la puerta de enlace) es **.190**. 10.0.0.0/21 abarca 10.0.0.0 a 10.0.**7**.255, con los hosts de **10.0.0.1 a 10.0.7.254** (2.046 en total). Para pasar de máscara decimal a prefijo se cuentan los unos: 255.255.255.**128** son 8 + 8 + 8 + **1** = **/25**.
+
+**Herramientas del equipo**:
+- La **caché ARP** guarda las correspondencias **IP → MAC** ya resueltas. \`arp -a\` la muestra y **\`arp -d\`** **borra** sus entradas (en Linux moderno, \`ip neigh show\` e \`ip neigh flush\`).
+- La **tabla de rutas** se consulta en **Windows** con **\`route print\`** (o \`netstat -r\`) y en **Linux** con \`ip route\` (\`ip route show\`).
+
 ## IPv6
 **IPv6** se creó porque las direcciones IPv4 se estaban agotando. Sus direcciones tienen **128 bits**, escritas en **hexadecimal** en ocho grupos separados por dos puntos. Para abreviar se pueden quitar los ceros a la izquierda de cada grupo y sustituir **una sola vez** una serie de grupos a cero por \`::\`; así, \`2001:0db8:0000:0000:0000:0000:0000:0001\` se escribe \`2001:db8::1\`.
 
@@ -784,7 +883,9 @@ Un **puerto** es un número (de 0 a 65535) que identifica a qué **servicio** de
 | IMAPS | 993 |
 | POP3S | 995 |
 | MySQL | 3306 |
-| **RDP** | **3389** |`,
+| **RDP** | **3389** |
+
+**SCP** (copia segura de ficheros) y **SFTP** funcionan **sobre SSH**, así que usan su mismo puerto, el **22**: para administrar por SSH y copiar con SCP basta con abrir el 22 (el 21 es el de control de FTP).`,
     quiz: [
       {
         q: '¿En qué capa del modelo TCP/IP está ICMP?',
@@ -822,6 +923,10 @@ Un **puerto** es un número (de 0 a 65535) que identifica a qué **servicio** de
 - **W3C** (*World Wide Web Consortium*): los **estándares web** (HTML, CSS, accesibilidad).
 - **IGF** (*Internet Governance Forum*): el **foro de gobernanza** de internet, auspiciado por la ONU, donde gobiernos, empresas y sociedad civil debaten sus políticas.
 
+**Evolución de la web**: la **Web 1.0** eran páginas **estáticas** que el usuario solo podía leer; la **Web 2.0** (el término se popularizó en 2004) es la web **participativa**, en la que los usuarios **crean el contenido** (redes sociales, blogs, wikis); y la **Web 3.0** es la **web semántica**, con datos descritos de forma que las máquinas puedan entender su significado y enlazarlos (el término se usa también para la web descentralizada).
+
+**Intranet y extranet**: una **intranet** es una red **privada** de la organización que usa las mismas tecnologías que internet (web, correo) pero **solo para sus empleados**; una **extranet** es la parte de esa intranet que se **abre de forma controlada a colaboradores externos** (proveedores, otras administraciones, clientes), normalmente con usuario y contraseña o mediante una VPN.
+
 ## Servicios
 **DNS** (*Domain Name System*): traduce los **nombres** (www.ejemplo.es) a **direcciones IP**, como una agenda de internet. La información se guarda en **registros** de distintos tipos:
 - **A**: la dirección **IPv4** de un nombre. **AAAA**: la dirección **IPv6**.
@@ -833,6 +938,9 @@ Un **puerto** es un número (de 0 a 65535) que identifica a qué **servicio** de
 - **SOA** (*Start of Authority*): las **características básicas del dominio y de su zona**: el servidor DNS primario, el correo del responsable, el **número de serie** de la zona (que se incrementa con cada cambio) y los tiempos de refresco entre servidores.
 
 DNS usa el **puerto 53** por **UDP** para las consultas normales, pero también por **TCP** cuando la respuesta no cabe en UDP y para las **transferencias de zona** entre servidores; todo servidor DNS debe admitir los dos.
+**Cómo se resuelve un nombre**: el equipo pregunta a su **resolvedor** (el servidor DNS que tiene configurado) y le pide una respuesta completa: es una **consulta recursiva**, en la que el servidor hace todo el trabajo. El resolvedor, a su vez, hace **consultas iterativas**: pregunta a un **servidor raíz**, que le remite al del dominio de primer nivel (.es), que le remite al **autoritativo** del dominio, que da la respuesta. Después la guarda en su **caché** el tiempo que indique el **TTL** del registro.
+
+**Tipos de servidores DNS**: el **primario** (o maestro) tiene la **copia original** de la zona, la que se edita; el **secundario** (o esclavo) tiene una **copia** que obtiene del primario mediante **transferencias de zona** (por TCP), por si este cae; y el **de caché** (o reenviador) no es autoritativo de ninguna zona: solo resuelve consultas y guarda las respuestas.
 
 **Seguridad del DNS**: **DNSSEC** **firma** los registros, de modo que se puede comprobar que las respuestas son **auténticas y no se han alterado** (protege, por ejemplo, frente al envenenamiento de caché). Pero **no cifra**: para que nadie vea las consultas existen **DNS sobre TLS** (DoT) y **DNS sobre HTTPS** (DoH).
 
@@ -843,6 +951,10 @@ DNS usa el **puerto 53** por **UDP** para las consultas normales, pero también 
 **FTPS y SFTP**, que se confunden mucho:
 - **FTPS** es **FTP sobre TLS**: el mismo FTP, con **dos canales**, pero cifrado. Se autentica por **usuario y contraseña** o por **certificado**.
 - **SFTP** **no es FTP**: es un protocolo distinto que funciona **sobre SSH**, por el **puerto 22** y con **un único canal**.
+
+**Protocolos de usuario y de soporte**: entre los protocolos de aplicación de TCP/IP, los **de usuario** son los que usa directamente la persona para un servicio (**FTP**, **HTTP**, SMTP, Telnet), y los **de soporte** son los que trabajan por debajo para que los demás funcionen (**DNS**, DHCP, SNMP). Es la división que hace el RFC 1122 (requisitos de los equipos de internet). **Telnet** (puerto **23**) da una sesión remota de línea de órdenes, pero **sin cifrar nada**, ni siquiera la contraseña; por eso lo sustituyó **SSH**.
+
+**Proxy-caché**: un **proxy** es un intermediario por el que pasan las peticiones web de los usuarios hacia internet. Si además es **caché**, guarda las páginas y ficheros pedidos y los sirve él mismo a los siguientes que los pidan, lo que ahorra ancho de banda y acelera el acceso; también permite filtrar y registrar la navegación. El más conocido es **Squid** (software libre, para HTTP, HTTPS y FTP, puerto **3128** por defecto). InfluxDB es una base de datos de series temporales, y Grafana y Checkmk son de monitorización.
 
 Además, internet ofrece el **correo** (entre servidores, por el puerto **25**; el cliente entrega al servidor el correo que quiere enviar por el **587**, el de ***submission***, autenticándose), **DHCP** (que asigna automáticamente la configuración IP a los equipos) y los **servicios web**.
 
@@ -859,12 +971,14 @@ El servidor crea una cookie con la cabecera \`Set-Cookie\`, a la que se añaden 
 - **HttpOnly**: **impide que los scripts** del navegador (JavaScript, con \`document.cookie\`) **lean la cookie**. Así, aunque un atacante consiga inyectar código (**XSS**), no puede robar la cookie de sesión.
 - **Secure**: la cookie solo se envía por **HTTPS**.
 - **Domain** y **Path**: a qué dominio y rutas se envía. Sin **Expires** ni Max-Age, es una cookie **de sesión**, que se borra al cerrar el navegador.
+- **SameSite**: el navegador **solo envía la cookie en peticiones del mismo sitio** que la creó (con \`Strict\`, nunca desde otra web; con \`Lax\`, solo al seguir un enlace normal; con \`None\`, siempre, y entonces exige Secure). Es la defensa principal de las cookies contra el **CSRF**, el ataque que aprovecha que el navegador manda la cookie de sesión aunque la petición la provoque otra web.
 
 **Familias de códigos de respuesta**:
 - **1xx**: informativos.
 - **2xx**: **éxito** (200 OK).
 - **3xx**: **redirección** (el recurso está en otro sitio).
 - **4xx**: errores **del cliente**: **401** sin autenticar (no se sabe quién eres), **403** prohibido (se sabe quién eres, pero no tienes permiso), **404** no encontrado.
+- **429 Too Many Requests**: el cliente ha superado el **límite de peticiones** permitido en un periodo (*rate limiting*, una defensa contra los abusos y la denegación de servicio); puede llevar la cabecera \`Retry-After\` con el tiempo que debe esperar. No confundir con **503 Service Unavailable** (el servidor está saturado o en mantenimiento), **502 Bad Gateway** ni **425 Too Early**.
 - **5xx**: errores **del servidor**: **500** error interno, **501** no implementado, **502** *Bad Gateway* (un servidor intermedio recibió una respuesta no válida) y **503** *Service Unavailable*, el **servicio no está disponible** (por sobrecarga o mantenimiento).
 
 **Versiones**: **HTTP/2** usa **tramas binarias**, **multiplexa** las peticiones (envía varias a la vez por **una sola conexión TCP**, en lugar de una tras otra) y comprime las cabeceras. **HTTP/3** funciona sobre **QUIC**, un protocolo de transporte basado en **UDP** que integra el cifrado de TLS 1.3, establece la conexión más rápido y aguanta mejor las pérdidas: un paquete perdido no frena al resto de peticiones, como pasaba en TCP.
@@ -875,6 +989,7 @@ El servidor crea una cookie con la cabecera \`Set-Cookie\`, a la que se añaden 
 **Versiones de TLS**: la **1.0** y la **1.1** están **obsoletas**; el **CCN** fija **TLS 1.2 como mínimo** y **recomienda TLS 1.3**, que es la **última versión estable** (**RFC 8446**, de 2018). TLS 1.4 no existe.
 
 Para establecer la conexión, el navegador necesita la **clave pública** que va en el **certificado** del sitio web (firmado por una autoridad de certificación): con ella **verifica la identidad** del servidor y acuerda la clave de sesión. La **clave privada** nunca sale del servidor.
+**El saludo (*handshake*) de TLS 1.3**: el cliente abre con un mensaje **ClientHello**, en el que propone las versiones y los algoritmos de cifrado que admite y envía su parte del intercambio de claves. Si el servidor **acepta** esos parámetros, responde con **ServerHello** (con los algoritmos elegidos y su parte de la clave) y, ya cifrados, sus extensiones, su **certificado**, la prueba de que tiene la clave privada (CertificateVerify) y un mensaje **Finished**; el cliente comprueba el certificado y cierra con su propio Finished. Todo ocurre en **un solo viaje de ida y vuelta**. Si el servidor no acepta la propuesta, responde con un HelloRetryRequest o con una **alerta** que termina la conexión.
 
 Los certificados siguen el estándar **X.509**, y sus **extensiones** se preguntan:
 - **Subject Alternative Name** (**SAN**): lista **todos los nombres de dominio** para los que vale el certificado (por ejemplo, becas.example y www.becas.example). Es lo que permite que un certificado sirva para **varios dominios**, y donde los navegadores comprueban el nombre.
@@ -924,13 +1039,18 @@ La **seguridad perimetral** protege la frontera entre la red de la organización
 Los **WAF** (*Web Application Firewall*) son cortafuegos especializados en **proteger aplicaciones web**: analizan las peticiones HTTP y bloquean ataques como la inyección SQL o el XSS.
 
 **DMZ** (zona desmilitarizada): una **zona aislada** con cortafuegos, entre internet y la red interna, donde van los **servidores expuestos a internet** (web, correo). Si un atacante logra entrar en uno de ellos, la intrusión **no alcanza directamente la red interna**.
+Un **host bastión** es un equipo **especialmente reforzado** (*bastionado*: sin servicios innecesarios, con todos los parches) que queda **expuesto** y hace de punto de entrada controlado desde el exterior. La idea general es la **defensa en profundidad** o **seguridad por capas**: varias barreras sucesivas (perímetro, red interna, servidores, aplicaciones, datos), de modo que si una falla, la siguiente sigue protegiendo.
+
+**El puerto 80 en un servidor HTTPS**: el CCN recomienda **mantener el puerto TCP/80 abierto solo para redirigir automáticamente** de HTTP a HTTPS (y reforzarlo con HSTS), para que quien escriba la dirección sin «https» llegue igualmente al sitio seguro. No hace falta mover HTTPS a otro puerto ni servir una página distinta en el 80.
 
 **Detección y respuesta**:
 - **IDS** (*Intrusion Detection System*): **detecta** actividad sospechosa y **alerta**, pero no la bloquea.
 - **IPS** (*Intrusion Prevention System*): se sitúa **en línea** con el tráfico, así que **detecta y bloquea**. Herramientas como **Snort** o **Suricata** pueden funcionar de las dos formas.
+- Según **dónde y cómo** vigilan, el NIST distingue cuatro tipos de IDS/IPS: **de red** (NIDS/NIPS, analizan el tráfico de un segmento), **de host** (**HIPS**, instalados **en un equipo** concreto), **inalámbricos** (**WIPS**, vigilan la wifi) y **NBA** (*Network Behavior Analysis*), que estudian el **comportamiento** del tráfico (volúmenes, flujos inusuales) para detectar **anomalías** como un **DoS** o un malware que se propaga.
 - **SIEM** (*Security Information and Event Management*): **recoge los registros** de muchos equipos (cortafuegos, servidores, puestos) y los **correlaciona**, para descubrir ataques que no se ven mirando cada fuente por separado.
 - **Honeypot** (tarro de miel): un **señuelo**, un sistema falso y deliberadamente vulnerable, para **atraer y estudiar** a los atacantes.
 - **EMMA**, del CCN-CERT: la herramienta que da **visibilidad y control sobre la red** (qué dispositivos hay conectados y si deben estarlo).
+- **SAT-INET**, el sistema de **alerta temprana** del CCN-CERT para las redes de las Administraciones conectadas a internet: una **sonda** instalada en el organismo analiza el tráfico y envía los eventos al sistema central del CCN-CERT. Es **la sonda la que inicia el túnel cifrado** hacia el sistema central, nunca al revés (su equivalente para la Red SARA es SAT-SARA).
 
 **Ataque de inundación SYN** (*SYN flood*): el atacante envía muchos **SYN** sin completar nunca el *handshake* de TCP, y el servidor **agota su cola de conexiones a medio abrir**: es una **denegación de servicio**. Se mitiga con las **SYN cookies**, que permiten al servidor no reservar recursos hasta que la conexión se completa.
 
@@ -945,6 +1065,14 @@ Los **WAF** (*Web Application Firewall*) son cortafuegos especializados en **pro
 **Contra la suplantación de IP**: \`net.ipv4.conf.all.rp_filter=1\` activa el **filtrado de ruta inversa**: el kernel descarta los paquetes que llegan por una interfaz por la que nunca se respondería a su dirección de origen, lo que delata un origen falseado.
 
 **En Windows**, el cortafuegos se configura desde la línea de órdenes con \`netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443\` (una regla de **entrada** que **permite** el puerto TCP 8443).
+El Firewall de Windows tiene **tres perfiles** (**dominio**, **privado** y **público**), según la red a la que está conectado el equipo, y \`netsh advfirewall\` los maneja todos:
+- **\`netsh advfirewall show currentprofile\`** muestra la configuración y el **estado del perfil activo** (\`show allprofiles\`, de todos).
+- **\`netsh advfirewall set currentprofile state on\`** **activa** el cortafuegos en el perfil actual, y \`set allprofiles state on\` en **todos** (\`off\` lo desactiva). El valor es \`state on\`: ni «enable», ni «online», ni \`on\` sin la palabra state.
+- Para crear una regla se usa siempre **\`add rule\`** con **\`action=allow\`** (o \`block\`): \`netsh advfirewall firewall add rule name="Inventariado" dir=in action=allow protocol=TCP localport=4433\`. «create rule», «new rule» o «action=permit» no existen.
+
+**SELinux** (*Security-Enhanced Linux*), activo por defecto en RHEL, añade un control de acceso **obligatorio**: cada proceso y cada fichero tienen una **etiqueta** (un **contexto**), y una política decide qué contextos pueden acceder a cuáles, por encima de los permisos normales. Funciona en modo **enforcing** (bloquea y registra), **permissive** (solo registra) o **disabled** (\`getenforce\` dice cuál). Cuando nginx no puede leer \`/var/www/html\` con un «permission denied» aunque los permisos sean correctos, suele ser SELinux:
+- **\`sealert\`** (paquete setroubleshoot) **analiza las denegaciones** registradas (los mensajes AVC de \`/var/log/audit/audit.log\`), **explica la causa** y propone la solución.
+- \`restorecon\` **restaura el contexto** correcto de los ficheros (es una solución, no un análisis); \`semanage\` define contextos y puertos; y \`getsebool\`/\`setsebool\` consultan y cambian los **booleanos**, interruptores de la política como \`httpd_can_network_connect\`.
 
 ## Acceso remoto y VPN
 Una **VPN** (red privada virtual) crea un **túnel cifrado sobre una red pública** como internet, de modo que los equipos se comunican como si estuvieran en la misma red privada. Hay dos usos:
@@ -956,10 +1084,13 @@ Una **VPN** (red privada virtual) crea un **túnel cifrado sobre una red públic
 - **SSL/TLS**, como **OpenVPN**.
 - **WireGuard**: moderna, sencilla y muy rápida. Según el CCN-CERT, es un **túnel seguro que opera en la capa de red** y que en Linux se implementa como una **interfaz de red virtual dentro del kernel**.
 - **VPN de nivel de enlace** (capa 2): **PPTP** (que cifra con **MPPE**, hoy inseguro), **L2F** y **L2TP**, que no cifra por sí mismo y por eso se combina con IPsec (**L2TP/IPsec**). «P2TP» o «KSEC 1.1» no existen: son las opciones inventadas de dos preguntas.
+- Sus RFC, por si se preguntan: **PPTP** es el **RFC 2637**, **L2TP** el **RFC 2661** y **PPP**, el protocolo punto a punto sobre el que se apoyan los dos, el **RFC 1661**.
 
 No confundir con otras siglas que salen en las mismas preguntas: **MACsec** (**IEEE 802.1AE**, *MAC Security*) **cifra y protege la integridad** de las tramas en la **capa de enlace** de las redes locales Ethernet, entre equipos vecinos; **IKEv2** es el protocolo que negocia las claves de IPsec, y **EAPoL** transporta la autenticación 802.1X dentro de la red local.
 
 **Split tunneling**: en una VPN de acceso remoto, enviar **por el túnel solo el tráfico dirigido a la red corporativa** y el resto directamente a internet. Ahorra ancho de banda, pero deja el equipo expuesto a internet sin pasar por los controles de la organización, y muchas políticas de seguridad lo prohíben.
+
+Para reforzar el acceso remoto se añade un **segundo factor** a la contraseña, como un código enviado por **SMS** al móvil del trabajador o generado en una app: es la **autenticación de doble factor** (algo que **sabes** más algo que **tienes**; los factores se explican en el tema 5).
 
 **Administración remota**: **SSH** (puerto **22**) para servidores y **RDP** (puerto **3389**, mejor **a través de una VPN** y nunca expuesto directamente a internet). **SFTP** usa el puerto 22 de SSH; **FTPS** usa TLS con dos canales.
 
@@ -1025,7 +1156,9 @@ Una red **SOHO** (*Small Office, Home Office*) es la de una **pequeña oficina u
 - **Fibra**: la **monomodo** tiene un núcleo de unas 9 µm por el que la luz va en **un único modo**, sin dispersión entre caminos, y alcanza **decenas de kilómetros**; la **multimodo** (núcleo de 50 o 62,5 µm) es más barata y se usa en **distancias cortas**. Ninguna sufre interferencias electromagnéticas.
 - La trama estándar lleva una **carga útil** (los datos) de **hasta 1500 bytes**: es la **MTU** (*Maximum Transmission Unit*, unidad máxima de transmisión). Las **jumbo frames** llegan a unos **9000 bytes** y se usan en redes de almacenamiento y CPD, donde reducen el trabajo de los equipos al enviar menos tramas.
 - **Método de acceso: CSMA/CD** (*Carrier Sense Multiple Access with Collision Detection*). En las redes antiguas, todos compartían el medio: cada equipo **escucha** antes de transmitir y, si dos transmiten a la vez y se produce una **colisión**, la **detectan**, paran y esperan un tiempo aleatorio para reintentar. **Hoy**, con **switches** y enlaces **dúplex**, cada equipo tiene su propio enlace con el switch y **ya no hay colisiones**.
+- **El otro método de acceso: el paso de testigo** (*token passing*). En lugar de competir por el medio, los equipos se pasan por turnos una trama especial, el **testigo**, y **solo transmite quien lo tiene**. No hay colisiones y el tiempo de espera es **predecible** (es un método **determinista**, frente al de contienda de CSMA/CD). Lo usaban **Token Ring** (IEEE **802.5**, en anillo), **Token Bus** (802.4) y FDDI; Ethernet lo desplazó.
 - **PoE** (*Power over Ethernet*): **alimentación eléctrica por el propio cable de red**, para que puntos de acceso wifi, cámaras o teléfonos IP no necesiten enchufe. Los estándares son **802.3af** (PoE, unos 15 W), **802.3at** (PoE+, unos 30 W) y el más reciente, **802.3bt** (PoE++, hasta unos 90 W). El PoE «**pasivo**» **no sigue ningún estándar**: envía corriente siempre, sin comprobar si el equipo la admite.
+- **PoE++** es el **IEEE 802.3bt** y tiene **dos tipos**: el **Tipo 3** (hasta **60 W** en el switch) y el **Tipo 4** (hasta **90 W** en el switch, unos **71 W** en el equipo). Así se pueden alimentar equipos de unos 70 W, como una sonda, y además el puerto se puede **encender y apagar en remoto** desde el switch. Las cifras de los demás: **802.3af** (PoE) da 15,4 W en el switch (unos 13 W en el equipo) y **802.3at** (PoE+), 30 W (**25,5 W** en el equipo).
 - El **LED** de la tarjeta de red suele indicar la **velocidad**: en muchas, **verde** significa **1 Gbps** y **ámbar o naranja**, una **velocidad menor**.
 
 ## Estándares IEEE 802 que caen
@@ -1034,6 +1167,7 @@ El **IEEE** es la organización que publica los estándares de redes locales, to
 - **802.1D**: **STP** (*Spanning Tree Protocol*). Cuando hay enlaces redundantes entre switches, se forman **bucles** en los que las tramas darían vueltas sin fin y saturarían la red; STP calcula un **árbol** sin bucles y los evita **bloqueando** los enlaces sobrantes, que se activan solo si falla otro. Sin él, una trama de difusión daría vueltas sin fin y saturaría la red: es la **tormenta de difusión**. **802.1w**: **RSTP** (*Rapid Spanning Tree*), la versión **rápida**, que se recupera de un fallo en segundos. **802.1s**: **MSTP**, que permite varios árboles distintos según la VLAN.
 - **802.1X**: **control de acceso a la red** (el equipo debe autenticarse antes de que el puerto le dé acceso).
 - **802.11**: la **wifi**. Las versiones tienen hoy nombre comercial: **802.11n** es **Wi-Fi 4**, **802.11ac** es **Wi-Fi 5**, **802.11ax** es **Wi-Fi 6/6E** y **802.11be** es **Wi-Fi 7**. **Wi-Fi 6E** es Wi-Fi 6 **ampliado a la banda de 6 GHz**, con muchos más canales libres de interferencias además de 2,4 y 5 GHz; para usar los 6 GHz se exige **WPA3**. Su método de acceso es **CSMA/CA** (*Collision Avoidance*): como en el aire un equipo no puede detectar una colisión mientras transmite, se intenta **evitarlas** antes, esperando y confirmando cada trama.
+- **Bandas de cada versión**: **802.11ac** (Wi-Fi 5) trabaja solo en **5 GHz**; **802.11ax** nació para 2,4 y 5 GHz y su extensión **Wi-Fi 6E** añadió los **6 GHz**; y **802.11be** (**Wi-Fi 7**) funciona en las tres, **2,4, 5 y 6 GHz**, incluso a la vez.
   - **Bandas**: la de **2,4 GHz** llega más lejos y atraviesa mejor las paredes, pero está más saturada y **coincide con Bluetooth** y los microondas; la de **5 GHz** es más rápida y tiene **menos alcance**.
   - **Seguridad**: **WEP** está roto y es **mucho menos seguro que WPA2**. WPA2 sufrió en 2017 el ataque **KRACK** (reinstalación de claves), y **WPA3** surgió, entre otras cosas, para responder a él (se explica en el tema 9).
 - **802.15**: las **redes personales** (de muy corto alcance, como **Bluetooth**, que es la 802.15.1). En Bluetooth clásico, una **piconet** es un dispositivo maestro con **hasta siete esclavos activos** a la vez (puede haber más «aparcados»), y una **scatternet** es un **grupo de piconets** interconectadas, porque algún dispositivo participa en varias a la vez. **802.3**: **Ethernet**.

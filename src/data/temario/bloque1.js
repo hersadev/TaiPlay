@@ -16,6 +16,7 @@ La Constitución es la norma suprema del ordenamiento: ninguna ley puede contrad
 Tiene **169 artículos**, un preámbulo, 10 títulos (más el **Título Preliminar**, que recoge los principios básicos), 4 disposiciones adicionales, 9 transitorias, 1 derogatoria y 1 final. Estas cifras caen a menudo en el test.
 
 El art. 1 define a España como un Estado **social y democrático de Derecho**. *De Derecho* significa que todos, también los poderes públicos, están sometidos a la ley; *democrático*, que la soberanía reside en el pueblo; y *social*, que los poderes públicos deben procurar el bienestar y la igualdad real de los ciudadanos. Su forma política es la **Monarquía parlamentaria**: el Rey es el Jefe del Estado, pero no gobierna; gobierna quien tiene la confianza del Parlamento.
+El mismo **art. 1.1** dice que ese Estado **propugna como valores superiores** de su ordenamiento jurídico cuatro: la **libertad**, la **justicia**, la **igualdad** y el **pluralismo político**. Es una lista cerrada que se pregunta tal cual (la «solidaridad» o la «dignidad» no están en ella; la dignidad de la persona aparece en el art. 10.1 como fundamento del orden político).
 
 El **art. 9** sujeta a los ciudadanos y a los poderes públicos a la Constitución y, en su apartado 3, **garantiza** una lista de principios que se pregunta mucho: la **legalidad**, la **jerarquía normativa**, la **publicidad** de las normas, la **irretroactividad** de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la **seguridad jurídica**, la **responsabilidad** y la **interdicción de la arbitrariedad** de los poderes públicos. *Interdicción* significa prohibición: los poderes públicos no pueden decidir por capricho, sin una razón que lo justifique.
 
@@ -40,6 +41,7 @@ El título se divide en **cinco capítulos**: el I trata de los españoles y los
 - **Nacionalidad y mayoría de edad**: ningún español **de origen** puede ser **privado de su nacionalidad** (art. 11.2), y los españoles son **mayores de edad a los dieciocho años** (art. 12): lo fija la propia Constitución.
 - **Vida (art. 15)**: la **pena de muerte queda abolida**, «salvo lo que puedan disponer las leyes penales militares para tiempos de guerra». La excepción sigue en el texto, aunque ninguna ley la prevé ya.
 - **Detención (art. 17.2)**: la **detención preventiva** dura el tiempo **estrictamente necesario** para las averiguaciones y, **como máximo, 72 horas**; después, el detenido queda en libertad o a disposición judicial.
+- **Habeas corpus (art. 17.4)**: un procedimiento judicial rápido para que **toda persona detenida ilegalmente** sea puesta **de inmediato a disposición del juez**. Lo regula la **LO 6/1984**.
 - **Domicilio (art. 18.2)**: es **inviolable**. Nadie puede entrar ni registrarlo **sin consentimiento del titular o resolución judicial**, **salvo en caso de flagrante delito**.
 - **Secuestro de publicaciones (art. 20.5)**: solo puede acordarse **en virtud de resolución judicial**, nunca por decisión de una autoridad administrativa.
 - **Reunión (art. 21)**: el derecho de reunión pacífica y sin armas **no necesita autorización previa**. Para reunirse en **lugares de tránsito público** o manifestarse basta una **comunicación previa** a la autoridad, que solo puede **prohibirla** si hay **razones fundadas de alteración del orden público, con peligro para personas o bienes**.
@@ -72,6 +74,13 @@ Su persona es **inviolable** y no está sujeta a responsabilidad. Como no respon
 2. En la misma línea, el **grado** más próximo al más remoto (el hijo antes que el nieto).
 3. En el mismo grado, el **varón** a la mujer.
 4. En el mismo sexo, la persona de **más edad**.
+**Regencia (art. 59)**: alguien ejerce las funciones del Rey, siempre **en su nombre**, cuando este no puede hacerlo:
+- Si el Rey es **menor de edad**, la ejerce **su padre o su madre** y, en su defecto, el **pariente mayor de edad más próximo** a sucederle en la Corona.
+- Si el Rey **se inhabilita** y las **Cortes Generales** reconocen esa imposibilidad, la ejerce el **Príncipe heredero**, si es mayor de edad (si no, se sigue la regla anterior hasta que lo sea).
+- Si no hay nadie a quien corresponda, la nombran las **Cortes Generales**, y puede estar formada por **una, tres o cinco personas**.
+- Para ser Regente hay que ser **español y mayor de edad**.
+
+**Tutela del Rey menor (art. 60)**: el tutor es quien haya nombrado **en su testamento el Rey difunto** (mayor de edad y **español de nacimiento**); si no nombró a nadie, el **padre o la madre mientras permanezcan viudos**, y en su defecto lo nombran las **Cortes**. Los cargos de **Regente y tutor** solo pueden acumularse en el padre, la madre o los ascendientes directos del Rey, y la tutela es **incompatible con todo cargo o representación política**.
 
 **Funciones (art. 62)**. Casi todas son actos debidos: el Rey los realiza, pero la decisión la toman otros órganos.
 - **Sancionar y promulgar** las leyes: sancionar es firmarlas; promulgar es dar fe de que existen y ordenar que se publiquen y se cumplan.
@@ -310,6 +319,12 @@ El **Texto Refundido de la Ley del Estatuto Básico del Empleado Público** (TRE
 - **Excedencia**: el funcionario deja de prestar servicios y de cobrar durante un tiempo. Las modalidades son la **voluntaria por interés particular** (exige haber trabajado en cualquier Administración los **cinco años inmediatamente anteriores**; no se cobra ni cuenta para trienios ni ascensos, art. 89.2), la **voluntaria por agrupación familiar** (para irse a vivir donde trabaja el cónyuge), la de **cuidado de hijos o familiares** (dura **hasta tres años** por cada hijo o familiar; el **puesto se reserva al menos dos años** y después se reserva uno en la misma localidad y con igual sueldo, art. 89.4), la de **violencia de género o violencia sexual** y la de **violencia terrorista**.
 - **Suspensión de funciones**: el funcionario queda privado temporalmente del ejercicio de sus funciones, como consecuencia de una sanción disciplinaria o de un procedimiento penal.
 
+**Derechos de los empleados públicos**. El TREBEP los divide en dos grupos:
+- **Individuales (art. 14)**: entre otros, la **inamovilidad** en la condición de funcionario de carrera, la **carrera profesional**, las **retribuciones**, la **formación**, el respeto de su **intimidad**, la **conciliación** de la vida personal, familiar y laboral, y las **vacaciones, descansos, permisos y licencias**.
+- **Individuales ejercidos colectivamente (art. 15)**: la **libertad sindical**, la **negociación colectiva** y la participación en la determinación de las condiciones de trabajo, la **huelga** (garantizando el mantenimiento de los **servicios esenciales** de la comunidad), el planteamiento de **conflictos colectivos** y el derecho de **reunión**. Se llaman así porque los tiene cada empleado, pero solo pueden ejercerse junto con otros.
+
+**Vacaciones y permisos**: los funcionarios tienen **22 días hábiles** de vacaciones retribuidas por año natural (art. 50), o los proporcionales si han trabajado menos tiempo, y **seis días** al año por **asuntos particulares** (art. 48). El resto de permisos (por fallecimiento o enfermedad grave de un familiar, por traslado de domicilio, para exámenes, por nacimiento…) se fijan en los arts. 48 y 49.
+
 **Deberes**: el TREBEP incluye un **código de conducta** formado por **principios éticos** y **principios de conducta** (arts. 52-54), como la objetividad, la neutralidad, la confidencialidad o la dedicación al servicio público.
 
 **Régimen disciplinario**: las faltas se clasifican en **muy graves, graves y leves**. Hay que distinguir dos plazos de prescripción, que el examen pregunta mucho:
@@ -488,6 +503,7 @@ Lo que más se pregunta de la LSSI:
 - **Alojamiento de datos (art. 16)**: quien aloja información de un usuario **no responde** de ella si **no tiene conocimiento efectivo** de que es ilícita o si, cuando lo tiene, **actúa con diligencia para retirarla** o impedir el acceso.
 - **Comunicaciones comerciales (art. 20)**: deben ser **claramente identificables como tales**, igual que la persona en cuyo nombre se hacen. La antigua obligación de empezar el mensaje con «publicidad» o «publi» **desapareció con la Ley 9/2014**.
 - **Publicidad por correo (art. 21)**: está **prohibida** si el destinatario no la ha pedido o autorizado expresamente, **salvo que haya una relación contractual previa** y se anuncien **productos o servicios propios similares** a los contratados. Aun así, hay que ofrecerle siempre la forma de oponerse.
+- **Cookies (art. 22.2)**: para guardar o leer datos en el equipo del usuario (las *cookies* y técnicas parecidas) hace falta su **consentimiento**, después de darle **información clara y completa** sobre para qué se usan. Quedan **exentas** las que son **estrictamente necesarias** para prestar el servicio que el usuario ha pedido (las de la sesión o el carrito de la compra) o para transmitir la comunicación.
 - **Contrato por escrito (art. 23.3)**: si una ley exige que un contrato conste por escrito, ese requisito **se cumple con un soporte electrónico** (equivalencia funcional).
 - **Acuse de recibo (art. 28)**: el vendedor confirma que ha recibido la aceptación por correo electrónico **en las 24 horas siguientes**, o por un medio equivalente al de la contratación en cuanto el comprador termina el procedimiento.
 
@@ -509,6 +525,8 @@ El **sello electrónico** es el equivalente de la firma para las **personas jur�
 
 La **Ley 6/2020** añade dos reglas que se preguntan:
 - Los certificados cualificados tienen una vigencia **máxima de 5 años**.
+- Un certificado deja de valer al **caducar**, al **revocarse** (una anulación **definitiva**: a petición del titular, porque la clave privada se ha perdido o se ha visto comprometida, por fallecimiento, porque sus datos ya no son ciertos…) o mientras está **suspendido** (una anulación **temporal**). El prestador publica la revocación y la suspensión en su servicio de consulta del estado de los certificados (las listas CRL o las consultas OCSP, explicadas en el tema 5 del bloque IV), y quien recibe una firma debe comprobar que el certificado **era válido en el momento de firmar**.
+- **Algoritmos**: las firmas actuales calculan la huella (*hash*) del documento con la familia **SHA-2**: **SHA-256**, **SHA-384** o **SHA-512**. Son los algoritmos de huella que admite, por ejemplo, **AutoFirma**. **MD5** y **SHA-1** están obsoletos, y **RSA**, **DSA** y **ECDSA** no son algoritmos de huella sino **de firma** (los que cifran esa huella con la clave privada).
 - Se admite que el certificado lleve un **seudónimo** en lugar del nombre real, pero el prestador debe **revelar la identidad real** si se la piden los jueces u otras autoridades en el ejercicio de sus funciones.
 
 ## Formatos de firma
@@ -749,6 +767,17 @@ Las desarrolla el **RD 203/2021**, Reglamento de actuación y funcionamiento del
 - La notificación electrónica se entiende **rechazada** si pasan **10 días naturales** desde que se pone a disposición del interesado sin que acceda a ella (cuando la vía electrónica es obligatoria para él o la ha elegido expresamente). Rechazarla no la anula: se considera practicada y el procedimiento sigue.
 - En **papel**, si el interesado no está en su domicilio, puede recogerla **cualquier persona mayor de 14 años** que esté allí y se identifique.
 - Si el interesado es **desconocido**, se ignora dónde está o no se ha podido notificar, se publica un **anuncio en el BOE** (el Tablón Edictal Único).
+
+**Representación (arts. 5 y 6)**: se puede actuar ante la Administración **por medio de un representante**, que tiene que acreditar su poder. La **Administración General del Estado**, las **comunidades autónomas** y las **entidades locales** tienen cada una un **registro electrónico general de apoderamientos**, donde se inscriben los poderes que otorgan los ciudadanos (por comparecencia presencial o electrónica, *apud acta*). Los poderes inscritos valen un **máximo de cinco años**.
+
+**Documentos, copias y expediente**:
+- Las **copias auténticas** (art. 27) las hacen los órganos que cada Administración designe y tienen **la misma validez y eficacia que los documentos originales**. La copia electrónica de un papel se obtiene **digitalizándolo**, con sus metadatos y la firma de la copia.
+- El **expediente electrónico** (art. 70) es el conjunto **ordenado** de los documentos de un procedimiento (pruebas, informes, acuerdos, notificaciones…), con un **índice numerado**. Cuando hay que enviarlo a otro órgano, se remite **completo, foliado y autentificado**, con su índice también autentificado, según el ENI y sus normas técnicas.
+
+**Lo que añade la Ley 40/2015**:
+- **Actuación administrativa automatizada (art. 41)**: la que hace **un sistema de información, íntegramente por medios electrónicos y sin que intervenga directamente un empleado público** (por ejemplo, expedir un certificado al instante). Antes hay que fijar qué órgano define sus especificaciones, la programa, la mantiene, la supervisa y la audita, y qué órgano responde si se recurre.
+- **Cómo se firma (art. 42)**: con un **sello electrónico** de la Administración, el órgano o el organismo, basado en un certificado, o con un **código seguro de verificación** (**CSV**), un código impreso en el documento que permite **comprobar su integridad** consultándolo en la sede electrónica.
+- **Archivo electrónico (art. 46)**: todos los documentos de las actuaciones administrativas se **conservan en formato electrónico** (salvo que no sea posible), con medidas que garanticen su **integridad, autenticidad, confidencialidad, calidad y conservación**.
 
 ## Esquema Nacional de Seguridad (RD 311/2022)
 El **ENS** fija los principios y requisitos de seguridad que deben cumplir los sistemas de información del sector público (y de las empresas que les prestan servicios). Su objetivo es que los ciudadanos puedan confiar en los servicios electrónicos.

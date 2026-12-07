@@ -43,6 +43,14 @@ La arquitectura **Harvard**, en cambio, **separa la memoria de instrucciones de 
 - El **acumulador**: guarda los resultados intermedios de la ALU.
 - El **registro de estado** (*flags*): guarda los **indicadores** del resultado de la última operación, como si dio cero, si hubo acarreo o si fue negativo.
 
+**Modos de direccionamiento**: las formas en que una instrucción indica **dónde está el dato** con el que debe operar:
+- **Inmediato**: el dato **va dentro de la propia instrucción** (sumar 5). Es el más rápido, porque no hay que ir a memoria.
+- **Directo**: la instrucción lleva la **dirección de memoria** donde está el dato.
+- **Indirecto**: la instrucción lleva la dirección de una posición que contiene, a su vez, **la dirección del dato** (hacen falta dos accesos a memoria).
+- **De registro**: el dato está en un **registro** de la CPU (y en el **indirecto por registro**, el registro guarda su dirección).
+- **Relativo**: la dirección se obtiene sumando un desplazamiento al **contador de programa**; lo usan los saltos.
+- **Indexado**: la dirección es una **base más el contenido de un registro índice**, que va aumentando; es lo que permite **recorrer un vector**.
+
 ## CISC y RISC
 Son dos filosofías para diseñar el **juego de instrucciones** de un procesador (la lista de operaciones que sabe hacer):
 - **CISC** (*Complex Instruction Set Computer*): muchas instrucciones, algunas muy **complejas** y de longitud variable, que hacen mucho trabajo de una vez. Para ejecutarlas, el procesador las descompone en pasos más simples guardados en su interior (las **microinstrucciones**), así que la **microprogramación** es una característica esencial de CISC. Es la familia **x86** de los PC.
@@ -87,6 +95,7 @@ El ordenador trabaja internamente en **binario** (solo ceros y unos), porque sus
 **Números**:
 - Los **enteros con signo** se representan en **complemento a 2**: para obtener el negativo de un número se invierten todos sus bits y se suma 1. Así la resta se hace con el mismo circuito que la suma. Con n bits se representa del −2ⁿ⁻¹ al 2ⁿ⁻¹ − 1 (con 8 bits, de **−128 a 127**). Hay un único cero, y por eso cabe un negativo más que positivos. Los sistemas antiguos de **signo y magnitud** y **complemento a uno** tienen dos ceros (+0 y −0) y con 8 bits solo llegan de **−127 a 127**: es la trampa de las opciones.
 - Los **reales** (con decimales) se representan en **coma flotante IEEE 754**, una especie de notación científica en binario con signo, exponente y mantisa. La precisión **simple** usa **32 bits** y la **doble**, **64**.
+- **BCD** (*Binary Coded Decimal*, decimal codificado en binario): cada **cifra decimal** se guarda por separado en **4 bits** (del 0000 al 1001). Así, 59 es 0101 1001. Desperdicia combinaciones, pero evita errores de redondeo al pasar de decimal a binario, por eso lo usan calculadoras y algunos sistemas financieros.
 
 **Unidades**: el **bit** es la unidad mínima (un 0 o un 1) y el **byte** son **8 bits**. Los múltiplos KB, MB, GB, TB… son, en sentido estricto, potencias de 10 (1 KB = 1000 bytes). Cuando se quiere expresar potencias de 2 se usan **KiB, MiB y GiB** (1 KiB = 1024 bytes). En la práctica mucha gente usa KB para 1024, de ahí que un disco de «1 TB» aparezca con menos espacio en el sistema operativo.`,
     quiz: [
@@ -152,6 +161,8 @@ Las impresoras se dividen según si golpean o no el papel:
 
 **IPP** (*Internet Printing Protocol*): conjunto de **estándares abiertos** que define la **impresión en red** de alto nivel. Funciona sobre **HTTP** y permite enviar trabajos, consultar el estado de la impresora o cancelar trabajos. Es el protocolo que usa, por ejemplo, el sistema de impresión CUPS de Linux y macOS.
 
+El **plotter** (o trazador gráfico) es un periférico de salida para **dibujos de gran formato** (planos de arquitectura e ingeniería, carteles): históricamente dibujaba líneas con plumillas que se movían sobre el papel, y hoy suele ser una impresora de inyección de tinta de gran tamaño.
+
 ## Almacenamiento
 - **HDD** (disco duro): almacenamiento **magnético**, con **platos que giran** y **cabezales** que leen y escriben. Es barato por gigabyte, pero más lento y delicado frente a golpes. Su tiempo de acceso tiene dos partes: el **tiempo de búsqueda** (*seek*), lo que tarda el cabezal en moverse hasta la pista o cilindro correcto, y la **latencia rotacional**, el tiempo medio que tarda el **sector** buscado en pasar bajo el cabezal girando el disco (de media, media vuelta).
 - **SSD** (unidad de estado sólido): usa **memoria flash**, **sin partes móviles**, así que es mucho más rápido, silencioso y resistente. Se conecta por **SATA** (limitado a unos 600 MB/s) o por **NVMe** sobre **PCIe**, un protocolo pensado para la memoria flash que es varias veces más rápido. El formato **M.2** (una tarjeta pequeña que se inserta en la placa) es muy habitual; un M.2 puede ser SATA o NVMe.
@@ -185,6 +196,8 @@ Las impresoras se dividen según si golpean o no el papel:
 | 8K | 7680×4320 |
 
 **Digitalización**: el **escáner** convierte un papel en imagen; su calidad se mide por la **resolución óptica** en ppp: los puntos que **capta realmente su sensor**. La resolución **interpolada** la inventa el software rellenando puntos intermedios y no añade detalle. Otras medidas son la **velocidad** (páginas por minuto) y la **profundidad de color** (bits por píxel). El **OCR** (*Optical Character Recognition*, reconocimiento óptico de caracteres) va un paso más allá: **convierte la imagen en texto** que se puede editar y buscar.
+
+**Otros periféricos de entrada**: el **lector de códigos de barras** lee con un haz de luz las barras impresas, que representan un número (el código **EAN-13** de los productos); los **códigos QR** son bidimensionales, guardan mucha más información (una URL, un texto) y se leen con una cámara. La **tableta digitalizadora** y el **lápiz óptico** permiten dibujar o señalar a mano, y el **lector de caracteres magnéticos** (MICR) lee la tinta magnética de los cheques bancarios.
 
 ## Videoconferencia
 **Elementos de un equipo de videoconferencia**:
@@ -641,6 +654,8 @@ Tipos de red según el problema:
 - **CNN** (redes neuronales convolucionales): especializadas en **imágenes** y **visión artificial** (reconocer objetos, leer matrículas, analizar radiografías). Aplican **filtros** que recorren la imagen y detectan bordes, texturas y formas cada vez más complejas. Los árboles de decisión y las SVM son algoritmos de aprendizaje, pero **no redes neuronales**, y las **redes de Petri** no tienen que ver con la IA: modelan sistemas concurrentes.
 - **RNN** (recurrentes) y su variante **LSTM**: para **secuencias** en las que importa el orden, como texto o series temporales.
 - **Transformers**: los presentó en 2017 el artículo «*Attention Is All You Need*». Se basan **únicamente** en el mecanismo de **atención**, sin recurrencia ni convoluciones, que permite al modelo fijarse en qué partes de la entrada son relevantes para cada palabra, sin procesarla en orden. Son la **base de los modelos de lenguaje actuales**.
+
+**Herramientas para programar IA** (la mayoría, en **Python**): **TensorFlow** (de Google) y **PyTorch** (de Meta) son las grandes librerías de *deep learning*; **Keras** es una interfaz de alto nivel para definir redes neuronales de forma sencilla (funciona sobre TensorFlow, entre otros); y **scikit-learn** reúne los algoritmos clásicos de *machine learning* (regresión, árboles de decisión, k-means). Se apoyan en **NumPy** y **pandas** para manejar los datos. Las que salen como opciones falsas son de otra cosa: **Yum** es un gestor de paquetes de Linux, **Mahotas** una librería de visión artificial y **openpyxl** sirve para leer y escribir ficheros de Excel.
 
 **PLN** (procesamiento del lenguaje natural): la rama que trabaja con el lenguaje humano: **traducción**, **resumen**, **análisis de sentimiento** (saber si un texto es positivo o negativo) y **chatbots**.
 
