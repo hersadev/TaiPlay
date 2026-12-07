@@ -232,7 +232,7 @@ sudo tcpdump -i eth1 -w fichero.out         # los guarda en un fichero
 tcpdump -n -r fichero.out port 443          # lee la captura y filtra el HTTPS
 \`\`\`
 - \`-i\` elige la **interfaz** (\`-i any\`, todas). \`tcpdump -D\` las lista.
-- \`-w\` **escribe** los paquetes en bruto en un fichero, en formato *pcap*, para analizarlos después con calma, con \`tcpdump -r\` o con **Wireshark**. Es la respuesta del supuesto de 2022: \`tcpdump -i eth1 -w fichero.out\`. (\`-o\` no es la opción de escritura, y \`snoop\` es el equivalente en Solaris.)
+- \`-w\` **escribe** los paquetes en bruto en un fichero, en formato *pcap*, para analizarlos después con calma, con \`tcpdump -r\` o con **Wireshark**. Es la respuesta del supuesto de 2022: \`tcpdump -i eth1 -w fichero.out\`. (En tcpdump, \`-o\` no es la opción de escritura. \`snoop\` es el capturador equivalente de Solaris, y en él es al revés: la interfaz se indica con \`-d\` y el fichero con \`-o\`, por ejemplo \`snoop -d eth1 -o fichero.out\`.)
 - \`-c N\` para tras N paquetes; sin ella, captura hasta pulsar Ctrl+C.
 - \`-n\` no traduce IPs ni puertos a nombres (más rápido y más claro).
 - Al final se puede poner un **filtro**: \`host 10.30.20.30\`, \`port 443\`, \`tcp\`, \`udp\`, \`icmp\`, unidos con \`and\`.`,

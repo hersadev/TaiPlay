@@ -2291,7 +2291,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "`tcpdump -i eth1 -w fichero.out` captura en la interfaz eth1 y escribe los paquetes en el fichero. `snoop` es de Solaris y `-o` no es la opción de escritura.",
+     "explanation": "`tcpdump -i eth1 -w fichero.out` captura en la interfaz eth1 (`-i`) y escribe los paquetes en el fichero (`-w`). La b) usa `-i any`, que captura en todas las interfaces y no solo en eth1, y `-o` no es la opción de escritura de tcpdump. `snoop` es el capturador de Solaris: allí la interfaz se indica con `-d` y el fichero con `-o`, así que la a) usa una opción que no le corresponde (`-w`) y la d) captura en `any` en lugar de en eth1.",
      "codeOptions": true
     },
     {

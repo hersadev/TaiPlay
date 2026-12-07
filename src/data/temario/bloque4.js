@@ -430,7 +430,7 @@ Según **de quién es el dispositivo**, hay varias modalidades:
 - **Datadog**: una plataforma en la nube (SaaS) que integra **monitorización y seguridad**, incluida la **monitorización del rendimiento de las aplicaciones** (**APM**). Voldemort y CockroachDB, que aparecieron como opciones, son bases de datos.
 - Las herramientas **ITSM** (*IT Service Management*, gestión de servicios TI) llevan las incidencias, peticiones y cambios: **BMC Remedy** (hoy **BMC Helix**), ServiceNow o GLPI. No confundir con RabbitMQ (un gestor de colas de mensajes), Hibernate (un ORM) o Snort (un detector de intrusiones).
 - **Wireshark**: **captura y analiza el tráfico** de red paquete a paquete.
-- **\`tcpdump\`**: el capturador de la **línea de órdenes** en Linux. **\`tcpdump -i eth1 -w fichero.out\`** captura el tráfico de la interfaz **eth1** (\`-i\`) y lo **escribe** en un fichero (\`-w\`) para analizarlo después, por ejemplo con Wireshark; \`tcpdump -r fichero.out\` lo **lee**. En **Solaris** su equivalente es \`snoop\` (allí el fichero se indica con \`-o\`).
+- **\`tcpdump\`**: el capturador de la **línea de órdenes** en Linux. **\`tcpdump -i eth1 -w fichero.out\`** captura el tráfico de la interfaz **eth1** (\`-i\`) y lo **escribe** en un fichero (\`-w\`) para analizarlo después, por ejemplo con Wireshark; \`tcpdump -r fichero.out\` lo **lee**. En **Solaris** su equivalente es \`snoop\` (allí la interfaz se indica con \`-d\`, el fichero donde se guarda con \`-o\` y el que se lee con \`-i\`).
 - **NetFlow/sFlow**: los routers y switches envían **estadísticas de los flujos** de tráfico (quién habla con quién y cuánto), para analizar el uso de la red.
 
 **Diagnóstico de red**:
@@ -1071,7 +1071,7 @@ El Firewall de Windows tiene **tres perfiles** (**dominio**, **privado** y **pú
 - Para crear una regla se usa siempre **\`add rule\`** con **\`action=allow\`** (o \`block\`): \`netsh advfirewall firewall add rule name="Inventariado" dir=in action=allow protocol=TCP localport=4433\`. «create rule», «new rule» o «action=permit» no existen.
 
 **SELinux** (*Security-Enhanced Linux*), activo por defecto en RHEL, añade un control de acceso **obligatorio**: cada proceso y cada fichero tienen una **etiqueta** (un **contexto**), y una política decide qué contextos pueden acceder a cuáles, por encima de los permisos normales. Funciona en modo **enforcing** (bloquea y registra), **permissive** (solo registra) o **disabled** (\`getenforce\` dice cuál). Cuando nginx no puede leer \`/var/www/html\` con un «permission denied» aunque los permisos sean correctos, suele ser SELinux:
-- **\`sealert\`** (paquete setroubleshoot) **analiza las denegaciones** registradas (los mensajes AVC de \`/var/log/audit/audit.log\`), **explica la causa** y propone la solución.
+- **\`sealert\`** (paquete setroubleshoot-server) **analiza las denegaciones** registradas (los mensajes AVC de \`/var/log/audit/audit.log\`), **explica la causa** y propone la solución.
 - \`restorecon\` **restaura el contexto** correcto de los ficheros (es una solución, no un análisis); \`semanage\` define contextos y puertos; y \`getsebool\`/\`setsebool\` consultan y cambian los **booleanos**, interruptores de la política como \`httpd_can_network_connect\`.
 
 ## Acceso remoto y VPN

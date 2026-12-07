@@ -2246,7 +2246,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "**sealert** (paquete setroubleshoot) analiza las denegaciones AVC de SELinux y explica la causa y la solución. `restorecon` restaura contextos (es una solución, no un análisis), `getsebool` consulta booleanos y la a) es una errata de `semanage`."
+     "explanation": "**sealert** (paquete setroubleshoot-server) analiza las denegaciones AVC de SELinux y explica la causa y la solución. `restorecon` restaura contextos (es una solución, no un análisis), `getsebool` consulta booleanos y la a) es una errata de `semanage`."
     },
     {
      "id": "tai2025X-S2-16",
