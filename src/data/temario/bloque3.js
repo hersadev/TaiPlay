@@ -165,6 +165,15 @@ Un subprograma es un bloque de código con nombre que se puede llamar desde otra
 - **Por valor**: el subprograma recibe una **copia** del dato; si lo modifica, el original no cambia.
 - **Por referencia**: recibe el **original** (su dirección en memoria); los cambios afectan a la variable de quien llama, así que el parámetro sirve de **entrada y salida**.
 
+## Estructura de un programa
+Casi todos los programas, sea cual sea el lenguaje, se ordenan en las mismas partes:
+1. **Cabecera e importaciones**: el nombre del programa o del paquete y las **bibliotecas** que usa (\`import\` en Java y Python, \`using\` en C#, \`#include\` en C).
+2. **Declaraciones**: las **constantes**, los **tipos** propios (registros, clases) y, si las hay, las **variables globales**, visibles desde todo el programa. Las **locales** se declaran dentro de cada subprograma y solo existen mientras se ejecuta.
+3. **Subprogramas**: las funciones y procedimientos.
+4. **Programa principal**, el **punto de entrada**, donde empieza la ejecución y desde donde se llama a lo demás. En C es la función \`main\`; en Java, el método \`public static void main(String[] args)\` de una clase; en C#, \`static void Main\`. En los lenguajes de *script*, como Python o JavaScript, no hace falta: el fichero se ejecuta de arriba abajo (en Python se suele proteger el arranque con \`if __name__ == "__main__":\`, que solo se cumple cuando el fichero se ejecuta directamente y no cuando se importa).
+
+Los **comentarios** (\`//\` y \`/* */\` en C, Java y JavaScript; \`#\` en Python) no se ejecutan: explican el código a quien lo lee.
+
 ## Asincronía e importaciones
 Una operación **asíncrona** es la que tarda (leer un fichero, llamar a una API) y no bloquea el programa mientras tanto: el programa sigue con otras cosas y recoge el resultado cuando llega.
 - **C#**: un método asíncrono se declara \`async\` y devuelve \`Task\` (si no devuelve nada) o \`Task<T>\` (si devuelve un valor de tipo T). Dentro, \`await\` espera el resultado sin bloquear el hilo.
@@ -371,6 +380,19 @@ La agregación y la composición son los dos tipos especiales de asociación de 
 **Constructores**: un **constructor** es un método especial que se ejecuta **al crear el objeto** (con \`new\`) para darle sus valores iniciales. Se llama **igual que la clase**, no devuelve nada y puede estar sobrecargado (varios constructores con parámetros distintos).
 
 **Herencia simple y múltiple**: en la **herencia múltiple** una clase hereda de **varias** superclases a la vez. **C++** y **Python** la permiten; **Java** y **C#** no (una clase solo puede extender **una**), para evitar ambigüedades cuando dos padres tienen un método con el mismo nombre, pero a cambio permiten implementar **varias interfaces**.
+
+**Ventajas de la orientación a objetos**:
+- **Reutilización**: una clase bien hecha se usa en muchos programas, y la herencia y la composición permiten construir clases nuevas a partir de las que ya existen.
+- **Mantenimiento más sencillo**: la **encapsulación** oculta los detalles internos de cada clase, así que un cambio dentro de ella no obliga a tocar el resto del programa.
+- **Modularidad**: el programa se divide en piezas independientes que se pueden programar y probar por separado, y repartir en un equipo.
+- **Extensibilidad**: gracias al **polimorfismo**, se añaden comportamientos nuevos (una subclase más) sin cambiar el código que ya usa la clase base.
+- **Cercanía al problema**: las clases representan cosas del mundo real (Alumno, Matrícula), y eso hace el diseño más fácil de entender.
+
+**Inconvenientes**:
+- **Más difícil de aprender y de diseñar bien**: hay que decidir las clases y sus relaciones antes de programar.
+- **Más consumo de recursos**: los objetos ocupan más memoria y las llamadas a métodos que se resuelven al ejecutar son algo más lentas que en la programación estructurada.
+- **Jerarquías de herencia rígidas**: una subclase depende de todos los detalles de su superclase, así que una herencia muy profunda acopla mucho el código. Por eso se aconseja **preferir la composición a la herencia**.
+- **Sobrediseño**: para un programa pequeño, montar clases e interfaces puede ser más complicado que el propio problema.
 
 ## Diseño modular: acoplamiento y principios
 Un buen diseño busca **alta cohesión** (cada módulo hace una sola cosa bien definida) y **bajo acoplamiento** (los módulos dependen poco unos de otros). Los tipos de **acoplamiento**, del mejor (más débil) al peor (más fuerte):
@@ -765,6 +787,12 @@ Se comparan primero las a, luego las b y luego las c. Por ejemplo, \`input:requi
 **Maquetación**: **Flexbox** coloca elementos en **una dimensión** (una fila o una columna) y **Grid**, en **dos** (filas y columnas a la vez). El **diseño adaptable** (*responsive*) hace que la página se ajuste a cualquier pantalla, usando ***media queries***: reglas que solo se aplican según el ancho de la pantalla u otras características. \`@media (max-width: 600px) { … }\` se aplica cuando el ancho es **de 600 píxeles o menos** (los móviles); \`min-width\` es lo contrario, a partir de ese ancho, y \`@media print\`, al imprimir.
 Flexbox se activa poniendo **\`display: flex\`** en el **contenedor** (\`div#principal { display: flex; }\`), y a partir de ahí sus hijos se colocan en fila. Valores como «flexbox», «flexible» o «flex-container» no existen. Grid se activa igual, con \`display: grid\`.
 
+## Front-end y back-end
+Una aplicación web se reparte entre dos lados:
+- El **front-end** (o frontal) es la parte que se ejecuta **en el navegador** y que ve y usa la persona: **HTML** para el contenido, **CSS** para la presentación y **JavaScript** para el comportamiento, a menudo con un framework como **Angular** o **React**.
+- El **back-end** (o desarrollo **en servidor**) se ejecuta **en el servidor**: recibe las peticiones, aplica la lógica de negocio, consulta la base de datos y devuelve HTML ya construido o datos en **JSON** para que el front-end los pinte. Lenguajes de servidor: **Java** (con Spring o Jakarta EE), **C#** (ASP.NET), **PHP**, **Python** (Django, Flask), **JavaScript con Node.js** o **Go**.
+- Un desarrollador ***full stack*** trabaja en los dos lados. Entre ambos, la comunicación va por **HTTP**, normalmente mediante una **API REST**.
+
 ## JavaScript y el navegador
 **JavaScript** es el **único lenguaje que los navegadores ejecutan de forma nativa** (además de **WebAssembly**, un formato binario al que se compilan otros lenguajes). Con él la página se vuelve interactiva. Para llamar a APIs desde la página se usa \`fetch\`.
 Su especificación oficial se llama **ECMAScript** (la publica Ecma International, una versión al año: ECMAScript 2022, 2023…), así que «JavaScript ECMAScript 2022» es simplemente una versión de JavaScript. Python, Java o SQL no se ejecutan en el navegador. La llamada típica a una API REST desde la página es \`fetch("http://localhost:8080/alumnos").then(response => response.json()).then(data => console.log(data))\`: \`fetch\` hace la petición y devuelve una promesa, el primer \`then\` convierte la respuesta de JSON y el segundo recibe los datos ya convertidos. Funciones como «get()» o «http.get()» no existen de forma nativa.
@@ -1123,7 +1151,17 @@ Ya en la fase de explotación, la gestión de los servicios TI se apoya en **ITI
 
 ## Construcción y documentación
 - **Herramientas de construcción**: compilan, gestionan las dependencias y empaquetan el proyecto. **Maven** y **Gradle** en Java (\`mvn spring-boot:run\`), **npm** en JavaScript y **dotnet** en .NET.
-- **Generación de documentación** a partir de los comentarios del código: **Javadoc** (Java), **Doxygen** (C, C++ y otros) y **Swagger/OpenAPI** (para las APIs).`,
+- **Generación de documentación** a partir de los comentarios del código: **Javadoc** (Java), **Doxygen** (C, C++ y otros) y **Swagger/OpenAPI** (para las APIs).
+- **Repositorios de artefactos**: además del repositorio del código, los proyectos usan repositorios de **paquetes ya construidos** (las bibliotecas y los ejecutables). **Maven Central** y el registro de **npm** son públicos; **Nexus** y **Artifactory** se instalan en la organización para guardar sus propios paquetes y una copia de los externos. Se actualizan **publicando una versión nueva**, nunca cambiando una que ya existe.
+
+**Generación de código**: herramientas que **escriben código automáticamente** a partir de un modelo, una plantilla o una especificación, para no repetir a mano lo que es siempre igual:
+- Las **herramientas CASE** de modelado generan el esqueleto de las clases a partir de los diagramas UML (**ingeniería directa**) y, al revés, dibujan los diagramas a partir del código existente (**ingeniería inversa**).
+- **MDA** (*Model Driven Architecture*, del OMG) lleva la idea al extremo: se parte de un modelo independiente de la plataforma (**PIM**), se transforma en uno para una tecnología concreta (**PSM**) y de ahí se genera el código.
+- Los **generadores de proyectos** (*scaffolding*) crean la estructura inicial: **Spring Initializr**, \`ng generate component\` en Angular o \`dotnet new\` en .NET.
+- A partir de una **especificación** se generan los clientes y servidores de una API (**OpenAPI Generator** a partir de un fichero OpenAPI, o \`wsimport\` a partir de un WSDL), y los ORM generan las clases de las tablas.
+- Las plataformas **low-code** permiten construir aplicaciones casi sin programar, y los **asistentes de IA** (como GitHub Copilot) proponen código mientras se escribe.
+
+El código generado **no se debe editar a mano** si se va a volver a generar, porque los cambios se perderían: se cambia el modelo o la plantilla y se regenera.`,
     quiz: [
       {
         q: '¿Qué hace git fetch?',

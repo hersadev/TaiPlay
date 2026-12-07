@@ -80,6 +80,7 @@ Un detalle importante: **XFS se puede ampliar, pero no reducir**.
 
 ## Windows
 - \`sfc /scannow\` revisa los **archivos de sistema protegidos** y repara los dañados con una **copia en caché**. Si esa copia también está dañada, se usa antes \`DISM /Online /Cleanup-Image /RestoreHealth\`, que repara la imagen de Windows de la que salen. \`chkdsk\` revisa el disco y el sistema de ficheros. Las actualizaciones llegan por **Windows Update** o, en las organizaciones, por **WSUS** (*Windows Server Update Services*), un rol de Windows Server que **descarga las actualizaciones una vez**, permite **aprobarlas** y las **distribuye** a los equipos, que se apuntan a él normalmente mediante una directiva de grupo (GPO).
+- **Cuando Windows no arranca o falla**: el **modo seguro** lo inicia solo con los **controladores y servicios mínimos**, para quitar el que da problemas; **Restaurar sistema** vuelve a un **punto de restauración** anterior (devuelve los programas, los controladores y la configuración a como estaban, pero **no toca los documentos** del usuario); y el **Entorno de recuperación** (**WinRE**) ofrece la **reparación de inicio**, la desinstalación de las últimas actualizaciones y una consola donde **\`bootrec\`** y **\`bcdedit\`** reparan el arranque. En Linux, el menú de **GRUB** permite arrancar con un **kernel anterior** o en **modo de rescate** (*rescue.target*), y si ni eso funciona se arranca desde un USB de instalación para reparar el sistema montado (\`fsck\`, reinstalar GRUB).
 - Los registros de sucesos (**Aplicación**, **Seguridad** y **Sistema**) se consultan en el **Visor de eventos** (\`eventvwr.msc\`); en Linux con systemd, el equivalente es \`journalctl\`.
 - En la consola clásica de Windows, \`net start\` **sin argumentos lista los servicios en ejecución** (con un nombre, arranca ese servicio; \`net stop\` lo para).
 - **PowerShell** es la consola de administración de Windows. Sus órdenes (*cmdlets*) siguen la forma **verbo-sustantivo**:
@@ -441,7 +442,15 @@ Según **de quién es el dispositivo**, hay varias modalidades:
 - \`nmap\`: **escanea los puertos abiertos** de un servidor (y los servicios que hay detrás). No confundir con \`ntpq\`, que consulta el servicio de hora NTP.
 
 - **\`nc\`** (netcat) recibe primero el **equipo** y después el **puerto**: \`nc -v 10.0.4.22 422\` intenta conectar y dice si el puerto está abierto; con \`-z\` solo lo comprueba, sin enviar datos. Formas como \`nc -v 10.0.4.22:422\` o con el puerto delante no valen.
-- **Caché DNS de Windows**: el equipo guarda las respuestas DNS recientes para no repetir consultas; si un nombre cambió de IP, la caché puede llevar al sitio antiguo. **\`ipconfig /flushdns\`** la **vacía** (también desde PowerShell, o con el cmdlet \`Clear-DnsClientCache\`) e \`ipconfig /displaydns\` la muestra. \`ifconfig\` es una orden de Unix, y «/dnsflush» o «/cleardns» no existen.`,
+- **Caché DNS de Windows**: el equipo guarda las respuestas DNS recientes para no repetir consultas; si un nombre cambió de IP, la caché puede llevar al sitio antiguo. **\`ipconfig /flushdns\`** la **vacía** (también desde PowerShell, o con el cmdlet \`Clear-DnsClientCache\`) e \`ipconfig /displaydns\` la muestra. \`ifconfig\` es una orden de Unix, y «/dnsflush» o «/cleardns» no existen.
+
+## Control del tráfico
+Monitorizar es **ver** qué pasa en la red; **controlar** el tráfico es **decidir** qué pasa y con qué prioridad:
+- **Listas de control de acceso** (**ACL**): reglas en los routers y switches de capa 3 que **permiten o deniegan** el tráfico. Las **estándar** filtran solo por la IP de **origen**; las **extendidas**, también por destino, protocolo y puerto. Se leen de arriba abajo, se aplica la **primera** regla que coincide y al final hay un **denegar todo** implícito.
+- **Calidad de servicio** (**QoS**): dar **prioridad** a unos tráficos sobre otros cuando la red se satura, para que la **voz** y la **videoconferencia**, que no toleran retrasos, pasen antes que una descarga. Primero se **clasifica** y se **marca** el tráfico (con el campo **DSCP** de la cabecera IP, o con la prioridad **802.1p** de la etiqueta de VLAN) y después cada tipo va a su **cola**, con su prioridad.
+- **Limitación del ancho de banda**: el ***policing*** **descarta** lo que supera el límite fijado, y el ***shaping*** lo **retiene en una cola** y lo envía después, suavizando los picos.
+- **Control de tormentas** (*storm control*): el switch limita el tráfico de **difusión** (*broadcast*) de un puerto cuando pasa de un umbral, para que un bucle o un equipo averiado no colapsen la red.
+- **Puerto espejo** (**SPAN** en Cisco, *port mirroring*): el switch **copia** el tráfico de uno o varios puertos a otro, donde se conecta el analizador (Wireshark o un IDS), para ver ese tráfico sin cortarlo.`,
     quiz: [
       {
         q: '¿Qué comando de Cisco IOS reenvía las peticiones DHCP a otra red?',
@@ -1172,8 +1181,14 @@ El **IEEE** es la organización que publica los estándares de redes locales, to
   - **Seguridad**: **WEP** está roto y es **mucho menos seguro que WPA2**. WPA2 sufrió en 2017 el ataque **KRACK** (reinstalación de claves), y **WPA3** surgió, entre otras cosas, para responder a él (se explica en el tema 9).
 - **802.15**: las **redes personales** (de muy corto alcance, como **Bluetooth**, que es la 802.15.1). En Bluetooth clásico, una **piconet** es un dispositivo maestro con **hasta siete esclavos activos** a la vez (puede haber más «aparcados»), y una **scatternet** es un **grupo de piconets** interconectadas, porque algún dispositivo participa en varias a la vez. **802.3**: **Ethernet**.
 
+## Técnicas de transmisión
+- **Banda base**: la señal **digital** se envía directamente por el cable, ocupando **todo su ancho de banda** con **un solo canal**. Es la técnica de Ethernet, y por eso sus nombres llevan **BASE**: en **100BASE-TX**, el 100 son los Mb/s, BASE significa banda base y TX, el par trenzado. Para que el receptor no pierda el ritmo, los bits se **codifican**: **Manchester** (10BASE-T, con una transición en mitad de cada bit), **4B/5B** (100BASE-TX) o **PAM** con varios niveles (Gigabit y superiores).
+- **Banda ancha**: la información **modula** una o varias **portadoras** de distinta frecuencia, de modo que por el mismo medio viajan **varios canales a la vez** (multiplexación por frecuencia). Es la técnica de la televisión por cable, el ADSL y la wifi.
+
 ## Dispositivos de interconexión
-- **Hub** (capa 1): **reenvía todo lo que recibe a todos los puertos**. Ya apenas se usa.
+- **Repetidor** (capa 1): **regenera** la señal para alargar un tramo de cable más allá de su longitud máxima. No entiende de direcciones.
+- **Hub** (capa 1): **reenvía todo lo que recibe a todos los puertos**. Es un repetidor multipuerto, y ya apenas se usa.
+- **Puente** (*bridge*, capa 2): une **dos segmentos** de una red local y deja pasar una trama de uno a otro **solo si su destino está al otro lado**, según su dirección MAC. Así separa los **dominios de colisión**. Un switch es, en el fondo, un puente con muchos puertos.
 - **Switch** (capa 2): aprende en qué puerto está cada **dirección MAC** y **conmuta** cada trama **solo al puerto de destino**. Si la MAC de destino **no está en su tabla**, **inunda** la trama por todos los puertos de esa VLAN salvo por el que llegó; cuando el destino responda, aprenderá su MAC y su puerto. Además **separa las VLAN**.
 - **Switch de capa 3** y **router**: **encaminan por IP**, es decir, pasan el tráfico de una red (o VLAN) a otra.
 - **Punto de acceso** wifi: conecta los dispositivos inalámbricos a la red cableada.

@@ -82,6 +82,17 @@ La **caché** es una memoria pequeña y muy rápida, situada entre la CPU y la R
 
 **Principio de localidad**: los programas no acceden a la memoria al azar. Hay localidad **temporal** (un dato usado hace poco probablemente se volverá a usar pronto) y **espacial** (si se usa un dato, probablemente se usarán los que están a su lado). Es lo que hace útil la caché: si guarda lo usado recientemente y lo que está cerca, acierta la mayoría de las veces.
 
+## Componentes internos del equipo
+Al abrir un ordenador de sobremesa se ven siempre las mismas piezas:
+- **Placa base** (*motherboard*): el circuito principal, al que se conecta todo lo demás. Tiene el **zócalo** (*socket*) del procesador, las **ranuras de memoria** (DIMM; en los portátiles, SO-DIMM, más pequeñas), las **ranuras de expansión PCI Express** (de distintos anchos: x1, x4, x16; la tarjeta gráfica va en una x16), los conectores **SATA** y **M.2** para los discos y los conectores del panel trasero (USB, red, sonido, vídeo).
+- **Chipset**: los chips de la placa que **comunican el procesador con el resto de componentes**. Antes eran dos: el **puente norte** (*northbridge*), para la memoria y los gráficos, lo más rápido, y el **puente sur** (*southbridge*), para la entrada y salida, más lenta. Hoy el controlador de memoria y las líneas PCIe principales van **dentro del procesador**, y el chipset es un solo chip para los periféricos.
+- **Firmware: BIOS o UEFI**. Es el programa grabado en una memoria flash de la placa que se ejecuta **al encender**: comprueba el hardware (el **POST**, *Power-On Self-Test*), lo inicializa y busca el **gestor de arranque** del sistema operativo. **UEFI** sustituye a la antigua **BIOS**: arranca desde discos **GPT** de más de 2 TB, permite el **arranque seguro** (*Secure Boot*, que solo carga cargadores de arranque firmados) y tiene interfaz gráfica. Su configuración se guarda en una memoria que mantiene una **pila** de botón (la «CMOS»).
+- **Procesador** (CPU), con su **disipador** y ventilador o refrigeración líquida, porque se calienta mucho. Hoy tiene varios **núcleos**, cada uno capaz de ejecutar uno o dos **hilos** a la vez, y muchos integran también la **GPU**.
+- **Memoria RAM**, en módulos **DDR4** o **DDR5**.
+- **Tarjetas de expansión**: la **gráfica** dedicada (con su propia GPU y memoria), la de **red** (NIC) o la de **sonido**, aunque las dos últimas suelen venir integradas en la placa.
+- **Fuente de alimentación**: convierte la corriente **alterna** del enchufe en **continua** a las tensiones que usan los componentes (**12, 5 y 3,3 V**). Se elige por su **potencia** en vatios, y la certificación **80 PLUS** indica su eficiencia.
+- **Unidades de almacenamiento**: discos duros y SSD, que se ven en la memoria secundaria.
+
 ## Representación de la información
 El ordenador trabaja internamente en **binario** (solo ceros y unos), porque sus circuitos tienen dos estados.
 
