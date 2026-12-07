@@ -496,6 +496,27 @@ async function responderQuiz(correctas) {
   return null;
 }
 
+// Road: responde la primera opción de cada pregunta hasta fallar una y
+// comprueba que entonces sale su regla mnemotécnica.
+async function fallarRoad() {
+  const espera = () => new Promise((r) => setTimeout(r, 50));
+  for (let i = 0; i < 10; i++) {
+    await espera();
+    const opcion = document.querySelector('main article ol button');
+    if (!opcion) return `no encuentro la pregunta ${i + 1} del tramo`;
+    opcion.click();
+    await espera();
+    if (document.body.textContent.includes('Tirada perdida')) {
+      const regla = document.querySelector('main aside[aria-label="Regla para recordarlo"]');
+      return regla?.textContent.trim().length > 40 ? null : 'al fallar no sale la regla mnemotécnica';
+    }
+    const siguiente = [...document.querySelectorAll('main button')].find((b) => /^(Siguiente pregunta|Terminar el tramo)/.test(b.textContent));
+    if (!siguiente) return 'no sale el botón para seguir';
+    siguiente.click();
+  }
+  return null; // Las diez a la primera opción: muy raro, no hay fallo que mirar.
+}
+
 // Pulsa un botón de descarga del esquema sin bajar nada de verdad:
 // intercepta el clic del enlace y comprueba que lo que iba a descargar es un
 // PDF.
@@ -768,6 +789,12 @@ async function pasada(cdp, base, modo, pantalla) {
         await revisar(`${ruta} (desbloqueo)`);
         await p.llamar(pulsar, '^Seguir aquí$', '[role="dialog"]');
         for (const r of BLOQUEADAS) if (await ir(r)) await revisar(`${r} (desbloqueado)`);
+        // Al fallar en el Road sale la regla mnemotécnica de la pregunta.
+        if (!RUTAS && (await ir('road'))) {
+          const error = (await p.llamar(pulsar, '^Empezar el tramo')) ? await p.llamar(fallarRoad) : 'no se puede empezar el tramo';
+          if (error) fallo('road', error);
+          else await revisar('road (tirada perdida)');
+        }
         if (!RUTAS) await recorrer('supuestos', '#/supuestos/');
       }
     }
