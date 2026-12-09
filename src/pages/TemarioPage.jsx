@@ -186,7 +186,7 @@ export function TemaPage({ temaId }) {
         </section>
       )}
 
-      <ConceptQuiz key={tema.id} quiz={testFicha(tema, ALL_QUESTIONS)} done={Boolean(saved?.done)} onComplete={onComplete} />
+      <ConceptQuiz key={tema.id} quiz={testFicha(tema, ALL_QUESTIONS)} origen={`ficha:${tema.id}`} done={Boolean(saved?.done)} onComplete={onComplete} />
 
       <EsquemaTema tema={tema} />
 

@@ -5,7 +5,6 @@ import { buildRoad, alocadoRoad, drawRun, passStage, failStage, cleanStreak, pas
 import { LOGROS, newlyEarned } from '../src/data/logros.js';
 import { seeded } from '../src/engine/drills/random.js';
 import { MNEMOTECNIAS } from '../src/data/mnemotecnias/index.js';
-import { INLINE } from '../src/utils/richtext.js';
 
 const ALL = ['tai2025A', 'tai2025X', 'tai2024A', 'tai2022', 'tai2019'].flatMap((id) => {
   const e = JSON.parse(readFileSync(new URL(`../src/data/exams/${id}.json`, import.meta.url)));
@@ -100,11 +99,5 @@ test('cada pregunta del Road tiene su regla mnemotécnica para cuando se falla',
   const road = new Set(STAGES.flatMap((s) => s.pool));
   const sinRegla = [...road].filter((id) => !MNEMOTECNIAS[id]);
   assert.deepEqual(sinRegla, [], 'preguntas del Road sin regla');
-  const sobran = Object.keys(MNEMOTECNIAS).filter((id) => !road.has(id));
-  assert.deepEqual(sobran, [], 'reglas de preguntas que no están en el Road');
-  for (const [id, texto] of Object.entries(MNEMOTECNIAS)) {
-    assert.ok(texto.length >= 30 && texto.length <= 400, `${id}: ${texto.length} caracteres`);
-    // Sin asteriscos sueltos: toda la negrita y la cursiva se cierran.
-    assert.ok(!texto.replace(INLINE, '').includes('*'), `${id}: asterisco sin cerrar`);
-  }
+  // El resto (longitud, formato, que no sobre ninguna) lo mira mnemotecnias.test.js.
 });

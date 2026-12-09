@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ALL_QUESTIONS } from '../data/exams';
 import { useProgress } from '../store/progress';
 import { useShallow } from 'zustand/react/shallow';
 import { href } from '../hooks/useRoute';
 import QuestionCard from '../components/quiz/QuestionCard';
 import KeyHints from '../components/ui/KeyHints';
-import RichText from '../components/ui/RichText';
-import { mnemotecnia } from '../data/mnemotecnias';
+import { precargarMnemotecnias } from '../hooks/useMnemotecnia';
 import { useKeys } from '../hooks/useKeys';
 import { buildRoad, alocadoRoad, drawRun, PATHS, RUN, EMPTY_ROAD } from '../engine/road.js';
 
@@ -181,6 +180,10 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
   const q = questions[idx];
   const answered = results.length > idx;
   const next = STAGES[STAGES.indexOf(stage) + 1] ?? null;
+  // Las reglas mnemotécnicas, listas antes del primer fallo.
+  useEffect(() => {
+    precargarMnemotecnias().catch(() => {});
+  }, []);
 
   const onAnswer = (ok) => {
     setResults((r) => [...r, ok]);
@@ -266,15 +269,6 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
       </ol>
 
       <QuestionCard key={q.id} question={q} mode="practice" onAnswer={onAnswer} keyboard={phase === 'playing'} />
-
-      {phase === 'failed' && mnemotecnia(q.id) && (
-        <aside className="mt-4 rounded-xl border border-purple-700 bg-purple-900/30 p-4" aria-label="Regla para recordarlo">
-          <p className="text-sm font-semibold text-purple-200">
-            <span aria-hidden="true">🧠 </span>Para que no se te vuelva a escapar
-          </p>
-          <RichText text={mnemotecnia(q.id)} className="mt-1 text-sm text-gray-200" />
-        </aside>
-      )}
 
       {phase === 'failed' ? (
         <div className="mt-4 rounded-xl border border-red-800 bg-red-900/30 p-4">

@@ -5,6 +5,7 @@ import { buildPool, drawRound } from '../../engine/repaso/pool.js';
 import { useProgress } from '../../store/progress';
 import RichText from '../ui/RichText';
 import KeyHints from '../ui/KeyHints';
+import Mnemotecnia from '../quiz/Mnemotecnia';
 import { useKeys } from '../../hooks/useKeys';
 import { optionIndex } from '../../utils/keys';
 
@@ -119,6 +120,7 @@ export default function TemaTest({ temas, done, onPass }) {
             <p className="mb-1 font-semibold">{pick === q.answer ? '✓ Correcto' : '✗ Incorrecto'}</p>
             {q.why && <RichText text={q.why} />}
           </div>
+          <Mnemotecnia refId={q.id} activa={pick !== q.answer} className="mt-3" />
           <button type="button" autoFocus onClick={() => setI((k) => k + 1)} className="mt-3 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-950 hover:bg-yellow-300">
             {i === questions.length - 1 ? 'Ver el resultado' : 'Siguiente →'}
           </button>

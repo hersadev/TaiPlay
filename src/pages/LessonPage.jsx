@@ -71,7 +71,7 @@ function ConceptLesson({ lesson, track, next, prev }) {
         <h1 className="mt-1 text-2xl font-bold text-gray-100">{lesson.title}</h1>
       </div>
       <RichText text={lesson.body} />
-      <ConceptQuiz quiz={lesson.quiz} done={Boolean(saved?.done)} onComplete={onComplete} />
+      <ConceptQuiz quiz={lesson.quiz} origen={`leccion:${lesson.id}`} done={Boolean(saved?.done)} onComplete={onComplete} />
       <ExamLinks ids={lesson.exam} />
       <NextNav track={track} next={next} prev={prev} done={Boolean(saved?.done)} />
     </div>

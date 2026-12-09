@@ -7,6 +7,7 @@ import { findExam } from '../../data/exams';
 import { findLesson } from '../../lessons';
 import { href } from '../../hooks/useRoute';
 import SupuestoContext from '../exam/SupuestoContext';
+import Mnemotecnia from './Mnemotecnia';
 import { useKeys } from '../../hooks/useKeys';
 import { optionIndex } from '../../utils/keys';
 
@@ -154,6 +155,9 @@ export default function QuestionCard({
           )}
         </div>
       )}
+
+      {/* Al fallar (o dejarla en blanco), la regla para que no vuelva a pasar. */}
+      <Mnemotecnia refId={q.id} activa={revealed && !q.annulled && chosen !== q.answer} />
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import RichText from '../ui/RichText';
+import Mnemotecnia from './Mnemotecnia';
 
 // Test corto de comprobación (lecciones de lectura y fichas del temario).
 // Se puede reintentar cada pregunta hasta acertarla; cuando están todas
@@ -7,7 +8,11 @@ import RichText from '../ui/RichText';
 // examen real: van aparte, en su propio grupo tras las de comprensión, y su
 // enunciado y su explicación pueden traer formato (código, negrita). Cada
 // grupo felicita por separado al acertar todas las suyas.
-export default function ConceptQuiz({ quiz, done, onComplete }) {
+//
+// origen dice de quién es el test («ficha:B1T01», «leccion:lg-constitucion»)
+// para encontrar la regla mnemotécnica de cada pregunta al fallarla; las
+// oficiales la buscan por su id.
+export default function ConceptQuiz({ quiz, done, onComplete, origen }) {
   const [picks, setPicks] = useState({});
   const allRight = quiz.every((q, i) => picks[i] === q.answer);
 
@@ -23,7 +28,14 @@ export default function ConceptQuiz({ quiz, done, onComplete }) {
   const acertadas = (grupo) => grupo.every(({ q, i }) => picks[i] === q.answer);
 
   const pregunta = ({ q, i }, n) => (
-    <Pregunta key={q.q} q={q} n={n} pick={picks[i]} onPick={(j) => setPicks((p) => ({ ...p, [i]: j }))} />
+    <Pregunta
+      key={q.q}
+      q={q}
+      n={n}
+      regla={q.oficial ? q.oficial.id : origen && `${origen}:${i}`}
+      pick={picks[i]}
+      onPick={(j) => setPicks((p) => ({ ...p, [i]: j }))}
+    />
   );
 
   return (
@@ -73,7 +85,7 @@ function Grupo({ oficial, titulo, subtitulo, enhorabuena, hecho, children }) {
   );
 }
 
-function Pregunta({ q, n, pick, onPick }) {
+function Pregunta({ q, n, regla, pick, onPick }) {
   return (
     <li>
       {q.oficial ? (
@@ -121,6 +133,7 @@ function Pregunta({ q, n, pick, onPick }) {
             {pick === q.answer ? `✓ ${q.why}` : '✗ Prueba otra vez.'}
           </p>
         ))}
+      <Mnemotecnia refId={regla} activa={pick !== undefined && pick !== q.answer} className="mt-2" />
     </li>
   );
 }
