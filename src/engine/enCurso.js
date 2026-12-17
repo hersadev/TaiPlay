@@ -1,7 +1,10 @@
 // Examen en curso (simulacro o supuesto en modo examen): lo que hace falta
 // para retomarlo si se recarga la página, se cierra la pestaña o se sale a
 // otra sección. Se guarda con el resto del progreso (store.enCurso):
-//   { kind, title, route, timeLimitMin, startedAt, items, answers, flags, idx }
+//   { kind, title, route, timeLimitMin, startedAt, items, answers, flags, idx,
+//     eleccion, tiempos }
+// eleccion es el supuesto marcado ({ [partId]: true }, engine/eleccion.js) y
+// tiempos, los ms pasados en cada parte.
 // items son las preguntas en su orden, solo con lo que no está en el banco:
 // { id, reserve, seq } (el simulacro mezclado renumera y elige las reservas).
 

@@ -3,15 +3,19 @@
 //
 // - Primera parte: 80 preguntas con el reparto por bloques medio de los
 //   exámenes reales (REPARTO) y 5 de reserva de cualquier bloque. Solo
-//   entran preguntas con respuesta oficial (las anuladas no).
-// - Segunda parte: un supuesto real completo (con su enunciado) de un año al
-//   azar. Sus preguntas no se mezclan porque dependen de ese enunciado.
+//   entran preguntas con respuesta oficial (las anuladas no) que la norma de
+//   hoy siga respaldando (sin vigencia.cambia).
+// - Segunda parte: como en el examen real, los dos supuestos (I, de
+//   desarrollo, y II, de sistemas), cada uno completo y con su enunciado, de
+//   un año al azar (pueden ser años distintos). Se marca cuál se corrige
+//   (engine/eleccion.js). Sus preguntas no se mezclan porque dependen de ese
+//   enunciado. Con supuesto 'supuesto1' o 'supuesto2' trae solo ese.
 //
 // Las preguntas conservan su id (el progreso se guarda igual) y llevan
 // `seq`, su número dentro del simulacro.
 //
 // Con soloNuevas, dentro de cada bloque van primero las preguntas que nunca
-// se han respondido (answers), y el supuesto se elige entre los que menos se
+// se han respondido (answers), y cada supuesto se elige entre los que menos se
 // han visto: así el simulacro mide lo que sabes y no lo que recuerdas.
 // Cuando ya no quedan nuevas, se completa con las demás.
 //
@@ -37,11 +41,16 @@ const shuffle = (list, rng) => {
 
 const bloqueOf = (q) => Number(q.tema?.[1]);
 
-// supuesto: 'supuesto1' (bloque III) o 'supuesto2' (bloque IV).
-export function buildMixedExam(questions, exams, { supuesto = 'supuesto2', rng = Math.random, answers = {}, soloNuevas = false, foco = [] } = {}) {
+// supuesto: 'ambos' (los dos, como en el examen), 'supuesto1' (bloque III)
+// o 'supuesto2' (bloque IV).
+export const SUPUESTOS = ['supuesto1', 'supuesto2'];
+
+export function buildMixedExam(questions, exams, { supuesto = 'ambos', rng = Math.random, answers = {}, soloNuevas = false, foco = [] } = {}) {
   const isNew = (q) => !answers[q.id];
   const shuffled = shuffle(
-    questions.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && REPARTO[bloqueOf(q)]),
+    // Fuera las que la norma de hoy ya no respalda (vigencia.cambia): en un
+    // examen nuevo no las pondrían así.
+    questions.filter((q) => q.partId === 'primera' && q.answer && !q.annulled && !q.vigencia?.cambia && REPARTO[bloqueOf(q)]),
     rng,
   );
   const pool = soloNuevas ? [...shuffled.filter(isNew), ...shuffled.filter((q) => !isNew(q))] : shuffled;
@@ -54,26 +63,32 @@ export function buildMixedExam(questions, exams, { supuesto = 'supuesto2', rng =
   const used = new Set(main.map((q) => q.id));
   const reserves = pool.filter((q) => !used.has(q.id)).slice(0, RESERVAS);
 
-  let withSupuesto = shuffle(exams.filter((e) => e.parts.some((p) => p.id === supuesto)), rng);
-  if (soloNuevas) {
-    const seenIn = (e) => questions.filter((q) => q.examId === e.id && q.partId === supuesto && !isNew(q)).length;
-    const least = Math.min(...withSupuesto.map(seenIn));
-    withSupuesto = withSupuesto.filter((e) => seenIn(e) === least);
-  }
-  const exam = withSupuesto[0];
-  const part = exam.parts.find((p) => p.id === supuesto);
-  const second = questions.filter((q) => q.examId === exam.id && q.partId === supuesto);
+  const elegidos = (supuesto === 'ambos' ? SUPUESTOS : [supuesto]).map((id) => elegirSupuesto(questions, exams, id, { rng, isNew, soloNuevas }));
+  const nombres = elegidos.map(({ exam, part }) => `${part.title} de ${exam.title}`).join(' y ');
 
   return {
     title: foco.length
-      ? `Simulacro dirigido (${main.filter((q) => foco.includes(q.topic)).length} preguntas de tus temas flojos + ${part.title} de ${exam.title})`
-      : `Simulacro mezclado (primera parte al azar + ${part.title} de ${exam.title})`,
+      ? `Simulacro dirigido (${main.filter((q) => foco.includes(q.topic)).length} preguntas de tus temas flojos + ${nombres})`
+      : `Simulacro mezclado (primera parte al azar + ${nombres})`,
     questions: [
       ...main.map((q, i) => ({ ...q, reserve: false, seq: i + 1 })),
       ...reserves.map((q, i) => ({ ...q, reserve: true, seq: i + 1 })),
-      ...second.map((q) => ({ ...q, seq: q.n })),
+      ...elegidos.flatMap(({ second }) => second.map((q) => ({ ...q, seq: q.n }))),
     ],
   };
+}
+
+// Un supuesto (partId) de un año al azar; con soloNuevas, de entre los que
+// menos preguntas respondidas tienen.
+function elegirSupuesto(questions, exams, id, { rng, isNew, soloNuevas }) {
+  let candidatos = shuffle(exams.filter((e) => e.parts.some((p) => p.id === id)), rng);
+  if (soloNuevas) {
+    const seenIn = (e) => questions.filter((q) => q.examId === e.id && q.partId === id && !isNew(q)).length;
+    const least = Math.min(...candidatos.map(seenIn));
+    candidatos = candidatos.filter((e) => seenIn(e) === least);
+  }
+  const exam = candidatos[0];
+  return { exam, part: exam.parts.find((p) => p.id === id), second: questions.filter((q) => q.examId === exam.id && q.partId === id) };
 }
 
 // Primera parte dirigida: DIRIGIDAS preguntas de los temas de foco, una de

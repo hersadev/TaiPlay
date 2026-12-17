@@ -8,14 +8,22 @@ import { useShallow } from 'zustand/react/shallow';
 import { findExam } from '../../data/exams';
 import { seenBefore } from '../../engine/simulacro';
 import { secondsLeft, toItems } from '../../engine/enCurso.js';
+import { corregirEleccion, parteDe, sumarTiempo, supuestosDe } from '../../engine/eleccion.js';
 import { useKeys } from '../../hooks/useKeys';
 import KeyHints from '../ui/KeyHints';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const LETTERS = ['a', 'b', 'c', 'd'];
 
 // Examen cronometrado: respondes sin ver soluciones, puedes marcar preguntas
 // para revisar y saltar entre ellas, y al entregar (o al acabarse el tiempo)
 // se corrige con la penalización configurada.
+//
+// Si trae los dos supuestos (simulacro completo), se marca cuál se corrige,
+// como en la hoja de respuestas del examen (engine/eleccion.js). Las
+// respuestas se pueden dar en la tarjeta de la pregunta o en la hoja de
+// respuestas, una plantilla con las burbujas A-D de todas. Se apunta cuánto
+// tiempo se pasa en cada parte (el de la pregunta que está en pantalla).
 //
 // Mientras dura se guarda en el progreso (store.enCurso): si se recarga, se
 // cierra la pestaña o se va a otra sección, se retoma con `resume` (lo
@@ -36,19 +44,42 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
   const [idx, setIdx] = useState(() => Math.min(resume?.idx ?? 0, questions.length - 1));
   const [result, setResult] = useState(null);
   const [confirming, setConfirming] = useState(false);
+  const [eleccion, setEleccion] = useState(() => resume?.eleccion ?? {});
+  const [hoja, setHoja] = useState(false);
   const [startedAt] = useState(() => resume?.startedAt ?? Date.now());
   const [left, setLeft] = useState(() => secondsLeft(startedAt, timeLimitMin));
-  // Se cuenta al empezar: al corregir, todas pasan a estar respondidas.
-  const [seen] = useState(() => seenBefore(questions, useProgress.getState().answers));
+  // Las respuestas guardadas al empezar: al corregir, todas pasan a estar
+  // respondidas.
+  const [previas] = useState(() => useProgress.getState().answers);
+  const [supuestos] = useState(() => supuestosDe(questions));
 
   const q = questions[idx];
+
+  // Tiempo por parte ({ [partId]: ms }): lo que pasa desde la última marca se
+  // apunta a la parte de la pregunta que estaba en pantalla. Al retomar, el
+  // rato con la página cerrada no se apunta a ninguna.
+  const tiempos = useRef(resume?.tiempos ?? {});
+  const marca = useRef({ at: Date.now(), part: parteDe(q) });
+  const apuntar = () => {
+    const now = Date.now();
+    tiempos.current = sumarTiempo(tiempos.current, marca.current.part, now - marca.current.at);
+    marca.current = { at: now, part: marca.current.part };
+  };
+  useEffect(() => {
+    apuntar();
+    marca.current.part = parteDe(q);
+  }, [idx]); // eslint-disable-line react-hooks/exhaustive-deps
   const part = useMemo(
     () => (q.partId !== 'primera' ? findExam(q.examId)?.parts.find((p) => p.id === q.partId) : null),
     [q.examId, q.partId],
   );
 
   const finish = () => {
-    const r = scoreExam(questions, answers, settings.penalty);
+    apuntar();
+    const correccion = corregirEleccion(questions, answers, eleccion);
+    const r = scoreExam(correccion.questions, correccion.answers, settings.penalty);
+    const seen = seenBefore(correccion.questions, previas);
+    const porParte = Object.fromEntries(Object.entries(tiempos.current).map(([k, ms]) => [k, Math.round(ms / 1000)]));
     for (const qq of questions) {
       if (answers[qq.id] && !qq.annulled) recordAnswer(qq.id, answers[qq.id] === qq.answer);
     }
@@ -65,26 +96,32 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
       penalty: settings.penalty,
       seen: seen.seen,
       seenTotal: seen.total,
+      tiempos: porParte,
+      ...(supuestos.length > 1 ? { eleccion: correccion.elegido ?? correccion.estado } : {}),
       // Desglose por tema, para el simulacro dirigido (engine/simulacro.js).
       topics: Object.fromEntries(Object.entries(r.topics).map(([id, t]) => [id, { correct: t.correct, wrong: t.wrong, total: t.total }])),
     });
     clearEnCurso();
-    setResult(r);
+    setResult({ r, correccion, seen, tiempos: porParte });
     window.scrollTo(0, 0);
   };
 
   // Guarda el intento tras cada cambio para poder retomarlo.
   const [items] = useState(() => toItems(questions));
-  useEffect(() => {
+  const guardar = useRef(null);
+  guardar.current = () => {
     if (result) return;
-    saveEnCurso({ kind, title, route, timeLimitMin, startedAt, items, answers, flags, idx });
-  }, [answers, flags, idx]); // eslint-disable-line react-hooks/exhaustive-deps
+    apuntar();
+    saveEnCurso({ kind, title, route, timeLimitMin, startedAt, items, answers, flags, idx, eleccion, tiempos: tiempos.current });
+  };
+  useEffect(() => guardar.current(), [answers, flags, idx, eleccion]);
 
   // Recargar o cerrar la pestaña a medias pide confirmación (lo respondido
   // está guardado, pero el reloj no se para).
   useEffect(() => {
     if (result) return undefined;
     const warn = (e) => {
+      guardar.current();
       e.preventDefault();
       e.returnValue = '';
     };
@@ -99,7 +136,13 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
   finishRef.current = finish;
   useEffect(() => {
     if (result) return undefined;
-    const tick = () => setLeft(secondsLeft(startedAt, timeLimitMin));
+    let n = 0;
+    const tick = () => {
+      setLeft(secondsLeft(startedAt, timeLimitMin));
+      // Cada medio minuto, y al ocultar la pestaña, se guarda también el
+      // tiempo por parte.
+      if (++n % 30 === 0 || document.hidden) guardar.current();
+    };
     const t = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
     return () => {
@@ -124,9 +167,25 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
     !result && !confirming,
   );
 
-  if (result) return <ExamResults title={title} questions={questions} answers={answers} result={result} seen={seen} onExit={onExit} />;
+  if (result) {
+    return (
+      <ExamResults
+        title={title}
+        questions={questions}
+        answers={answers}
+        result={result.r}
+        correccion={result.correccion}
+        seen={result.seen}
+        flags={flags}
+        tiempos={result.tiempos}
+        onExit={onExit}
+      />
+    );
+  }
 
   const answered = questions.filter((x) => answers[x.id]).length;
+  const marcados = supuestos.filter((id) => eleccion[id]).length;
+  const answer = (id, l) => setAnswers((a) => ({ ...a, [id]: l }));
   const sections = [];
   questions.forEach((x, i) => {
     const key = `${x.partTitle}${x.reserve ? ' · reserva' : ''}`;
@@ -159,6 +218,13 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
             ¿Entregar ya? Tienes {questions.length - answered} sin responder
             {Object.values(flags).some(Boolean) ? ' y algunas marcadas para revisar' : ''}.
           </p>
+          {supuestos.length > 1 && marcados !== 1 && (
+            <p className="mb-3 font-semibold text-orange-200">
+              {marcados
+                ? 'Has marcado los dos supuestos: no se sabe cuál corregir, así que la segunda parte no se corregirá.'
+                : 'No has marcado qué supuesto quieres que se corrija: la segunda parte no se corregirá.'}
+            </p>
+          )}
           <div className="flex gap-2">
             <button type="button" onClick={finish} className="rounded-lg bg-yellow-400 px-3 py-1.5 font-semibold text-gray-950">
               Sí, corregir
@@ -192,7 +258,7 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
             question={q}
             mode="exam"
             selected={answers[q.id] ?? null}
-            onSelect={(l) => setAnswers((a) => ({ ...a, [q.id]: l }))}
+            onSelect={(l) => answer(q.id, l)}
             showSource={false}
             keyboard={!confirming}
           />
@@ -230,36 +296,130 @@ export default function ExamRunner({ title, questions, timeLimitMin, kind, route
             ]}
           />
 
+          {supuestos.length > 1 && <Eleccion supuestos={supuestos} questions={questions} eleccion={eleccion} onChange={setEleccion} />}
+
           <nav className="space-y-3 rounded-xl border border-gray-800 p-3" aria-label="Ir a la pregunta">
+            <div className="flex gap-1 text-xs" role="tablist">
+              {[
+                [false, 'Rejilla'],
+                [true, 'Hoja de respuestas'],
+              ].map(([v, l]) => (
+                <button
+                  key={l}
+                  type="button"
+                  role="tab"
+                  aria-selected={hoja === v}
+                  onClick={() => setHoja(v)}
+                  className={`rounded-full px-3 py-1 ${hoja === v ? 'bg-gray-200 text-gray-950' : 'bg-gray-800 text-gray-300'}`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
             {sections.map((s) => (
               <div key={s.key}>
                 <p className="mb-1 text-xs text-gray-500">{s.key}</p>
-                <div className="flex flex-wrap gap-1">
-                  {s.items.map(({ x, i }) => (
-                    <button
-                      key={x.id}
-                      type="button"
-                      onClick={() => setIdx(i)}
-                      className={`h-8 w-8 rounded text-xs font-mono ${
-                        i === idx
-                          ? 'bg-yellow-400 text-gray-950'
-                          : flags[x.id]
-                            ? 'bg-orange-700 text-white'
-                            : answers[x.id]
-                              ? 'bg-blue-700 text-white'
-                              : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                      }`}
-                      aria-label={`Pregunta ${x.seq ?? x.n}${answers[x.id] ? ', respondida' : ''}`}
-                    >
-                      {x.seq ?? x.n}
-                    </button>
-                  ))}
-                </div>
+                {hoja ? (
+                  <Hoja items={s.items} idx={idx} answers={answers} flags={flags} onGo={setIdx} onAnswer={answer} />
+                ) : (
+                  <div className="flex flex-wrap gap-1">
+                    {s.items.map(({ x, i }) => (
+                      <button
+                        key={x.id}
+                        type="button"
+                        onClick={() => setIdx(i)}
+                        className={`h-8 w-8 rounded text-xs font-mono ${
+                          i === idx
+                            ? 'bg-yellow-400 text-gray-950'
+                            : flags[x.id]
+                              ? 'bg-orange-700 text-white'
+                              : answers[x.id]
+                                ? 'bg-blue-700 text-white'
+                                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
+                        }`}
+                        aria-label={`Pregunta ${x.seq ?? x.n}${answers[x.id] ? ', respondida' : ''}`}
+                      >
+                        {x.seq ?? x.n}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </nav>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Las casillas del supuesto elegido, como en la hoja de respuestas del
+// examen: hay que marcar uno (y solo uno) para que se corrija.
+function Eleccion({ supuestos, questions, eleccion, onChange }) {
+  const marcados = supuestos.filter((id) => eleccion[id]).length;
+  return (
+    <fieldset className={`rounded-xl border p-3 text-sm ${marcados === 1 ? 'border-gray-800' : 'border-orange-600 bg-orange-950/30'}`}>
+      <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Supuesto que quieres que se corrija</legend>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        {supuestos.map((id) => {
+          const q = questions.find((x) => x.partId === id);
+          return (
+            <label key={id} className="flex items-center gap-2 text-gray-200">
+              <input
+                type="checkbox"
+                checked={Boolean(eleccion[id])}
+                onChange={(e) => onChange((el) => ({ ...el, [id]: e.target.checked }))}
+                className="accent-yellow-400"
+              />
+              {q.partTitle} <span className="text-xs text-gray-500">({q.examTitle})</span>
+            </label>
+          );
+        })}
+      </div>
+      <p className={`mt-1 text-xs ${marcados === 1 ? 'text-gray-500' : 'text-orange-200'}`}>
+        {marcados === 1
+          ? 'Solo se corrige el supuesto marcado; el otro no cuenta, aunque lo respondas.'
+          : marcados
+            ? 'Has marcado los dos: así no se corrige ninguno. Deja solo uno.'
+            : 'Aún no has marcado ninguno. Lee los dos enunciados y elige: sin marca, la segunda parte no se corrige.'}
+      </p>
+    </fieldset>
+  );
+}
+
+// Hoja de respuestas: una fila por pregunta con las burbujas A-D. Pulsar una
+// burbuja responde (otra vez, la borra); pulsar el número lleva a la
+// pregunta.
+function Hoja({ items, idx, answers, flags, onGo, onAnswer }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-x-4 gap-y-1">
+      {items.map(({ x, i }) => (
+        <div key={x.id} className={`flex items-center gap-1 rounded px-1 ${i === idx ? 'bg-yellow-400/15 ring-1 ring-yellow-400' : ''}`}>
+          <button
+            type="button"
+            onClick={() => onGo(i)}
+            className={`w-8 text-right font-mono text-xs ${flags[x.id] ? 'text-orange-300' : 'text-gray-400'} hover:text-yellow-300`}
+            aria-label={`Ir a la pregunta ${x.seq ?? x.n}${flags[x.id] ? ', marcada' : ''}`}
+          >
+            {x.seq ?? x.n}
+            {flags[x.id] ? '★' : ''}
+          </button>
+          {LETTERS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => onAnswer(x.id, answers[x.id] === l ? null : l)}
+              aria-pressed={answers[x.id] === l}
+              aria-label={`Pregunta ${x.seq ?? x.n}, opción ${l.toUpperCase()}`}
+              className={`h-7 w-7 rounded-full border text-xs font-semibold ${
+                answers[x.id] === l ? 'border-blue-400 bg-blue-600 text-white' : 'border-gray-600 text-gray-400 hover:border-gray-400'
+              }`}
+            >
+              {l.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

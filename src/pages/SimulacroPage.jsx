@@ -11,9 +11,11 @@ import { confirmReplace, resumeQuestions } from '../components/exam/retomar';
 
 const MEZCLA = 'mezcla';
 const DIRIGIDO = 'dirigido';
+const AMBOS = ['ambos', 'Los dos, como en el examen: los lees y marcas cuál quieres que se corrija'];
 const SUPUESTOS_MEZCLA = [
-  ['supuesto1', 'Supuesto I (bloque III, desarrollo) de un año al azar'],
-  ['supuesto2', 'Supuesto II (bloque IV, sistemas) de un año al azar'],
+  AMBOS,
+  ['supuesto1', 'Solo el Supuesto I (bloque III, desarrollo) de un año al azar'],
+  ['supuesto2', 'Solo el Supuesto II (bloque IV, sistemas) de un año al azar'],
 ];
 
 const PENALTIES = [
@@ -22,8 +24,10 @@ const PENALTIES = [
   [0, 'Sin penalización'],
 ];
 
-// Simulacro del ejercicio único: la primera parte completa más UNO de los dos
-// supuestos (en el examen real se elige uno), con cronómetro. Puede ser un
+// Simulacro del ejercicio único: la primera parte completa y los dos
+// supuestos, con un solo cronómetro. Como en el examen real, se marca cuál de
+// los dos se corrige (engine/eleccion.js); también se puede practicar con uno
+// solo. Puede ser un
 // examen pasado tal cual o uno mezclado (engine/simulacro.js), que se monta
 // de nuevo cada vez que se empieza.
 export default function SimulacroPage() {
@@ -31,7 +35,7 @@ export default function SimulacroPage() {
     useShallow((s) => ({ settings: s.settings, updateSettings: s.updateSettings, attempts: s.attempts })),
   );
   const [examId, setExamId] = useState(MEZCLA);
-  const [supuesto, setSupuesto] = useState('supuesto1');
+  const [supuesto, setSupuesto] = useState('ambos');
   const [running, setRunning] = useState(null);
   const [soloNuevas, setSoloNuevas] = useState(true);
   const answers = useProgress((s) => s.answers);
@@ -59,10 +63,11 @@ export default function SimulacroPage() {
       setRunning({ title: `Simulacro · ${mixed.title}`, questions: mixed.questions });
       return;
     }
-    const partTitle = exam.parts.find((p) => p.id === supuesto).title;
+    const ambos = supuesto === 'ambos';
+    const segunda = ambos ? 'los dos supuestos' : exam.parts.find((p) => p.id === supuesto).title;
     setRunning({
-      title: `Simulacro · ${exam.title} (primera parte + ${partTitle})`,
-      questions: ALL_QUESTIONS.filter((q) => q.examId === examId && (q.partId === 'primera' || q.partId === supuesto)),
+      title: `Simulacro · ${exam.title} (primera parte + ${segunda})`,
+      questions: ALL_QUESTIONS.filter((q) => q.examId === examId && (q.partId === 'primera' || q.partId === supuesto || (ambos && q.partId !== 'primera'))),
     });
   };
 
@@ -89,8 +94,8 @@ export default function SimulacroPage() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-bold text-gray-100">Simulacro de examen</h1>
       <p className="mt-1 text-gray-400">
-        El ejercicio completo, en condiciones de examen: las 80 preguntas de la primera parte (más las de reserva) y uno de los dos
-        supuestos, contra el reloj.
+        El ejercicio completo, en condiciones de examen: las 80 preguntas de la primera parte (más las de reserva) y los dos
+        supuestos, contra el reloj. Como en el examen, lees los dos, eliges uno y lo marcas: solo se corrige ese.
       </p>
 
       <div className="mt-6">{pendiente && <EnCursoCard enCurso={pendiente} onResume={resume} />}</div>
@@ -134,7 +139,7 @@ export default function SimulacroPage() {
           onChange={setSupuesto}
           options={
             exam
-              ? exam.parts.filter((p) => p.id !== 'primera').map((p) => [p.id, `${p.title}: ${p.context[0].slice(0, 90)}…`])
+              ? [AMBOS, ...exam.parts.filter((p) => p.id !== 'primera').map((p) => [p.id, `Solo el ${p.title}: ${p.context[0].slice(0, 90)}…`])]
               : SUPUESTOS_MEZCLA
           }
         />

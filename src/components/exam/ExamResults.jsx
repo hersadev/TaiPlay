@@ -3,11 +3,17 @@ import QuestionCard from '../quiz/QuestionCard';
 import { topicLabel } from '../../data/topics';
 import { useProgress } from '../../store/progress';
 import CorteCard from './CorteCard';
+import { analizarDudas, esperanzaAzar } from '../../engine/eleccion.js';
 
 const pct = (x) => `${Math.round(x * 100)} %`;
 const PENALTY_LABEL = { 0: 'sin penalización', [1 / 4]: '−1/4 por error', [1 / 3]: '−1/3 por error' };
 
-export default function ExamResults({ title, questions, answers, result, seen, onExit }) {
+const min = (s) => (s < 60 ? `${s} s` : `${Math.round(s / 60)} min`);
+
+// correccion: lo que de verdad se ha corregido (engine/eleccion.js); flags:
+// las preguntas marcadas para revisar (las dudas); tiempos: segundos por
+// parte.
+export default function ExamResults({ title, questions, answers, result, correccion = null, seen, flags = {}, tiempos = null, onExit }) {
   const penalty = useProgress((s) => s.settings.penalty);
   const [filter, setFilter] = useState('wrong');
   const counted = new Set(result.countedIds);
@@ -15,9 +21,12 @@ export default function ExamResults({ title, questions, answers, result, seen, o
     const a = answers[q.id] ?? null;
     if (filter === 'wrong') return a !== null && a !== q.answer && !q.annulled;
     if (filter === 'blank') return a === null && counted.has(q.id);
+    if (filter === 'dudas') return flags[q.id];
     return true;
   });
   const topics = Object.entries(result.topics).sort((a, b) => a[1].pct - b[1].pct);
+  const dudas = analizarDudas(questions, answers, flags, result.countedIds, penalty);
+  const corregidas = correccion ?? { questions, answers };
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6">
@@ -42,7 +51,11 @@ export default function ExamResults({ title, questions, answers, result, seen, o
         </p>
       </header>
 
-      <CorteCard questions={questions} answers={answers} result={result} penalty={penalty} />
+      {correccion && correccion.estado !== 'unico' && <EleccionNote correccion={correccion} questions={questions} />}
+
+      <CorteCard questions={corregidas.questions} answers={corregidas.answers} result={result} penalty={penalty} />
+
+      <Estrategia dudas={dudas} blank={result.blank} penalty={penalty} tiempos={tiempos} questions={questions} />
 
       <section className="rounded-xl border border-gray-700 bg-gray-900 p-5">
         <h2 className="mb-3 font-semibold text-gray-100">Por temas (de peor a mejor)</h2>
@@ -75,6 +88,7 @@ export default function ExamResults({ title, questions, answers, result, seen, o
           {[
             ['wrong', 'Falladas'],
             ['blank', 'En blanco'],
+            ...(dudas.total || Object.values(flags).some(Boolean) ? [['dudas', 'Dudas']] : []),
             ['all', 'Todas'],
           ].map(([id, label]) => (
             <button
@@ -122,5 +136,93 @@ function SeenNote({ seen }) {
         ? ' Buena parte de la nota puede ser memoria y no conocimiento: para medir tu nivel real, usa el simulacro mezclado con «priorizar preguntas nuevas».'
         : ' Tenlo en cuenta al compararte con otros simulacros.'}
     </p>
+  );
+}
+
+// Qué supuesto se ha corregido, o por qué no se ha corregido ninguno.
+function EleccionNote({ correccion, questions }) {
+  if (correccion.estado === 'ok') {
+    const q = questions.find((x) => x.partId === correccion.elegido);
+    return (
+      <p className="rounded-xl border border-gray-700 bg-gray-900 p-4 text-sm text-gray-300">
+        Se ha corregido el <span className="font-semibold text-gray-100">{q.partTitle}</span> ({q.examTitle}), el que marcaste. Las
+        respuestas del otro supuesto no cuentan para la nota, pero las tienes en la revisión.
+      </p>
+    );
+  }
+  return (
+    <p className="rounded-xl border border-red-700 bg-red-900/30 p-4 text-sm text-red-100">
+      <span className="font-semibold">La segunda parte no se ha corregido:</span>{' '}
+      {correccion.estado === 'ambos' ? 'marcaste los dos supuestos' : 'no marcaste qué supuesto querías que se corrigiera'}, y se
+      cuenta como en blanco. En el examen, indica siempre en la hoja de respuestas cuál de los dos eliges (y solo uno).
+    </p>
+  );
+}
+
+// Cómo has gestionado el examen: el tiempo en cada parte, si te ha
+// compensado responder las preguntas en las que dudabas y qué dice la
+// penalización de las que dejaste en blanco.
+function Estrategia({ dudas, blank, penalty, tiempos, questions }) {
+  const partes = tiempos ? Object.entries(tiempos).filter(([, s]) => s > 0) : [];
+  const titulo = (id) => (id === 'primera' ? 'Primera parte' : (questions.find((q) => q.partId === id)?.partTitle ?? id));
+  const total = partes.reduce((n, [, s]) => n + s, 0);
+  const azar = esperanzaAzar(penalty);
+  const azar1 = esperanzaAzar(penalty, 4, 1);
+  if (!partes.length && !dudas.total && !blank) return null;
+  return (
+    <section className="space-y-3 rounded-xl border border-gray-700 bg-gray-900 p-5 text-sm">
+      <h2 className="font-semibold text-gray-100">Cómo has hecho el examen</h2>
+      {partes.length > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Tiempo por parte</h3>
+          <ul className="mt-1 space-y-1">
+            {partes.map(([id, s]) => (
+              <li key={id} className="grid grid-cols-[8rem_minmax(0,1fr)_4rem] items-center gap-3 text-gray-300">
+                <span>{titulo(id)}</span>
+                <span className="h-1.5 rounded bg-gray-800">
+                  <span className="block h-1.5 rounded bg-blue-400" style={{ width: `${Math.round((s / total) * 100)}%` }} />
+                </span>
+                <span className="text-right font-mono">{min(s)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-gray-500">
+            Es el tiempo con cada pregunta en pantalla. El reloj es uno para todo el ejercicio: si el supuesto se te ha quedado
+            corto, recuerda que antes de responder hay que leer los dos enunciados y elegir.
+          </p>
+        </div>
+      )}
+      {dudas.total > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Las que marcaste como duda</h3>
+          <p className="mt-1 text-gray-300">
+            De {dudas.total}: <span className="text-green-400">{dudas.correct} acertadas</span>,{' '}
+            <span className="text-red-400">{dudas.wrong} falladas</span> y {dudas.blank} en blanco. Te han aportado{' '}
+            <span className={`font-mono font-semibold ${dudas.net >= 0 ? 'text-green-300' : 'text-red-300'}`}>
+              {dudas.net >= 0 ? '+' : ''}
+              {dudas.net.toFixed(2)}
+            </span>{' '}
+            netos; dejándolas en blanco, 0.{' '}
+            {dudas.correct + dudas.wrong > 0 &&
+              (dudas.net > 0
+                ? 'Cuando dudas, sueles acertar más de lo que pierdes: te compensa responder.'
+                : dudas.net < 0
+                  ? 'Cuando dudas, pierdes más de lo que ganas: en esas, mejor en blanco salvo que puedas descartar opciones.'
+                  : 'Has quedado a la par: ni ganas ni pierdes arriesgando.')}
+          </p>
+        </div>
+      )}
+      {blank > 0 && penalty > 0 && (
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">Las {blank} en blanco</h3>
+          <p className="mt-1 text-gray-300">
+            Con {penalty === 1 / 3 ? '−1/3' : `−${penalty.toFixed(2)}`} por error, responder una pregunta completamente al azar vale de
+            media {azar.toFixed(2)} netos: {Math.abs(azar) < 0.005 ? 'ni ganas ni pierdes' : azar > 0 ? 'algo ganas' : 'pierdes'}. Pero si
+            puedes descartar con seguridad una opción, la esperanza sube a +{azar1.toFixed(2)} por pregunta: en las que tengas una
+            opción claramente mal, compensa responder.
+          </p>
+        </div>
+      )}
+    </section>
   );
 }

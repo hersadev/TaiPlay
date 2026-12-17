@@ -282,7 +282,7 @@ export function rutaRecomendada(ctx) {
         {
           id: 'simulacros',
           title: `Haz ${META.simulacros} simulacros completos`,
-          text: 'El ejercicio entero: 80 preguntas y un supuesto en 120 minutos. Al acabar ves si con esa nota habrías aprobado y entrado en las convocatorias pasadas. En la recta final, uno por semana.',
+          text: 'El ejercicio entero en 120 minutos: 80 preguntas y los dos supuestos, de los que marcas el que quieres que se corrija. Al acabar ves si con esa nota habrías aprobado y entrado en las convocatorias pasadas. En la recta final, uno por semana.',
           progress: contar(simulacros, META.simulacros),
           done: simulacros >= META.simulacros,
           link: { path: 'simulacro' },
