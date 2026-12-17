@@ -1,0 +1,137 @@
+{
+  "BOE-A-1978-31229": {
+    "nombre": "Constitución Española",
+    "actualizada": "20261104T091715Z",
+    "vigente": true
+  },
+  "BOE-A-1979-23709": {
+    "nombre": "Ley Orgánica 2/1979, del Tribunal Constitucional",
+    "actualizada": "20260612T095630Z",
+    "vigente": true
+  },
+  "BOE-A-1981-10325": {
+    "nombre": "Ley Orgánica 3/1981, del Defensor del Pueblo",
+    "actualizada": "20251216T165538Z",
+    "vigente": true
+  },
+  "BOE-A-1981-12774": {
+    "nombre": "Ley Orgánica 4/1981, de los estados de alarma, excepción y sitio",
+    "actualizada": "20260601T090308Z",
+    "vigente": true
+  },
+  "BOE-A-1985-151": {
+    "nombre": "Ley 53/1984, de Incompatibilidades del personal al servicio de las Administraciones Públicas",
+    "actualizada": "20261123T113444Z",
+    "vigente": true
+  },
+  "BOE-A-1997-25336": {
+    "nombre": "Ley 50/1997, del Gobierno",
+    "actualizada": "20261216T101621Z",
+    "vigente": true
+  },
+  "BOE-A-2002-13758": {
+    "nombre": "Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico",
+    "actualizada": "20251218T194105Z",
+    "vigente": true
+  },
+  "BOE-A-2004-21760": {
+    "nombre": "Ley Orgánica 1/2004, de Medidas de Protección Integral contra la Violencia de Género",
+    "actualizada": "20261029T123715Z",
+    "vigente": true
+  },
+  "BOE-A-2006-21990": {
+    "nombre": "Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia",
+    "actualizada": "20261111T093056Z",
+    "vigente": true
+  },
+  "BOE-A-2007-6115": {
+    "nombre": "Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres",
+    "actualizada": "20261127T115411Z",
+    "vigente": true
+  },
+  "BOE-A-2010-1331": {
+    "nombre": "Real Decreto 4/2010, Esquema Nacional de Interoperabilidad",
+    "actualizada": "20251219T123624Z",
+    "vigente": true
+  },
+  "BOE-A-2013-12632": {
+    "nombre": "Texto refundido de la Ley General de derechos de las personas con discapacidad (RDL 1/2013)",
+    "actualizada": "20261006T102138Z",
+    "vigente": true
+  },
+  "BOE-A-2013-12887": {
+    "nombre": "Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno",
+    "actualizada": "20260102T105216Z",
+    "vigente": true
+  },
+  "BOE-A-2015-10565": {
+    "nombre": "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas",
+    "actualizada": "20261119T090452Z",
+    "vigente": true
+  },
+  "BOE-A-2015-10566": {
+    "nombre": "Ley 40/2015, de Régimen Jurídico del Sector Público",
+    "actualizada": "20261217T081933Z",
+    "vigente": true
+  },
+  "BOE-A-2015-11719": {
+    "nombre": "Texto refundido del Estatuto Básico del Empleado Público (RDL 5/2015)",
+    "actualizada": "20261203T093411Z",
+    "vigente": true
+  },
+  "BOE-A-2018-16673": {
+    "nombre": "Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales",
+    "actualizada": "20261008T073957Z",
+    "vigente": true
+  },
+  "BOE-A-2020-14046": {
+    "nombre": "Ley 6/2020, reguladora de determinados aspectos de los servicios electrónicos de confianza",
+    "actualizada": "20251220T114232Z",
+    "vigente": true
+  },
+  "BOE-A-2021-5032": {
+    "nombre": "Real Decreto 203/2021, Reglamento de actuación y funcionamiento del sector público por medios electrónicos",
+    "actualizada": "20261105T072333Z",
+    "vigente": true
+  },
+  "BOE-A-2022-11589": {
+    "nombre": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
+    "actualizada": "20260727T095919Z",
+    "vigente": true
+  },
+  "BOE-A-2022-14630": {
+    "nombre": "Ley Orgánica 10/2022, de 6 de septiembre, de garantía integral de la libertad sexual",
+    "actualizada": "20260901T075958Z",
+    "vigente": true
+  },
+  "BOE-A-2022-7191": {
+    "nombre": "Real Decreto 311/2022, Esquema Nacional de Seguridad",
+    "actualizada": "20261030T072120Z",
+    "vigente": true
+  },
+  "BOE-A-2023-5366": {
+    "nombre": "Ley 4/2023, para la igualdad real y efectiva de las personas trans y de los derechos de las personas LGTBI",
+    "actualizada": "20251220T163936Z",
+    "vigente": true
+  },
+  "BOE-A-2024-15936": {
+    "nombre": "Ley Orgánica 2/2024, de 1 de agosto, de representación paritaria y presencia equilibrada de mujeres y hombres",
+    "actualizada": "20260427T063911Z",
+    "vigente": true
+  },
+  "BOE-A-2025-6601": {
+    "nombre": "Real Decreto 255/2025, por el que se regula el Documento Nacional de Identidad",
+    "actualizada": "20251220T185939Z",
+    "vigente": true
+  },
+  "BOE-A-2026-20528": {
+    "nombre": "Ley 4/2026, de 1 de octubre, que modifica el texto refundido de la Ley General de derechos de las personas con discapacidad y la Ley 39/2006",
+    "actualizada": "20261214T095526Z",
+    "vigente": true
+  },
+  "BOE-A-2026-9880": {
+    "nombre": "Real Decreto 371/2026, de 6 de mayo, por el que se crea y regula el Foro de Gobierno Abierto",
+    "actualizada": "20260507T093146Z",
+    "vigente": true
+  }
+}
