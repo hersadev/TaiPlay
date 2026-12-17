@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { BLOQUES, findTema, TEMAS } from '../data/temario';
 import { NORMAS, boeUrl } from '../data/temario/normas.js';
+import { NOVEDADES } from '../data/novedades.js';
 import { ALL_QUESTIONS, PROPIAS } from '../data/exams';
 import { findLesson } from '../lessons';
 import { useProgress } from '../store/progress';
@@ -45,7 +46,10 @@ export function TemarioPage() {
         el del bloque entero.
       </p>
       <p className="mt-2 text-sm text-gray-500">
-        {done}/{TEMAS.length} fichas superadas
+        {done}/{TEMAS.length} fichas superadas ·{' '}
+        <a href={href('novedades')} className="text-yellow-400 hover:text-yellow-300">
+          Novedades normativas que pueden caer →
+        </a>
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
         <span className="flex items-center gap-1.5">
@@ -142,6 +146,7 @@ export function TemaPage({ temaId }) {
         <h1 className="text-2xl font-bold text-gray-100">{tema.short}</h1>
         <p className="mt-2 text-sm italic text-gray-400">{tema.title}</p>
       </div>
+      <NovedadesTema temaId={tema.id} />
 
       <div className="flex flex-wrap gap-2 text-sm">
         <a
@@ -336,5 +341,24 @@ function Normas({ temaId }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+// Las novedades normativas que afectan al tema (data/novedades.js).
+function NovedadesTema({ temaId }) {
+  const lista = NOVEDADES.filter((n) => n.temas.includes(temaId));
+  if (!lista.length) return null;
+  return (
+    <aside className="rounded-xl border border-yellow-700/60 bg-yellow-900/20 p-4 text-sm">
+      <p className="font-semibold text-yellow-200">Novedades de este tema</p>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-gray-200">
+        {lista.map((n) => (
+          <li key={n.titulo}>{n.titulo}</li>
+        ))}
+      </ul>
+      <a href={href('novedades')} className="mt-2 inline-block text-yellow-400 hover:text-yellow-300">
+        Qué cambia y qué te pueden preguntar →
+      </a>
+    </aside>
   );
 }

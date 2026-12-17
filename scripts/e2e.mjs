@@ -761,7 +761,7 @@ async function pasada(cdp, base, modo, pantalla) {
   // Páginas generales y las fichas que enlaza el temario. Road, Supuestos…
   // salen aún con candado: abiertos se revisan al desbloquearlos.
   if (!RUTAS) {
-    const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker', 'examen', 'ruta', 'calculos', 'calculos?temas=todo', 'calculos?temas=raid'];
+    const generales = ['', 'aprende', 'temario', 'preguntas', 'road', 'supuestos', 'simulacro', 'editor', 'progreso', 'logros', 'sesion', 'buscar', 'buscar?q=docker', 'examen', 'ruta', 'calculos', 'calculos?temas=todo', 'calculos?temas=raid', 'novedades'];
     for (const ruta of generales) if (await ir(ruta)) await revisar(ruta || 'inicio');
     await recorrer('temario', '#/temario/');
   }

@@ -36,6 +36,7 @@ const BuscarPage = lazy(() => import('./pages/BuscarPage'));
 const ExamenPage = lazy(() => import('./pages/ExamenPage'));
 const RutaPage = lazy(() => import('./pages/RutaPage'));
 const CalculosPage = lazy(() => import('./pages/CalculosPage'));
+const NovedadesPage = lazy(() => import('./pages/NovedadesPage'));
 const Bloqueada = lazy(() => import('./components/ui/Bloqueada'));
 const DesbloqueoCartel = lazy(() => import('./components/ui/DesbloqueoCartel'));
 // Solo sale la primera vez o desde el botón «?».
@@ -89,6 +90,8 @@ function Page({ segments, params, empezando }) {
       return <RutaPage />;
     case 'calculos':
       return <CalculosPage params={params} />;
+    case 'novedades':
+      return <NovedadesPage />;
     default:
       return <NotFound />;
   }
