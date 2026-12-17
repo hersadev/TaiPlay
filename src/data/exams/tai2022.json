@@ -73,7 +73,7 @@
      "answer": "c",
      "topic": "constitucion",
      "tema": "B1T03",
-     "explanation": "Art. 18 de la Ley 50/1997: el **Ministro de la Presidencia** actúa como Secretario del Consejo de Ministros."
+     "explanation": "Art. 18 de la Ley 50/1997: el **Ministro de la Presidencia** actúa como **Secretario del Consejo de Ministros**: levanta acta de las reuniones y certifica los acuerdos. El Vicepresidente Primero preside el Consejo cuando falta el Presidente; el Ministro portavoz da cuenta de los acuerdos a los medios, y el de Justicia no tiene ninguna función especial en el Consejo."
     },
     {
      "id": "tai2022-P5",
@@ -124,7 +124,11 @@
      "answer": "a",
      "topic": "legislacion",
      "tema": "B1T04",
-     "explanation": "Según la plantilla, la «participación de los jóvenes en políticas públicas» no es uno de los compromisos del IV Plan de Gobierno Abierto (2020-2024), que sí incluye la protección de denunciantes, la huella normativa y la reforma del marco regulatorio."
+     "explanation": "Según la plantilla, la «participación de los jóvenes en políticas públicas» no es uno de los compromisos del IV Plan de Gobierno Abierto (2020-2024), que sí incluye la protección de denunciantes, la huella normativa y la reforma del marco regulatorio.",
+     "vigencia": {
+      "cambia": false,
+      "texto": "El IV Plan (2020-2024) ya terminó. Hoy rige el **V Plan de Gobierno Abierto (2025-2029)**, aprobado el 6/10/2025, con 10 compromisos y 218 iniciativas, y su compromiso 1 sí incluye la participación de la infancia y la juventud. Si la pregunta fuera sobre el V Plan, la a) ya no sería la opción falsa."
+     }
     },
     {
      "id": "tai2022-P8",
@@ -192,7 +196,11 @@
      "answer": "a",
      "topic": "admin-electronica",
      "tema": "B1T06",
-     "explanation": "RD 1553/2005 (vigente en el examen): el DNI vale **2 años** si el titular no ha cumplido 5; **5 años** de los 5 a los 30; **10 años** de los 30 a los 70; y es permanente desde los 70. Con el RD 255/2025, desde los 70 años la validez es de más de diez años, con una fecha concreta."
+     "explanation": "RD 1553/2005 (vigente en el examen): el DNI vale **2 años** si el titular no ha cumplido 5; **5 años** de los 5 a los 30; **10 años** de los 30 a los 70; y es permanente desde los 70. Con el RD 255/2025, desde los 70 años la validez es de más de diez años, con una fecha concreta.",
+     "vigencia": {
+      "cambia": false,
+      "texto": "El **RD 255/2025** (en vigor el 2/4/2025) sustituyó al RD 1553/2005. Los tramos de 2, 5 y 10 años se mantienen, así que la a) sigue valiendo; lo que cambia es que desde los 70 años el DNI ya no es permanente, sino de más de diez años con fecha de caducidad concreta."
+     }
     },
     {
      "id": "tai2022-P12",
@@ -209,7 +217,7 @@
      "answer": "a",
      "topic": "admin-electronica",
      "tema": "B1T06",
-     "explanation": "Art. 4 de la Ley 6/2020: los certificados cualificados tienen una vigencia **no superior a 5 años**."
+     "explanation": "Art. 4.1 de la Ley 6/2020: los **certificados cualificados** (los de firma electrónica con plenas garantías) tienen un periodo de vigencia **no superior a 5 años**. Ninguno es ilimitado, porque las claves y los datos del titular deben revisarse. Ojo: los del **DNI** tienen su propia regla, hoy **2 años** (RD 255/2025)."
     },
     {
      "id": "tai2022-P13",
@@ -363,7 +371,7 @@
      "answer": "d",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "**Lightning** es el conector de carga y datos propio de Apple (desde 2012, sustituido por USB-C desde el iPhone 15)."
+     "explanation": "**Lightning** es el conector de carga y datos propio de Apple, presentado en 2012 con el iPhone 5; desde el **iPhone 15** (2023) Apple lo sustituyó por **USB-C**, obligada por la normativa europea del cargador común. USB-C es un estándar del USB-IF, no de Apple, e «iUSB» e «iFirewire» no existen (FireWire, IEEE 1394, sí fue un bus impulsado por Apple, pero no se llama así)."
     },
     {
      "id": "tai2022-P22",
@@ -416,7 +424,7 @@
      "answer": "b",
      "topic": "hardware",
      "tema": "B2T01",
-     "explanation": "La **ALU** (unidad aritmético-lógica) es parte de la **CPU**, junto con la unidad de control y los registros.",
+     "explanation": "La **ALU** (unidad aritmético-lógica) hace las operaciones aritméticas (sumas, restas) y lógicas (AND, OR, comparaciones). Es parte de la **CPU**, junto con la **unidad de control**, que dirige la ejecución de las instrucciones, y los **registros**. La memoria guarda datos e instrucciones, pero no calcula; el multiplexor y el bus son otros componentes.",
      "learn": "f-ordenador"
     },
     {
@@ -536,7 +544,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "Orden de macOS: Sierra (2016), Big Sur (2020), Monterey (2021) y **Ventura (2022)**, la más reciente de las cuatro."
+     "explanation": "En el momento del examen, la más reciente de las cuatro era **Ventura (macOS 13, 2022)**. Orden: Sierra (10.12, 2016), Big Sur (11, 2020), Monterey (12, 2021) y Ventura (13, 2022). Después han salido más versiones (Sonoma, Sequoia, Tahoe…), así que si vuelve a preguntarse, conviene saber cuál es la actual."
     },
     {
      "id": "tai2022-P32",
@@ -570,7 +578,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "ACID = **Atomicidad, Consistencia, Aislamiento** (Isolation) **y Durabilidad**.",
+     "explanation": "ACID son las cuatro garantías de una **transacción**: **Atomicidad** (se hace todo o nada), **Consistencia** (la base de datos pasa de un estado válido a otro válido), **Aislamiento** (*Isolation*: las transacciones simultáneas no se estorban) y **Durabilidad** (lo confirmado no se pierde aunque se caiga el sistema). La d) cambia la durabilidad por la **disponibilidad**, que es una propiedad del teorema CAP, no de ACID.",
      "learn": "sql-transacciones"
     },
     {
@@ -817,7 +825,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "«**Mockete**» no existe. Log4j, HttpClient y Commons IO son librerías de la Apache Software Foundation."
+     "explanation": "«**Mockete**» no existe (las bibliotecas de simulación de Java son Mockito o EasyMock, que no son de Apache). **Log4j** (registro de *logs*), **HttpClient** (cliente HTTP, del proyecto HttpComponents) y **Commons IO** (utilidades de ficheros y flujos) son proyectos de la **Apache Software Foundation**."
     },
     {
      "id": "tai2022-P48",
@@ -924,7 +932,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "El motor de renderizado de Mozilla es **Gecko**. WebKit es el de Safari, Firefox es el navegador y Edge usa Blink."
+     "explanation": "El motor de renderizado de Mozilla (el componente que convierte HTML y CSS en la página que ves) es **Gecko**. **WebKit** es el de Safari, de Apple; **Firefox** es el navegador de Mozilla, que usa Gecko por dentro; y **Edge** es el navegador de Microsoft, que desde 2020 usa **Blink**, el motor de Chrome."
     },
     {
      "id": "tai2022-P54",
@@ -1027,7 +1035,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Según la plantilla, en la tarea de elaborar los manuales de usuario de Métrica v3 participa el **Equipo de Proyecto**."
+     "explanation": "Según la plantilla oficial, en la tarea de **elaboración de los manuales de usuario** (proceso de Construcción del Sistema de Información, CSI) participa el **Equipo de Proyecto**, que es quien construye el sistema y conoce su funcionamiento. Los usuarios expertos, el consultor de sistemas de información y el equipo de formación intervienen en otras tareas, como la definición de la formación o su validación."
     },
     {
      "id": "tai2022-P60",
@@ -1150,7 +1158,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T03",
-     "explanation": "**Outlook** es un cliente de correo (programa de Microsoft), no un protocolo. IMAP, SMTP y POP3 sí lo son."
+     "explanation": "**Outlook** es un **cliente de correo** (el programa de Microsoft con el que se lee y se envía correo), no un protocolo. Los protocolos son **SMTP**, para **enviar** correo y pasarlo entre servidores, y **POP3** e **IMAP**, para **recibirlo**: POP3 lo descarga al equipo, e IMAP lo deja en el servidor y sincroniza las carpetas."
     },
     {
      "id": "tai2022-P67",
@@ -1167,7 +1175,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "**CMIP** (Common Management Information Protocol) es el protocolo de gestión de red de OSI, como lo es SNMP en TCP/IP."
+     "explanation": "**CMIP** (*Common Management Information Protocol*) es el protocolo de **gestión de red** del modelo OSI, como **SNMP** lo es en TCP/IP: sirve para consultar y configurar los dispositivos de la red. **SMTP** envía correo, **DNS** traduce nombres de dominio a direcciones IP y **FTP** transfiere ficheros."
     },
     {
      "id": "tai2022-P68",
@@ -1201,7 +1209,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "**ECDSA** (Elliptic Curve Digital Signature Algorithm) es un algoritmo de firma digital basado en curvas elípticas."
+     "explanation": "**ECDSA** (*Elliptic Curve Digital Signature Algorithm*) es un algoritmo de **firma digital** basado en **curvas elípticas**: da la misma seguridad que RSA con claves mucho más cortas. Lo usan TLS, SSH o el DNI europeo. No es un estándar de cableado (lo son TIA-568 o ISO 11801), ni un organismo, ni un protocolo de enlace."
     },
     {
      "id": "tai2022-P70",
@@ -1235,7 +1243,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "El **router** trabaja en el nivel 3 (red). Puentes y switches son de nivel 2 y los hubs de nivel 1.",
+     "explanation": "El **router** trabaja en el **nivel 3** (red): encamina paquetes entre redes distintas según la **dirección IP**. Los **puentes** y los **switches** son de **nivel 2** (enlace): reenvían tramas dentro de una red según la dirección **MAC**. Los **hubs** son de **nivel 1** (físico): repiten la señal por todos sus puertos, sin mirar direcciones.",
      "learn": "f-redes"
     },
     {
@@ -1270,7 +1278,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "En IPv6 el multicast es **FF00::/8**. ::1/128 es loopback, FC00::/7 local única y 224.0.0.0/4 es el multicast de IPv4."
+     "explanation": "En IPv6 el multicast es **FF00::/8** (las direcciones que empiezan por FF). **::1/128** es la de **loopback** (el propio equipo, como 127.0.0.1 en IPv4); **FC00::/7** son las **locales únicas** (ULA), las privadas de IPv6; y **224.0.0.0/4** es el rango multicast, pero de **IPv4** (clase D)."
     },
     {
      "id": "tai2022-P74",
@@ -1357,7 +1365,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "PPTP/MPPE, IPsec y L2TP/IPsec son protocolos de VPN. «**KSEC 1.1**» no existe."
+     "explanation": "**PPTP con MPPE** (el cifrado de Microsoft para PPTP, hoy inseguro), **IPsec** (cifrado en la capa de red, el más usado en VPN entre sedes) y **L2TP/IPsec** (L2TP crea el túnel e IPsec lo cifra) son protocolos de VPN con cifrado. «**KSEC 1.1**» no existe. Otros reales: OpenVPN, WireGuard o SSTP."
     },
     {
      "id": "tai2022-P79",
@@ -1409,7 +1417,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "SOHO = **Small Office, Home Office**: redes de pequeña oficina u oficina en casa."
+     "explanation": "SOHO = **Small Office, Home Office**: las redes de una **pequeña oficina** o de una **oficina en casa**, normalmente con un único router que hace de switch, punto de acceso Wi-Fi y cortafuegos. Las otras opciones deforman las siglas («Own», «House»)."
     },
     {
      "id": "tai2022-PR2",
@@ -1477,7 +1485,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T09",
-     "explanation": "WPS (Wi-Fi Protected Setup) admite **PIN, PBC (pulsar botón), NFC y USB**."
+     "explanation": "**WPS** (*Wi-Fi Protected Setup*) es un sistema para conectar dispositivos a una red Wi-Fi sin teclear la contraseña. Admite cuatro métodos: **PIN** (un código de 8 dígitos), **PBC** (*Push Button Configuration*, pulsar un botón en el router), **NFC** (acercar el dispositivo) y **USB** (copiar la configuración con un pendrive, hoy en desuso). Las demás opciones se dejan alguno. Ojo: el método PIN es vulnerable a fuerza bruta, y por eso se recomienda desactivar WPS."
     }
    ]
   },
@@ -1614,7 +1622,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "**Set** no admite elementos duplicados. List y Stack sí, y Collection es la interfaz raíz, que no lo impone.",
+     "explanation": "**Set** (conjunto) no admite elementos **duplicados**: añadir uno que ya está no tiene efecto (`add` devuelve false). **List** es una secuencia ordenada que sí admite duplicados, **Stack** es una pila (hereda de Vector, también los admite) y **Collection** es la interfaz raíz, que no impone esa regla.",
      "learn": "pg-java"
     },
     {
@@ -1632,7 +1640,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "Las tablas se crean con `CREATE TABLE`. ALTER modifica, INSERT inserta filas y DROP borra.",
+     "explanation": "Las tablas se crean con **`CREATE TABLE`**, seguido del nombre y de la lista de columnas con sus tipos y restricciones. Las otras sentencias existen, pero hacen otra cosa: **ALTER TABLE** modifica una tabla que ya existe, **DROP TABLE** la borra (y no lleva lista de columnas) e `INSERT` inserta **filas** (`INSERT INTO`, no `INSERT TABLE`).",
      "codeOptions": true,
      "learn": "sql-crear"
     },
@@ -1686,7 +1694,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "De las opciones, la versión más reciente es **UML 2.5** (la 2.5.1 es de 2017). UML 3.0 no existe.",
+     "explanation": "De las opciones, la versión más reciente es **UML 2.5** (2015); su revisión **2.5.1** (2017) es la última publicada por el OMG. La 2.4 y la 2.4.1 son de 2011 y anteriores. **UML 3.0 no existe**, aunque a veces se cite por error.",
      "learn": "pg-uml-diagramas"
     },
     {
@@ -1791,7 +1799,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "**Selenium WebDriver** automatiza la ejecución de pruebas en el navegador, simulando lo que haría un usuario."
+     "explanation": "**Selenium WebDriver** controla un navegador real desde código (Java, Python, C#…) para **automatizar pruebas** de aplicaciones web: hace clic, rellena formularios y comprueba lo que aparece en pantalla, como haría un usuario. No convierte texto en audio (eso lo hacen los lectores de pantalla), no acelera la carga de la página ni sirve para el diseño adaptable (*responsive*), que se hace con CSS."
     },
     {
      "id": "tai2022-S1-14",
@@ -1843,7 +1851,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "Las notificaciones **push** móviles (APNs en iOS, FCM en Android) permiten recibir avisos nativos en el teléfono.",
+     "explanation": "Las notificaciones **push** móviles llegan al teléfono aunque la aplicación esté cerrada, a través del servicio del sistema operativo: **APNs** (Apple Push Notification service) en iOS y **FCM** (Firebase Cloud Messaging) en Android. **WebView** es un componente para mostrar páginas web dentro de una app, **CDMA** una técnica de acceso al medio de las redes móviles y **Wi-Fi** una red inalámbrica: ninguno envía notificaciones.",
      "learn": "sw-arquitectura"
     },
     {
@@ -1861,7 +1869,7 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "El aspecto visual (color de un botón) se cambia con **CSS**. XSL transforma XML, y XML y SGML son lenguajes de marcado.",
+     "explanation": "El aspecto visual (colores, tamaños, márgenes) se define con **CSS** (hojas de estilo en cascada): `button { background-color: green; }`. **XML** y **SGML** son lenguajes de **marcado** que describen la estructura de los datos, no su apariencia, y **XSL** sirve para **transformar** documentos XML (XSLT) o darles formato de impresión (XSL-FO), no para dar estilo a una web.",
      "learn": "web-css"
     },
     {
@@ -1879,7 +1887,7 @@
      "answer": "c",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "**Material Design** es el sistema de diseño de Google: pautas, componentes y herramientas para interfaces."
+     "explanation": "**Material Design** es el sistema de diseño de **Google** (2014): pautas, componentes y herramientas para crear interfaces coherentes en Android y en la web. **WCAG 2.1** son las pautas de **accesibilidad** del W3C, **WAI-ARIA** es una especificación del W3C para hacer accesibles las aplicaciones web dinámicas, e **Inclusive Design** es un enfoque de diseño, no un producto de Google."
     },
     {
      "id": "tai2022-S1-19",
@@ -1967,7 +1975,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T07",
-     "explanation": "En PHP, los datos de sesión se guardan en la superglobal **`$_SESSION`** (tras `session_start()`)."
+     "explanation": "En PHP, los datos de sesión (por ejemplo, el usuario que ha iniciado sesión) se guardan en la superglobal **`$_SESSION`**, después de llamar a `session_start()`. Las **superglobales** de PHP empiezan por `$_` (`$_GET`, `$_POST`, `$_COOKIE`, `$_SERVER`…), salvo `$GLOBALS`. `$SESSION`, `$_GLOBAL` y `$GLOBAL` no existen."
     },
     {
      "id": "tai2022-S1R4",
@@ -2001,7 +2009,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T07",
-     "explanation": "`JSON.parse()` convierte una cadena JSON en un valor u objeto de JavaScript. `JSON.stringify()` hace lo contrario.",
+     "explanation": "**`JSON.parse()`** convierte una cadena con texto JSON en un valor u objeto de JavaScript: `JSON.parse('{\"a\":1}')` devuelve `{a: 1}`. **`JSON.stringify()`** hace lo contrario: convierte un objeto en texto JSON. `JSON` es un objeto global que no se instancia: `new JSON` (y menos `New`, con mayúscula) daría error.",
      "codeOptions": true,
      "learn": "pg-js-funciones"
     }
@@ -2043,7 +2051,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "`ipconfig /flushdns` vacía la caché de resolución DNS en Windows. En PowerShell también existe `Clear-DnsClientCache`.",
+     "explanation": "**`ipconfig /flushdns`** vacía la caché de resolución DNS en Windows, y se puede lanzar desde PowerShell o desde cmd. PowerShell tiene además su propio cmdlet, **`Clear-DnsClientCache`**. `/dnsflush` es el orden al revés, e `ifconfig` (mal escrito además en las opciones) es de Unix y no tiene esas opciones.",
      "codeOptions": true
     },
     {
@@ -2132,7 +2140,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "`arp -d` borra entradas de la caché ARP (correspondencias IP → MAC). En Linux moderno también `ip neigh flush`.",
+     "explanation": "La caché **ARP** guarda las correspondencias entre direcciones IP y direcciones **MAC** de la red local. **`arp -d`** borra entradas (`arp -d *` en Windows las borra todas, y `arp -a` las muestra). En Linux moderno se usa `ip neigh flush all`. `ip delete cache` e `ip flush` no son comandos válidos, y `iptables` gestiona el cortafuegos, no la caché ARP.",
      "codeOptions": true
     },
     {
@@ -2150,7 +2158,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "10.20.30.0/26 abarca 64 direcciones: red **10.20.30.0** y broadcast **10.20.30.63**.",
+     "explanation": "Una /26 deja 32 - 26 = 6 bits de host: 2^6 = **64 direcciones**. La primera subred va de 10.20.30.0 a 10.20.30.63: la de **red** es la primera (**10.20.30.0**) y la de **broadcast** la última (**10.20.30.63**). La b) da el rango de hosts (de .1 a .62), la a) sería una /24 y la d) es la segunda subred /26.",
      "learn": "rd-subnet-basico"
     },
     {
@@ -2186,7 +2194,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "Añadir un código por SMS a la contraseña es **doble factor de autenticación** (algo que sabes + algo que tienes)."
+     "explanation": "Pedir la contraseña y además un código enviado por SMS es **autenticación de doble factor** (2FA): combina **algo que sabes** (la contraseña) con **algo que tienes** (el móvil). El tercer tipo de factor es **algo que eres** (huella, cara). Con solo la contraseña sería un **factor único**; «factor electrónico» y «autenticación electrónica» no son nombres de este tipo de validación."
     },
     {
      "id": "tai2022-S2-10",
@@ -2203,7 +2211,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T03",
-     "explanation": "Puertos seguros: **POP3S 995**, **SMTPS 465** e **IMAPS 993**.",
+     "explanation": "Los puertos de los protocolos de correo con **TLS implícito** son **POP3S 995**, **SMTPS 465** e **IMAPS 993**. Sin cifrar: POP3 110, SMTP 25 e IMAP 143. La a) intercambia los de POP3 e IMAP, y 495, 963 y 965 no son puertos de correo. Truco: los dos de recibir empiezan por 99 (POP3S 995, IMAPS 993).",
      "learn": "rd-protocolos"
     },
     {
@@ -2255,7 +2263,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "SCP funciona sobre SSH, así que ambos usan el **puerto 22**. El 21 es FTP.",
+     "explanation": "**SCP** (*Secure Copy*) copia ficheros **sobre una conexión SSH**, así que usa el mismo puerto que SSH: el **22** por TCP. Pasa lo mismo con SFTP. El **21** es el puerto de control de **FTP**, un protocolo distinto que envía los datos sin cifrar.",
      "learn": "rd-protocolos"
     },
     {
@@ -2273,7 +2281,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "`iisreset` reinicia los servicios de IIS desde la línea de comandos.",
+     "explanation": "**`iisreset`** (en una sola palabra; Windows no distingue mayúsculas) detiene y vuelve a arrancar todos los servicios de **IIS**, el servidor web de Windows. Admite opciones como `/stop`, `/start` o `/status`. Las otras formas no existen. Para reiniciar solo un sitio o un grupo de aplicaciones se usa `appcmd`.",
      "codeOptions": true
     },
     {
@@ -2344,7 +2352,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "**ADA** es la plataforma de análisis avanzado de malware del CCN-CERT.",
+     "explanation": "**ADA** es la plataforma de **análisis avanzado de malware** del CCN-CERT: ejecuta los ficheros sospechosos en un entorno aislado y estudia su comportamiento. Otras herramientas del CCN-CERT que se preguntan: **LUCIA** (gestión de incidentes), **MARTA** (análisis con varios motores), **PILAR** (análisis de riesgos) o **INES** (informe del estado de la seguridad). NADA, CADA y SADA no existen.",
      "learn": "sg-ccn"
     },
     {
@@ -2379,7 +2387,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "En Windows, `route print` muestra la tabla de enrutamiento (también `netstat -r`). `ip route` es de Linux.",
+     "explanation": "En Windows, **`route print`** muestra la tabla de enrutamiento (y `netstat -r` también). Con `route add` y `route delete` se añaden y quitan rutas. `route show` no es válido en Windows, e **`ip route`** (`ip route ls` o `ip route show`) es el comando de **Linux**: no existe en Windows.",
      "codeOptions": true
     },
     {
@@ -2397,7 +2405,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "`gpresult` muestra el conjunto resultante de directivas (RSoP) de un usuario y equipo, por ejemplo `gpresult /r`.",
+     "explanation": "**`gpresult`** muestra el **conjunto resultante de directivas** (RSoP, *Resultant Set of Policy*): qué directivas de grupo se aplican de verdad a un usuario y a un equipo, después de combinar todas las GPO. Con `/r` da un resumen y con `/h fichero.html`, un informe completo. Para forzar que se vuelvan a aplicar se usa `gpupdate /force`. gpshow, gpprint y gplist no existen.",
      "codeOptions": true,
      "learn": "win-ad"
     },
@@ -2416,7 +2424,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "PPTP está definido en el **RFC 2637**. El RFC 2661 es L2TP y el 1661 es PPP."
+     "explanation": "**PPTP** (*Point-to-Point Tunneling Protocol*, de Microsoft) está definido en el **RFC 2637** (1999). El **RFC 2661** es **L2TP**, el **1661** es **PPP**, el protocolo punto a punto que PPTP y L2TP encapsulan, y el 2472 trata de IPv6 sobre PPP."
     },
     {
      "id": "tai2022-S2R3",
@@ -2450,7 +2458,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B4T02",
-     "explanation": "**RMAN** (Recovery Manager) es la herramienta de Oracle para copias de seguridad y recuperación."
+     "explanation": "**RMAN** (*Recovery Manager*) es la herramienta de Oracle para hacer **copias de seguridad** y **recuperar** la base de datos, en caliente y de forma incremental. Para exportar datos lógicos están **Data Pump** (`expdp` e `impdp`). DUMPALL recuerda a `pg_dumpall`, que es de **PostgreSQL**; ORACLE_BCK y COPYDB no existen."
     },
     {
      "id": "tai2022-S2R5",

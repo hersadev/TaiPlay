@@ -450,7 +450,7 @@
      "answer": "a",
      "topic": "datos",
      "tema": "B2T03",
-     "explanation": "Un árbol binario lleno con h niveles tiene 2^h − 1 nodos: 2⁴ − 1 = **15** (1 + 2 + 4 + 8)."
+     "explanation": "Un árbol binario puede tener como mucho **2^(n-1)** nodos en el nivel n (1, 2, 4, 8…), así que con **4 niveles** el máximo es 1 + 2 + 4 + 8 = **15**, que es 2^4 - 1. 16 sería 2^4, sin restar 1; 9 y 10 no salen de ninguna fórmula de árboles binarios llenos."
     },
     {
      "id": "tai2025X-P27",
@@ -520,7 +520,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "`mv origen destino` mueve o **renombra**: `mv PAGOS RECIBOS`. `rm` borra ficheros.",
+     "explanation": "**`mv origen destino`** mueve o **renombra**: `mv PAGOS RECIBOS` cambia el nombre de PAGOS a RECIBOS en la misma carpeta. El orden importa: la c) intentaría renombrar RECIBOS (que no existe) como PAGOS. **`rm`** **borra** ficheros: la a) y la d) intentarían borrar los dos nombres.",
      "codeOptions": true,
      "learn": "lx-copiar"
     },
@@ -732,7 +732,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "Visibilidad en UML: `+` public, `-` **private**, `#` protected y `~` package.",
+     "explanation": "En UML, el símbolo antes de un atributo o un método indica su **visibilidad**: **`+`** public, **`-`** **private** (solo la propia clase), **`#`** protected (la clase y sus subclases) y **`~`** package (las clases del mismo paquete). No tiene nada que ver con revisiones ni con números negativos.",
      "learn": "pg-uml-relaciones"
     },
     {
@@ -786,7 +786,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "Los lenguajes oficiales de .NET son **C#, F# y Visual Basic**. Java, R y PHP no son lenguajes de .NET.",
+     "explanation": "Los lenguajes oficiales de **.NET** son **C#**, **F#** (funcional) y **Visual Basic**: todos se compilan al mismo código intermedio (IL) que ejecuta el CLR. **Java** tiene su propia plataforma (la JVM), y **PHP** y **R** no son lenguajes de .NET, aunque haya proyectos externos que los acerquen.",
      "learn": "pg-csharp"
     },
     {
@@ -821,7 +821,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "La última versión de SOAP es la **1.2**, recomendación del W3C. No existen SOAP 2.0 ni 2.1.",
+     "explanation": "La última versión de SOAP es la **1.2**, recomendación del W3C de 2003 (segunda edición, 2007). SOAP 1.1 (2000) es la anterior y aún se usa mucho. **No existen SOAP 2.0 ni 2.1**: el desarrollo de los servicios web se movió después hacia REST.",
      "learn": "sw-soap"
     },
     {
@@ -839,7 +839,7 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "La d) es la incorrecta: **jQuery es una biblioteca** de JavaScript, no un lenguaje de programación.",
+     "explanation": "La d) es la incorrecta: **jQuery** es una **biblioteca** de JavaScript (para manipular el DOM, gestionar eventos y hacer peticiones Ajax con menos código), no un lenguaje de programación. Las demás son ciertas: **XSD** es el lenguaje de definición de esquemas XML del W3C; la **DTD** define las reglas con que se **valida** un XML; y en **XHTML**, que sigue las reglas de XML, todos los elementos se cierran, también los vacíos (`<br />`).",
      "learn": "web-xsd"
     },
     {
@@ -1067,7 +1067,7 @@
      "answer": "c",
      "topic": "virtualizacion",
      "tema": "B4T02",
-     "explanation": "**VMware ESXi** es un hipervisor de tipo 1. VirtualBox, VMware Workstation y Parallels Desktop son de tipo 2.",
+     "explanation": "Un hipervisor de **tipo 1** (*bare metal*) se instala **directamente sobre el hardware**, sin sistema operativo debajo: **VMware ESXi**, Microsoft **Hyper-V**, **Xen** o **KVM**. Los de **tipo 2** se instalan como un programa **sobre un sistema operativo** anfitrión: **VirtualBox**, **VMware Workstation** y **Parallels Desktop** (este último, en macOS).",
      "learn": "dk-conceptos"
     },
     {
@@ -1257,7 +1257,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "SIP usa por defecto el puerto **5060 en TCP y en UDP** (5061 con TLS).",
+     "explanation": "SIP (el protocolo que establece las llamadas de voz sobre IP) usa por defecto el puerto **5060**, tanto en **UDP como en TCP**, y el **5061** cuando va cifrado con **TLS** (SIPS). El audio no va por SIP, sino por **RTP**, en otros puertos. El 6050 es una inversión de las cifras para despistar.",
      "learn": "rd-protocolos"
     },
     {
@@ -1292,7 +1292,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Clase A: primer octeto de **1 a 126**. 2.17.39.162 es de clase A; 142.x es B; 239.x es D (multicast); 192.168.x es C.",
+     "explanation": "La clase se deduce del **primer octeto**: **A** de 1 a 126, **B** de 128 a 191, **C** de 192 a 223 y **D** (multicast) de 224 a 239. **2.17.39.162** empieza por 2: **clase A**. 142.250.200.131 es de clase B, 239.255.255.255 es de clase D (multicast) y 192.168.0.59 es de clase C (y además privada).",
      "learn": "rd-subnet-basico"
     },
     {
@@ -1310,7 +1310,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "El puerto TCP 23 es **Telnet**. FTP usa 20/21, SSH 22 y SMTP 25.",
+     "explanation": "El puerto TCP **23** es **Telnet**, el acceso remoto **sin cifrar** que hoy se sustituye por SSH. Los demás: **FTP** usa el 21 (control) y el 20 (datos), **SSH** el 22 y **SMTP** el 25. Truco: van seguidos, 21 FTP, 22 SSH, 23 Telnet y 25 SMTP.",
      "learn": "rd-protocolos"
     },
     {
@@ -1364,7 +1364,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "**IEEE 802.3** define Ethernet: método de acceso CSMA/CD y capa física. Wi-Fi es 802.11 y Bluetooth 802.15.1.",
+     "explanation": "**IEEE 802.3** define **Ethernet**: la capa física (cables, velocidades: 10BASE-T, 1000BASE-T…) y el método de acceso al medio, **CSMA/CD** (detectar colisiones; en las redes conmutadas modernas ya no hacen falta). **Wi-Fi** es **802.11**, **Bluetooth** era 802.15.1 (y no es de largo alcance) y la seguridad de las redes móviles la definen otros organismos, como el 3GPP.",
      "learn": "f-redes"
     },
     {
@@ -1382,7 +1382,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "**RSA** es un criptosistema de **clave pública** (asimétrico), basado en la dificultad de factorizar números grandes."
+     "explanation": "**RSA** es un criptosistema de **clave pública** (asimétrico): lo que se cifra con la clave pública solo se descifra con la privada, y se usa para **cifrar** y para **firmar**. Su seguridad se basa en la dificultad de **factorizar** el producto de dos números primos muy grandes. Los de **clave privada** son los simétricos (AES, 3DES); los de curvas son **elípticos** (ECC), no «elipsoidales», y RSA no es lineal."
     },
     {
      "id": "tai2025X-P80",
@@ -1399,7 +1399,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "**QSFP+** agrupa 4 canales de 10 Gbps: **40 Gbps**. SFP+ llega a 10 Gbps y QSFP28 a 100 Gbps."
+     "explanation": "**QSFP+** (*Quad SFP*) agrupa **4 canales de 10 Gbps** en un módulo: **40 Gbps** en total. Familia de transceptores: **SFP** hasta 1 Gbps, **SFP+** 10 Gbps, **SFP28** 25 Gbps, **QSFP+** 40 Gbps y **QSFP28** 100 Gbps (4 × 25)."
     },
     {
      "id": "tai2025X-PR1",
@@ -1450,7 +1450,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "MACsec es **IEEE 802.1AE**: cifra e integra las tramas en la capa de enlace de las LAN Ethernet."
+     "explanation": "**MACsec** es **IEEE 802.1AE**: cifra las tramas y protege su **integridad** en la **capa de enlace** de las LAN Ethernet, salto a salto entre equipos de la red (las claves se negocian con **802.1X-2010** y MKA). Los otros números son otros estándares del grupo 802.1 sin relación con este cifrado, como **802.1AZ**, que se parece a 802.3az (Ethernet de bajo consumo)."
     },
     {
      "id": "tai2025X-PR4",
@@ -1829,7 +1829,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "`git cherry-pick <commit>` aplica un commit concreto sobre la rama actual. Las demás opciones no existen.",
+     "explanation": "**`git cherry-pick <commit>`** aplica los cambios de **un commit concreto** sobre la rama actual, creando un commit nuevo con el mismo contenido. Así se lleva a una rama aparte solo el commit sospechoso, sin traerse el resto de la rama. El nombre viene de *cherry-pick*, «escoger las cerezas»: las demás frutas de las opciones no existen como comandos.",
      "codeOptions": true,
      "learn": "git-rebase"
     },
@@ -1848,7 +1848,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "Una especificación OpenAPI se escribe en **YAML o JSON**.",
+     "explanation": "Una especificación **OpenAPI** (antes Swagger), que describe las rutas, los parámetros y las respuestas de una API REST, se escribe en **YAML o en JSON**. A partir de ella, herramientas como **Swagger UI** generan una documentación **HTML** interactiva, pero el HTML es un resultado, no el formato de la especificación. XML no se usa en OpenAPI.",
      "learn": "sw-cabeceras"
     },
     {
@@ -1884,7 +1884,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "En Angular, las pruebas unitarias de un componente van en su fichero `*.spec.ts`."
+     "explanation": "En **Angular**, las pruebas unitarias de un componente van en su fichero **`*.spec.ts`** (por ejemplo, `alumno.component.spec.ts`), que crea la CLI al generar el componente y que ejecutan Jasmine y Karma, o Jest. `component.ts` es el propio componente y `module.ts` define un módulo; `test.ts` era el punto de arranque global de las pruebas, no el fichero de las pruebas de un componente."
     },
     {
      "id": "tai2025X-S1R2",
@@ -1935,7 +1935,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "`git clone <url>` copia un repositorio remoto entero en el equipo. `git init` crea uno vacío y `git create` no existe.",
+     "explanation": "**`git clone <url>`** copia un repositorio remoto **entero** (todo el historial y las ramas) en el equipo y lo deja enlazado al remoto como `origin`. **`git init`** crea un repositorio **vacío** nuevo, **`git add`** prepara cambios para el próximo commit y **`git create`** no existe.",
      "codeOptions": true,
      "learn": "git-remoto"
     },
@@ -2008,7 +2008,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "`mkdir` crea directorios. `md` es del cmd de Windows y `touch` crea ficheros vacíos.",
+     "explanation": "**`mkdir nombre`** crea un directorio (con `-p` crea también los directorios intermedios que falten). **`md`** es el comando equivalente del **cmd de Windows**; **`touch`** crea un **fichero** vacío (o actualiza su fecha); y **`create`** no existe en Linux.",
      "codeOptions": true,
      "learn": "lx-crear"
     },
@@ -2044,7 +2044,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "`netsh advfirewall show currentprofile` muestra la configuración y el estado del perfil activo del Firewall de Windows.",
+     "explanation": "**`netsh advfirewall show currentprofile`** muestra la configuración y el **estado** (activado o no, políticas de entrada y salida) del **perfil activo** del Firewall de Windows. Con `show allprofiles` se ven los tres. El verbo es **`show`** (`get` no existe en este contexto); `show profile` no es un parámetro válido, y `currentprofile status` no se admite: el estado ya sale en la salida.",
      "codeOptions": true,
      "learn": "win-firewall"
     },
@@ -2281,7 +2281,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Para 100 hosts hacen falta 7 bits de host (2⁷ − 2 = 126): **/25**. Con /26 solo hay 62.",
+     "explanation": "Para **100 hosts** hacen falta **7 bits** de host, porque 2^7 - 2 = **126** (con 6 bits, 2^6 - 2 = 62, no llega). Quedan 32 - 7 = 25 bits de red: **/25**, que divide la /24 en dos subredes de 126 hosts. Con /26 salen 62 hosts, con /27 30 y con /28 solo 14.",
      "learn": "rd-subnet-dividir"
     },
     {
@@ -2371,7 +2371,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "Wi-Fi 6 es **IEEE 802.11ax**. Wi-Fi 5 es 802.11ac y Wi-Fi 7 802.11be."
+     "explanation": "Wi-Fi 6 es **IEEE 802.11ax** (en la banda de 6 GHz se comercializa como Wi-Fi 6E). Las demás generaciones: Wi-Fi 4 = 802.11n, Wi-Fi 5 = **802.11ac** y Wi-Fi 7 = **802.11be**. «802.11an» no existe: mezcla 802.11a y 802.11n."
     },
     {
      "id": "tai2025X-S2R3",
@@ -2388,7 +2388,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "La **MIB** (Management Information Base) es el conjunto de objetos (OID) que gestiona un agente SNMP."
+     "explanation": "La **MIB** (*Management Information Base*) es el conjunto de objetos que un agente SNMP pone a disposición del gestor, organizados en un **árbol** en el que cada objeto tiene su **OID** (un identificador numérico, como 1.3.6.1.2.1.1.5 para el nombre del equipo). La **MIB-II** es la estándar, y los fabricantes añaden las suyas. MIR, «OID Database» y «OID Group» no son términos de SNMP."
     },
     {
      "id": "tai2025X-S2R4",

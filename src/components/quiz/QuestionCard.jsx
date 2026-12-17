@@ -79,6 +79,11 @@ export default function QuestionCard({
             </a>
           )}
           {q.annulled && <span className="rounded bg-red-800/60 px-2 py-0.5 text-red-200">Anulada por el tribunal</span>}
+          {q.vigencia && (
+            <span className="rounded bg-yellow-900/60 px-2 py-0.5 text-yellow-200" title="La norma de esta pregunta ha cambiado desde el examen">
+              ⚠ Norma cambiada desde el examen
+            </span>
+          )}
         </div>
       )}
 
@@ -148,6 +153,7 @@ export default function QuestionCard({
             <p className="mb-1 font-semibold text-gray-300">Sin responder. La correcta es la {q.answer}).</p>
           )}
           <RichText text={q.explanation} className="text-gray-300" />
+          {q.vigencia && <Vigencia vigencia={q.vigencia} />}
           {lesson && (
             <a href={href(`aprende/${lesson.trackId}/${lesson.id}`)} className="mt-2 inline-block text-yellow-400 hover:text-yellow-300">
               → Apréndelo en la lección «{lesson.title}»
@@ -159,5 +165,18 @@ export default function QuestionCard({
       {/* Al fallar (o dejarla en blanco), la regla para que no vuelva a pasar. */}
       <Mnemotecnia refId={q.id} activa={revealed && !q.annulled && chosen !== q.answer} />
     </article>
+  );
+}
+
+// Pregunta antigua cuya norma ha cambiado: la respuesta es la de la plantilla
+// oficial, pero se avisa de lo que dice la norma de hoy.
+function Vigencia({ vigencia }) {
+  return (
+    <div className="mt-3 rounded-lg border border-yellow-700/60 bg-yellow-900/20 p-3">
+      <p className="mb-1 font-semibold text-yellow-200">
+        {vigencia.cambia ? '⚠ Hoy la respuesta sería otra' : 'ℹ La norma ha cambiado desde el examen'}
+      </p>
+      <RichText text={vigencia.texto} className="text-yellow-100" />
+    </div>
   );
 }

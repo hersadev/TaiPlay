@@ -39,7 +39,7 @@
      "answer": "a",
      "topic": "constitucion",
      "tema": "B1T01",
-     "explanation": "Art. 62 f) CE: corresponde **al Rey** expedir los decretos acordados en el Consejo de Ministros."
+     "explanation": "Art. 62 f) CE: corresponde **al Rey** expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones. Es un acto debido: el Rey firma lo que decide el Gobierno, y por eso necesita **refrendo** (art. 64). El Presidente del Gobierno (b) refrenda, pero no expide; el Ministro de la Presidencia (c) es el secretario del Consejo de Ministros y certifica sus acuerdos; el Presidente del Congreso (d) no interviene en los decretos."
     },
     {
      "id": "tai2019-P3",
@@ -73,7 +73,7 @@
      "answer": "b",
      "topic": "constitucion",
      "tema": "B1T02",
-     "explanation": "Art. 68.1 CE: el Congreso tiene un **mínimo de 300 y un máximo de 400** diputados (la ley electoral fija 350)."
+     "explanation": "Art. 68.1 CE: el Congreso tiene un **mínimo de 300 y un máximo de 400** diputados, elegidos por sufragio universal, libre, igual, directo y secreto. La Constitución solo fija la horquilla; la cifra concreta, **350**, la pone la ley electoral (art. 162 LOREG). Las demás opciones mezclan esas cifras: 350 es el número real, pero no un mínimo ni un máximo constitucional."
     },
     {
      "id": "tai2019-P5",
@@ -226,7 +226,11 @@
      "answer": "a",
      "topic": "legislacion",
      "tema": "B1T05",
-     "explanation": "Art. 26 de la Ley 39/2006: hay tres grados. **Grado I, dependencia moderada**: ayuda para varias actividades básicas al menos una vez al día. Grado II es dependencia severa (no «gran dependencia») y Grado III gran dependencia; no hay Grado IV. Desde la Ley 4/2026 (en vigor el 23/10/2026), la ley dice «actividades de la vida diaria», sin «básicas», pero los grados y sus nombres no cambian."
+     "explanation": "Art. 26 de la Ley 39/2006: hay tres grados. **Grado I, dependencia moderada**: ayuda para varias actividades básicas al menos una vez al día. Grado II es dependencia severa (no «gran dependencia») y Grado III gran dependencia; no hay Grado IV. Desde la Ley 4/2026 (en vigor el 23/10/2026), la ley dice «actividades de la vida diaria», sin «básicas», pero los grados y sus nombres no cambian.",
+     "vigencia": {
+      "cambia": false,
+      "texto": "La **Ley 4/2026** (en vigor el 23/10/2026) cambió el art. 26 de la Ley 39/2006: ahora habla de «actividades de la vida diaria», sin «básicas». Los tres grados y sus nombres no cambian, así que la a) sigue siendo la buena, aunque su texto ya no es el literal de la ley."
+     }
     },
     {
      "id": "tai2019-P14",
@@ -260,7 +264,11 @@
      "answer": "d",
      "topic": "admin-electronica",
      "tema": "B1T06",
-     "explanation": "La Agenda España Digital 2025 se articulaba en **10 ejes** estratégicos."
+     "explanation": "La Agenda **España Digital 2025** (2020) se articulaba en **10 ejes** estratégicos: conectividad, 5G, competencias digitales, ciberseguridad, transformación digital del sector público, de la empresa y sectorial, España como polo audiovisual, economía del dato e inteligencia artificial, y derechos digitales. En 2022 se actualizó como **España Digital 2026**, que es la vigente.",
+     "vigencia": {
+      "cambia": false,
+      "texto": "España Digital 2025 ya no es la agenda vigente: en 2022 se actualizó como **España Digital 2026**. El dato de los 10 ejes es correcto como historia, pero si hoy preguntan por la Agenda Digital, es por la de 2026 (ficha B1T06)."
+     }
     },
     {
      "id": "tai2019-P16",
@@ -277,7 +285,7 @@
      "answer": "d",
      "topic": "admin-electronica",
      "tema": "B1T06",
-     "explanation": "El DNIe 3.0 usa **RSA**, el hash **SHA-256** y cifrado simétrico **Triple DES y AES**."
+     "explanation": "El DNIe 3.0 usa **RSA** (criptografía de clave pública, para firmar y autenticar), el resumen (*hash*) **SHA-256** y cifrado simétrico **Triple DES y AES**. Las demás mezclan algoritmos que el DNI no usa: **PGP** no es un algoritmo, sino un programa de cifrado de correo; **Blowfish** y **RC5** son cifrados simétricos que no lleva; **MD5** es un hash roto, inadmisible en un documento oficial, y **ElGamal** es asimétrico, pero no es el del DNI."
     },
     {
      "id": "tai2019-P17",
@@ -362,7 +370,7 @@
      "answer": "d",
      "topic": "admin-electronica",
      "tema": "B1T08",
-     "explanation": "La guía de auditoría del ENI agrupa sus controles en **marco organizativo, marco operacional y medidas técnicas**."
+     "explanation": "La guía de auditoría del ENI agrupa sus controles en **marco organizativo**, **marco operacional** y **medidas técnicas**. La a) cambia «medidas técnicas» por «medidas de protección», que es una de las categorías del **ENS** (el Esquema Nacional de Seguridad: marco organizativo, marco operacional y medidas de protección): es la trampa típica, mezclar el ENI con el ENS. La b) y la c) se inventan los nombres."
     },
     {
      "id": "tai2019-P22",
@@ -396,7 +404,7 @@
      "answer": "b",
      "topic": "admin-electronica",
      "tema": "B1T09",
-     "explanation": "**eVisor** genera copias auténticas en papel de documentos firmados electrónicamente y de justificantes de firma."
+     "explanation": "**eVisor** es una aplicación web que genera **copias auténticas en papel** de documentos firmados electrónicamente y de justificantes de firma, para que un documento electrónico pueda presentarse impreso con su código de verificación. La a) describe la creación de mapas interactivos para portales, y la c) un sistema de información territorial (GIS) para georreferenciar: son servicios geográficos, no eVisor. La d) es el servicio de diagnóstico en línea del **Observatorio de Accesibilidad Web**."
     },
     {
      "id": "tai2019-P24",
@@ -447,7 +455,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "**USB4** alcanza hasta **40 Gbps** (y la versión 2.0 de USB4, 80 Gbps)."
+     "explanation": "**USB4** (2019) alcanza hasta **40 Gbps**, usa siempre el conector **USB-C** y se basa en el protocolo Thunderbolt 3. La revisión **USB4 versión 2.0** (2022) llega a 80 Gbps. Las cifras del resto no corresponden a USB4: 20 Gbps es el USB 3.2 Gen 2x2, y 30 y 50 Gbps no son velocidades de ninguna versión de USB."
     },
     {
      "id": "tai2019-P27",
@@ -481,7 +489,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "SSD = **Solid State Drive**: almacena en memoria **no volátil** (flash NAND), sin partes mecánicas.",
+     "explanation": "SSD = **Solid State Drive** (unidad de estado sólido): almacena los datos en memoria **no volátil** (flash NAND, que no pierde los datos al quitar la corriente) y no tiene partes mecánicas, por eso es más rápido y resistente que un disco duro. La b) describe un disco **magnético** (HDD); la d) dice memoria **volátil**, que se borraría al apagar; y «Secure System Disk» (a) no existe.",
      "learn": "f-ordenador"
     },
     {
@@ -499,7 +507,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "**AV1** es un códec de vídeo abierto y libre de regalías de la Alliance for Open Media."
+     "explanation": "**AV1** es un **códec de vídeo** abierto y libre de regalías, creado por la **Alliance for Open Media** (Google, Netflix, Amazon, Microsoft…) como alternativa a H.265/HEVC. Lo usan YouTube y Netflix para comprimir más con la misma calidad. No tiene relación con la realidad aumentada, los sistemas operativos para IoT ni la seguridad Wi-Fi (la de Wi-Fi 6 es **WPA3**)."
     },
     {
      "id": "tai2019-P30",
@@ -516,7 +524,7 @@
      "answer": "a",
      "topic": "datos",
      "tema": "B2T03",
-     "explanation": "Raíz, subárbol izquierdo, subárbol derecho es el recorrido en **preorden**."
+     "explanation": "Los recorridos de un árbol binario se nombran por **cuándo se visita la raíz**: en **preorden**, primero la raíz y luego los subárboles izquierdo y derecho; en **inorden**, izquierdo, raíz y derecho (en un árbol de búsqueda da los valores ordenados); en **postorden**, izquierdo, derecho y raíz al final. «Reorden» no existe."
     },
     {
      "id": "tai2019-P31",
@@ -569,7 +577,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "«**Ruby Hibernation**» no existe (en Ruby está ActiveRecord). Entity Framework, NHibernate e Hibernate son ORM."
+     "explanation": "Un **ORM** (mapeador objeto-relacional) traduce entre los objetos de un programa y las tablas de una base de datos, para no escribir SQL a mano. **Hibernate** es el de Java, **NHibernate** su versión para .NET y **Entity Framework** el ORM de Microsoft para .NET. «**Ruby Hibernation**» no existe: el ORM de Ruby on Rails es **ActiveRecord**."
     },
     {
      "id": "tai2019-P34",
@@ -656,7 +664,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "Un `do…while` ejecuta el cuerpo **una vez antes** de evaluar la condición, así que siempre se ejecuta al menos una vez.",
+     "explanation": "Un `do…while` ejecuta el cuerpo **una vez antes** de evaluar la condición; si es verdadera, repite. Por eso siempre se ejecuta **al menos una vez**, aunque la condición sea falsa desde el principio. La a) describe el `while`, que comprueba antes de entrar. La b) invierte el orden (primero se ejecuta, luego se evalúa) y la d) no tiene sentido: puede repetirse muchas veces.",
      "learn": "pg-js-control"
     },
     {
@@ -709,7 +717,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "Una clase Java implementa interfaces con **`implements`**, y puede implementar varias separadas por comas.",
+     "explanation": "Una clase Java declara las interfaces que cumple con **`implements`**, y puede implementar **varias**, separadas por comas: `class A extends B implements C, D`. Lo que Java no permite es heredar de varias **clases** (`extends` admite una sola). Las cláusulas `interfaces` y `declares` no existen.",
      "learn": "pg-java"
     },
     {
@@ -764,7 +772,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "**Decorator** añade funcionalidad a un objeto de forma dinámica. La b) es Facade, la c) Proxy y la d) Iterator.",
+     "explanation": "**Decorator** añade funcionalidad a un objeto **de forma dinámica**, envolviéndolo en otro objeto con la misma interfaz, sin crear subclases (por ejemplo, un flujo de lectura con un búfer encima). Las demás son otros patrones GoF: la b) es **Facade** (una fachada simple para un subsistema complejo), la c) **Proxy** (un representante que controla el acceso al objeto real) y la d) **Iterator** (recorrer una colección sin conocer su estructura interna).",
      "learn": "pg-patrones"
     },
     {
@@ -782,7 +790,7 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "La c) no es de UML: la «dispersión» no es un tipo de asociación. Sí lo son la agregación y la composición.",
+     "explanation": "La c) no es de UML: la «dispersión» no es ningún tipo de asociación. Las relaciones de UML son la **asociación** (y sus formas todo-parte: **agregación**, la parte puede existir sola, y **composición**, la parte muere con el todo), la **generalización** (herencia), la **dependencia** y la **realización**. La a) describe bien la caja de una clase (nombre, atributos y operaciones), la b) define bien las asociaciones y la d), la agregación.",
      "learn": "pg-uml-relaciones"
     },
     {
@@ -800,7 +808,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "En Java, `^` es el **XOR bit a bit**, no la potencia: 6 (110) XOR 3 (011) = 101 = **5**.",
+     "explanation": "En Java, `^` es el **XOR bit a bit**, no la potencia: compara los bits uno a uno y da 1 donde son distintos. 6 = 110 y 3 = 011, así que 110 XOR 011 = 101 = **5**. La potencia se calcula con `Math.pow(6, 3)` = 216 (la trampa de la a). 63 sale de concatenar los números como texto y 3 es una resta.",
      "learn": "pg-java"
     },
     {
@@ -818,7 +826,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "**NuGet** es el administrador de paquetes de .NET.",
+     "explanation": "**NuGet** es el **administrador de paquetes** de .NET: descarga e instala bibliotecas de terceros y sus dependencias (como Maven en Java o npm en JavaScript). No es la biblioteca de clases base (la **BCL**, que viene con .NET), ni una implementación de .NET (lo son .NET Framework, .NET o Mono), ni el entorno de ejecución (el **CLR**).",
      "learn": "pg-csharp"
     },
     {
@@ -872,7 +880,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "**Ruby on Rails** es un framework de aplicaciones web escrito en Ruby que sigue el patrón **MVC**."
+     "explanation": "**Ruby on Rails** es un **framework** de desarrollo de aplicaciones web escrito en Ruby que sigue el patrón **MVC** (modelo, vista y controlador) y el principio de «convención sobre configuración». El lenguaje Ruby lo creó **Yukihiro Matsumoto**, no un tal «G. Ruby»; no es un control de versiones (eso es Git) ni tiene relación con .NET."
     },
     {
      "id": "tai2019-P51",
@@ -889,7 +897,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "En Python los bloques se delimitan por **sangría**: todas las líneas del bloque con el mismo número de espacios."
+     "explanation": "En Python los bloques se delimitan por **sangría**: todas las líneas del bloque llevan el mismo número de espacios (por convención, cuatro), y el bloque termina cuando la sangría vuelve atrás. Las llaves `{}` delimitan bloques en C, Java o JavaScript, pero en Python crean diccionarios o conjuntos; los corchetes, listas, y los paréntesis, tuplas o llamadas."
     },
     {
      "id": "tai2019-P52",
@@ -906,7 +914,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Los comentarios en XML (igual que en HTML) son `<!-- comentario -->`.",
+     "explanation": "Los comentarios en XML (igual que en HTML) empiezan por `<!--` y terminan por `-->`. Dentro no puede aparecer la secuencia `--`. Las demás opciones cambian el orden de los caracteres de apertura o de cierre, y no son comentarios válidos: el analizador daría error.",
      "codeOptions": true,
      "learn": "web-xml"
     },
@@ -976,7 +984,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Un `commit` almacena una nueva **instantánea** del estado del proyecto en el historial de Git.",
+     "explanation": "Un `commit` guarda una nueva **instantánea** (*snapshot*) del estado del proyecto en el historial **local** de Git, con su autor, su fecha y un mensaje. No descarga nada del repositorio central (eso es `git pull` o `git fetch`, y la copia inicial es `git clone`), ni es un comentario entre versiones o un «compromiso» entre partes: el nombre viene de *commit*, confirmar los cambios.",
      "learn": "git-primeros-pasos"
     },
     {
@@ -1011,7 +1019,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "**nmap** escanea los puertos abiertos de un equipo. ntpq consulta NTP y traceroute muestra la ruta de los paquetes."
+     "explanation": "**nmap** escanea un equipo y muestra qué **puertos** tiene abiertos y qué servicios hay detrás. **ntpq** consulta un servidor de hora NTP; **traceroute** muestra los saltos (routers) por los que pasa un paquete hasta su destino, y «ntport» no existe. En el propio servidor, los puertos a la escucha se ven también con `ss -tuln` o `netstat -tuln`."
     },
     {
      "id": "tai2019-P59",
@@ -1115,7 +1123,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "`net start` sin argumentos lista los servicios de Windows en ejecución.",
+     "explanation": "`net start` **sin argumentos** lista los servicios de Windows que están **en ejecución**; con un nombre detrás (`net start spooler`) arranca ese servicio, y `net stop` lo para. Las otras variantes no existen: `net view` lista los equipos y recursos compartidos de la red. En PowerShell lo equivalente es `Get-Service | Where-Object Status -eq Running`.",
      "codeOptions": true
     },
     {
@@ -1133,7 +1141,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "La última versión de SNMP es la **v3**, que añade autenticación y cifrado."
+     "explanation": "La última versión de SNMP (el protocolo de gestión de red con el que se consultan y vigilan routers, switches y servidores) es la **v3**, que añade lo que faltaba a las anteriores: **autenticación** de usuarios y **cifrado**. La v1 y la v2c se protegen solo con una *community string*, que viaja en claro. No existen la v4 ni la v5."
     },
     {
      "id": "tai2019-P66",
@@ -1167,7 +1175,7 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "**ITIL** es un conjunto de buenas prácticas para la gestión de servicios TI."
+     "explanation": "**ITIL** (*Information Technology Infrastructure Library*) es una colección de **buenas prácticas** para la **gestión de servicios TI**: incidencias, problemas, cambios, niveles de servicio… La a) se parece a la definición de una metodología de ciclo de vida del software inspirada en Kaizen; la b) se refiere a una biblioteca Java inventada; y la d) describe **MAGERIT**, la metodología de análisis y gestión de riesgos de la Administración española."
     },
     {
      "id": "tai2019-P68",
@@ -1184,7 +1192,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "La última versión de TLS es la **1.3** (RFC 8446, 2018). TLS 1.4 no existe y SSL 3.0 está obsoleto.",
+     "explanation": "La última versión de TLS es la **1.3** (RFC 8446, 2018): más rápida (el saludo inicial necesita una sola ida y vuelta) y sin algoritmos débiles. **TLS 1.2** (2008) sigue en uso, pero es anterior. **TLS 1.4** no existe, y **SSL 3.0** es el antecesor de TLS, inseguro (ataque POODLE) y prohibido desde 2015.",
      "learn": "sw-tls"
     },
     {
@@ -1202,7 +1210,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "**GOST** (GOST 28147-89) es un cifrado **simétrico** de bloque ruso. RSA, ECDSA y ElGamal son asimétricos."
+     "explanation": "**GOST** (GOST 28147-89) es un cifrado **simétrico** de bloque de origen soviético: la misma clave cifra y descifra. **RSA**, **ECDSA** (firma con curvas elípticas) y **ElGamal** son **asimétricos**: usan un par de claves, una pública y otra privada."
     },
     {
      "id": "tai2019-P70",
@@ -1236,7 +1244,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "Wi-Fi 6 es **IEEE 802.11ax**. Wi-Fi 5 es 802.11ac."
+     "explanation": "Wi-Fi 6 es **IEEE 802.11ax** (y Wi-Fi 6E, el mismo estándar en la banda de 6 GHz). La Wi-Fi Alliance numeró las generaciones en 2018: Wi-Fi 4 = 802.11n, Wi-Fi 5 = **802.11ac** (la *wave 2* es una mejora suya, también Wi-Fi 5) y Wi-Fi 7 = 802.11be. **802.11az** no es una generación, sino un estándar de posicionamiento en interiores."
     },
     {
      "id": "tai2019-P72",
@@ -1253,7 +1261,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "El prefijo multicast de IPv6 es **FF00::/8**. FE80::/10 es de enlace local."
+     "explanation": "El prefijo multicast de IPv6 es **FF00::/8**: toda dirección que empieza por FF es de multidifusión (por ejemplo, FF02::1, todos los nodos del enlace). **FE80::/10** es el de las direcciones de **enlace local**, que solo valen dentro del mismo segmento. FF80::/10 y FE00::/8 no son prefijos definidos."
     },
     {
      "id": "tai2019-P73",
@@ -1270,7 +1278,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "**IGRP** (Cisco) es de vector de distancia, como RIP. OSPF e IS-IS son de estado de enlace y OLSR es para redes ad hoc."
+     "explanation": "**IGRP** (de Cisco, ya sustituido por EIGRP) es de **vector de distancia**, como RIP: cada router conoce solo la distancia y la dirección hacia cada red, según lo que le cuentan sus vecinos. **OSPF** e **IS-IS** son de **estado de enlace**: cada router tiene el mapa completo de la red y calcula las rutas con el algoritmo de Dijkstra. **OLSR** es para redes inalámbricas *ad hoc* y también es de estado de enlace."
     },
     {
      "id": "tai2019-P74",
@@ -1358,7 +1366,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "Las VPN de nivel de enlace usan PPTP, L2F y L2TP. «**P2TP**» no existe."
+     "explanation": "Las VPN de **nivel de enlace** (capa 2) encapsulan tramas PPP. Sus protocolos son **PPTP** (de Microsoft, hoy inseguro), **L2F** (de Cisco) y **L2TP**, que fusiona los dos anteriores y suele ir con IPsec para cifrar. «**P2TP**» no existe: es un nombre inventado para confundir con PPTP."
     },
     {
      "id": "tai2019-P79",
@@ -1375,7 +1383,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "En Bluetooth, una **scatternet** es un grupo de piconets interconectadas (un dispositivo participa en varias)."
+     "explanation": "En Bluetooth, una **piconet** es la red mínima: un dispositivo maestro con hasta 7 esclavos activos. Una **scatternet** es un **grupo de piconets** interconectadas, porque un mismo dispositivo participa en varias a la vez y hace de puente. No es una red metropolitana (MAN), ni una red Wi-Fi, ni la red de los nanosatélites (CubeSat)."
     },
     {
      "id": "tai2019-P80",
@@ -1619,7 +1627,7 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "El atributo booleano **`required`** de HTML5 hace obligatorio el campo. enforced, mandatory y compulsory no existen.",
+     "explanation": "El atributo booleano **`required`** de HTML5 hace obligatorio el campo: el navegador no envía el formulario si está vacío y muestra un aviso. Es booleano porque basta con que aparezca, sin valor. `enforced`, `mandatory` y `compulsory` no son atributos de HTML: el navegador los ignoraría y el campo seguiría siendo opcional.",
      "codeOptions": true,
      "learn": "web-formularios"
     },
@@ -1657,7 +1665,7 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Flexbox se activa con **`display: flex`** en el contenedor.",
+     "explanation": "Flexbox se activa poniendo **`display: flex`** en el **contenedor**; sus hijos pasan a ser elementos flexibles que se alinean en fila o en columna (con `flex-direction`, `justify-content`, `align-items`…). Existe también `display: inline-flex`, pero `flexbox`, `flex-container` y `flexible` no son valores válidos de `display`.",
      "codeOptions": true,
      "learn": "web-css"
     },
@@ -1731,7 +1739,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "En Python, `opositor['notas']` devuelve la lista y `[1]` su **segundo** elemento (los índices empiezan en 0): 36.",
+     "explanation": "`opositor` es un **diccionario**: `opositor['notas']` devuelve la lista `[27, 36, 12]`, y `[1]` su **segundo** elemento, porque los índices empiezan en 0. Resultado: 36. En Python los valores de un diccionario se leen con corchetes y la clave entre comillas, no con un punto (`opositor.notas` daría error), y `Value`, `Item2` o `Key` son nombres de .NET, no de Python.",
      "codeOptions": true
     },
     {
@@ -1766,7 +1774,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "`StringBuilder` concatena sobre un búfer mutable y evita crear un `String` nuevo en cada vuelta del bucle.",
+     "explanation": "En Java los `String` son **inmutables**: cada `+` en un bucle crea un objeto nuevo y copia todo el texto, lo que es muy lento con muchas cadenas. **`StringBuilder`** trabaja sobre un búfer modificable y añade con `append()` sin copiar. (`StringBuffer` hace lo mismo con sincronización, para hilos.) StringConcat, StringConstruct y StringCreator no existen.",
      "learn": "pg-java"
     },
     {
@@ -1784,7 +1792,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "Una clase `final` no se puede heredar. closed e immutable no son modificadores de Java.",
+     "explanation": "Una clase declarada **`final`** no se puede heredar (es el caso de `String`). `private` no sirve para una clase de nivel superior: solo se aplica a clases anidadas y no impide la herencia dentro de la clase que la contiene. `closed` e `immutable` no son palabras de Java. (En Java 17 existen también las clases `sealed`, que limitan quién puede heredar, pero no está entre las opciones.)",
      "learn": "pg-java"
     },
     {
@@ -1802,7 +1810,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "El bloque **`using`** de C# llama automáticamente a `Dispose()` al salir, aunque haya una excepción.",
+     "explanation": "El bloque **`using`** de C# llama automáticamente a `Dispose()` del objeto al salir de las llaves, **aunque salte una excepción**: es la forma de asegurarse de que se cierra la conexión. Solo admite objetos que implementan `IDisposable`. `scope` y `dispose` no son instrucciones de C#, e `internal` es un modificador de acceso.",
      "codeOptions": true,
      "learn": "pg-csharp"
     },
@@ -1840,7 +1848,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "El campo **Telefonos** guarda varios valores en una sola celda (no es atómico), así que la tabla **no está ni en 1FN**.",
+     "explanation": "La **primera forma normal (1FN)** exige que cada campo sea **atómico**: un solo valor por celda. El campo **Telefonos** guarda dos números separados por punto y coma, así que la tabla **no está ni en 1FN** y, por tanto, en ninguna de las siguientes (2FN y 3FN exigen estar antes en 1FN). Para normalizarla, los teléfonos irían a otra tabla con el NIF como clave ajena.",
      "learn": "bd-normalizacion"
     },
     {
@@ -1896,7 +1904,7 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "`UPDATE tabla SET columna = expresión`: `UPDATE Ejercicio SET Duracion = Duracion * 1.1`.",
+     "explanation": "La sintaxis estándar es `UPDATE tabla SET columna = expresión [WHERE …]`: `UPDATE Ejercicio SET Duracion = Duracion * 1.1` multiplica por 1,1 todas las filas, porque no hay `WHERE`. La a) y la d) ponen un `FROM` que el estándar no admite en UPDATE y no dicen la tabla tras UPDATE; la c) usa `UPDATE TABLE` y un `10%` que no son SQL; y `*=` no es un operador de SQL estándar.",
      "codeOptions": true,
      "learn": "sql-modificar"
     },
@@ -1915,7 +1923,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "`LIKE '3%'`: `%` equivale a cualquier secuencia de caracteres, así que encuentra los DNI que empiezan por 3.",
+     "explanation": "`LIKE` compara con un patrón: `%` equivale a **cualquier secuencia** de caracteres (incluida ninguna) y `_` a **un solo** carácter. `LIKE '3%'` encuentra los DNI que empiezan por 3. El asterisco no es comodín en SQL (es el de los ficheros en la shell), `IN` compara con una lista de valores exactos y `DNI(3*)` no es sintaxis válida.",
      "codeOptions": true,
      "learn": "sql-filtros"
     },
@@ -1972,7 +1980,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "**Jest** es un framework de pruebas (testing) de JavaScript."
+     "explanation": "**Jest** es un framework de **pruebas** (testing) de JavaScript, creado por Facebook: ejecuta tests unitarios, mide la cobertura y permite simular módulos (*mocks*). Para *machine learning* en JavaScript está TensorFlow.js; para animaciones, librerías como GSAP; y para funciones matemáticas y de cadenas, utilidades como Lodash."
     },
     {
      "id": "tai2019-S1R3",
@@ -1989,7 +1997,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "**Django** es un framework web de Python. Keras es *deep learning*, pip el gestor de paquetes y NumPy cálculo numérico."
+     "explanation": "**Django** es un framework web de Python que sigue el patrón MTV (modelo, plantilla y vista) e incluye ORM, panel de administración y autenticación. **Keras** es una biblioteca de *deep learning* (redes neuronales), **pip** es el gestor de paquetes de Python y **NumPy** la biblioteca de cálculo numérico con matrices."
     },
     {
      "id": "tai2019-S1R4",
@@ -2056,7 +2064,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "255.255.255.128 = 8 + 8 + 8 + 1 bits a uno = **/25**.",
+     "explanation": "Cada 255 es un octeto con sus 8 bits a uno, y 128 es 10000000 en binario: un bit a uno. 255.255.255.128 = 8 + 8 + 8 + 1 = **25** bits de red, es decir, **/25**. Deja 7 bits de host: 2^7 - 2 = 126 equipos. Una /24 sería 255.255.255.0 y una /26, 255.255.255.192.",
      "learn": "rd-subnet-basico"
     },
     {
@@ -2074,7 +2082,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "10.x.x.x tiene el primer octeto entre 1 y 126: **clase A** (y además es un rango privado).",
+     "explanation": "La clase se deduce del **primer octeto**: **A** de 1 a 126, **B** de 128 a 191, **C** de 192 a 223, **D** (multicast) de 224 a 239 y E de 240 a 255. 10.0.4.0 empieza por 10, así que es de **clase A**; además, 10.0.0.0/8 es un rango **privado** (RFC 1918), que no se enruta en Internet.",
      "learn": "rd-subnet-basico"
     },
     {
@@ -2092,7 +2100,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "/21 deja 11 bits de host: 2¹¹ − 2 = **2046** hosts.",
+     "explanation": "Una IPv4 tiene 32 bits. Con /21 quedan 32 - 21 = **11 bits de host**: 2^11 = 2048 direcciones, menos 2 que no se pueden asignar a equipos (la de **red**, todo ceros, y la de **broadcast**, todo unos) = **2046** hosts. 1024 serían 10 bits sin restar nada y 256 es el tamaño de una /24.",
      "learn": "rd-subnet-basico"
     },
     {
@@ -2110,7 +2118,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "10.0.0.0/21 va de 10.0.0.0 (red) a 10.0.7.255 (broadcast): los hosts son **10.0.0.1 – 10.0.7.254**.",
+     "explanation": "Una /21 abarca 2^11 = 2048 direcciones, es decir, **8 bloques de /24** en el tercer octeto: de 10.0.0.0 a 10.0.7.255. La primera es la de **red** y la última la de **broadcast**, así que los hosts van de **10.0.0.1 a 10.0.7.254**. La b) sería una /24; la a) y la c) solo cubren el bloque 10.0.3.x.",
      "learn": "rd-subnet-dividir"
     },
     {
@@ -2128,7 +2136,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "`cat /etc/redhat-release` muestra la versión de RHEL. La a) borraría el fichero.",
+     "explanation": "En Red Hat Enterprise Linux, el fichero **/etc/redhat-release** contiene la versión, y `cat` lo muestra. En cualquier distribución moderna vale también `cat /etc/os-release`. La a) **borraría** el fichero (`rm -f`), la d) lo movería (y le falta el destino) y /etc/redhat-version no existe.",
      "codeOptions": true,
      "learn": "lx-leer"
     },
@@ -2147,7 +2155,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "En Solaris, `route -p add` añade una ruta **persistente** (`-p`) que sobrevive a los reinicios.",
+     "explanation": "En Solaris, `route -p add` añade una ruta **persistente** (`-p`): se guarda y sobrevive a los reinicios. Sin `-p`, la ruta se pierde al reiniciar. La sintaxis es `route -p add -net red/prefijo -gateway puerta_de_enlace`. `-static` y `new` no son opciones de route en Solaris. (En Windows, la opción `-p` de route también hace la ruta persistente.)",
      "codeOptions": true
     },
     {
@@ -2183,7 +2191,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B4T02",
-     "explanation": "En Oracle, `SELECT * FROM V$VERSION` muestra la versión de la base de datos y de sus componentes.",
+     "explanation": "En Oracle, **V$VERSION** es una vista dinámica de rendimiento (las vistas **V$** muestran el estado de la instancia) que contiene la versión de la base de datos y de sus componentes. V$VERSIONADO, V$VERSIONDB y V$VERSIONTABLE no existen. En otros SGBD: `SELECT @@VERSION` en SQL Server y `SELECT version()` en PostgreSQL y MySQL.",
      "codeOptions": true
     },
     {
@@ -2219,7 +2227,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "`net localgroup administradores` lista los miembros del grupo local de administradores (en Windows en español).",
+     "explanation": "`net localgroup nombre` lista los miembros de un **grupo local**; en un Windows en español el grupo se llama **Administradores** (en inglés, Administrators). Sin nombre, `net localgroup` lista todos los grupos locales. La b) usa «admin», que no es el nombre del grupo, y `net local` no existe. Para los grupos del dominio se usa `net group`.",
      "codeOptions": true,
      "learn": "win-ad"
     },
@@ -2238,7 +2246,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "`net accounts` muestra la política de cuentas y contraseñas: longitud mínima, caducidad, bloqueo…"
+     "explanation": "`net accounts` muestra la política de **cuentas y contraseñas** del equipo: longitud mínima, vigencia máxima y mínima, historial y bloqueo tras intentos fallidos, y también sirve para cambiarla. `net config` muestra la configuración de los servicios Servidor y Estación de trabajo, `net localgroup` los grupos locales y `net computer` añade o quita equipos del dominio."
     },
     {
      "id": "tai2019-S2-12",
@@ -2255,7 +2263,7 @@
      "answer": "b",
      "topic": "hardware",
      "tema": "B4T02",
-     "explanation": "RAID 6 dedica el equivalente a **dos discos** a la paridad: (5 − 2) × 6 TB = **18 TB**."
+     "explanation": "**RAID 6** reparte los datos y **dos paridades** entre todos los discos, así que dedica el equivalente a **dos discos** a la paridad y aguanta que fallen dos a la vez. Capacidad neta: (5 - 2) × 6 TB = **18 TB**. Con **RAID 5** (una paridad) serían 24 TB, y sin RAID, 30 TB. Necesita al menos 4 discos."
     },
     {
      "id": "tai2019-S2-13",
@@ -2291,7 +2299,7 @@
      "answer": "b",
      "topic": "virtualizacion",
      "tema": "B4T03",
-     "explanation": "`docker ps -a` lista todos los contenedores, también los parados.",
+     "explanation": "`docker ps` lista solo los contenedores **en marcha**; con **`-a`** (*all*) lista **todos**, también los parados o los que fallaron al arrancar, con su estado (por ejemplo, *Exited (1)*). Para ver por qué falló, `docker logs contenedor`. `docker list` y `list-container` no existen (sí `docker container ls -a`, el equivalente moderno).",
      "codeOptions": true,
      "learn": "dk-parar"
     },
@@ -2327,7 +2335,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "Para 25/40 Gbps en cobre hace falta la **categoría 8** (hasta 30 m). Cat 6A y 7 llegan a 10 Gbps."
+     "explanation": "Para 25 o 40 Gbps en cobre hace falta la **categoría 8** (hasta 2000 MHz), que llega a esas velocidades en tramos cortos de hasta **30 m**, pensados para un CPD. La **categoría 6** da 1 Gbps (10 Gbps en tramos cortos), y la **6A**, la **7** y la **7A**, 10 Gbps a 100 m. Ninguna de ellas llega a 30 Gbps."
     },
     {
      "id": "tai2019-S2-17",
@@ -2344,7 +2352,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "`netsh advfirewall set allprofiles state on` activa el firewall en todos los perfiles.",
+     "explanation": "`netsh advfirewall set allprofiles state on` activa el Firewall de Windows en los **tres perfiles** (dominio, privado y público); con `state off` se desactiva, y en vez de `allprofiles` se puede poner `domainprofile`, `privateprofile` o `publicprofile`. El parámetro obligatorio es `state`, con los valores `on` u `off`: `enable`, `online` o `on` a secas no son válidos.",
      "codeOptions": true,
      "learn": "win-firewall"
     },
@@ -2380,7 +2388,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T03",
-     "explanation": "SMTPS (SMTP sobre TLS implícito) usa el puerto **465**. El 25 es SMTP sin cifrar.",
+     "explanation": "**SMTPS** (SMTP sobre TLS implícito: la conexión va cifrada desde el principio) usa el puerto **465**. El **25** es SMTP sin cifrar, entre servidores de correo; el **587** es el de envío desde los clientes, que pasa a cifrado con STARTTLS; y el **443** es HTTPS. El 425 no es de correo.",
      "learn": "rd-protocolos"
     },
     {
@@ -2398,7 +2406,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "`ipconfig /flushdns` vacía la caché DNS de Windows. `ifconfig` es de Unix.",
+     "explanation": "`ipconfig /flushdns` vacía la caché de resolución DNS de Windows (y `ipconfig /displaydns` la muestra). En PowerShell, `Clear-DnsClientCache`. `ifconfig` es el comando de Unix y Linux para ver y configurar interfaces, no existe en Windows, y `/cleardns` no es una opción de ipconfig.",
      "codeOptions": true
     },
     {
@@ -2453,7 +2461,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "Si el disco está cifrado con **BitLocker**, para recuperar los datos se necesita su clave (o la clave de recuperación)."
+     "explanation": "**BitLocker** es el cifrado de disco completo de Windows. Si el disco está cifrado con él, para acceder a los datos o restaurarlos hace falta la **clave de BitLocker** o su **clave de recuperación** (48 dígitos), que suele guardarse en la cuenta de Microsoft, en Active Directory o impresa. Un certificado digital, una clave privada o una clave de sesión no abren un volumen cifrado con BitLocker."
     },
     {
      "id": "tai2019-S2R4",
@@ -2470,7 +2478,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "RAID 10 (espejos con striping) necesita **al menos 4 discos**."
+     "explanation": "**RAID 10** (o 1+0) combina **espejos** (RAID 1) y **reparto de datos** (*striping*, RAID 0): hacen falta al menos **dos parejas en espejo**, es decir, **4 discos**, y siempre un número par. Aprovecha la mitad de la capacidad. Con 2 discos solo se puede hacer RAID 0 o RAID 1, y con 3, RAID 5."
     },
     {
      "id": "tai2019-S2R5",
@@ -2487,7 +2495,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "SSH usa el puerto **22**. El 21 es FTP y el 69 TFTP.",
+     "explanation": "**SSH** (*Secure Shell*, conexión remota cifrada) usa el puerto **22** por TCP; sobre él funcionan también SCP y SFTP. El **21** es el de control de **FTP**, el **69** el de **TFTP** (por UDP) y el 63 no corresponde a ningún servicio conocido.",
      "learn": "rd-protocolos"
     }
    ]

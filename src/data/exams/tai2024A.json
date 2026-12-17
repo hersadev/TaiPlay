@@ -90,7 +90,7 @@
      "answer": "c",
      "topic": "constitucion",
      "tema": "B1T02",
-     "explanation": "Art. 71.3 CE: en las causas contra Diputados y Senadores es competente la Sala de lo Penal del Tribunal Supremo."
+     "explanation": "Art. 71.3 CE: en las causas contra Diputados y Senadores es competente la **Sala de lo Penal del Tribunal Supremo**. Es el **aforamiento**, que va unido a la **inviolabilidad** (no responden por las opiniones dadas en el ejercicio de su cargo) y a la **inmunidad** (solo pueden ser detenidos en flagrante delito, y para procesarlos hace falta la autorización de su Cámara, el **suplicatorio**). El Tribunal Constitucional no tiene Sala de lo Penal, y las salas de lo civil y de lo contencioso no juzgan delitos."
     },
     {
      "id": "tai2024A-P6",
@@ -124,7 +124,7 @@
      "answer": "a",
      "topic": "constitucion",
      "tema": "B1T02",
-     "explanation": "Art. 159 CE: los 12 magistrados del TC se designan por 9 años y se renuevan por terceras partes cada 3."
+     "explanation": "Art. 159.3 CE: los **12 magistrados** del Tribunal Constitucional se designan por **9 años** y se renuevan **por terceras partes cada 3**, es decir, cuatro de cada vez. Así nunca cambia todo el tribunal a la vez. Las demás opciones mezclan esas cifras con las de otros órganos: el CGPJ, por ejemplo, se renueva cada 5 años."
     },
     {
      "id": "tai2024A-P8",
@@ -141,7 +141,7 @@
      "answer": "a",
      "topic": "constitucion",
      "tema": "B1T03",
-     "explanation": "La norma que regula el Gobierno es la Ley 50/1997, de 27 de noviembre, del Gobierno."
+     "explanation": "La norma que regula la organización y el funcionamiento del Gobierno es la **Ley 50/1997, de 27 de noviembre, del Gobierno**: composición, Consejo de Ministros, comisiones delegadas, estatuto de sus miembros, Gobierno en funciones y potestad reglamentaria. Las demás opciones cambian el año y el día: es una pregunta de memoria pura sobre el número y la fecha."
     },
     {
      "id": "tai2024A-P9",
@@ -226,7 +226,11 @@
      "answer": "c",
      "topic": "admin-electronica",
      "tema": "B1T06",
-     "explanation": "La vigencia de los certificados reconocidos (hoy «cualificados») incorporados al DNIe no puede superar los cinco años. Era la regla del RD 1553/2005, vigente en el examen. Desde el 2 de abril de 2025 rige el RD 255/2025, que fija una validez de **2 años** para los certificados del DNI (art. 11.3)."
+     "explanation": "La vigencia de los certificados reconocidos (hoy «cualificados») incorporados al DNIe no puede superar los cinco años. Era la regla del RD 1553/2005, vigente en el examen. Desde el 2 de abril de 2025 rige el RD 255/2025, que fija una validez de **2 años** para los certificados del DNI (art. 11.3).",
+     "vigencia": {
+      "cambia": true,
+      "texto": "Esta respuesta seguía el RD 1553/2005 (hasta cinco años). Desde el 2/4/2025 rige el **RD 255/2025**, que fija para los certificados del DNI una validez de **2 años** (art. 11.3): hoy ninguna de las cuatro opciones coincide con la norma."
+     }
     },
     {
      "id": "tai2024A-P14",
@@ -345,7 +349,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T01",
-     "explanation": "En hexadecimal solo valen 0-9 y A-F. ACCEDA solo usa letras de la A a la F; en las demás aparecen O, S o G.",
+     "explanation": "En hexadecimal (base 16) solo valen los dígitos **0-9** y las letras **A-F**, que valen de 10 a 15. **ACCEDA** solo usa A, C, E y D, así que es un número hexadecimal válido. EBOCA tiene una **O** (no vale, aunque se parezca al cero), BECADAS una **S** y CEGADA una **G**.",
      "learn": "f-numeracion"
     },
     {
@@ -363,7 +367,7 @@
      "answer": "d",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "M.2 es un formato (factor de forma e interfaz) para SSD muy usado en portátiles y placas modernas.",
+     "explanation": "**M.2** es un **factor de forma** (el tamaño y el conector de la tarjeta) para SSD y otras tarjetas internas, muy usado en portátiles y placas actuales. Por él puede ir la interfaz **SATA** o **PCIe con NVMe**, mucho más rápida. Las otras siglas no son formatos de SSD; la que se parece, «MMVe», imita a **NVMe**, que es un protocolo, no un formato.",
      "learn": "f-ordenador"
     },
     {
@@ -381,7 +385,7 @@
      "answer": null,
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "Pregunta ANULADA por el tribunal: no cuenta para la nota.",
+     "explanation": "Pregunta ANULADA por el tribunal: no cuenta para la nota. El tribunal no publica el motivo, pero el problema se ve en el enunciado: «controlador de dispositivo» significa dos cosas. En hardware, un periférico tiene una **parte mecánica** (motores, cabezales, mecanismos) y una **parte electrónica**, el **controlador**, que gobierna esa mecánica y dialoga con el ordenador; eso es lo que describe la a). Pero también se llama controlador al **driver**: el **software** del sistema operativo que sabe manejar un dispositivo concreto. Además, la c) también puede defenderse como «interfaz» entre el adaptador y la unidad. Con dos lecturas posibles y más de una opción defendible, la pregunta no tenía una única respuesta segura. Lo que conviene saber: periférico = mecánica + electrónica (controlador); driver = software del sistema operativo.",
      "annulled": true
     },
     {
@@ -485,7 +489,7 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "Una clave foránea es un atributo que hace referencia a la clave primaria de otra tabla. Es lo que relaciona las tablas."
+     "explanation": "Una **clave foránea** (o ajena) es un atributo que **hace referencia a la clave primaria de otra tabla**: es lo que relaciona las tablas y permite garantizar la **integridad referencial**, que impide apuntar a una fila que no existe. Puede repetirse (muchos pedidos con el mismo cliente), pero eso no la diferencia de otros atributos, y no se usa solo para consultas."
     },
     {
      "id": "tai2024A-P29",
@@ -502,7 +506,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "Matisse es un SGBD orientado a objetos real. Los demás nombres son pintores sin relación con las bases de datos."
+     "explanation": "**Matisse** es un SGBD orientado a objetos real, que guarda directamente objetos con sus relaciones en vez de tablas. Los otros nombres son también pintores, pero no SGBD: la pregunta juega con eso. Otros SGBD orientados a objetos que conviene conocer son **ObjectStore**, **Versant**, **db4o** o **ObjectDB**."
     },
     {
      "id": "tai2024A-P30",
@@ -519,7 +523,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "OQL (Object Query Language) es el lenguaje de consulta estándar de las bases de datos orientadas a objetos (ODMG)."
+     "explanation": "**OQL** (*Object Query Language*) es el **lenguaje de consulta** estándar de las bases de datos orientadas a objetos, definido por el **ODMG** (Object Data Management Group) y con una sintaxis parecida al SELECT de SQL. Para definir los esquemas, el ODMG tiene otro lenguaje, el **ODL** (*Object Definition Language*)."
     },
     {
      "id": "tai2024A-P31",
@@ -553,7 +557,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "2FN = estar en 1FN y que todo atributo no clave dependa de la clave COMPLETA, no solo de una parte de ella.",
+     "explanation": "**2FN** = estar en 1FN y que todo atributo que no forma parte de una clave candidata dependa de la **clave completa**, no solo de una parte de ella (solo puede fallar con claves compuestas). La a) define al revés la dependencia completa (depender «a través de otro atributo» es la **transitiva**, que prohíbe la 3FN). La b) es lo contrario de la 1FN, que **prohíbe** los grupos repetitivos. Y la d) es imposible: las formas normales son acumulativas, y una relación en 3FN está también en 2FN y en 1FN.",
      "learn": "bd-normalizacion"
     },
     {
@@ -623,7 +627,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "x sube a 1, imprime 1 y vuelve a 0 en cada vuelta: x nunca llega a 100. Es un bucle infinito que imprime 1 sin parar.",
+     "explanation": "En cada vuelta, x pasa de 0 a 1, se imprime 1 y vuelve a 0. Al evaluar otra vez la condición, x vale 0, que sigue siendo menor que 100, así que el bucle **nunca termina**: es un **bucle infinito** que imprime 1 sin parar. Para imprimir del 1 al 100 bastaría con quitar el `x = x - 1`.",
      "learn": "f-programar"
     },
     {
@@ -641,7 +645,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "SELECT, INSERT, UPDATE y DELETE son DML (Data Manipulation Language). TRUNCATE y CREATE son DDL."
+     "explanation": "**DML** (*Data Manipulation Language*, no «Manager») son las sentencias que **manipulan los datos**: **SELECT**, INSERT, UPDATE y DELETE. Crear y borrar bases de datos y objetos es **DDL** (*Data Definition Language*: CREATE, ALTER, DROP… y también **TRUNCATE**, que vacía una tabla). Los permisos (GRANT, REVOKE) son **DCL**."
     },
     {
      "id": "tai2024A-P38",
@@ -658,7 +662,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "DROP (DDL) borra la estructura de la tabla junto con todos sus datos. No admite WHERE."
+     "explanation": "**DROP** es una sentencia **DDL** (no DCL) que borra la **estructura** de la tabla **junto con todos sus datos**, índices y permisos. No admite **WHERE**: para borrar solo algunas filas se usa `DELETE … WHERE`, y para vaciar la tabla conservando su estructura, `TRUNCATE`. Los triggers se disparan con INSERT, UPDATE o DELETE, no con DROP."
     },
     {
      "id": "tai2024A-P39",
@@ -675,7 +679,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "Si un trigger falla, se cancela automáticamente la operación que lo disparó. Por eso la d) es incorrecta."
+     "explanation": "La d) es la incorrecta: si un trigger falla, la **operación que lo disparó se cancela automáticamente** (se deshace, como parte de la misma transacción); no hay que programarlo. Las demás son correctas: un **trigger** es un procedimiento que se ejecuta solo cuando ocurre un evento (**INSERT, UPDATE o DELETE**) sobre una tabla, y puede configurarse para actuar **antes** (BEFORE) o **después** (AFTER) del evento."
     },
     {
      "id": "tai2024A-P40",
@@ -710,7 +714,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "UML modela tanto la parte estática (clases, componentes) como la dinámica (secuencia, actividad, estados).",
+     "explanation": "La d) es la incorrecta: UML modela la parte **estática** (diagramas de clases, objetos, componentes, despliegue) y también la **dinámica** (diagramas de secuencia, actividad, estados y casos de uso). Las demás son ciertas: es un lenguaje gráfico para especificar, visualizar, construir y documentar sistemas, independiente de la metodología y del lenguaje de programación, y basado en la orientación a objetos.",
      "learn": "pg-uml-diagramas"
     },
     {
@@ -728,7 +732,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "Añadir responsabilidades a objetos de forma dinámica es el patrón Decorator, no Composite.",
+     "explanation": "La d) es la incorrecta: añadir responsabilidades a objetos concretos de forma dinámica y transparente es el patrón **Decorator**. **Composite** es un patrón **estructural** que compone objetos en **estructuras de árbol** (por ejemplo, carpetas que contienen ficheros y otras carpetas) y permite tratar igual a un elemento suelto y a un grupo, porque comparten la misma interfaz. Eso es lo que dicen la a), la b) y la c).",
      "learn": "pg-patrones"
     },
     {
@@ -851,7 +855,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "onmouseover se dispara al pasar el puntero por encima de un elemento. onmouseout salta al salir de él.",
+     "explanation": "**onmouseover** se dispara cuando el puntero **entra** encima de un elemento (para un efecto al pasar el ratón), y **onmouseout** cuando **sale** de él. **onclick** salta al hacer clic, y **onmousedown** al pulsar el botón, antes de soltarlo. Hoy el efecto visual suele hacerse solo con CSS, con la pseudoclase `:hover`.",
      "learn": "web-formularios"
     },
     {
@@ -869,7 +873,7 @@
      "answer": "b",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "RD 1112/2018: las solicitudes de información accesible y las quejas se responden en un plazo de veinte días hábiles."
+     "explanation": "Según el RD 1112/2018, las **solicitudes de información accesible** y las **quejas** sobre la accesibilidad de una web o una app del sector público se responden en un plazo de **veinte días hábiles**. Si el ciudadano no está conforme, puede presentar una **reclamación**. Las demás opciones cambian el número (diez) o el tipo de días (naturales): la trampa típica es ese par «hábiles» frente a «naturales»."
     },
     {
      "id": "tai2024A-P51",
@@ -921,7 +925,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "GitLab, GitHub y Subversion son de control de versiones. Selenium y Cucumber son de pruebas.",
+     "explanation": "**GitLab** y **GitHub** son plataformas de alojamiento de repositorios **Git**, y **Apache Subversion** (SVN) es otro sistema de **control de versiones**, centralizado. Las demás mezclan herramientas de control de versiones (Mercurial, CVS, SVN, Git) con herramientas de **pruebas**: **Selenium** automatiza pruebas en el navegador y **Cucumber** ejecuta pruebas escritas en lenguaje natural (BDD).",
      "learn": "git-interior"
     },
     {
@@ -939,7 +943,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Las pruebas de integración verifican que los componentes interactúan bien a través de sus interfaces."
+     "explanation": "Las **pruebas de integración** verifican que los componentes interactúan bien **a través de sus interfaces**, internas y externas. Métrica v3 distingue además las **unitarias** (cada componente por separado), las **del sistema** (el sistema completo frente a los requisitos), las **de implantación** (en el entorno real), las **de aceptación** (las valida el usuario) y las **de migración** (que los datos pasan bien del sistema antiguo al nuevo)."
     },
     {
      "id": "tai2024A-P55",
@@ -956,7 +960,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "Los hilos (threads) permiten que un proceso ejecute varias tareas concurrentemente compartiendo su memoria.",
+     "explanation": "Los **hilos** (*threads*) permiten que un proceso ejecute **varias tareas a la vez**: todos los hilos de un proceso comparten su memoria, pero cada uno tiene su propia pila y su contador de programa. La **segmentación** y la **paginación** son técnicas de gestión de la **memoria**, y la **prepaginación** (*prepaging*) carga páginas antes de que se pidan.",
      "learn": "f-so"
     },
     {
@@ -974,7 +978,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "sfc /scannow (Windows) revisa los archivos protegidos del sistema y repara los dañados con una copia en caché.",
+     "explanation": "**`sfc /scannow`** (*System File Checker*) revisa todos los **archivos protegidos del sistema** y repara los dañados con una **copia en caché**. Si esa copia también está dañada, se repara antes la imagen con **`DISM /Online /Cleanup-Image /RestoreHealth`**. La b) describe `bootrec` o `bcdboot`, la c) el comando `san` de diskpart y la d) la herramienta `scwcmd`.",
      "learn": "win-sfc"
     },
     {
@@ -992,7 +996,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "Una trama jumbo admite unos 9.000 bytes de carga útil, frente a los 1.500 de una trama Ethernet estándar.",
+     "explanation": "Una **trama jumbo** admite unos **9.000 bytes** de carga útil (MTU de 9000), frente a los **1.500** de una trama Ethernet estándar. Al mandar menos tramas más grandes, baja el trabajo del procesador y sube el rendimiento en redes de almacenamiento o de CPD. Todos los equipos del camino deben admitirlas, porque si no las tramas se descartan o se fragmentan.",
      "learn": "f-redes"
     },
     {
@@ -1010,7 +1014,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "ARP obtiene la dirección física (MAC) a partir de la lógica (IP). RARP hace lo contrario.",
+     "explanation": "**ARP** (*Address Resolution Protocol*) obtiene la dirección **física** (MAC) que corresponde a una dirección **lógica** (IP) en la red local: pregunta por difusión «¿quién tiene esta IP?» y el dueño responde con su MAC. **RARP** hace lo contrario (de MAC a IP; hoy lo sustituyen BOOTP y DHCP). **NAT** y **PAT** traducen direcciones IP privadas a públicas.",
      "learn": "f-redes"
     },
     {
@@ -1028,7 +1032,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "Topología en estrella: todos los nodos se conectan a un nodo central (switch).",
+     "explanation": "En la topología en **estrella**, todos los nodos se conectan a un **nodo central** (hoy un switch): si cae un cable solo se pierde ese equipo, pero si cae el nodo central se cae la red. En **anillo**, cada nodo se une al siguiente formando un círculo; en **bus**, todos comparten un único cable; y el **árbol** es una jerarquía de estrellas.",
      "learn": "f-redes"
     },
     {
@@ -1046,7 +1050,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T02",
-     "explanation": "Regla 3-2-1: 3 copias de los datos, en 2 medios distintos y 1 de ellas fuera de la organización."
+     "explanation": "Regla **3-2-1**: **3 copias** de los datos (el original y dos copias de seguridad), en **2 medios distintos** (por ejemplo, disco y cinta o nube), y **1 de ellas fuera** de la organización, para sobrevivir a un incendio o a un ransomware que cifre todo lo que está en la sede. Las demás opciones fallan en «medios iguales» (un fallo del medio afectaría a las dos copias) o en «lugar interno»."
     },
     {
      "id": "tai2024A-P61",
@@ -1132,7 +1136,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "El estándar PoE más reciente es el IEEE 802.3bt (PoE++). El 802.3at es el anterior (PoE+)."
+     "explanation": "La d) es la incorrecta: el estándar de PoE activo más reciente es el **IEEE 802.3bt** (2018, PoE++), que da hasta 60 W (tipo 3) o 90-100 W (tipo 4) por puerto. El **802.3at** (PoE+, 30 W) es el anterior, y el **802.3af** (PoE, 15,4 W) el original. Las demás son ciertas: PoE lleva corriente y datos por el mismo cable, y el **pasivo** da tensión fija sin negociación ni estándar IEEE."
     },
     {
      "id": "tai2024A-P66",
@@ -1149,7 +1153,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "IEEE 802.11 es la familia de estándares de redes inalámbricas (Wi-Fi)."
+     "explanation": "**IEEE 802.11** es la familia de estándares de **redes inalámbricas de área local** (WLAN, el Wi-Fi): 802.11a/b/g/n/ac/ax/be. Otros números del comité 802: **802.3** es Ethernet, **802.15** las redes personales (Bluetooth), **802.16** las metropolitanas inalámbricas (WiMAX) y **802.1X** la autenticación de acceso a la red."
     },
     {
      "id": "tai2024A-P67",
@@ -1166,7 +1170,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "LUCIA es la herramienta del CCN-CERT para gestionar incidentes de seguridad (ticketing) en el ámbito del ENS."
+     "explanation": "**LUCIA** (*Listado Unificado de Coordinación de Incidentes y Amenazas*) es la herramienta del CCN-CERT para **gestionar incidentes** de seguridad mediante tickets, en las entidades del ámbito del ENS, y se conecta con el sistema del CCN-CERT. **INES** es la herramienta del **Informe Nacional del Estado de la Seguridad**, y **ATENEA** la plataforma de **retos** de ciberseguridad del CCN-CERT."
     },
     {
      "id": "tai2024A-P68",
@@ -1235,7 +1239,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "Bluetooth LE es de corto alcance. LoRaWAN, Sigfox y NB-IoT son LPWAN (redes de largo alcance y bajo consumo)."
+     "explanation": "Las **LPWAN** (*Low Power Wide Area Network*) son redes de **largo alcance** (kilómetros) y **bajo consumo**, para sensores del Internet de las cosas que envían pocos datos: **LoRaWAN**, **Sigfox** y **NB-IoT** (la versión para IoT de las redes móviles). **Bluetooth LE** también es de bajo consumo, pero de **corto alcance** (decenas de metros): es una red personal (WPAN)."
     },
     {
      "id": "tai2024A-P72",
@@ -1252,7 +1256,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "La norma vigente del modelo OSI es la ISO/IEC 7498-1:1994. El modelo tiene 7 capas (a la a) le falta la de enlace).",
+     "explanation": "La norma vigente del modelo OSI es la **ISO/IEC 7498-1:1994**. Las demás fallan: a la a) le falta la capa de **enlace de datos** (son 7: física, enlace, red, transporte, sesión, presentación y aplicación); el enrutamiento y el direccionamiento a través de la red de la c) son de la capa de **red**, no de la de transporte; y las subcapas **MAC** y **LLC** de la d) dividen la capa de **enlace**, no la de sesión.",
      "learn": "f-redes"
     },
     {
@@ -1288,7 +1292,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Con máscara /26 (255.255.255.192) los bloques son de 64: .71 cae en .64-.127 y .133 en .128-.191. Son redes distintas.",
+     "explanation": "La b) es la incorrecta. Con máscara 255.255.255.192 (/26) el último octeto se divide en bloques de **64**: 0-63, 64-127, 128-191 y 192-255. La .71 cae en la subred **.64** y la .133 en la **.128**: están en **redes distintas**. Las demás son ciertas: 172.16.52.63 es de **clase B** (primer octeto de 128 a 191), la clase A usa por defecto **255.0.0.0** y una red de clase C (/24) admite 2^8 - 2 = **254** equipos.",
      "learn": "f-redes"
     },
     {
@@ -1306,7 +1310,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B4T08",
-     "explanation": "403 Forbidden: el servidor sabe quién eres, pero no tienes permiso. 401 significa que falta autenticarse.",
+     "explanation": "**403 Forbidden**: el servidor ha entendido la petición y sabe quién eres, pero **no tienes permiso** para ese recurso. **401 Unauthorized**, pese al nombre, significa que **falta autenticarse** (o que las credenciales no valen). **405** es método no permitido (por ejemplo, un POST donde solo se admite GET) y **407**, que hace falta autenticarse ante el **proxy**.",
      "learn": "sw-rest"
     },
     {
@@ -1342,7 +1346,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T08",
-     "explanation": "El modo ASCII de FTP es para texto plano. Para imágenes, ejecutables, etc. se usa el modo binario.",
+     "explanation": "FTP tiene dos modos de transferencia: el **ASCII**, para **texto plano**, que adapta los saltos de línea entre sistemas (CRLF en Windows, LF en Unix), y el **binario** (*image*), que copia los bytes tal cual y sirve para **cualquier fichero** que no sea texto: imágenes, audio, ejecutables, comprimidos. No hay un modo «multimedia», el binario no es solo para ejecutables y las imágenes de una página HTML se corromperían en modo ASCII.",
      "learn": "sw-internet"
     },
     {
@@ -1377,7 +1381,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "Un honeypot (tarro de miel) es un señuelo para atraer a los atacantes y estudiar sus técnicas."
+     "explanation": "Un **honeypot** (tarro de miel) es un **señuelo**: un sistema que parece valioso y vulnerable, puesto a propósito para atraer a los atacantes, estudiar sus técnicas y alertar de su presencia. Un **IDS** detecta intrusiones y avisa; un **IPS** además las bloquea; y un **SIEM** recoge y correlaciona los registros de seguridad de toda la organización."
     },
     {
      "id": "tai2024A-P80",
@@ -1394,7 +1398,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "EMMA es la herramienta del CCN para la visibilidad y el control de la red."
+     "explanation": "**EMMA** es la herramienta del CCN para la **visibilidad y el control de la red**: qué dispositivos están conectados y quién accede a qué. **CARMEN** detecta **amenazas persistentes avanzadas** (APT) analizando el tráfico, y **OLVIDO** sirve para el **borrado seguro** de la información."
     },
     {
      "id": "tai2024A-PR1",
@@ -1411,7 +1415,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "WQHD = 2560×1440. La 8K UHD es 7680×4320 y 1920×1080 es Full HD, no HD."
+     "explanation": "**WQHD** (o QHD, 1440p) = **2560 × 1440**. Las demás tienen mal la cifra o el nombre: el **8K UHD** es **7680 × 4320**; el **Ultra HD** (4K UHD) es **3840 × 2160**; y **1920 × 1080** es **Full HD**, no HD (el HD es 1280 × 720)."
     },
     {
      "id": "tai2024A-PR2",
@@ -1428,7 +1432,7 @@
      "answer": "a",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "IPS (In-Plane Switching) es un tipo de panel LCD, junto a TN y VA."
+     "explanation": "Los tres tipos de panel LCD son **IPS** (*In-Plane Switching*: mejores colores y ángulos de visión), **TN** (*Twisted Nematic*: el más rápido y barato) y **VA** (*Vertical Alignment*: el mejor contraste). Las demás opciones deforman esos nombres: «VN» mezcla VA y TN, «TA» cambia TN y «PSI» desordena IPS."
     },
     {
      "id": "tai2024A-PR3",
@@ -1445,7 +1449,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "IEEE 802.1w es RSTP (Rapid Spanning Tree). 802.1D es el STP clásico y 802.1Q, las VLAN."
+     "explanation": "**IEEE 802.1w** es **RSTP** (*Rapid Spanning Tree Protocol*), que converge en segundos en vez de los 30-50 del STP clásico. **802.1D** es el **STP** original (el protocolo que evita los bucles entre switches); **802.1Q** son las **VLAN** (el etiquetado de tramas); y **802.1aq** es **SPB** (*Shortest Path Bridging*). También conviene saber que **802.1s** es MSTP, varias instancias de spanning tree."
     },
     {
      "id": "tai2024A-PR4",
@@ -1462,7 +1466,7 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Q (cuarto de milímetro) es una unidad absoluta de CSS. vw, ex y ch son relativas.",
+     "explanation": "**Q** (un **cuarto de milímetro**) es una unidad **absoluta** de CSS, como cm, mm, in, pt o px. Las demás son **relativas**: **vw** es el 1 % del **ancho de la ventana**; **ex**, la **altura de la x** de la fuente; y **ch**, el **ancho del carácter 0**. Otras relativas: em, rem, %, vh.",
      "learn": "web-css"
     },
     {
@@ -1480,7 +1484,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T07",
-     "explanation": "SwiftUI permite crear interfaces para todas las plataformas de Apple."
+     "explanation": "**SwiftUI** es un framework declarativo de Apple para crear interfaces en **todas sus plataformas**: iOS, iPadOS, macOS, watchOS, tvOS y visionOS. Las demás son falsas: **Xcode** sirve para todas las plataformas de Apple, no solo para iOS; **Xcode Cloud** sí existe (es el servicio de integración y entrega continua de Apple); y el **iOS SDK** es solo para iOS, porque cada plataforma tiene su propio SDK."
     }
    ]
   },
@@ -1521,7 +1525,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "El ORM típico de .NET es Entity Framework y el de Java, Hibernate (que implementa JPA)."
+     "explanation": "El ORM típico de **.NET** es **Entity Framework** (de Microsoft) y el de **Java**, **Hibernate**, que implementa la especificación **JPA** (Jakarta Persistence). Las demás los cambian de plataforma: JPA y Spring Data son de Java, y en .NET la versión de Hibernate se llama **NHibernate**."
     },
     {
      "id": "tai2024A-S1-3",
@@ -1555,7 +1559,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "Relación 1:N: una solicitud puede tener muchos (0..N) ficheros adjuntos y cada fichero pertenece a una sola solicitud."
+     "explanation": "Es una relación **1:N**: una solicitud puede tener **muchos** ficheros adjuntos (de 0 a N), y cada fichero pertenece a **una sola** solicitud. Por eso FicheroAdjunto lleva el identificador de la solicitud como **clave foránea**. La b) y la d) limitan a uno los ficheros, y la c) sería una relación N:M, que necesitaría una tabla intermedia."
     },
     {
      "id": "tai2024A-S1-5",
@@ -1572,7 +1576,7 @@
      "answer": "a",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "QualWeb es un validador automático de accesibilidad web. Otros conocidos: TAW, WAVE o Lighthouse."
+     "explanation": "**QualWeb** es un evaluador **automático** de accesibilidad web, el que usa el **Observatorio de Accesibilidad** del Gobierno, y comprueba la página frente a las WCAG. Otros conocidos: **WAVE**, **axe**, **Lighthouse** o **TAW**. «Equal Automatic Checker», «AccSite» y «Shovel» no existen. Recuerda que las herramientas automáticas solo detectan una parte de los problemas: hace falta también una revisión manual."
     },
     {
      "id": "tai2024A-S1-6",
@@ -1589,7 +1593,7 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Server Side Rendering: el servidor genera el HTML completo antes de enviarlo al navegador."
+     "explanation": "Con **Server Side Rendering** (SSR, renderizado en el servidor), el servidor genera el **HTML completo** de la página antes de enviarlo, así que el navegador lo muestra enseguida sin esperar a que se ejecute JavaScript. **Server-Sent Events** es un canal para que el servidor envíe eventos al navegador; **Ajax** hace peticiones en segundo plano desde el navegador; y **WebSocket** abre una conexión bidireccional permanente. Ninguno de los tres genera la página en el servidor."
     },
     {
      "id": "tai2024A-S1-7",
@@ -1606,7 +1610,7 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T04",
-     "explanation": "El diagrama de secuencia muestra el orden de los mensajes entre participantes en un flujo.",
+     "explanation": "El **diagrama de secuencia** muestra el **orden en el tiempo** de los mensajes que se intercambian los participantes de un flujo (usuario, aplicación, servicio de firma, base de datos, registro…). Es el adecuado para un proceso paso a paso; el **diagrama de actividad** también podría representarlo, pero no está entre las opciones. El de **paquetes** muestra cómo se organiza el sistema en módulos, el de **objetos** una foto de las instancias en un momento dado y el **entidad/relación** no es de UML, sino del modelado de datos.",
      "learn": "pg-uml-diagramas"
     },
     {
@@ -1624,7 +1628,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T06",
-     "explanation": "Apache CXF es un framework Java para crear y consumir servicios web SOAP y REST, y genera clientes a partir del WSDL.",
+     "explanation": "**Apache CXF** es un framework Java para crear y consumir **servicios web** SOAP y REST, que **genera clientes** a partir del WSDL (con `wsdl2java`). **Apache Flink** procesa flujos de datos en tiempo real, **Xalan** aplica transformaciones **XSLT** y **Xerces** es un **analizador de XML**.",
      "learn": "sw-soap"
     },
     {
@@ -1642,7 +1646,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "JAXB (Java Architecture for XML Binding) mapea elementos XML a clases Java y viceversa.",
+     "explanation": "**JAXB** (*Java Architecture for XML Binding*, hoy Jakarta XML Binding) **mapea elementos XML a clases Java** y viceversa, con anotaciones como `@XmlRootElement`: convertir XML en objetos es *unmarshal* y lo contrario, *marshal*. **JPA** mapea clases a **tablas** de una base de datos, **JAXR** accedía a registros de servicios web (UDDI) y **JAX-RS** sirve para crear servicios **REST**.",
      "learn": "web-xsd"
     },
     {
@@ -1660,7 +1664,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Mercurial es un control de versiones, no una herramienta de calidad de código como SonarQube, PMD o un linter."
+     "explanation": "**Mercurial** es un sistema de **control de versiones** distribuido, como Git: guarda el historial del código, pero no analiza su calidad. Las demás sí ayudan: **SonarQube** analiza el código y mide defectos, vulnerabilidades, duplicados y deuda técnica; **PMD** es un analizador estático para Java; y un **linter** de JavaScript (como ESLint) detecta errores y malas prácticas."
     },
     {
      "id": "tai2024A-S1-11",
@@ -1677,7 +1681,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "java.time.LocalDateTime representa fecha y hora a la vez. LocalDate solo guarda la fecha y LocalTime solo la hora."
+     "explanation": "En la API `java.time` (Java 8 y posteriores), **`LocalDateTime`** representa una **fecha y una hora** a la vez, sin zona horaria. **`LocalDate`** guarda solo la **fecha**, **`LocalTime`** solo la **hora**, y **`OffsetTime`** una hora con su desfase respecto a UTC, sin fecha. Con zona horaria completa están `ZonedDateTime` y `OffsetDateTime`."
     },
     {
      "id": "tai2024A-S1-12",
@@ -1694,7 +1698,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "REST es un estilo de arquitectura, no un lenguaje para documentar. RAML, WSDL y OpenAPI/Swagger sí lo son.",
+     "explanation": "**REST** es un **estilo de arquitectura** para servicios web, no un lenguaje de documentación. Para documentar servicios sí sirven **RAML** y **OpenAPI** (antes Swagger), que describen APIs REST en YAML o JSON, y **WSDL**, el XML que describe los servicios **SOAP**: operaciones, mensajes y dirección.",
      "learn": "sw-arquitectura"
     },
     {
@@ -1712,7 +1716,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "La sintaxis es CREATE TABLE nombre (columna tipo, …);"
+     "explanation": "La sintaxis estándar es **`CREATE TABLE nombre (columna tipo, …);`**. La b) olvida la palabra TABLE; la c) añade un NEW que no existe en SQL; y la d) usa `AS`, que en `CREATE TABLE … AS` sirve para crear una tabla a partir del resultado de un **SELECT**, no de una lista de columnas."
     },
     {
      "id": "tai2024A-S1-14",
@@ -1746,7 +1750,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B3T06",
-     "explanation": "WS-Security es el estándar para firmar y cifrar mensajes SOAP.",
+     "explanation": "**WS-Security** es el estándar de OASIS para **firmar y cifrar mensajes SOAP**: añade a la cabecera del mensaje la firma XML (XML-Signature), el cifrado y los *tokens* de seguridad. **SAML** sirve para intercambiar aserciones de **identidad** (inicio de sesión único); **JWT** son *tokens* firmados, típicos de APIs **REST**; y **XML-Encryption** cifra, pero no firma.",
      "learn": "sw-soap"
     },
     {
@@ -1764,7 +1768,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "Los paquetes NuGet se añaden a un proyecto con «dotnet add package Nombre»."
+     "explanation": "Los paquetes NuGet se añaden a un proyecto con **`dotnet add package Nombre`** (por ejemplo, `dotnet add package iText`), que descarga el paquete y lo anota en el fichero .csproj. Existe también `dotnet add reference`, para referenciar otro proyecto. La CLI de .NET no tiene `dotnet install`, y `dotnet add` necesita decir qué se añade (`package` o `reference`)."
     },
     {
      "id": "tai2024A-S1-17",
@@ -1781,7 +1785,7 @@
      "answer": "c",
      "topic": "ing-software",
      "tema": "B3T01",
-     "explanation": "Para reducir accesos en el diseño físico, Métrica v3 contempla introducir redundancia controlada (desnormalizar)."
+     "explanation": "En el **diseño físico**, Métrica v3 admite **introducir elementos redundantes** (desnormalizar de forma controlada) para **reducir el número de accesos**: por ejemplo, copiar un dato de otra tabla para no tener que hacer un JOIN en cada consulta. Combinar entidades solo compensa si se acceden **juntas** en las mismas transacciones (no en transacciones distintas, como dice la a), y **normalizar más** (FNBC) hace lo contrario: aumenta las tablas y los accesos."
     },
     {
      "id": "tai2024A-S1-18",
@@ -1798,7 +1802,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "La Sprint Retrospective sirve para revisar cómo se ha trabajado y mejorar en los siguientes sprints."
+     "explanation": "La **Sprint Retrospective**, al final de cada sprint, sirve para revisar **cómo se ha trabajado** (personas, procesos, herramientas) y acordar mejoras para los siguientes: es la reunión de **mejora continua**. La **Daily Scrum** (15 minutos al día) sincroniza el trabajo hacia el objetivo del sprint; la **Sprint Planning** decide qué se hará en el sprint; y la **Sprint Review** enseña el **producto** hecho a los interesados."
     },
     {
      "id": "tai2024A-S1-19",
@@ -1833,7 +1837,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "En C#, «int?» es un tipo anulable (Nullable<int>): puede valer null."
+     "explanation": "En C#, **`int?`** es un **tipo anulable** (abreviatura de `Nullable<int>`): puede valer un entero o `null`. `int|null` es la sintaxis de los tipos unión de PHP 8 o TypeScript, y `int:null` no existe. **`??`** es el **operador de fusión de null**: `a ?? b` devuelve `a` si no es null y `b` si lo es."
     },
     {
      "id": "tai2024A-S1R1",
@@ -1850,7 +1854,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Especificidad: input (elemento) = 0-0-1 y :required (pseudoclase) = 0-1-0. En total, 0-1-1.",
+     "explanation": "La especificidad se cuenta como (identificadores, clases y pseudoclases y atributos, elementos y pseudoelementos). **`input`** es un **elemento**: 0-0-1. **`:required`** es una **pseudoclase**: 0-1-0. Sumados, **0-1-1**. Un 1 en la primera posición solo lo daría un selector de **id** (`#nombre`), que no aparece en este selector.",
      "learn": "web-especificidad"
     },
     {
@@ -1868,7 +1872,7 @@
      "answer": "a",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "aria-live marca una región que se actualiza dinámicamente, para que el lector de pantalla anuncie los cambios."
+     "explanation": "**`aria-live`** marca una **región que se actualiza** dinámicamente (un aviso o un contador), para que el lector de pantalla anuncie los cambios sin que el usuario tenga que ir a buscarlos; con `polite` espera a que termine lo que está leyendo y con `assertive` interrumpe. `aria-checked` indica si una casilla está marcada (y en la opción está mal escrito), `aria-flowto` el orden de lectura alternativo y `aria-valuenow` el valor actual de un control deslizante o de una barra de progreso."
     },
     {
      "id": "tai2024A-S1R3",
@@ -1902,7 +1906,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B3T07",
-     "explanation": "CORS controla qué orígenes pueden hacer peticiones HTTP de origen cruzado al backend desde scripts."
+     "explanation": "**CORS** (*Cross-Origin Resource Sharing*) es el mecanismo con el que el backend dice, con la cabecera `Access-Control-Allow-Origin`, **qué orígenes** pueden hacerle peticiones desde scripts del navegador; así se limita al dominio del frontend. **HSTS** obliga a usar HTTPS, **CSP** controla qué recursos puede cargar y ejecutar una página (lo decide el propio frontend) y **TLS** cifra la conexión."
     },
     {
      "id": "tai2024A-S1R5",
@@ -1919,7 +1923,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "README.md explica el propósito del proyecto y cómo arrancarlo."
+     "explanation": "**README.md** es el fichero de presentación de un repositorio: para qué sirve el proyecto, cómo instalarlo y arrancarlo, y cómo contribuir. Las plataformas como GitHub o GitLab lo muestran en la portada del repositorio. **CODEOWNERS** dice quién revisa cada parte del código, **LICENSE** la licencia de uso y **CITATION** cómo citar el proyecto en trabajos académicos."
     }
    ],
    "context": [
@@ -2079,7 +2083,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Dividir un /16 en 16 subredes deja /20: quedan 12 bits para hosts, 2^12 − 2 = 4094 direcciones utilizables.",
+     "explanation": "Dividir una red /16 en **16 subredes** necesita 4 bits más (2^4 = 16), así que cada subred es una **/20**. Quedan 32 - 20 = **12 bits** para hosts: 2^12 = 4096 direcciones, menos la de **red** y la de **broadcast** = **4094** utilizables. 4096 olvida restar esas dos, y 65534 y 65536 son las cifras de la /16 entera, sin dividir.",
      "learn": "f-redes"
     },
     {
@@ -2097,7 +2101,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«fsck -y» revisa y repara el sistema de ficheros respondiendo «sí» a todas las correcciones.",
+     "explanation": "**`fsck`** revisa y repara sistemas de ficheros en Linux, y debe ejecutarse con la partición **desmontada**. Con **`-y`** responde «sí» a todas las correcciones, sin preguntar: es la reparación **automática**. `fsck -m` no es una opción de reparación; `mount` sirve para montar, no para reparar (y `-T` no es una opción válida); y `checkdisk` no existe en Linux (el equivalente de Windows es `chkdsk`).",
      "learn": "lx-disco"
     },
     {
@@ -2115,7 +2119,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "El CCN recomienda dejar el puerto 80 abierto solo para redirigir automáticamente a HTTPS."
+     "explanation": "El CCN recomienda **dejar abierto el puerto 80** (HTTP) solo para hacer una **redirección automática a HTTPS** (puerto 443): así quien escribe la dirección sin «https» llega a la web segura, y conviene añadir **HSTS** para que el navegador use siempre HTTPS a partir de entonces. Mostrar en el 80 una web distinta confunde y deja un servicio sin cifrar; cambiar HTTPS a un puerto no estándar no da seguridad (es «seguridad por oscuridad»); y un analizador de cabeceras no resuelve el acceso sin cifrar."
     },
     {
      "id": "tai2024A-S2-4",
@@ -2132,7 +2136,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "Tailgating o piggybacking es colarse detrás de una persona autorizada."
+     "explanation": "**Tailgating** o **piggybacking** es colarse en una zona protegida **pegado detrás de una persona autorizada**, aprovechando que abre la puerta. Se evita con **esclusas** o tornos de paso individual y concienciando al personal. El **quid pro quo** es ofrecer algo a cambio de información o de acceso («soy de soporte, te arreglo el equipo si me das tu contraseña»); el **pretexto** (*pretexting*) es inventarse una historia o un papel para engañar; y «disrupción» no es una técnica de ingeniería social."
     },
     {
      "id": "tai2024A-S2-5",
@@ -2149,7 +2153,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "Una pasarela (gateway) conecta redes con tecnologías o protocolos distintos, como coaxial y Ethernet."
+     "explanation": "Una **pasarela** (*gateway*) conecta redes que usan **tecnologías o protocolos distintos** y traduce entre ellos, como una red de vídeo por **coaxial** y una red **Ethernet**. Un **switch** solo conecta equipos de la misma tecnología (Ethernet) en la capa de enlace, un **repetidor** regenera la señal en el mismo medio y un **cortafuegos** filtra el tráfico, pero no traduce entre medios."
     },
     {
      "id": "tai2024A-S2-6",
@@ -2184,7 +2188,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "«switchport access vlan 1», dentro de la configuración de una interfaz, asigna ese puerto a la VLAN 1."
+     "explanation": "**`switchport access vlan 1`**, dentro de la configuración de una interfaz (`interface FastEthernet0/1`), **asigna ese puerto** en modo acceso a la **VLAN 1**. El número es el de la VLAN, no el del puerto. Para ver qué puertos tiene cada VLAN se usa `show vlan brief`, y para cambiar varios puertos a la vez, `interface range`. Ojo: la VLAN 1 es la de **por defecto**, y por seguridad se recomienda no usarla para los usuarios."
     },
     {
      "id": "tai2024A-S2-8",
@@ -2218,7 +2222,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "En muchas tarjetas, el LED naranja o ámbar indica enlace a menor velocidad (10/100) que la máxima (verde = 1 Gbps)."
+     "explanation": "En muchas tarjetas y switches, el color del LED indica la **velocidad** del enlace: **verde** = 1 Gbps y **naranja o ámbar** = una velocidad **menor** (10 o 100 Mbps). Si en una red Gigabit se ve naranja, la tarjeta o el cable (por ejemplo, uno de categoría 5 sin la «e», o con algún hilo roto) negocia menos velocidad. Si la tarjeta estuviera estropeada no habría luz; la VLAN no se refleja en el LED; y un cable coaxial no entra en un conector RJ-45."
     },
     {
      "id": "tai2024A-S2-10",
@@ -2235,7 +2239,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«uname -r» muestra la versión (release) del kernel. «uname -o» muestra el sistema operativo.",
+     "explanation": "**`uname -r`** muestra la versión (*release*) del **kernel**, por ejemplo 6.8.0-45-generic. `uname -o` muestra el sistema operativo («GNU/Linux»), y `uname -a` todo junto. `dpkg -i` **instala** paquetes .deb (y la a) instalaría kernels, no los consultaría), y `kexec -l` carga un kernel para arrancarlo sin pasar por la BIOS.",
      "learn": "lx-sistema"
     },
     {
@@ -2253,7 +2257,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T09",
-     "explanation": "Es falso que FTPS solo use usuario y contraseña: también admite certificados. Y SFTP también puede usar contraseña."
+     "explanation": "La b) es la incorrecta: **FTPS** (FTP sobre TLS) también admite autenticación con **certificados**, y **SFTP** (que funciona sobre SSH) también admite **usuario y contraseña**, además de claves públicas. Las demás son ciertas: SFTP usa un único puerto, el **22** de SSH, para órdenes y datos; FTPS usa, como FTP, una conexión de **control** y otra de **datos** (puertos 990 y 989 en modo implícito, o 21 con TLS explícito); y SFTP tiene comandos propios para manejar directorios y atributos."
     },
     {
      "id": "tai2024A-S2-12",
@@ -2287,7 +2291,7 @@
      "answer": "a",
      "topic": "virtualizacion",
      "tema": "B4T03",
-     "explanation": "Los Services de Kubernetes admiten TCP (por defecto), UDP y SCTP.",
+     "explanation": "Los **Service** de Kubernetes (el objeto que da una dirección estable a un grupo de pods) admiten los protocolos de transporte **TCP** (el valor por defecto), **UDP** y **SCTP**. HTTP, HTTPS, FTP, SSH o SFTP son protocolos de **aplicación**, que viajan sobre TCP: el Service no los distingue. Para enrutar HTTP por nombre o por ruta se usa un **Ingress**.",
      "learn": "dk-k8s"
     },
     {
@@ -2305,7 +2309,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T04",
-     "explanation": "Enrolar un móvil es darlo de alta en el MDM de la organización y asociarlo a su usuario para gestionarlo."
+     "explanation": "**Enrolar** (*enrollment*) un móvil es **darlo de alta en el MDM** (*Mobile Device Management*, el sistema de gestión de dispositivos móviles) y **asociarlo a su usuario**, para que la organización pueda aplicarle políticas de seguridad, instalarle apps, localizarlo o borrarlo en remoto si se pierde. No es solo apuntarlo en un inventario, ni poner la SIM, ni restaurarlo de fábrica, aunque esto último a veces se haga antes de enrolarlo."
     },
     {
      "id": "tai2024A-S2-15",
@@ -2322,7 +2326,7 @@
      "answer": null,
      "topic": "hardware",
      "tema": "B4T05",
-     "explanation": "Pregunta ANULADA por el tribunal.",
+     "explanation": "Pregunta ANULADA por el tribunal: no cuenta para la nota. El tribunal no publica el motivo, pero ninguna opción es convincente. La razón real para no derivar la climatización del CPD de la del edificio es que el CPD necesita un **sistema propio, redundante y que funcione 24 horas al día los 365 días del año**, con un control preciso de temperatura y humedad y capacidad para la gran carga térmica de los equipos; la del edificio se apaga por la noche y en vacaciones. Ninguna opción dice eso. La a) y la b) exageran: la humedad recomendada para un CPD (en torno al **40-60 %**) es parecida a la de las personas, y la temperatura (entre unos **18 y 27 °C** según ASHRAE) no es «mucho mayor». La c) va al revés: un CPD necesita un filtrado del polvo **más** exigente, no menos. La d) es falsa: el aire frío se suele impulsar por el **falso suelo**, hacia los **pasillos fríos**.",
      "annulled": true
     },
     {
@@ -2357,7 +2361,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "SIP lleva IPs dentro de los mensajes y el NAT las rompe: de ahí los cortes con usuarios externos."
+     "explanation": "**SIP** (el protocolo que establece las llamadas de voz sobre IP) lleva **direcciones IP y puertos dentro de sus mensajes**, y el audio viaja aparte, por RTP. El **NAT** de la salida a Internet cambia las direcciones de los paquetes, pero no las que van escritas dentro, así que el otro extremo envía el audio a una IP privada inalcanzable: cortes y congelaciones que solo pasan con usuarios **externos**. Se resuelve con STUN o TURN, un SBC (*Session Border Controller*) o un ALG de SIP. Un problema de códecs o de CPU afectaría también a las llamadas internas, y un cortafuegos que intercepta el tráfico cortaría la llamada del todo."
     },
     {
      "id": "tai2024A-S2-18",
@@ -2374,7 +2378,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T03",
-     "explanation": "POP3 descarga el correo a un dispositivo: las carpetas que crees ahí no se replican en los demás. Eso lo hace IMAP."
+     "explanation": "La d) es la incorrecta: **POP3** descarga el correo a **un dispositivo** (y normalmente lo borra del servidor), así que las carpetas que crees en él **no se replican** en los demás. Replicar carpetas, leídos y enviados entre dispositivos es lo que hace **IMAP**, que deja los mensajes en el servidor hasta que el usuario los borra. Las demás opciones describen bien los dos protocolos."
     },
     {
      "id": "tai2024A-S2-19",
@@ -2391,7 +2395,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B4T02",
-     "explanation": "La tabla mysql.user guarda los usuarios con su columna host (desde dónde pueden conectarse).",
+     "explanation": "En MySQL, la tabla del sistema **`mysql.user`** guarda las cuentas, y cada cuenta es la pareja **usuario + host** (desde dónde puede conectarse: `localhost`, una IP o `%` para cualquiera). Por eso hay que pedir las dos columnas: `SELECT user, host FROM mysql.user`. La b) da solo los nombres, `all_users` es una vista de **Oracle**, y la d) solo inicia sesión en MySQL como root.",
      "learn": "sql-select"
     },
     {
@@ -2409,7 +2413,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "Buena práctica en AD: crear primero una Unidad Organizativa y vincularle las GPO.",
+     "explanation": "En Active Directory, las **GPO** (directivas de grupo) se vinculan a **sitios, dominios y unidades organizativas**, no directamente a grupos. Por eso la buena práctica es crear primero una **unidad organizativa (OU)** para los usuarios de Profesores, meterlos en ella y vincularle la GPO (también se puede afinar con el filtrado de seguridad por grupo). Un **bosque** nuevo o **relaciones de confianza** son para separar o unir dominios enteros, y las ACL de las GPO se ajustan después.",
      "learn": "win-ad"
     },
     {
@@ -2444,7 +2448,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "WPA3-Enterprise usa 802.1X: un servidor RADIUS con métodos EAP, como EAP-TLS."
+     "explanation": "**WPA3-Enterprise** usa **802.1X**: cada usuario se autentica con **sus propias credenciales** o con un certificado contra un **servidor RADIUS**, mediante un método **EAP** como **EAP-TLS**. No hay una contraseña común: eso es el modo **Personal** (WPA3-SAE). El modo de 192 bits es una opción de WPA3-Enterprise, pero no es una contraseña, y el algoritmo se llama GCMP-256, no «GMCP-256»."
     },
     {
      "id": "tai2024A-S2R3",
@@ -2461,7 +2465,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "CREATE TABLE con su clave primaria autoincremental y las columnas con tipo, como en la a)."
+     "explanation": "**CREATE TABLE** necesita el nombre de la tabla y, entre paréntesis, **cada columna con su tipo**. La a) define además una **clave primaria** autoincremental (`AUTO_INCREMENT` es propio de MySQL). La b) y la c) no tienen sintaxis SQL (la c) está en castellano: «CREAR TABLA»), y la d) no da tipo a las columnas, que es obligatorio en MySQL."
     },
     {
      "id": "tai2024A-S2R4",
@@ -2478,7 +2482,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "«nagios -v fichero.cfg» verifica la configuración de Nagios antes de reiniciarlo."
+     "explanation": "**`nagios -v fichero.cfg`** **verifica la configuración** de Nagios (comandos, servicios, hosts y plantillas) sin arrancarlo, y avisa de los errores: es lo que se hace antes de reiniciar el servicio tras un cambio. `systemctl status nagios` solo dice si el servicio está en marcha; la b) y la d) no son comandos válidos. La URL se vigilaría después con el plugin `check_http`."
     },
     {
      "id": "tai2024A-S2R5",
@@ -2495,7 +2499,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "El CCN fija TLS 1.2 como versión mínima aceptable y recomienda TLS 1.3.",
+     "explanation": "Las guías del CCN fijan **TLS 1.2** como versión **mínima** aceptable y recomiendan **TLS 1.3**. Las versiones **1.0 y 1.1** están obsoletas (el IETF las retiró en 2021, RFC 8996) y no deben usarse, y SSL, todavía menos. Por eso fallan todas las opciones que admiten 1.0 o 1.1.",
      "learn": "sw-tls"
     }
    ],

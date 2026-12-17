@@ -73,7 +73,7 @@
      "answer": "a",
      "topic": "constitucion",
      "tema": "B1T02",
-     "explanation": "Art. 66.2 CE: las Cortes ejercen la potestad legislativa, aprueban los Presupuestos y controlan la acción del Gobierno."
+     "explanation": "Art. 66.2 CE: las Cortes Generales **ejercen la potestad legislativa** del Estado, **aprueban sus Presupuestos**, **controlan la acción del Gobierno** y tienen las demás competencias que les atribuya la Constitución. Las otras opciones mezclan funciones de otros: al Presidente del Gobierno lo elige solo el **Congreso** (art. 99); los decretos-leyes los dicta el **Gobierno** (art. 86); y los magistrados del Tribunal Supremo los nombra el **CGPJ**. Al Defensor del Pueblo sí lo eligen las Cortes, pero el art. 66 no lo dice."
     },
     {
      "id": "tai2025A-P5",
@@ -124,7 +124,7 @@
      "answer": "d",
      "topic": "legislacion",
      "tema": "B1T04",
-     "explanation": "El ODS 1 de la Agenda 2030 es «Fin de la pobreza». El 2 es «Hambre cero»."
+     "explanation": "El **ODS 1** de la Agenda 2030 es el **fin de la pobreza** («Poner fin a la pobreza en todas sus formas en todo el mundo»). Las otras opciones son otros objetivos: el **2** es **hambre cero**, el **12** **producción y consumo responsables** y el **16** **paz, justicia e instituciones sólidas**."
     },
     {
      "id": "tai2025A-P8",
@@ -192,7 +192,7 @@
      "answer": "b",
      "topic": "legislacion",
      "tema": "B1T05",
-     "explanation": "Se considera persona con discapacidad a quien tiene reconocido un grado igual o superior al 33 %."
+     "explanation": "Art. 4.2 del RDL 1/2013: se considera persona con discapacidad a quien tiene reconocido un grado **igual o superior al 33 %**. Desde la Ley 4/2026 se asimilan además al 33 % quienes tienen una dependencia de grado I, y al 65 % los de grado II y III. Las demás cifras (30, 35 y 38 %) no aparecen en la ley."
     },
     {
      "id": "tai2025A-P12",
@@ -345,7 +345,7 @@
      "answer": null,
      "topic": "admin-electronica",
      "tema": "B1T08",
-     "explanation": "Pregunta ANULADA por el tribunal.",
+     "explanation": "Pregunta ANULADA por el tribunal: no cuenta para la nota. La c) es la que contradice el texto: los registros telemáticos «**no** realizarán ni anotarán salidas de escritos y comunicaciones en días inhábiles». El tribunal no publica el motivo de la anulación, pero hay un problema de fondo: ese «artículo 18» no era del RD 209/2003, sino del **RD 772/1999**, al que el RD 209/2003 (art. 3.1) añadió los artículos 14 a 18. Y esos artículos estaban **derogados desde 2009** por el **RD 1671/2009** (el RD 772/1999 entero lo derogó después la **Ley 39/2015**, con efectos de 2016). Hoy los días inhábiles en los registros electrónicos los regula el **art. 31 de la Ley 39/2015**: la presentación en un día inhábil se entiende hecha en la **primera hora del primer día hábil siguiente**.",
      "annulled": true
     },
     {
@@ -363,7 +363,7 @@
      "answer": "c",
      "topic": "admin-electronica",
      "tema": "B1T09",
-     "explanation": "La consulta de datos de patrimonio no figura entre los servicios de la Plataforma de Intermediación de Datos."
+     "explanation": "La **Plataforma de Intermediación de Datos** (PID, antes SCSP) permite a una Administración **consultar los datos** que ya tiene otra, en vez de pedírselos al ciudadano: es lo que hace posible el derecho a no aportar documentos (art. 28 de la Ley 39/2015). Entre sus servicios están la consulta de **identidad**, de las **prestaciones por desempleo** y de los **títulos** universitarios y no universitarios. Según la plantilla, la consulta de **datos de patrimonio** no es uno de ellos."
     },
     {
      "id": "tai2025A-P22",
@@ -397,7 +397,7 @@
      "answer": "a",
      "topic": "hardware",
      "tema": "B2T01",
-     "explanation": "La caché L1 está dentro de cada núcleo: es la más rápida y la más pequeña. L2 y L3 son mayores y más lentas.",
+     "explanation": "La caché **L1** está **dentro de cada núcleo**: es la más **rápida** y la más **pequeña** (decenas de KB), y suele dividirse en una para instrucciones y otra para datos. La **L2** es mayor y algo más lenta, y suele ser también de cada núcleo; la **L3** es mayor aún y la **comparten** todos los núcleos; y la **L4**, poco común, está fuera del chip principal.",
      "learn": "f-ordenador"
     },
     {
@@ -415,7 +415,7 @@
      "answer": "d",
      "topic": "hardware",
      "tema": "B2T01",
-     "explanation": "El bus del sistema transporta datos, direcciones y señales de control entre la CPU, la memoria y los periféricos.",
+     "explanation": "El **bus del sistema** transporta información entre la CPU, la memoria y los periféricos, y se divide en el **bus de datos** (los datos en sí), el **bus de direcciones** (a qué posición de memoria o dispositivo se va) y el **bus de control** (lectura, escritura, interrupciones). Ejecutar instrucciones es trabajo de la **CPU**; suministrar energía, de la **fuente de alimentación**; y almacenar de forma permanente, del **disco**.",
      "learn": "f-ordenador"
     },
     {
@@ -433,7 +433,7 @@
      "answer": "c",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "Un SSD guarda los datos en memoria flash (no volátil) y no tiene partes móviles. Los discos giratorios son los HDD.",
+     "explanation": "Un **SSD** (unidad de estado sólido) guarda los datos en **memoria flash** (no volátil: no se borra al apagar) y **no tiene partes móviles**, por eso es más rápido, silencioso y resistente a los golpes. Los **discos magnéticos giratorios** con **cabezales** mecánicos son los **HDD**, y la memoria RAM es **volátil**, así que no sirve para guardar datos de forma persistente.",
      "learn": "f-ordenador"
     },
     {
@@ -451,7 +451,7 @@
      "answer": "d",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "HDMI 2.1 llega a 48 Gbps. HDMI 2.0 se quedaba en 18 Gbps."
+     "explanation": "**HDMI 2.1** llega a **48 Gbps** de ancho de banda, lo que permite 4K a 120 Hz y 8K a 60 Hz (necesita el cable *Ultra High Speed*). **HDMI 2.0** se quedaba en **18 Gbps** y HDMI 1.4 en unos 10 Gbps. 32 Gbps es la cifra de algunas versiones de DisplayPort, no de HDMI."
     },
     {
      "id": "tai2025A-P27",
@@ -468,7 +468,7 @@
      "answer": "b",
      "topic": "hardware",
      "tema": "B4T02",
-     "explanation": "RAID 5 reparte la paridad entre los discos y aguanta el fallo de UN disco. RAID 6 aguanta dos."
+     "explanation": "**RAID 5** reparte los datos y **una paridad** entre todos los discos, así que aguanta el fallo de **un disco**: con la paridad se reconstruye lo que faltaba. Si fallan dos a la vez se pierden los datos. Necesita al menos **3 discos** y pierde la capacidad de uno. **RAID 6** usa dos paridades y aguanta **dos** fallos; **RAID 0** no aguanta ninguno."
     },
     {
      "id": "tai2025A-P28",
@@ -485,7 +485,7 @@
      "answer": "a",
      "topic": "hardware",
      "tema": "B2T02",
-     "explanation": "IPP es un conjunto de estándares abiertos que define un protocolo de impresión en red de alto nivel (sobre HTTP)."
+     "explanation": "**IPP** (*Internet Printing Protocol*) es un conjunto de **estándares abiertos** que define un **protocolo de impresión en red** de alto nivel: enviar trabajos, consultar el estado de la impresora y de la cola, cancelar trabajos. Funciona **sobre HTTP** (puerto **631**) y es la base de **CUPS** y de AirPrint. No comprime datos, no es un formato de documento (eso es PDF o PostScript) ni un estándar de cable."
     },
     {
      "id": "tai2025A-P29",
@@ -537,7 +537,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "Android se basa en el kernel de Linux. iOS y macOS usan XNU, que deriva de Mach.",
+     "explanation": "**Android** se basa en el **kernel de Linux**, adaptado por Google, con su propia capa de sistema y de ejecución (ART) por encima. **iOS y macOS** usan **XNU**, un núcleo híbrido derivado de **Mach** y BSD; **Windows** usa el kernel **NT**; y **L4** es una familia de micronúcleos que se usa en sistemas embebidos, pero no en Android.",
      "learn": "f-so"
     },
     {
@@ -555,7 +555,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "El sandboxing aísla cada app para que solo acceda a sus propios datos y recursos."
+     "explanation": "El **sandboxing** (caja de arena) aísla cada app en su propio espacio: solo accede a **sus propios datos y recursos**, y para lo demás (fotos, contactos, micrófono) necesita **permiso** explícito. El **jailbreak** es saltarse las restricciones de iOS para tener control total, el **sideloading** instalar apps fuera de la tienda oficial, e «hypervisioning» no existe."
     },
     {
      "id": "tai2025A-P33",
@@ -572,7 +572,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "Cypher es el lenguaje de consultas de Neo4j, una base de datos de grafos."
+     "explanation": "**Cypher** es el lenguaje de consultas de **Neo4j**, una base de datos de **grafos**: describe patrones de nodos y relaciones, como `MATCH (a:Persona)-[:CONOCE]->(b) RETURN b`. **MongoDB** (documental) se consulta con su propio lenguaje de consultas en JSON; **CouchDB** (documental) con una API HTTP y vistas MapReduce o Mango; y **Cassandra** (columnar) con **CQL**."
     },
     {
      "id": "tai2025A-P34",
@@ -589,7 +589,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "Los constructores de colección de las BDOO son set, list, bag y array. «Columna» es un concepto relacional."
+     "explanation": "En las bases de datos orientadas a objetos (estándar ODMG), los **constructores de tipo de colección** son **set** (conjunto, sin repetidos), **bag** (bolsa: admite repetidos y no tiene orden), **list** (lista ordenada) y **array** (vector de tamaño fijo), además de dictionary. «**Columna**» es un concepto del modelo **relacional**, no un tipo de colección."
     },
     {
      "id": "tai2025A-P35",
@@ -623,7 +623,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B2T05",
-     "explanation": "Tipos NoSQL: clave-valor, documentales, columnares y de grafos."
+     "explanation": "Los cuatro tipos clásicos de bases de datos **NoSQL** son: **clave-valor** (Redis, DynamoDB), **documentales** (MongoDB, CouchDB), **columnares** o de familias de columnas (Cassandra, HBase) y **de grafos** (Neo4j). «Sistemáticos» y «metodológicas» no son tipos de base de datos: por eso fallan la a), la b) y la d), aunque nombren algún tipo real."
     },
     {
      "id": "tai2025A-P37",
@@ -640,7 +640,7 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "En el modelo de Kimball, una outrigger es una dimensión enlazada desde otra dimensión, no desde la tabla de hechos.",
+     "explanation": "En el modelo dimensional de Kimball, una dimensión **outrigger** es una **dimensión enlazada desde otra dimensión**, no desde la tabla de hechos: por ejemplo, la dimensión Cliente apunta a una dimensión Fecha para su fecha de alta. Kimball la admite con moderación, porque normalizar demasiado las dimensiones lleva al **modelo en copo de nieve**. Lo normal, la c), es que las dimensiones cuelguen de la tabla de hechos.",
      "learn": "ia-bi"
     },
     {
@@ -658,7 +658,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B3T01",
-     "explanation": "Grado = número de columnas (atributos). Cardinalidad = número de filas (tuplas)."
+     "explanation": "En el modelo relacional, el **grado** de una relación (tabla) es su número de **atributos** (columnas) y la **cardinalidad**, su número de **tuplas** (filas): 4 columnas y 7 filas = grado 4 y cardinalidad 7. El **dominio** es el conjunto de valores que puede tomar un atributo (por ejemplo, los enteros de 0 a 120 para una edad): no es un número de filas ni de columnas."
     },
     {
      "id": "tai2025A-P39",
@@ -692,7 +692,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "(10+4) % 2 = 0, así que la condición es verdadera y se evalúa c + 4 = 8.",
+     "explanation": "Se evalúa la condición del operador ternario `condición ? si_verdadero : si_falso`. (10 + 4) % 2 es el **resto** de dividir 14 entre 2, que es **0**, así que la condición `0 == 0` es **verdadera** y se evalúa la primera rama: c + 4 = 4 + 4 = **8**. Si fuera falsa, saldría c - 2 = 2, que no está entre las opciones.",
      "learn": "f-programar"
     },
     {
@@ -727,7 +727,7 @@
      "answer": "a",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "GRANT, REVOKE y DENY son DCL (Data Control Language): controlan los permisos."
+     "explanation": "**GRANT**, **REVOKE** y **DENY** (este último, propio de SQL Server) son **DCL** (*Data Control Language*): controlan los **permisos**. DENY prohíbe expresamente un permiso, y la prohibición gana a cualquier GRANT. **DQL** es la consulta (SELECT), **DML** la manipulación de datos (INSERT, UPDATE, DELETE) y **TCL** el control de transacciones (COMMIT, ROLLBACK, SAVEPOINT)."
     },
     {
      "id": "tai2025A-P43",
@@ -744,7 +744,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "ROLLBACK deshace los cambios de la transacción, o hasta un SAVEPOINT."
+     "explanation": "**ROLLBACK** deshace todos los cambios de la transacción en curso, o, con `ROLLBACK TO SAVEPOINT nombre`, solo los posteriores a ese **punto de retorno**. **SAVEPOINT** crea el punto de retorno, pero no deshace nada; **DELETE** borra filas; y «RETURNBACK» no existe. Para confirmar los cambios se usa COMMIT."
     },
     {
      "id": "tai2025A-P44",
@@ -761,7 +761,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "Sintaxis estándar: CREATE TRIGGER nombre BEFORE UPDATE ON tabla …"
+     "explanation": "La sintaxis estándar es **`CREATE TRIGGER nombre {BEFORE | AFTER} {INSERT | UPDATE | DELETE} ON tabla …`**: primero el momento y el evento, y después `ON` y el nombre de la tabla, sin la palabra TABLE. Con BEFORE el trigger actúa antes del cambio, así que puede validarlo o rechazarlo. La a) y la c) añaden un TABLE que sobra (y la a) usa OF, que en el estándar sirve para indicar columnas), y en la b) sobra el NEW y el orden es incorrecto."
     },
     {
      "id": "tai2025A-P45",
@@ -778,7 +778,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T04",
-     "explanation": "El patrón Observer notifica a sus suscriptores cuando cambia el estado del sujeto, con bajo acoplamiento.",
+     "explanation": "**Observer** (observador) es un patrón **de comportamiento**: un sujeto mantiene una lista de observadores y les **notifica automáticamente** cuando cambia su estado, sin conocer sus clases concretas (**acoplamiento débil**). Es la base de los eventos y de la programación reactiva. **Singleton** y **Factory Method** son patrones **creacionales** (una única instancia; delegar en subclases la creación de objetos), y **Adapter** es **estructural** (adaptar una interfaz a otra).",
      "learn": "pg-patrones"
     },
     {
@@ -814,7 +814,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "El compilador JIT traduce el bytecode a código máquina en tiempo de ejecución."
+     "explanation": "El compilador **JIT** (*Just-In-Time*) de la máquina virtual de Java traduce el **bytecode** a **código máquina** en tiempo de ejecución, empezando por los métodos que más se usan, y por eso un programa Java gana velocidad después de arrancar. El **bytecode** es el código intermedio (los ficheros .class), no quien lo compila; el **recolector de basura** libera la memoria que ya no se usa; y el **SDK** (el JDK) es el kit de herramientas para desarrollar."
     },
     {
      "id": "tai2025A-P48",
@@ -831,7 +831,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "El CLR es el entorno de ejecución de .NET: gestiona memoria, excepciones y la recolección de basura."
+     "explanation": "El **CLR** (*Common Language Runtime*) es el **entorno de ejecución** de .NET: compila el código intermedio (IL) con un JIT, gestiona la memoria y la **recolección de basura**, controla las **excepciones** y aplica la seguridad de tipos. **MSBuild** es el motor de compilación de proyectos, **Kestrel** el servidor web de ASP.NET Core y **NuGet** el gestor de paquetes."
     },
     {
      "id": "tai2025A-P49",
@@ -901,7 +901,7 @@
      "answer": "a",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "<!DOCTYPE html> va en la primera línea, antes del elemento <html>.",
+     "explanation": "**`<!DOCTYPE html>`** va en la **primera línea** del documento, **antes del elemento raíz `<html>`** (como mucho, precedido de comentarios o espacios). No es una etiqueta HTML, sino una declaración que hace que el navegador use el **modo estándar** en vez del modo de compatibilidad (*quirks mode*). Dentro de `<html>`, `<head>` o `<body>` no tendría efecto.",
      "learn": "web-estructura"
     },
     {
@@ -919,7 +919,7 @@
      "answer": "d",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Un XML bien formado tiene un único elemento raíz que contiene a todos los demás.",
+     "explanation": "Un XML **bien formado** tiene **un único elemento raíz**, que contiene a todos los demás y no está dentro de ningún otro. Antes de él puede ir el **prólogo** (la declaración `<?xml …?>`, comentarios, instrucciones de procesamiento o el DOCTYPE), pero el prólogo no es un elemento. Un DTD no permite que no haya raíz, y las instrucciones de procesamiento no permiten poner varias.",
      "learn": "web-xml"
     },
     {
@@ -971,7 +971,7 @@
      "answer": "d",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "OneTrust es una plataforma de privacidad y cumplimiento normativo. Avocado, Cucumber y TestLink son de pruebas."
+     "explanation": "**OneTrust** es una plataforma de **privacidad** y cumplimiento normativo (gestión del consentimiento de cookies, RGPD), no de pruebas. Las demás sí son de pruebas: **Avocado** es un framework de pruebas automatizadas; **Cucumber** ejecuta pruebas escritas en lenguaje natural (BDD, con Gherkin); y **TestLink** es una herramienta de **gestión de pruebas**: planes, casos y resultados."
     },
     {
      "id": "tai2025A-P57",
@@ -988,7 +988,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Una pull request es una propuesta para fusionar los cambios de una rama en otra, normalmente con revisión de por medio.",
+     "explanation": "Una **pull request** (en GitLab, *merge request*) es una **propuesta para fusionar** los cambios de una rama en otra, normalmente con **revisión** del código, comentarios y pruebas automáticas antes de aceptarla. No es un comando de Git: traer e integrar cambios remotos, la a), es **`git pull`**; marcar un punto del historial, la c), es **`git tag`**; y volver a la versión anterior, la d), se hace con `git revert` o con un despliegue nuevo.",
      "learn": "git-remoto"
     },
     {
@@ -1006,7 +1006,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Las pruebas de regresión comprueban que un cambio no ha roto lo que ya funcionaba."
+     "explanation": "Las **pruebas de regresión** comprueban que un cambio **no ha roto lo que ya funcionaba** en otras partes del sistema. Las demás confunden los tipos: considerar solo entradas y salidas, sin mirar el código, es la **caja negra** (la **caja blanca** examina la estructura interna); la **aceptación** final la hace el usuario en las **pruebas de aceptación**, no en las unitarias; y examinar las interfaces entre componentes es lo que hacen las **pruebas de integración** (las «circunstanciales» no existen)."
     },
     {
      "id": "tai2025A-P59",
@@ -1023,7 +1023,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B2T04",
-     "explanation": "exFAT se lee y escribe de forma nativa en Windows y macOS, y no tiene el límite de 4 GB por fichero de FAT32.",
+     "explanation": "**exFAT** se lee y escribe de forma nativa en **Windows y en macOS** (también en Tahoe), sirve para volúmenes grandes y no tiene el límite de 4 GB por fichero de FAT32: es el formato práctico para un disco externo compartido. **APFS** y **HFS+** son de Apple: Windows no los lee sin programas adicionales. **ReFS** es de Windows Server y de algunas ediciones de Windows, y macOS no lo admite.",
      "learn": "f-so"
     },
     {
@@ -1041,7 +1041,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«tail -f» (follow) muestra las líneas nuevas según se van escribiendo. Es el clásico para vigilar logs.",
+     "explanation": "**`tail -f`** (*follow*) muestra las últimas líneas de un fichero y **sigue mostrando** las nuevas según se escriben: es el clásico para vigilar un log en directo (`tail -f /var/log/syslog`). Con `-n` se elige cuántas líneas mostrar al principio y con **`-F`** sigue al fichero aunque se rote. `-r` (en BSD y macOS) muestra las líneas en orden inverso, y `-w` y `-u` no son opciones de tail.",
      "learn": "lx-leer"
     },
     {
@@ -1184,7 +1184,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "NVD (National Vulnerability Database, del NIST) es una base de datos de vulnerabilidades (CVE)."
+     "explanation": "La **NVD** (*National Vulnerability Database*, del NIST estadounidense) es una **base de datos de vulnerabilidades**: amplía cada **CVE** con su gravedad (**CVSS**), los productos afectados y referencias. Un **UTM** (*Unified Threat Management*) es un dispositivo de seguridad perimetral que reúne cortafuegos, antivirus, IPS y filtrado web; **SCAP** es un conjunto de estándares del NIST para automatizar la evaluación de la seguridad; y «CVDB» no es una base de datos conocida."
     },
     {
      "id": "tai2025A-P69",
@@ -1218,7 +1218,7 @@
      "answer": "b",
      "topic": "hardware",
      "tema": "B4T05",
-     "explanation": "En TIA-942, la EDA (Equipment Distribution Area) es donde se instalan los equipos finales: servidores y almacenamiento."
+     "explanation": "En la norma **ANSI/TIA-942** (infraestructura de los CPD), la **EDA** (*Equipment Distribution Area*) es la zona donde se instalan los **equipos finales**: servidores, almacenamiento y mainframes, en sus racks. La **MDA** (*Main Distribution Area*) es el punto central de distribución del cableado, con los routers y switches principales; la **HDA** (*Horizontal Distribution Area*) distribuye el cableado horizontal hacia las EDA; y la **IDA** (*Intermediate Distribution Area*) es un nivel intermedio opcional entre la MDA y las HDA."
     },
     {
      "id": "tai2025A-P71",
@@ -1253,7 +1253,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "La conmutación de circuitos reserva un camino dedicado durante toda la comunicación, como la telefonía clásica."
+     "explanation": "En la **conmutación de circuitos** (la telefonía clásica) se reserva un **camino dedicado y exclusivo** entre los extremos durante toda la comunicación, aunque no se esté transmitiendo nada. Lo demás describe la **conmutación de paquetes**: el ancho de banda se **comparte** entre muchos usuarios, cada paquete puede ir **por una ruta distinta** (en el modo datagrama) y los nodos **almacenan y reenvían** cada paquete (*store and forward*)."
     },
     {
      "id": "tai2025A-P73",
@@ -1270,7 +1270,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "600 subredes necesitan 10 bits (2^10 = 1024; con 9 solo salen 512): 8 + 10 = /18.",
+     "explanation": "Para hacer 600 subredes hacen falta **10 bits** de subred, porque 2^9 = 512 no llega y 2^10 = 1024 sí. Partiendo de una /8: 8 + 10 = **/18**. Con **/17** (9 bits) salen solo 512 subredes, y con /16 (8 bits), 256. Una /19 también daría 600 subredes, pero no es la **mínima**: sobran bits y se reduce sin necesidad el número de equipos por subred.",
      "learn": "f-redes"
     },
     {
@@ -1288,7 +1288,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Hop Limit (el antiguo TTL de IPv4) es el número máximo de saltos antes de descartar el paquete."
+     "explanation": "**Hop Limit** (el equivalente al **TTL** de IPv4) es el número **máximo de saltos** que puede dar un paquete: cada router le resta uno, y cuando llega a 0 lo descarta y avisa con ICMPv6, lo que evita que un paquete dé vueltas sin fin. Los otros campos de la cabecera fija de IPv6 son **Traffic Class** (la prioridad o QoS), **Payload Length** (el tamaño de la carga útil) y **Next Header** (el tipo de la cabecera siguiente)."
     },
     {
      "id": "tai2025A-P75",
@@ -1305,7 +1305,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T08",
-     "explanation": "TLS 1.3 completa el handshake en 1-RTT (incluso 0-RTT al reanudar), lo que reduce la latencia.",
+     "explanation": "**TLS 1.3** completa el **saludo** (*handshake*) en **un solo viaje de ida y vuelta** (1-RTT), frente a los dos de TLS 1.2, y al **reanudar** una sesión puede enviar datos desde el primer mensaje (**0-RTT**), lo que reduce la latencia. Además elimina algoritmos débiles y obliga a usar intercambios de claves con *forward secrecy*. Sigue usando **certificados**, no aumenta los pasos del saludo (los reduce) y funciona entre redes cualesquiera.",
      "learn": "sw-tls"
     },
     {
@@ -1323,7 +1323,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B4T08",
-     "explanation": "4xx = error del cliente (400, 401, 403, 404…). 5xx = error del servidor.",
+     "explanation": "Los códigos HTTP se agrupan por su primera cifra: **1xx** informativos, **2xx** éxito (200 OK, 201 Created), **3xx** redirección (301, 302, 304), **4xx** **error del cliente** (400 Bad Request, 401, 403, 404 Not Found) y **5xx** error del **servidor** (500, 502, 503). Un 4xx significa que el problema está en la petición; un 5xx, que el servidor ha fallado al atenderla.",
      "learn": "sw-http"
     },
     {
@@ -1358,7 +1358,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "Una DMZ, separada con cortafuegos, aísla los servidores expuestos a Internet de la red interna."
+     "explanation": "Una **DMZ** (zona desmilitarizada) es un segmento de red **separado con cortafuegos** de Internet y de la red interna, donde se colocan los servidores que dan servicio al exterior (web, correo, DNS). Si atacan uno de ellos, el cortafuegos sigue protegiendo la red interna. Una VPN da acceso remoto seguro, pero no aísla servidores; un IDS solo **detecta**; y dar IP públicas a los equipos internos los expondría directamente a Internet."
     },
     {
      "id": "tai2025A-P79",
@@ -1375,7 +1375,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "Los terminadores absorben la señal en los extremos del bus y evitan los rebotes (reflexiones)."
+     "explanation": "En una topología de **bus**, todos los equipos comparten un mismo cable (típicamente coaxial). En cada extremo se pone un **terminador**: una resistencia que **absorbe la señal** al llegar al final, para que **no rebote** (reflexión) y choque con las señales nuevas. No amplifica (eso lo hace un repetidor), no asigna direcciones (eso es DHCP) ni cifra nada."
     },
     {
      "id": "tai2025A-P80",
@@ -1392,7 +1392,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T10",
-     "explanation": "PCP (Priority Code Point), 3 bits de la etiqueta 802.1Q: 8 niveles de prioridad (CoS)."
+     "explanation": "La etiqueta **802.1Q** (4 bytes) tiene el **TPID** (16 bits, el valor 0x8100, que indica que la trama va etiquetada) y tres campos más: **PCP** (*Priority Code Point*, **3 bits**: 2^3 = **8 niveles de prioridad**, la CoS o 802.1p), **DEI** (antes **CFI**, 1 bit, que marca las tramas que se pueden descartar) y **VID** (12 bits: el número de VLAN, hasta 4094)."
     },
     {
      "id": "tai2025A-PR1",
@@ -1460,7 +1460,7 @@
      "answer": "c",
      "topic": "datos",
      "tema": "B2T03",
-     "explanation": "Radix sort ordena en tiempo lineal, O(n·k). Heapsort, Mergesort y Quicksort son O(n log n) en el caso medio."
+     "explanation": "**Radix sort** ordena dígito a dígito sin comparar elementos entre sí, en un tiempo **O(n·k)** (k = número de dígitos): **lineal** en el número de elementos si k es fijo. **Heapsort** y **Mergesort** son O(n log n) siempre, y **Quicksort** es O(n log n) de media pero **O(n²)** en el peor caso. Ningún algoritmo basado en comparaciones puede bajar de n log n."
     },
     {
      "id": "tai2025A-PR5",
@@ -1477,7 +1477,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T06",
-     "explanation": "Bluetooth LE tiene 40 canales. Extended Advertising usa los 3 de anuncio primarios más los 37 secundarios: los 40."
+     "explanation": "Bluetooth LE tiene **40 canales** de 2 MHz en la banda de 2,4 GHz: **3 de anuncio primarios** (37, 38 y 39) y **37 secundarios** (del 0 al 36), que se usan para datos. El **Extended Advertising** de Bluetooth 5.0 envía un aviso corto por los canales primarios que apunta a un canal secundario, donde va el anuncio completo y más largo: así usa los **40**."
     }
    ]
   },
@@ -1517,7 +1517,7 @@
      "answer": "b",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "INNER JOIN con la condición de unión devuelve solo los alumnos que tienen matrícula."
+     "explanation": "**`INNER JOIN … ON ALUMNO.id_alumno = MATRICULA.id_alumno`** devuelve solo las filas que **casan** en las dos tablas: los alumnos que tienen matrícula. La a) hace un **producto cartesiano** (cada alumno con cada matrícula); en la c), `IN` necesita una lista o una subconsulta (`IN (SELECT id_alumno FROM MATRICULA)`), no el nombre de una tabla; y en la d) se usa ALUMNO sin haberla puesto en el FROM."
     },
     {
      "id": "tai2025A-S1-3",
@@ -1534,7 +1534,7 @@
      "answer": "c",
      "topic": "bbdd",
      "tema": "B3T03",
-     "explanation": "Contar por grupos: SELECT columna, COUNT(*) FROM tabla GROUP BY columna."
+     "explanation": "Para contar por grupos: **`SELECT columna, COUNT(*) FROM tabla GROUP BY columna`**. La a) escribe `GROUP` sin `BY`; la b) mezcla una columna normal con una función de agregado **sin GROUP BY**, lo que da error en Oracle; y en la d) **`SUM(*)` no es válido**: SUM suma los valores de una columna, mientras que para contar filas se usa COUNT."
     },
     {
      "id": "tai2025A-S1-4",
@@ -1551,7 +1551,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "@RestController + @GetMapping(\"/ruta\") es el controlador REST estándar de Spring Boot.",
+     "explanation": "En Spring Boot, **`@RestController`** marca una clase cuyos métodos devuelven **datos** (JSON) en vez de vistas, y **`@GetMapping(\"/ruta\")`** asocia un método a las peticiones GET de esa ruta. `findAll()` es el método del repositorio de Spring Data que devuelve todas las filas. `@Controller` a secas devolvería una vista, y `@Get`, `@WebController` y `@Rest` no existen en Spring; además, la c) y la d) ni siquiera definen un método.",
      "codeOptions": true
     },
     {
@@ -1569,7 +1569,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T09",
-     "explanation": "assertThrows(TipoExcepción.class, () -> código) verifica que ese código lanza la excepción esperada.",
+     "explanation": "En JUnit 5 y 6, **`assertThrows(TipoExcepción.class, () -> código)`** ejecuta el código de la lambda y comprueba que lanza la excepción esperada; si no la lanza, el test falla. La a) llama al método directamente: la excepción salta antes de comparar y el test acaba en error. La c) hace lo mismo sin comprobar nada, y a la d) le falta el código que debe lanzar la excepción.",
      "codeOptions": true
     },
     {
@@ -1587,7 +1587,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "int es un tipo primitivo y no tiene métodos: idAlumno.equals(id) no compila. Se compara con ==."
+     "explanation": "**`int`** es un tipo **primitivo** de Java y **no tiene métodos**: `idAlumno.equals(id)` no compila (error *int cannot be dereferenced*). Los primitivos se comparan con **`==`**; `equals()` es de los objetos, como la clase envoltorio `Integer`. Como el error es de **compilación**, `javac` ya lo detecta: no llega a ejecutarse, y la versión de Java no tiene nada que ver."
     },
     {
      "id": "tai2025A-S1-7",
@@ -1604,7 +1604,7 @@
      "answer": "c",
      "topic": "programacion",
      "tema": "B3T09",
-     "explanation": "El plugin de Spring Boot para Maven arranca la aplicación con «mvn spring-boot:run»."
+     "explanation": "El plugin de Spring Boot para Maven tiene el objetivo (*goal*) **`run`**, que compila y arranca la aplicación: **`mvn spring-boot:run`**. La sintaxis de Maven para un objetivo de un plugin es `prefijo:objetivo`. `spring-boot:launch` no existe, y `mvn run …` y `mvn launch …` no son fases ni objetivos de Maven."
     },
     {
      "id": "tai2025A-S1-8",
@@ -1638,7 +1638,7 @@
      "answer": "b",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "En C#, un método asíncrono se declara «async Task» (o Task<T> si devuelve valor)."
+     "explanation": "En C#, un método asíncrono se declara con **`async`** y devuelve **`Task`** (si no devuelve nada) o **`Task<T>`** (si devuelve un valor, por ejemplo `async Task<int>`). Dentro se usa **`await`** para esperar a otras tareas sin bloquear el hilo. `await` no va en la declaración del método, y **Thread** es la clase de los hilos del sistema, no un tipo de retorno asíncrono."
     },
     {
      "id": "tai2025A-S1-10",
@@ -1655,7 +1655,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Un documento HTML5 válido empieza por <!DOCTYPE html> y tiene <html>, <head> con <title> y <body>.",
+     "explanation": "Un documento HTML5 válido empieza por **`<!DOCTYPE html>`** y tiene el elemento **`<html>`** con un **`<head>`** que incluye un **`<title>`** (obligatorio para que el documento sea válido) y un **`<body>`**. A la a) le faltan el DOCTYPE y el título; en la c), `version` no es un atributo de `<html>` y `<container>` no es un elemento HTML; y `<!HTML5>` (d) no es una declaración válida.",
      "learn": "web-estructura"
     },
     {
@@ -1673,7 +1673,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Bien formado = cada etiqueta se cierra en orden y con el mismo nombre, y hay un único elemento raíz.",
+     "explanation": "Un XML está **bien formado** si cada etiqueta que se abre **se cierra con el mismo nombre**, en el **orden correcto** (sin cruzarse), y hay **un único elemento raíz**. La b) cumple todo. En la a), `<id_alumno>` se cierra con `</nombre>`; a la c) le falta cerrar la raíz `</alumno>`; y en la d), `<nombre>` se cierra con `</id_alumno>`.",
      "learn": "web-xml"
     },
     {
@@ -1691,7 +1691,7 @@
      "answer": "c",
      "topic": "desarrollo-web",
      "tema": "B3T07",
-     "explanation": "Los atributos XML van dentro de la etiqueta de apertura, como nombre=\"valor\" y siempre con comillas.",
+     "explanation": "En XML, los atributos van **dentro de la etiqueta de apertura**, con la forma `nombre=\"valor\"`, y el valor **siempre entre comillas** (dobles o simples): `<alumno id_alumno=\"10\">`. La a) usa dos puntos en vez del igual; la b) deja el valor sin comillas, algo que HTML tolera pero XML no; y en la d) el «atributo» está fuera de la etiqueta, como si fuera texto del elemento.",
      "learn": "web-xml"
     },
     {
@@ -1709,7 +1709,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T07",
-     "explanation": "fetch(url).then(r => r.json()).then(datos => …) es la forma nativa de JavaScript para llamar a una API REST."
+     "explanation": "**`fetch(url)`** es la función nativa de JavaScript para hacer peticiones HTTP: devuelve una **promesa** con la respuesta, `response.json()` lee el cuerpo como JSON (otra promesa) y el último `then` recibe los datos. Por defecto hace un GET. `get()` y `http.get()` no existen en el navegador (`http.get` es de Node.js), y `request.fetch` tampoco."
     },
     {
      "id": "tai2025A-S1-14",
@@ -1726,7 +1726,7 @@
      "answer": "a",
      "topic": "programacion",
      "tema": "B3T02",
-     "explanation": "En Python, «import tensorflow as tf» importa la librería con el alias habitual tf."
+     "explanation": "En Python las bibliotecas se cargan con **`import`**: `import tensorflow as tf` la importa con el **alias** habitual `tf`, para escribir `tf.keras…` en vez del nombre completo. `include` es de C y C++, `using` de C#, y `load` no es una instrucción de Python."
     },
     {
      "id": "tai2025A-S1-15",
@@ -1743,7 +1743,7 @@
      "answer": "d",
      "topic": "programacion",
      "tema": "B3T07",
-     "explanation": "JavaScript es el único de esos lenguajes que los navegadores ejecutan de forma nativa."
+     "explanation": "**JavaScript** (estandarizado como **ECMAScript**) es el único de esos lenguajes que los navegadores ejecutan **de forma nativa**, y con él se hace la interacción dinámica de una página (con WebAssembly como complemento). **Python** y **Java** necesitan un intérprete o una máquina virtual fuera del navegador, y **Oracle SQL** es un lenguaje de consultas que se ejecuta en la base de datos."
     },
     {
      "id": "tai2025A-S1-16",
@@ -1760,7 +1760,7 @@
      "answer": "b",
      "topic": "desarrollo-web",
      "tema": "B3T06",
-     "explanation": "201 Created es la respuesta específica para «recurso creado correctamente».",
+     "explanation": "**201 Created** es la respuesta específica cuando se ha **creado un recurso** (normalmente tras un POST), y suele llevar en la cabecera **Location** la URL del recurso nuevo. **200 OK** es el éxito genérico; **204 No Content**, un éxito sin cuerpo en la respuesta (típico de un DELETE); y **202 Accepted**, que la petición se ha aceptado pero **aún no se ha procesado**.",
      "learn": "sw-rest"
     },
     {
@@ -1796,7 +1796,7 @@
      "answer": "a",
      "topic": "accesibilidad",
      "tema": "B3T08",
-     "explanation": "aria-expanded=\"true\" o \"false\" indica al lector de pantalla si un menú o un desplegable está abierto."
+     "explanation": "**`aria-expanded`** indica a los lectores de pantalla si un control que despliega algo (un menú, un acordeón) está **abierto** (`true`) o **cerrado** (`false`), y hay que actualizarlo con JavaScript cada vez que cambia. `role=\"dropdown-status\"` no es un rol de WAI-ARIA; `alt` es el texto alternativo de las **imágenes**; y `tabindex` controla el **orden del foco** con el teclado (y es mejor no usar valores positivos como 1)."
     },
     {
      "id": "tai2025A-S1-19",
@@ -1831,7 +1831,7 @@
      "answer": "a",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "OWASP recomienda contra XSS validar la entrada y escapar (codificar) la salida antes de mostrarla en el navegador."
+     "explanation": "El **XSS** (*Cross-Site Scripting*) consiste en colar un script en una página para que se ejecute en el navegador de otros usuarios. OWASP recomienda **validar la entrada** y, sobre todo, **escapar o codificar la salida** según el contexto (HTML, atributo, JavaScript, URL) antes de mostrarla, además de una política **CSP**. Usar **HTTP** sin cifrar empeora la seguridad, la redundancia física protege la **disponibilidad** y la base de datos elegida no afecta al XSS."
     },
     {
      "id": "tai2025A-S1R1",
@@ -1848,7 +1848,7 @@
      "answer": "b",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Los workflows de GitHub Actions van en .github/workflows/ con extensión .yml o .yaml.",
+     "explanation": "Los **workflows** de GitHub Actions son ficheros **YAML** (extensión **.yml** o **.yaml**) que van en la carpeta **`.github/workflows/`** de la raíz del repositorio. Cada uno define cuándo se ejecuta (*on*: push, pull_request, un horario…) y qué trabajos (*jobs*) y pasos tiene. `.github/actions` se usa a veces para acciones propias, pero no para los workflows; `.git/` es la carpeta interna de Git, que no se sube; y los workflows no se escriben en JSON.",
      "learn": "git-remoto"
     },
     {
@@ -1866,7 +1866,7 @@
      "answer": null,
      "topic": "programacion",
      "tema": "B3T05",
-     "explanation": "Pregunta ANULADA por el tribunal.",
+     "explanation": "Pregunta de reserva ANULADA por el tribunal: no cuenta para la nota. El tribunal no publica el motivo. La respuesta que buscaba es seguramente la c): un **LifecycleListener** registrado en el elemento **<Server>** de server.xml recibe los eventos del ciclo de vida de Tomcat, entre ellos el que se lanza cuando el servidor (Catalina) ha terminado de pararse, que es el momento que pide el enunciado. Pero la opción tiene pegas: escribe el elemento como «<server>», y en XML las mayúsculas importan (el elemento es **<Server>**). Además, un **shutdown hook** de la JVM, la a), también se ejecuta antes de que termine la máquina virtual, aunque sin garantía de que Tomcat haya acabado de pararse. @PreDestroy, la b), actúa al destruir un componente gestionado, y las **Valve** de la d) procesan peticiones y no van en <Server>.",
      "annulled": true
     },
     {
@@ -1884,7 +1884,7 @@
      "answer": "a",
      "topic": "ing-software",
      "tema": "B3T09",
-     "explanation": "Según la documentación de Git, su modelo de datos se compone de objects, references, el index y los reflogs.",
+     "explanation": "Según la documentación oficial de Git, su modelo de datos tiene cuatro elementos: los **objects** (los objetos: commits, árboles, blobs y etiquetas anotadas), las **references** (nombres que apuntan a objetos: ramas, etiquetas, HEAD), el **index** (el área de preparación, lo que entrará en el próximo commit) y los **reflogs** (el historial de por dónde han pasado las referencias). Commits, trees, blobs y tags son los **tipos de objeto**, no el modelo completo.",
      "learn": "git-interior"
     },
     {
@@ -1902,7 +1902,7 @@
      "answer": "b",
      "topic": "datos",
      "tema": "B2T03",
-     "explanation": "Un algoritmo voraz toma en cada paso la decisión que parece mejor en ese momento, y no siempre llega al óptimo global."
+     "explanation": "Un algoritmo **voraz** (*greedy*) toma en cada paso **la decisión que parece mejor en ese momento**, sin volver atrás, y por eso es rápido pero **no siempre llega al óptimo** global: solo lo garantiza en ciertos problemas (el árbol de expansión mínima con Kruskal o Prim, Dijkstra, el cambio de monedas con ciertos sistemas). Sirve para muchos problemas, no solo para la selección de actividades. Dividir en subproblemas y combinar sus soluciones es **divide y vencerás**."
     },
     {
      "id": "tai2025A-S1R5",
@@ -1919,7 +1919,7 @@
      "answer": "d",
      "topic": "bbdd",
      "tema": "B4T02",
-     "explanation": "En Oracle: CREATE USER nombre IDENTIFIED BY contraseña;"
+     "explanation": "En Oracle, los usuarios se crean con **`CREATE USER nombre IDENTIFIED BY contraseña;`**. Después hay que darle permisos, como mínimo `GRANT CREATE SESSION TO EDUCA_USER;` para que pueda conectarse. REGISTER, ADD y NEW no existen para crear usuarios en Oracle. (Y, aunque sea el ejemplo de la pregunta, «password123» no es precisamente una contraseña segura.)"
     }
    ],
    "context": [
@@ -2080,7 +2080,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "La primera subred /25 de 10.30.16.0 va de 10.30.16.0 (dirección de red) a 10.30.16.127 (broadcast): 128 direcciones.",
+     "explanation": "Una /25 tiene 32 - 25 = 7 bits de host: 2^7 = **128 direcciones**. La primera subred /25 de 10.30.16.0 va de **10.30.16.0** (dirección de **red**, la primera) a **10.30.16.127** (**broadcast**, la última). Las opciones con .1 confunden la dirección de red con el primer host, y .191 sería el final de un bloque de 192 direcciones, que no es una subred válida.",
      "learn": "f-redes"
     },
     {
@@ -2098,7 +2098,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Un /20 deja 12 bits para hosts: 2^12 − 2 = 4094.",
+     "explanation": "Una /20 deja 32 - 20 = **12 bits** para hosts: 2^12 = 4096 direcciones, menos la de red y la de broadcast = **4094** hosts. Las demás cifras corresponden a otras máscaras: 254 a una /24, 1022 a una /22 y 8190 a una /19.",
      "learn": "f-redes"
     },
     {
@@ -2116,7 +2116,7 @@
      "answer": "c",
      "topic": "redes",
      "tema": "B4T07",
-     "explanation": "Un /21 partido en 4 da /23, bloques de 2 en el tercer octeto: .24, .26, .28 y .30. La tercera es 10.30.28.0/23.",
+     "explanation": "Partir una /21 en **4 subredes** iguales necesita 2 bits más (2^2 = 4): cada una es una **/23**. Una /23 ocupa **2 valores** del tercer octeto, así que, empezando en 10.30.24.0, las subredes son .24, .26, **.28** y .30. La tercera es **10.30.28.0/23**. La a) da bien la dirección pero con la máscara de partir en dos, y la b) es la segunda subred.",
      "learn": "f-redes"
     },
     {
@@ -2134,7 +2134,7 @@
      "answer": "a",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "En Cisco IOS, el DHCP relay se configura en la interfaz con «ip helper-address IP_del_servidor».",
+     "explanation": "Los clientes DHCP piden dirección por **difusión** (*broadcast*), y los routers no reenvían los broadcast a otras redes. Por eso, en la interfaz de la VLAN (la SVI), **`ip helper-address IP_del_servidor`** convierte esas peticiones en mensajes dirigidos al servidor DHCP de otra red: es el **DHCP relay**. `ip dhcp server`, `service dhcp forward` y `relay dhcp` no son comandos de Cisco IOS.",
      "intro": "En un momento determinado, la web del Ministerio deja de estar accesible. A continuación, deberá comprobar posibles problemas de servicio, rutas, puertos y/o filtrado entre máquinas."
     },
     {
@@ -2152,7 +2152,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "En Linux moderno, «ip route show» muestra la tabla de rutas. «route print» y «tracert» son de Windows.",
+     "explanation": "En Linux moderno, **`ip route show`** (o `ip route` a secas) muestra la tabla de enrutamiento; el antiguo `route -n` y `netstat -r` también sirven. **`route print`** y **`tracert`** son comandos de **Windows**, y `netstat -p tcp` es la sintaxis de Windows para mostrar las conexiones TCP, no las rutas.",
      "learn": "lx-sistema"
     },
     {
@@ -2170,7 +2170,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«systemctl enable servicio» hace que arranque automáticamente con el sistema. Para arrancarlo ya, se usa start.",
+     "explanation": "**`systemctl enable servicio`** hace que el servicio **arranque automáticamente** con el sistema (crea los enlaces en el *target* que corresponda), pero no lo arranca en ese momento: para eso está **`start`**, y `enable --now` hace las dos cosas a la vez. `autostart`, `start-enable` y `run … -onboot` no son órdenes de systemd.",
      "learn": "lx-sistema"
     },
     {
@@ -2188,7 +2188,7 @@
      "answer": "a",
      "topic": "virtualizacion",
      "tema": "B4T03",
-     "explanation": "«docker kill» detiene el contenedor al instante (SIGKILL). «docker stop» pide un cierre ordenado (SIGTERM).",
+     "explanation": "**`docker kill`** detiene el contenedor **al instante**: le envía la señal **SIGKILL**, que no se puede ignorar. **`docker stop`** pide un cierre ordenado (SIGTERM) y solo fuerza con SIGKILL si el contenedor no se cierra en 10 segundos. El ID se puede abreviar mientras no sea ambiguo, como «3f7». `end`, `interrupt` y `block` no son comandos de Docker.",
      "learn": "dk-parar"
     },
     {
@@ -2206,7 +2206,7 @@
      "answer": "b",
      "topic": "virtualizacion",
      "tema": "B4T03",
-     "explanation": "«docker rm» elimina contenedores. Para imágenes se usa «docker rmi».",
+     "explanation": "**`docker rm`** elimina **contenedores** (ya parados; con `-f` también los que están en marcha). Para borrar **imágenes** se usa **`docker rmi`**, y para limpiar todo lo que no se usa, `docker system prune`. `delete`, `eliminate` y `excise` no son comandos de Docker.",
      "learn": "dk-parar"
     },
     {
@@ -2224,7 +2224,7 @@
      "answer": "d",
      "topic": "virtualizacion",
      "tema": "B4T03",
-     "explanation": "«docker pull imagen» descarga una imagen del registro (Docker Hub).",
+     "explanation": "**`docker pull imagen[:etiqueta]`** descarga una imagen del **registro** (por defecto, Docker Hub); sin etiqueta baja la `latest`. `docker run` también la descarga si no la tiene, pero además arranca un contenedor. **`docker images`** lista las imágenes que ya hay en local, y `download` y `get` no son comandos de Docker.",
      "learn": "dk-imagenes"
     },
     {
@@ -2242,7 +2242,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T09",
-     "explanation": "«firewall-cmd --zone=public --list-services» lista los servicios permitidos (https, ssh…) en esa zona de firewalld."
+     "explanation": "En **firewalld** (el cortafuegos de RHEL), **`firewall-cmd --zone=public --list-services`** lista los **servicios** permitidos en esa zona (https, ssh…). Para verlo todo de la zona: `--list-all`. `--get-active-zones` no admite un valor y solo dice qué zonas están activas en cada interfaz; `--list-ports` muestra los puertos abiertos uno a uno, pero no los servicios; e `iptables -L -n -t nat` muestra la tabla de **NAT**, no lo permitido por firewalld."
     },
     {
      "id": "tai2025A-S2-11",
@@ -2259,7 +2259,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«ip route get IP» indica qué ruta, interfaz y siguiente salto usaría el kernel para llegar a esa IP.",
+     "explanation": "**`ip route get IP`** pregunta al kernel **qué ruta usaría** para llegar a esa IP y responde con la **interfaz** de salida, el **siguiente salto** (*via*) y la IP de origen. `ip neigh` (y no `ip route neigh`) muestra la caché ARP; `ip net` y `ip route net` no existen.",
      "learn": "lx-sistema"
     },
     {
@@ -2277,7 +2277,7 @@
      "answer": "b",
      "topic": "redes",
      "tema": "B4T04",
-     "explanation": "«nc -vz host puerto» (netcat) prueba si un puerto TCP acepta conexiones sin enviar datos."
+     "explanation": "**`nc -vz host puerto`** (netcat) intenta abrir una conexión **TCP** y la cierra sin enviar datos (`-z`), con mensajes detallados (`-v`): dice si el puerto acepta conexiones, es decir, prueba la **capa 4**. `curl` intentaría hablar **HTTPS** con un servidor MySQL; `telnet` no admite la notación /udp; y `ping` usa **ICMP**, que no tiene puertos (su `-p` es un patrón de relleno)."
     },
     {
      "id": "tai2025A-S2-13",
@@ -2294,7 +2294,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "«ss -ltn» lista los sockets en escucha (l), TCP (t), en formato numérico (n).",
+     "explanation": "**`ss -ltn`** lista los sockets **en escucha** (`-l`), **TCP** (`-t`), con direcciones y puertos en formato **numérico** (`-n`); con `-u` añade los UDP y con `-p`, el proceso dueño. Es el sucesor de `netstat -ltn`. **`route -n`** muestra la tabla de rutas, **`arp -an`** la caché ARP y **`hostnamectl`** el nombre del equipo y datos del sistema.",
      "learn": "lx-sistema"
     },
     {
@@ -2312,7 +2312,7 @@
      "answer": "c",
      "topic": "seguridad",
      "tema": "B4T02",
-     "explanation": "Regla 3-2-1: 3 copias, en 2 soportes distintos y 1 fuera de la sede.",
+     "explanation": "Regla **3-2-1**: **3 copias** de los datos (el original y dos copias), en **2 soportes distintos** (para que un fallo del medio no se lleve las dos) y **1 copia fuera de la sede** (para sobrevivir a un incendio, una inundación o un ransomware). Cifrar las copias es buena práctica, y la nube es una forma de sacarlas fuera, pero ninguna de las dos cosas forma parte de la regla.",
      "intro": "En los servidores RHEL 8.8 se usa RAID por hardware y LVM para la gestión de volúmenes de datos. Para la gestión de copias de seguridad se usa el producto Veeam Backup y se sigue la política de copias 3-2-1, usando estrategias basadas en snapshots y backups. Los servidores RHEL deberán seguir las recomendaciones de seguridad del CCN-CERT."
     },
     {
@@ -2330,7 +2330,7 @@
      "answer": "b",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "tar -czf destino.tar.gz origen: c = crear, z = comprimir con gzip, f = nombre del fichero. -x es para extraer.",
+     "explanation": "**`tar -czf destino.tar.gz origen`**: **c** = crear el archivo, **z** = comprimirlo con **gzip**, **f** = el nombre del fichero, que va justo detrás. Para extraer se usa **x** (`tar -xzf`), que es lo que haría la a). `gzip` comprime un único fichero, no un directorio, y `zip` crea un .zip aunque le pongas otra extensión.",
      "learn": "lx-sistema"
     },
     {
@@ -2348,7 +2348,7 @@
      "answer": "d",
      "topic": "seguridad",
      "tema": "B4T05",
-     "explanation": "auditd es el demonio de auditoría de Linux: registra accesos y cambios según las reglas configuradas."
+     "explanation": "**auditd** es el demonio de **auditoría** de Linux: registra los accesos y cambios a ficheros, las llamadas al sistema y los inicios de sesión según **reglas** configuradas (con `auditctl` o en /etc/audit/rules.d), y los registros se consultan con **`ausearch`** y **`aureport`**. **journalctl** lee los logs de systemd, pero no audita según reglas; **top** muestra los procesos y su consumo; y «traceguardian» no existe."
     },
     {
      "id": "tai2025A-S2-17",
@@ -2365,7 +2365,7 @@
      "answer": "d",
      "topic": "redes",
      "tema": "B4T03",
-     "explanation": "IMAPS usa el puerto 993. IMAP sin cifrar va por el 143, POP3 por el 110 y POP3S por el 995."
+     "explanation": "**IMAPS** (IMAP sobre TLS) usa el puerto **993**. Los demás son de otros protocolos de correo: **143** es IMAP sin cifrar (o con STARTTLS), **110** es POP3 y **995** es POP3S. Truco: los dos protocolos de recibir con TLS empiezan por 99 (IMAPS 993 y POP3S 995)."
     },
     {
      "id": "tai2025A-S2-18",
@@ -2382,7 +2382,7 @@
      "answer": "a",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "Usuarios y grupos de dominio se gestionan con «Usuarios y equipos de Active Directory» (dsa.msc).",
+     "explanation": "En un controlador de dominio, los usuarios y los grupos **del dominio** (como un grupo global) se gestionan con **«Usuarios y equipos de Active Directory»** (**dsa.msc**). **lusrmgr.msc** gestiona usuarios y grupos **locales**, y un controlador de dominio no tiene (por eso la consola no funciona en un DC); **netplwiz** es el panel de cuentas de usuario de un equipo; y **certmgr.msc** gestiona certificados, no usuarios.",
      "learn": "win-ad"
     },
     {
@@ -2418,7 +2418,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T01",
-     "explanation": "Copy-Item -Path origen -Destination destino -Recurse copia de forma recursiva. El parámetro es -Recurse, no -Recursive.",
+     "explanation": "**`Copy-Item -Path origen -Destination destino -Recurse`** copia de forma **recursiva** (con subcarpetas). El cmdlet es **Copy-Item** (**Copy-Path** no existe) y el parámetro es **`-Recurse`**, no `-Recursive`. Path y Destination son además los dos primeros parámetros por posición, así que se pueden omitir sus nombres, pero `-Recursive` fallaría en cualquier caso.",
      "learn": "win-copiar"
     },
     {
@@ -2436,7 +2436,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B4T09",
-     "explanation": "Una rich rule de firewalld usa «source address=…» y «port port=… protocol=…»."
+     "explanation": "Una **rich rule** de firewalld sigue la sintaxis `rule family=\"ipv4\" source address=\"red\" port port=\"3306\" protocol=\"tcp\" accept`. Con **`--permanent`** la regla se guarda en la configuración y se aplica tras `firewall-cmd --reload`. La a) no dice `source` (así no limita el origen) y usa un atributo `number` que no existe; la b) y la c) usan `--permanent-direct`, que no es una opción, y unos atributos (`ip`, `protocol` sueltos) que no son de las rich rules."
     },
     {
      "id": "tai2025A-S2R2",
@@ -2453,7 +2453,7 @@
      "answer": "b",
      "topic": "seguridad",
      "tema": "B4T09",
-     "explanation": "net.ipv4.conf.all.rp_filter=1 activa el filtrado de ruta inversa, que descarta paquetes con origen falsificado."
+     "explanation": "**`net.ipv4.conf.all.rp_filter=1`** activa el **filtrado de ruta inversa** en modo estricto: el kernel comprueba que la respuesta a la IP de origen de cada paquete saldría por la **misma interfaz** por la que ha llegado, y si no, lo descarta, porque probablemente ese origen esté **falsificado** (*spoofing*). Activar **ip_forward** convierte el equipo en router; desactivar **tcp_syncookies** lo haría más vulnerable a las inundaciones SYN; y **accept_ra** acepta anuncios de router de **IPv6**, algo que no tiene que ver con el spoofing."
     },
     {
      "id": "tai2025A-S2R3",
@@ -2470,7 +2470,7 @@
      "answer": "d",
      "topic": "so",
      "tema": "B4T09",
-     "explanation": "netsh advfirewall firewall add rule name=… dir=in action=allow protocol=TCP localport=8443.",
+     "explanation": "La sintaxis del Firewall de Windows con netsh es **`netsh advfirewall firewall add rule name=\"…\" dir=in action=allow protocol=TCP localport=8443`**. El verbo es **`add rule`** (no `create` ni `set`, que modifica reglas existentes) y la acción es **`allow`** (también `block` o `bypass`), no `permit`. `netsh firewall` es el contexto antiguo de Windows XP, ya obsoleto. En PowerShell: `New-NetFirewallRule`.",
      "learn": "win-firewall"
     },
     {
@@ -2488,7 +2488,7 @@
      "answer": "c",
      "topic": "so",
      "tema": "B4T04",
-     "explanation": "«repadmin /replsummary» resume el estado de replicación entre controladores de dominio.",
+     "explanation": "**`repadmin /replsummary`** da un **resumen del estado de replicación** de Active Directory entre todos los controladores de dominio: errores, fallos y el mayor retraso. **`dcdiag`** hace un diagnóstico general del controlador (con `/q` solo muestra los errores), **`netdom query fsmo`** dice qué controladores tienen los roles de operaciones maestras y **`nltest /sc_verify`** comprueba el canal seguro con el dominio.",
      "learn": "win-replicacion"
     },
     {
