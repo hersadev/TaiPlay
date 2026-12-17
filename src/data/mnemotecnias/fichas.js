@@ -16,16 +16,19 @@ export default {
     '**Echar** al Gobierno cuesta más que **sostenerlo**: la moción de censura exige mayoría **absoluta**; la cuestión de confianza basta con la **simple**.',
     'Confianza = **simple**: para seguir donde ya estás basta con que haya más síes que noes. La absoluta se reserva para la censura.',
     'Decreto-ley: **30 días** para convalidarlo, «**un mes** de prueba». Si el Congreso no lo convalida en ese plazo, decae.',
+    'Presencia equilibrada = **40-60**: ningún sexo por debajo del **40 %** ni por encima del 60 %. Paridad no es 50 exacto, es esa horquilla.',
   ],
   B1T04: [
     'Prescripción de las faltas del TREBEP: **3 – 2 – 0,5**. Cuanto más grave, más tarda en olvidarse: muy graves 3 años, **graves 2**, leves 6 meses.',
     'En transparencia, **callar es decir que no**: el silencio en el derecho de acceso es **desestimatorio**. Al revés que la regla general del procedimiento.',
     'Agenda 2030: **17** objetivos y **169** metas. El 17 es el número de ODS; el 169 son las metas (y también los artículos de la Constitución, para que no te líe).',
+    'Los planes de Gobierno Abierto repiten el **10**: el IV y el V tienen **10 compromisos**. Las **218** son las iniciativas del V, no sus compromisos.',
   ],
   B1T05: [
     'Discapacidad: **33 %**, **un tercio**. A partir de ahí se reconoce la condición; el 65 % es otro umbral (más prestaciones), no el de entrada.',
     'Dependencia: **I moderada, II severa, III gran dependencia**. Cuanto más alto el número, más ayuda: el **III** es el «gran» final.',
     'Composición equilibrada: **60/40**. Ningún sexo pasa del **60 %** ni baja del **40 %**: no es un 50/50 exacto, deja un margen de 20 puntos.',
+    'A la víctima **no se le piden años**: la excedencia por violencia de género o sexual se da **sin tiempo mínimo** de servicios. Los 5 años son de la de interés particular.',
   ],
   B1T06: [
     'Mira la **primera letra**: **P**AdES = **P**DF, **C**AdES = **C**MS (binario), **X**AdES = **X**ML, **J**AdES = **J**SON.',
@@ -70,6 +73,7 @@ export default {
     'Linux es un **bloque**: **monolítico**, todo el núcleo en un único espacio, aunque cargue módulos. Micronúcleo sería un núcleo mínimo con servicios aparte.',
     '**Round Robin** = **por turnos**, como una ronda: cada proceso usa la CPU durante un **quantum** y pasa al final de la cola.',
     'Android = **Linux** en el bolsillo. XNU es el núcleo de macOS e iOS; Windows NT, el de Windows.',
+    'Windows 11 = **2-4-64** y **TPM 2**: 2 núcleos, 4 GB de RAM, 64 GB de disco (y 64 bits), más el chip TPM **2**.0 y UEFI con arranque seguro.',
   ],
   B2T05: [
     'Los niveles suben de uno en uno: READ UNCOMMITTED (lo permite todo) → READ COMMITTED (quita las **sucias**) → **REPEATABLE READ** (quita las **no repetibles**) → SERIALIZABLE (quita también las **fantasma**).',

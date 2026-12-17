@@ -425,6 +425,28 @@ Conceptos de la paginación que caen:
 4. **Espera circular**: A espera a B, B espera a C… y el último espera a A.
 
 ## Windows
+**Versiones y ciclo de vida**. Es el sistema más usado en los puestos de usuario de la Administración, y el examen pregunta por sus versiones actuales:
+- **Windows 10** dejó de tener soporte el **14 de octubre de 2025**: desde ese día Microsoft ya no da asistencia técnica, actualizaciones de software ni **actualizaciones de seguridad**. Quien necesite seguir usándolo puede suscribirse al programa de pago **ESU** (*Extended Security Updates*, actualizaciones de seguridad extendidas): las **organizaciones** pueden contratarlo por años, **hasta tres años** más, y los particulares tienen un programa propio más corto. Las ESU solo dan parches de seguridad, no funciones nuevas.
+- **Windows 11** recibe una **actualización de características al año** (en la segunda mitad del año; se nombran por año y semestre, como 24H2 o 25H2) y **parches de seguridad mensuales**, el **segundo martes de cada mes** (el llamado *Patch Tuesday*). Cada versión anual tiene soporte durante **24 meses** en las ediciones Home y Pro y **36 meses** en Enterprise y Education.
+- Hay dos **canales de servicio**: el **canal de disponibilidad general** (*General Availability Channel*), el normal, con la versión anual, y el **LTSC** (*Long-Term Servicing Channel*, canal de mantenimiento a largo plazo), pensado para equipos que no deben cambiar (un cajero, una máquina de un laboratorio, un puesto de control): no recibe funciones nuevas, solo seguridad, durante años. La versión actual es **Windows 11 Enterprise LTSC 2024**, con soporte hasta octubre de **2029**.
+
+**Requisitos mínimos de Windows 11**, una pregunta clásica porque son más exigentes que los de Windows 10:
+- Procesador de **64 bits** a **1 GHz o más** con **2 núcleos o más**.
+- **4 GB de RAM** y **64 GB** de almacenamiento.
+- Firmware **UEFI** compatible con **arranque seguro** (*Secure Boot*: el firmware solo arranca cargadores firmados, para impedir que un malware se cuele antes que el sistema).
+- **TPM 2.0** (*Trusted Platform Module*): un chip criptográfico que guarda claves de forma segura. Lo usan BitLocker y Windows Hello.
+- Gráfica compatible con **DirectX 12** (controlador WDDM 2.0) y pantalla de **720p** de más de 9 pulgadas.
+- La edición Home exige **conexión a Internet y cuenta de Microsoft** al instalarla.
+
+**Ediciones**. Las principales son **Home** (doméstica), **Pro** (pequeñas empresas y profesionales), **Enterprise** y **Education** (grandes organizaciones y centros educativos, por licencia por volumen), **Pro for Workstations** e **IoT Enterprise** (dispositivos dedicados). Lo que diferencia a Home de Pro y superiores: **BitLocker** (cifrado de disco), **Hyper-V** (máquinas virtuales), la **unión a un dominio de Active Directory** y el **editor de directivas de grupo** solo están en Pro o superior. El **modo S**, que solo deja instalar aplicaciones de la Microsoft Store, es de Home.
+
+**Seguridad y herramientas propias**:
+- **UAC** (*User Account Control*, control de cuentas de usuario): pide **confirmación o credenciales de administrador** antes de aplicar un cambio que lo requiera (instalar un programa, tocar la configuración del sistema). Así, aunque el usuario sea administrador, los programas se ejecutan con permisos normales hasta que alguien autoriza la elevación.
+- **WSL** (*Windows Subsystem for Linux*, subsistema de Windows para Linux): permite ejecutar distribuciones de Linux y sus comandos dentro de Windows sin una máquina virtual aparte. **WSL 2**, la versión predeterminada, usa un **núcleo Linux real** en una máquina virtual ligera gestionada por Windows (por eso admite Docker y systemd); **WSL 1** traducía las llamadas al sistema de Linux a las de Windows, sin núcleo propio.
+
+**Windows Server**. La versión más reciente es **Windows Server 2025** (disponible desde **noviembre de 2024**, con soporte estándar hasta 2029 y ampliado hasta 2034), en ediciones **Standard**, **Datacenter** (virtualización ilimitada), **Datacenter: Azure Edition** y **Essentials** (pequeñas empresas). Entre sus novedades: el **hotpatching** (aplicar parches de seguridad **sin reiniciar**, en servidores conectados a Azure Arc), **Credential Guard** activado por defecto, un nivel funcional nuevo de **Active Directory** y **SMB sobre QUIC** (compartir ficheros de forma segura por Internet sin VPN). **Windows Server 2019** terminó su soporte estándar en enero de 2024 (el ampliado llega a 2029), y **Windows Server 2016** termina el ampliado en **enero de 2027**.
+
+**Arquitectura y herramientas**:
 - Su núcleo es **NT**, de diseño **híbrido**.
 - Su sistema de ficheros es **NTFS**, que admite permisos por fichero, cifrado y ficheros muy grandes. En servidores también existe **ReFS** (*Resilient File System*), pensado para grandes volúmenes y para resistir la corrupción de datos.
 - El **Registro** es una base de datos jerárquica donde Windows y los programas guardan su **configuración**. Se organiza en **claves raíz**: **HKEY_LOCAL_MACHINE** (HKLM) guarda la configuración **de todo el equipo**; **HKEY_CURRENT_USER** (HKCU), la del **usuario que ha iniciado sesión**; **HKEY_USERS**, los perfiles de todos los usuarios cargados, y **HKEY_CLASSES_ROOT**, las asociaciones de tipos de fichero (qué programa abre cada extensión).
@@ -491,6 +513,12 @@ Las versiones de **macOS** llevan nombre de lugares de California; para ordenar 
         options: ['XNU', 'Windows NT', 'Linux', 'Minix'],
         answer: 2,
         why: 'Android usa el kernel de Linux.',
+      },
+      {
+        q: '¿Cuál de estos es un requisito mínimo de Windows 11 que no exigía Windows 10?',
+        options: ['2 GB de RAM', 'TPM 2.0 y firmware UEFI con arranque seguro', 'Un procesador de 32 bits', 'Un disco SSD de 512 GB'],
+        answer: 1,
+        why: 'Windows 11 pide TPM 2.0, UEFI con Secure Boot, CPU de 64 bits con 2 núcleos, 4 GB de RAM y 64 GB de almacenamiento.',
       },
     ],
   },

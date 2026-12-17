@@ -207,6 +207,8 @@ El Gobierno es el órgano que dirige la política del país y la Administración
 
 Lo forman, según el **art. 98.1**, el **Presidente**, los **Vicepresidentes** «en su caso» (si los hay, porque no son obligatorios), los **Ministros** y **los demás miembros que establezca la ley**. Ojo: los **Secretarios de Estado no son miembros del Gobierno**, aunque sean altos cargos.
 
+**Paridad en el Gobierno (art. 12.2 bis Ley 50/1997)**: desde la **Ley Orgánica 2/2024**, de 1 de agosto, de representación paritaria y presencia equilibrada de mujeres y hombres (en vigor el **22 de agosto de 2024**), en el nombramiento de los **Vicepresidentes y Ministros** «se garantizará el principio de **presencia equilibrada** de mujeres y hombres, de forma que cada uno de los sexos suponga **como mínimo el cuarenta por ciento** en su conjunto». Es el mismo concepto de presencia equilibrada que define la LO 3/2007 (ningún sexo por encima del 60 % ni por debajo del 40 %). Ojo: la regla se aplica a **vicepresidencias y ministerios en conjunto**, no al Presidente, que lo elige el Congreso. Antes de esta ley no había ninguna norma sobre la composición por sexos del Consejo de Ministros.
+
 **Requisitos (art. 11 Ley 50/1997)**: ser **español**, **mayor de edad**, disfrutar de los **derechos de sufragio activo y pasivo** y no estar inhabilitado para cargo público por sentencia firme. **No hace falta ser diputado ni senador.**
 
 **Suplencia del Presidente (art. 13.1 Ley 50/1997)**: en caso de vacante, ausencia o enfermedad, lo sustituyen los **Vicepresidentes por su orden de prelación** y, si no los hay, los **Ministros según el orden de precedencia de los ministerios**.
@@ -232,6 +234,8 @@ El Presidente del Gobierno no lo eligen directamente los ciudadanos, sino el Con
 El Gobierno cesa en estos casos: tras la celebración de **elecciones generales**, cuando **pierde la confianza parlamentaria** (porque pierde una cuestión de confianza o prospera una moción de censura) y por **dimisión o fallecimiento del Presidente**.
 
 El Gobierno cesante sigue **en funciones** hasta que toma posesión el nuevo, para que el país no quede sin gobierno. En esa situación limita su gestión al **despacho ordinario de los asuntos públicos**, es decir, al día a día, sin tomar decisiones de fondo salvo urgencia. En concreto, **no puede aprobar el proyecto de Presupuestos** ni **presentar proyectos de ley**, y el Presidente **no puede proponer la disolución** de las Cámaras ni **plantear la cuestión de confianza**.
+
+**Un caso real reciente**: el **Real Decreto 806/2026, de 5 de octubre** (BOE del 6), disolvió el Congreso y el Senado y convocó **elecciones generales para el 29 de noviembre de 2026**. Desde las elecciones, el Gobierno está en funciones hasta que tome posesión el nuevo. La disolución tiene otro efecto que conviene conocer: **caducan los asuntos que estaban en trámite** en las Cámaras disueltas (art. 207 del Reglamento del Congreso), entre ellos los proyectos y proposiciones de ley, que tendrán que presentarse de nuevo en la nueva legislatura. Las iniciativas legislativas populares son la excepción: no decaen. Así decayó, por ejemplo, el proyecto de ley orgánica sobre la gobernanza de la inteligencia artificial (ver B1T07).
 
 ## Relaciones con las Cortes
 El Gobierno responde **solidariamente** de su gestión política ante el **Congreso**: si cae el Presidente, cae todo el Gobierno. Los mecanismos son estos:
@@ -274,6 +278,12 @@ El Gobierno responde **solidariamente** de su gestión política ante el **Congr
         options: ['15 días', '30 días', '2 meses', '48 horas'],
         answer: 1,
         why: 'Art. 86.2 CE: en los 30 días siguientes a su promulgación.',
+      },
+      {
+        q: 'Según el art. 12.2 bis de la Ley 50/1997, añadido por la LO 2/2024, en el nombramiento de Vicepresidentes y Ministros cada sexo debe suponer en su conjunto…',
+        options: ['Como mínimo el 50 %', 'Como mínimo el 40 %', 'Como mínimo el 33 %', 'No hay ningún mínimo legal'],
+        answer: 1,
+        why: 'Presencia equilibrada: cada sexo, como mínimo el 40 % del conjunto de vicepresidencias y ministerios.',
       },
     ],
   },
@@ -354,6 +364,20 @@ El **gobierno abierto** va un paso más allá de la transparencia: además de pu
 
 El **IV Plan de Gobierno Abierto (2020-2024)**, aprobado en octubre de 2020 por el Foro de Gobierno Abierto, recoge **10 compromisos** agrupados en cuatro ejes: transparencia y rendición de cuentas, participación, integridad, y sensibilización y formación. Entre ellos están la **reforma del marco regulatorio** (la modificación de la Ley 19/2013), la **huella normativa** (un sistema para conocer qué influencias ha recibido una norma durante su elaboración) y la **protección de denunciantes** (la transposición de la Directiva (UE) 2019/1937, que acabó en la Ley 2/2023). La «participación de los jóvenes en políticas públicas» *no* es uno de sus compromisos: es la opción falsa que puso el examen.
 
+El plan vigente es ya el **V Plan de Gobierno Abierto de España (2025-2029)**. Lo aprobó el **pleno del Foro de Gobierno Abierto el 6 de octubre de 2025** y está en vigor **del 6 de octubre de 2025 al 6 de octubre de 2029**. Tiene **10 compromisos** que agrupan **218 iniciativas**: 123 de la Administración General del Estado (de 16 ministerios), 82 de las comunidades autónomas y 13 de las entidades locales, a través de la FEMP (Federación Española de Municipios y Provincias). Los **nueve primeros** compromisos recogen iniciativas de la AGE y el **décimo**, «Estado abierto», las de comunidades autónomas y entidades locales. Son estos:
+1. Participación y espacio cívico.
+2. Transparencia y acceso a la información (incluye un **nuevo Portal de la Transparencia**).
+3. Integridad y rendición de cuentas.
+4. Administración abierta.
+5. Gobernanza digital e inteligencia artificial.
+6. Cuentas claras y abiertas.
+7. Información veraz / ecosistema informativo.
+8. Difusión, formación y promoción del Gobierno Abierto.
+9. Observatorio de Gobierno Abierto.
+10. Estado abierto.
+
+Uno de sus compromisos era reforzar el propio Foro, y se cumplió en **mayo de 2026**: el Consejo de Ministros aprobó el **real decreto que crea y regula el Foro de Gobierno Abierto**, que hasta entonces se regía por una orden ministerial. El Foro está **adscrito a la Secretaría de Estado de Función Pública** y tiene una composición **paritaria** entre Administraciones y sociedad civil: **64 vocalías** en el pleno, **32** de las Administraciones públicas y **32** de la sociedad civil.
+
 ## Agenda 2030
 Es el plan de acción aprobado por la **Asamblea General de la ONU en septiembre de 2015** para acabar con la pobreza, proteger el planeta y asegurar la prosperidad. Se concreta en **17 Objetivos de Desarrollo Sostenible (ODS)**, desglosados en **169 metas** más concretas.
 
@@ -394,6 +418,12 @@ Los 17 ODS, por su número (a veces se pregunta cuál es el de un número dado):
         answer: 2,
         why: '17 objetivos con 169 metas.',
       },
+      {
+        q: '¿Cuántos compromisos tiene el V Plan de Gobierno Abierto de España (2025-2029)?',
+        options: ['4', '10', '17', '218'],
+        answer: 1,
+        why: '10 compromisos que agrupan 218 iniciativas; lo aprobó el Foro de Gobierno Abierto el 6 de octubre de 2025.',
+      },
     ],
   },
   {
@@ -411,6 +441,12 @@ La **Ley Orgánica 3/2007**, para la igualdad efectiva de mujeres y hombres, def
 - **Planes de igualdad**: conjunto ordenado de medidas para alcanzar la igualdad en una empresa. Son **obligatorios en las empresas de 50 o más trabajadores** (art. 45.2, en la redacción del **Real Decreto-ley 6/2019**; antes solo obligaban a las de **más de 250**).
 - **Composición equilibrada**: la presencia de mujeres y hombres en la que ningún sexo supera el **60 %** ni baja del **40 %** (disposición adicional primera).
 
+**Ley Orgánica 2/2024**, de 1 de agosto, de **representación paritaria y presencia equilibrada** de mujeres y hombres (en vigor el **22 de agosto de 2024**). Lleva ese 40-60 % de la LO 3/2007 a ámbitos donde antes no era obligatorio. Lo que más se pregunta:
+- **Listas electorales paritarias** (modifica el art. 44 bis de la LOREG): las candidaturas alternan mujeres y hombres, lo que se conoce como **listas cremallera**.
+- **Gobierno**: en el nombramiento de Vicepresidentes y Ministros, cada sexo debe suponer **como mínimo el 40 %** del conjunto (nuevo art. 12.2 bis de la Ley 50/1997; ver B1T03).
+- **Consejos de administración de las sociedades cotizadas**: al menos un **40 %** del sexo menos representado (art. 529 bis de la Ley de Sociedades de Capital).
+- También extiende la presencia equilibrada a órganos constitucionales y del sector público (Tribunal Constitucional, Consejo de Estado, Tribunal de Cuentas, CGPJ, y la Ley 40/2015).
+
 Artículos concretos que han caído en el examen:
 - El trato desfavorable por **embarazo o maternidad** es discriminación **directa** por razón de sexo (art. 8).
 - Las **represalias** contra quien reclama la igualdad también son **discriminación por razón de sexo** (art. 9). Es la llamada **garantía de indemnidad**: nadie puede ser perjudicado por defender sus derechos.
@@ -426,6 +462,18 @@ En **educación (art. 4)** fija un objetivo para cada etapa:
 - **ESO**: relacionarse de forma pacífica y conocer y valorar la igualdad de oportunidades.
 - **Bachillerato y FP**: desarrollar la capacidad de analizar y valorar críticamente las desigualdades.
 - **Universidades**: incluir la igualdad de género **de forma transversal** (en todas las disciplinas, no como asignatura aparte) en la docencia y la investigación.
+
+## Violencia sexual: LO 10/2022
+La **Ley Orgánica 10/2022**, de 6 de septiembre, de **garantía integral de la libertad sexual** (en vigor el **7 de octubre de 2022**), se conoce popularmente como ley del «solo sí es sí». Complementa a la LO 1/2004: aquella protege a las mujeres frente a la violencia de su pareja o expareja; esta, a **cualquier persona** frente a las violencias sexuales, la cometa quien la cometa.
+- **Objeto (art. 1)**: la garantía y protección integral del **derecho a la libertad sexual** y la **erradicación de todas las violencias sexuales**.
+- **Violencias sexuales (art. 3)**: **cualquier acto de naturaleza sexual no consentido** o que condicione el libre desarrollo de la vida sexual, en cualquier ámbito, **también el digital**. Incluye los delitos sexuales del Código Penal, la **mutilación genital femenina**, el **matrimonio forzado**, el **acoso con connotación sexual** y la **trata con fines de explotación sexual**; en el ámbito digital, la difusión de actos de violencia sexual, la **pornografía no consentida** y la **extorsión sexual**.
+- **Consentimiento**: la ley lo definió en el art. 178.1 del Código Penal, y la definición se mantuvo en la reforma de la LO 4/2023: «sólo se entenderá que hay consentimiento cuando se haya manifestado **libremente mediante actos** que, en atención a las circunstancias del caso, expresen de manera clara la voluntad de la persona».
+- **Centros de crisis 24 horas (art. 35)**: dan atención **psicológica, jurídica y social** a las víctimas, a sus familiares y a su entorno, con información telefónica y presencial **las 24 horas, todos los días del año**. Tienen la consideración de **servicios esenciales** (art. 33.4).
+
+Para las **funcionarias víctimas de violencia sexual** (art. 40 de la ley y cambios en el TREBEP), los mismos derechos que ya tenían las víctimas de violencia de género:
+- **Faltas de asistencia justificadas** y **reducción o reordenación de jornada** (art. 49 d TREBEP). Si la reducción es de **un tercio o menos**, conserva las **retribuciones íntegras**.
+- **Traslado** a otro puesto de su cuerpo o escala **sin que sea vacante de necesaria cobertura**, con la consideración de **traslado forzoso** (art. 82.1).
+- **Excedencia** por violencia de género o sexual (art. 89.1 d) **sin haber prestado un tiempo mínimo de servicios** ni plazo de permanencia (art. 89.5).
 
 ## Igualdad de trato y personas LGTBI
 - **Ley 15/2022**, integral para la igualdad de trato y la no discriminación: protege frente a la discriminación por cualquier motivo (origen racial o étnico, sexo, religión, discapacidad, edad, orientación sexual, enfermedad…) y en cualquier ámbito, público o privado. Crea la **Autoridad Independiente para la Igualdad de Trato y la No Discriminación**, una **entidad de derecho público del art. 109 de la Ley 40/2015** (es decir, una autoridad administrativa independiente), con personalidad jurídica propia y **plena independencia y autonomía funcional** (arts. 40 y 41).
@@ -484,6 +532,17 @@ El grado es **revisable** (art. 30): puede pedirlo el propio interesado o sus re
         options: ['50/50 exacto', 'Ningún sexo por encima del 60 % ni por debajo del 40 %', 'Al menos un 33 % de mujeres', 'Al menos un 25 % de cada sexo'],
         answer: 1,
         why: 'Disposición adicional primera de la LO 3/2007.',
+      },
+      {
+        q: 'Según la LO 10/2022, una funcionaria víctima de violencia sexual que pide la excedencia por esa causa…',
+        options: [
+          'Debe haber prestado al menos un año de servicios',
+          'No necesita haber prestado un tiempo mínimo de servicios',
+          'Debe haber prestado los cinco años inmediatamente anteriores',
+          'Solo puede pedirla si hay sentencia firme',
+        ],
+        answer: 1,
+        why: 'Art. 89.5 TREBEP: sin tiempo mínimo de servicios previos ni plazo de permanencia.',
       },
     ],
   },
@@ -697,7 +756,7 @@ Su enfoque se **basa en el riesgo**: cuanto más daño puede causar un uso de la
 ## Adaptación española
 - **AESIA**, la **Agencia Española de Supervisión de la Inteligencia Artificial**: es la autoridad española encargada de vigilar el cumplimiento del RIA. Tiene su sede en **A Coruña** y su Estatuto se aprobó por el **RD 729/2023**, de 22 de agosto.
 - **RD 817/2023**, de 8 de noviembre: crea un **entorno controlado de pruebas** (*sandbox*), un espacio supervisado en el que las empresas pueden probar sistemas de IA frente a los requisitos del RIA antes de lanzarlos.
-- El **proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA**, que debía fijar las autoridades y el régimen sancionador en España, lo aprobó el Consejo de Ministros el **26 de mayo de 2026**, pero **caducó** al disolverse las Cortes en **octubre de 2026** (los proyectos de ley que no se han aprobado decaen con la disolución). Hoy no hay ley española de IA: rige directamente el Reglamento europeo.`,
+- El **proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA**, que debía fijar las autoridades y el régimen sancionador en España, lo aprobó el Consejo de Ministros el **26 de mayo de 2026**, pero **caducó** al disolverse las Cortes en **octubre de 2026** (Real Decreto 806/2026, de 5 de octubre; los proyectos de ley que no se han aprobado decaen con la disolución). Hoy no hay ley española de IA: rige directamente el Reglamento europeo.`,
     quiz: [
       {
         q: '¿Qué principio exige que los datos sean adecuados, pertinentes y limitados a lo necesario?',
