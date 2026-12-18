@@ -598,6 +598,12 @@ Según dónde quede el documento respecto a la firma:
 - **Attached** (implícita): la firma contiene el documento dentro.
 - **Detached** (explícita o separada): la firma se guarda en un fichero aparte y el documento queda intacto.
 
+En **XAdES** se distinguen tres variantes, según dónde quede la firma: **detached** (despegada: la firma va en un fichero aparte y apunta al documento), **enveloping** (envolvente: el fichero de firma **contiene** el documento) y **enveloped** (envuelta: la firma va **dentro** del propio documento XML que se firma).
+
+Cuando firman varias personas, hay dos tipos de **firma múltiple**:
+- **Cofirma**: todos los firmantes están **al mismo nivel** y firman el mismo documento, así que **no importa el orden** en que lo hagan (dos personas que firman juntas un contrato).
+- **Contrafirma**: es una firma **en cascada**: cada firmante firma **la firma del anterior**, de modo que el orden sí importa (un superior que da el visto bueno a lo que firmó su subordinado).
+
 ## DNI (RD 255/2025)
 Desde el **2 de abril de 2025**, el DNI lo regula el **Real Decreto 255/2025**, que **deroga el RD 1553/2005**. Todos los españoles tienen derecho a obtenerlo, y es **obligatorio para los mayores de 14 años residentes en España** (art. 4.2). La nueva norma regula también el **DNI digital**, que se lleva en la app **MiDNI** y tiene la **misma eficacia** que el físico para identificarse. Solo se puede generar si el DNI físico está **vigente**.
 

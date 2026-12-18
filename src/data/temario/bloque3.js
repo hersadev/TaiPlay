@@ -226,6 +226,8 @@ SELECT nombre FROM Alumno WHERE dni LIKE '0%' ORDER BY nombre;
 - Los textos van entre **comillas simples** (\`'Ana'\`).
 - \`LIKE\` busca por patrones con **comodines**: **%** sustituye a **cualquier cadena** (incluso vacía) y **_** a **un solo carácter**. \`NOT LIKE '%.pdf'\` encuentra los valores que no terminan en «.pdf».
 
+**Los sublenguajes de SQL** (explicados en la ficha de SGBD, tema 5 del bloque II): el **DDL** (*Data Definition Language*) define las estructuras (\`CREATE\`, \`ALTER\`, \`DROP\`, \`TRUNCATE\`); el **DML** (*Data Manipulation Language*: de **manipulación**, no «Manager») trabaja con los datos (\`SELECT\`, \`INSERT\`, \`UPDATE\`, \`DELETE\`); el **DCL** da y quita permisos (\`GRANT\`, \`REVOKE\` y, en SQL Server, \`DENY\`), y el **TCL** controla las transacciones (\`COMMIT\`, \`ROLLBACK\`, \`SAVEPOINT\`). Algunos autores separan \`SELECT\` en un **DQL** (*Data Query Language*), pero en la clasificación clásica que sigue el examen **\`SELECT\` es DML**.
+
 **Tres formas de borrar** que se confunden mucho:
 - \`DROP TABLE\`: borra la **tabla entera**, estructura y datos. Es DDL.
 - \`TRUNCATE\`: **vacía todos los datos** pero deja la tabla. Es DDL y no admite WHERE.
