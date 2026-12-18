@@ -105,7 +105,8 @@ export function esquemaBloques(body) {
           marca: b.type === 'ol' && !it.nested ? `${n}.` : base + (it.nested ? 1 : 0) > 0 ? '–' : '•',
         });
       }
-    } else {
+    } else if (b.type !== 'figura') {
+      // Las figuras no van al esquema: el PDF solo lleva texto.
       cerrar();
       out.push(b.type === 'table' ? { type: 'table', head: b.head, rows: b.rows } : { type: 'code', text: b.text });
       seccion.push(b);

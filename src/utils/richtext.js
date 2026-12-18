@@ -5,8 +5,17 @@
 // trozos marcados en las posiciones impares.
 export const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g;
 
+// Una línea «!figura id» sola inserta un dibujo del catálogo (data/figuras.js).
+const FIGURA = /^!figura\s+([\w-]+)\s*$/;
+
+// Ids de las figuras que usa un texto, en orden.
+export const figurasDe = (text) => text.split('\n').flatMap((l) => l.trim().match(FIGURA)?.[1] ?? []);
+
+// El texto sin las líneas de figura: lo que se indexa para buscar.
+export const sinFiguras = (text) => text.split('\n').filter((l) => !FIGURA.test(l.trim())).join('\n');
+
 // Bloques: { type: 'h' | 'p' | 'code', text }, { type: 'ul' | 'ol', items:
-// [{ text, nested }] } y { type: 'table', head, rows }.
+// [{ text, nested }] }, { type: 'table', head, rows } y { type: 'figura', id }.
 export function blocks(text) {
   const out = [];
   const lines = text.split('\n');
@@ -28,6 +37,13 @@ export function blocks(text) {
       const code = [];
       for (i++; i < lines.length && !lines[i].trim().startsWith('```'); i++) code.push(lines[i]);
       out.push({ type: 'code', text: code.join('\n') });
+      continue;
+    }
+    const fig = line.trim().match(FIGURA);
+    if (fig) {
+      flushPara();
+      flushList();
+      out.push({ type: 'figura', id: fig[1] });
       continue;
     }
     if (line.trim().startsWith('|')) {

@@ -154,6 +154,8 @@ El **thin provisioning** (aprovisionamiento ligero) es un método de **virtualiz
 - **RAID 6**: como el 5, pero con doble paridad: **tolera 2 fallos**. Necesita al menos 4 discos y se pierde la capacidad de dos (con cinco de 4 TB, 12 TB útiles).
 - **RAID 10** (1+0): **combina espejo y reparto**: primero se hacen espejos y luego se reparte entre ellos. Rápido y tolerante a fallos, pero se aprovecha la mitad.
 
+!figura raid
+
 Un RAID **no es una copia de seguridad**: si se borra un fichero por error o lo cifra un ransomware, el cambio se aplica a todos los discos a la vez.
 
 **Ampliar un volumen sin parar el servicio**: si el sistema de ficheros está sobre **LVM** y hay espacio libre en el grupo de volúmenes, basta con **extender el volumen lógico** (\`lvextend\`) y después **ampliar en línea el sistema de ficheros** (\`xfs_growfs\` en XFS), sin desmontarlo, sin crear volúmenes nuevos ni añadir discos (el detalle está en el tema 1 de este bloque).
@@ -555,6 +557,8 @@ Por eso las webs que ofrecen descargas publican el **hash del fichero** junto al
 
 **Firma digital**: se calcula el **hash del documento** y se **cifra con la clave privada** del firmante. Cualquiera puede **verificarla con su clave pública**: si al descifrarla sale el mismo hash que el del documento, queda probado que lo firmó el titular de esa clave (**autenticidad**) y que no se ha modificado después (**integridad**). Ojo: la firma **no cifra el documento** y, por tanto, **no aporta confidencialidad**; lo que se cifra es solo el **resumen**. Si además se quiere que nadie lo lea, hay que cifrarlo aparte.
 
+!figura firma-digital
+
 Los **formatos** de firma avanzada (explicados en el tema 6 del bloque I) son **CAdES** (binario, para cualquier fichero), **XAdES** (en XML) y **PAdES** (*PDF Advanced Electronic Signatures*, la firma **incrustada en un PDF**). PAdES no tiene nada que ver con Microsoft Office.
 
 El **CCN-CERT**, en sus guías de configuración segura, solo autoriza métodos de **intercambio de claves** (*key exchange*) que ofrezcan una **fortaleza de seguridad de al menos 112 bits** (la que da, por ejemplo, RSA de 2048 bits).
@@ -809,6 +813,8 @@ El modelo **TCP/IP** es el que usa realmente internet. Es más simple y agrupa l
 - **Internet**: el protocolo **IP** (direccionamiento y encaminamiento), **ICMP** (mensajes de control y error; es el que usa \`ping\`) y **ARP** (obtiene la **dirección física**, la MAC, a partir de la **dirección lógica**, la IP, en la red local). **RARP** hacía lo contrario: obtener la IP a partir de la MAC.
 - **Transporte**: **TCP** y **UDP**.
 - **Aplicación**: equivale a las capas de sesión, presentación y aplicación.
+
+!figura osi-tcpip
 
 **TCP frente a UDP**:
 - **TCP** es **orientado a conexión**: antes de enviar datos, los dos extremos establecen la conexión con un ***handshake* de 3 pasos**: **SYN** (quiero conectar), **SYN-ACK** (de acuerdo) y **ACK** (confirmado). Es **fiable** y **orientado a flujo de bytes**: confirma la llegada de cada dato, retransmite lo que se pierde y lo entrega en orden. Se usa para la web, el correo o la transferencia de ficheros. La conexión se cierra con segmentos **FIN**.

@@ -77,7 +77,9 @@ Cada forma normal **incluye las anteriores**: lo que está en 3FN también está
 ## Modelado dimensional (Kimball)
 Es el diseño propio de los almacenes de datos para análisis (ver OLAP en el tema 6 del bloque II), propuesto por **Kimball**. No busca evitar la redundancia, sino que las consultas sean sencillas y rápidas:
 - Una **tabla de hechos** central guarda las **medidas** (importes, cantidades) y está rodeada de **tablas de dimensiones** (tiempo, territorio, producto). El dibujo forma una **estrella**. Si las dimensiones se normalizan en varias tablas, se obtiene un **copo de nieve**.
-- Una dimensión **outrigger** es la que cuelga de **otra dimensión**, no directamente de la tabla de hechos (por ejemplo, una dimensión «fecha de alta» enlazada desde la dimensión Cliente).`,
+- Una dimensión **outrigger** es la que cuelga de **otra dimensión**, no directamente de la tabla de hechos (por ejemplo, una dimensión «fecha de alta» enlazada desde la dimensión Cliente).
+
+!figura estrella`,
     quiz: [
       {
         q: 'En E/R, la elipse discontinua representa un atributo…',
@@ -242,6 +244,8 @@ SELECT nombre FROM Alumno WHERE dni LIKE '0%' ORDER BY nombre;
 - \`INNER JOIN\` devuelve **solo las filas que casan en ambas tablas**: los alumnos que tienen alguna matrícula.
 - \`LEFT JOIN\` devuelve **todas las filas de la tabla de la izquierda**, casen o no; donde no hay pareja, las columnas de la otra tabla salen a \`NULL\`. Así salen también los alumnos sin matrícula.
 - \`CROSS JOIN\` hace el **producto cartesiano**: cada fila de una tabla con cada fila de la otra.
+
+!figura joins
 
 **Combinar resultados**: \`UNION\` junta las filas de dos consultas y **quita los duplicados**; \`UNION ALL\` los **conserva** y por eso es más rápido. En los dos casos las consultas deben devolver el **mismo número de columnas**, con tipos compatibles. Dentro de una sola consulta, \`SELECT DISTINCT provincia\` **quita las filas repetidas** del resultado (cada provincia sale una vez).
 

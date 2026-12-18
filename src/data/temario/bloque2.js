@@ -26,6 +26,8 @@ Sus componentes son:
 
   El **ancho del bus de direcciones** marca cuánta memoria se puede direccionar: con **n** bits hay **2ⁿ** direcciones. Con **32 bits** son 2³² bytes = **4 GiB**; por eso un sistema de 32 bits no aprovecha más de 4 GiB de RAM.
 
+!figura von-neumann
+
 Otras dos piezas que se preguntan:
 - La **MMU** (*Memory Management Unit*, unidad de gestión de memoria) traduce las **direcciones virtuales** que usan los programas a **direcciones físicas** de la RAM.
 - El **DMA** (*Direct Memory Access*, acceso directo a memoria) permite que un periférico (un disco, una tarjeta de red) **mueva bloques de datos directamente a la memoria** sin que la CPU intervenga en cada palabra: la CPU solo inicia la transferencia y recibe una **interrupción** cuando termina.
@@ -71,6 +73,8 @@ Clasifica los ordenadores según cuántos **flujos de instrucciones** y cuántos
 registros → caché **L1 → L2 → L3** → memoria RAM → disco
 
 La **caché** es una memoria pequeña y muy rápida, situada entre la CPU y la RAM, que guarda copia de los datos que se usan más a menudo. La L1 es la más cercana al núcleo y la más rápida; la L3 suele ser compartida por todos los núcleos.
+
+!figura jerarquia-memoria
 
 **Tipos de memoria**:
 - **RAM** (*Random Access Memory*): se puede leer y escribir, y es **volátil**: pierde su contenido al apagar. Hay dos tecnologías:
@@ -285,10 +289,14 @@ En Java, el TAD suele ser una *interface* (por ejemplo, \`List\`, que solo decla
 
 **Listas enlazadas**: cada elemento (o **nodo**) guarda el dato y un **puntero** (una referencia) al siguiente. En las **simples** solo se puede avanzar; en las **dobles** cada nodo apunta también al anterior y se puede recorrer en los dos sentidos; en las **circulares** el último nodo apunta al primero.
 
+!figura listas-enlazadas
+
 **Pilas y colas**:
 - **Pila**: funciona en **LIFO** (*Last In, First Out*): el último en entrar es el primero en salir, como una pila de platos. Sus operaciones son **push** (apilar) y **pop** (desapilar). Se usa, por ejemplo, para el botón «deshacer» o para las llamadas a funciones.
 - **Cola**: funciona en **FIFO** (*First In, First Out*): el primero en entrar es el primero en salir, como la cola del supermercado. Se usa, por ejemplo, en la cola de impresión. Como todo TAD, se puede implementar tanto con una estructura **estática** (un array circular) como con una **dinámica** (una lista enlazada).
 - **Bicola** (*deque*): permite insertar y sacar elementos **por los dos extremos**.
+
+!figura pila-cola
 
 **Árboles**: estructuras jerárquicas con un nodo **raíz** del que cuelgan nodos **hijos**; los nodos sin hijos son las **hojas**.
 
@@ -305,6 +313,8 @@ Un árbol binario **lleno** con **h niveles** (contando la raíz como nivel 1) t
 
 Estos tres son recorridos **en profundidad** (DFS, *Depth-First Search*: se baja hasta el fondo de una rama antes de pasar a la siguiente). El recorrido **en anchura** (BFS, *Breadth-First Search*) visita los nodos **por niveles**, de arriba abajo. Las dos técnicas valen igual para grafos, y cada una se apoya en una estructura: la **anchura** guarda los nodos pendientes en una **cola** (FIFO), para visitar primero los más cercanos, y la **profundidad** usa una **pila** (o la recursión, que es una pila de llamadas).
 
+!figura arbol-recorridos
+
 **Grafos**: nodos (vértices) unidos por aristas, sin jerarquía; sirven para representar redes, mapas o relaciones. Si cada arista tiene un **peso** (una distancia, un coste), el grafo es ponderado, y hay algoritmos clásicos que conviene distinguir:
 - **Dijkstra**: calcula el **camino más corto desde un vértice origen a todos los demás**, con pesos no negativos. Es el que usan los navegadores GPS o el protocolo de encaminamiento OSPF.
 - **Floyd-Warshall**: el camino más corto **entre todos los pares** de vértices.
@@ -317,6 +327,8 @@ Estos tres son recorridos **en profundidad** (DFS, *Depth-First Search*: se baja
 - **O(n)**: lineal, proporcional al número de datos (recorrer una lista).
 - **O(n log n)**: el de los buenos algoritmos de ordenación.
 - **O(n²)**: cuadrático, crece muy rápido (dos bucles anidados).
+
+!figura complejidad
 
 **Algoritmos de ordenación**:
 - **Burbuja**, **selección** e **inserción**: sencillos, pero **O(n²)**.
@@ -336,6 +348,8 @@ Describe cómo se colocan los registros dentro de un fichero, lo que determina c
 - **Directa** o aleatoria (*hash*): una función calcula, a partir de la clave, la posición exacta del registro, así que se llega a él directamente. Es la misma idea de las **tablas hash** en memoria, que buscan en **O(1) de media**. Hay una **colisión** cuando **dos claves distintas dan la misma posición**; se resuelve por **encadenamiento** (cada posición guarda una lista) o por **direccionamiento abierto** (se busca otra posición libre).
 - **Indexada**: un **índice** aparte guarda cada clave con la posición de su registro, como el índice de un libro.
 - **Secuencial indexada**: los registros están **ordenados por la clave** y además hay un índice que lleva al bloque de cada clave, de modo que admite tanto el acceso **secuencial** como el **directo**. Los registros nuevos que no caben en su sitio van a una **zona de desbordamiento**. El ejemplo clásico es el método **ISAM** de IBM.
+
+!figura hash-colision
 
 ## Formatos
 **Imagen**. La primera distinción es entre compresión **con pérdida** (se descarta información que el ojo apenas nota, y el fichero ocupa mucho menos) y **sin pérdida** (se puede recuperar la imagen exacta):
@@ -399,6 +413,8 @@ Según cuánto hace el kernel por sí mismo, hay tres diseños:
 - Un **proceso** es un **programa en ejecución**, con su propia memoria y recursos. Pasa por varios **estados**: **nuevo** (se está creando), **listo** (esperando su turno de CPU), **en ejecución**, **bloqueado** (esperando algo, como una lectura de disco) y **terminado**. Toda la información de cada proceso la guarda el sistema en una estructura de datos llamada **bloque de control de proceso** (**PCB**, *Process Control Block*): su identificador, su estado, el contador de programa y los registros, la memoria asignada y los ficheros abiertos. Gracias al PCB se puede parar un proceso y reanudarlo después justo donde iba.
 
   Las transiciones que se preguntan: un proceso que espera una **operación de entrada/salida** está **bloqueado** (no podría avanzar aunque le dieran la CPU); cuando la E/S termina pasa a **listo**, a la cola de los que esperan turno, y de ahí el planificador lo lleva a **ejecución**.
+!figura estados-proceso
+
 - Un **hilo** (*thread*) es una unidad de ejecución **dentro de un proceso** que **comparte su memoria** con los demás hilos del mismo proceso. Por eso crear hilos es más ligero que crear procesos, pero hay que coordinarlos para que no se pisen los datos.
 
 **Planificación de la CPU**: el planificador decide qué proceso listo usa la CPU en cada momento. Los algoritmos clásicos son:

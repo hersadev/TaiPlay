@@ -6,6 +6,7 @@ import { useLecciones } from '../hooks/useLecciones';
 import { topicLabel } from '../data/topics';
 import { href } from '../hooks/useRoute';
 import { crearIndice, buscar, resaltar } from '../engine/buscar.js';
+import { sinFiguras } from '../utils/richtext.js';
 import QuestionCard from '../components/quiz/QuestionCard';
 
 // Buscador global (#/buscar?q=…): preguntas, fichas del temario y lecciones a
@@ -20,7 +21,7 @@ const FICHAS = TEMAS.map((t) => ({
   title: t.short,
   fields: [
     [t.title, 2],
-    [t.body, 1],
+    [sinFiguras(t.body), 1],
   ],
   href: href(`temario/${t.id}`),
   meta: `Bloque ${t.roman} · Tema ${t.n}`,
@@ -33,7 +34,7 @@ const docsLecciones = (lecciones) =>
     title: l.title,
     fields: [
       [l.summary, 2],
-      [l.body, 1],
+      [sinFiguras(l.body), 1],
     ],
     href: href(`aprende/${l.trackId}/${l.id}`),
     meta: trackTitle[l.trackId],

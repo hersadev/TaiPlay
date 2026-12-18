@@ -2,7 +2,7 @@
 //   párrafos separados por línea en blanco, «## » subtítulo, «- » lista,
 //   «1. » lista numerada, tablas «| a | b |» (la segunda fila |---| separa
 //   la cabecera), ``` bloque de código ```, y en línea `código`, **negrita**
-//   y *cursiva*.
+//   y *cursiva*. Una línea «!figura id» sola pone un dibujo (data/figuras.js).
 //   Las siglas del glosario (data/siglas.js) se pueden pulsar para ver qué
 //   significan, salvo dentro del código o con siglas={false}: en los
 //   enunciados de las preguntas, donde la explicación podría dar la respuesta.
@@ -10,6 +10,7 @@
 import { Fragment } from 'react';
 import { partirSiglas } from '../../data/siglas';
 import Sigla from './Sigla';
+import Figura from '../figuras/Figura';
 import { blocks, INLINE } from '../../utils/richtext.js';
 
 function texto(p, key, siglas) {
@@ -50,6 +51,7 @@ export default function RichText({ text, className = '', siglas = true }) {
     <div className={`space-y-3 break-words leading-relaxed text-gray-200 ${className}`}>
       {blocks(text).map((b, i) => {
         if (b.type === 'h') return <h3 key={i} className="pt-2 text-base font-semibold text-yellow-400">{b.text}</h3>;
+        if (b.type === 'figura') return <Figura key={i} id={b.id} />;
         if (b.type === 'code')
           return (
             <pre key={i} className="overflow-x-auto rounded-md bg-gray-950 p-3 font-mono text-sm leading-snug text-green-300">
