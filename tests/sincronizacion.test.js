@@ -67,6 +67,10 @@ test('fusionar no pierde lo hecho en ninguno de los dos dispositivos', () => {
   assert.deepEqual(f.state.days, ['2026-12-01', '2026-12-02', '2026-12-03']);
   assert.equal(f.state.cards.t1.box, 2, 'la tarjeta más repasada');
   assert.equal(f.state.road.cleared, 2);
+  // Una vuelta más pesa más que ir más adelantado en la vuelta actual.
+  const otraVuelta = copia({ road: { cleared: 0, fails: {}, vueltas: 1 } }, 3000);
+  assert.deepEqual(fusionar(movil, otraVuelta).state.road, { cleared: 0, fails: {}, vueltas: 1 });
+  assert.deepEqual(fusionar(otraVuelta, movil).state.road, { cleared: 0, fails: {}, vueltas: 1 });
   assert.deepEqual(f.state.guia, { examen: true, supuesto: 'sistemas' });
   assert.equal(f.state.settings.nombre, 'Ana');
   assert.equal(f.state.welcomed, true);

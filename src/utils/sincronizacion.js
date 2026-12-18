@@ -63,10 +63,12 @@ function tarjeta(a, b) {
   return String(b?.due ?? '') > String(a?.due ?? '') ? b : a;
 }
 
-// Road: el que va más avanzado; si van igual, los fallos más altos de cada tramo.
+// Road: el que va más avanzado (primero las vueltas completadas y luego el
+// tramo); si van igual, los fallos más altos de cada tramo.
 function road(a, b) {
   if (!esObjeto(a)) return b;
   if (!esObjeto(b)) return a;
+  if ((a.vueltas ?? 0) !== (b.vueltas ?? 0)) return (a.vueltas ?? 0) > (b.vueltas ?? 0) ? a : b;
   if ((a.cleared ?? 0) !== (b.cleared ?? 0)) return (a.cleared ?? 0) > (b.cleared ?? 0) ? a : b;
   return { ...a, fails: porClave(a.fails, b.fails, (x, y) => Math.max(x ?? 0, y ?? 0)) };
 }

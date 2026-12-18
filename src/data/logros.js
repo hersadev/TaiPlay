@@ -9,7 +9,7 @@
 import { TRACKS } from '../lessons/index.js';
 import { TEMAS, BLOQUES } from './temario/index.js';
 import { today } from '../utils/dates.js';
-import { buildRoad, cleanStreak, passedAfterFails, stageCleared } from '../engine/road.js';
+import { buildRoad, cleanStreak, passedAfterFails, stageCleared, lapsCompleted } from '../engine/road.js';
 import { inRepaso } from '../engine/repaso/falladas.js';
 import { examAnswers, answered, correct, xpOf, LEVELS, levelOf } from './niveles.js';
 
@@ -68,8 +68,14 @@ const roadOf = (ctx) => {
   if (!roadCache.has(ctx.questions)) roadCache.set(ctx.questions, buildRoad(ctx.questions));
   return roadCache.get(ctx.questions);
 };
-const roadCleared = (ctx) => ctx.road?.cleared ?? 0;
-const locoCleared = (ctx) => ctx.roadLoco?.cleared ?? 0;
+// Quien ya ha dado una vuelta entera cuenta como si tuviera todos los tramos
+// superados: al reiniciar el camino no se pierde lo conseguido.
+const clearedOf = (road, ctx) => ((road?.vueltas ?? 0) > 0 ? roadOf(ctx).length : road?.cleared ?? 0);
+const roadCleared = (ctx) => clearedOf(ctx.road, ctx);
+const locoCleared = (ctx) => clearedOf(ctx.roadLoco, ctx);
+const jefeVencido = (road, ctx, n) => (road?.vueltas ?? 0) > 0 || stageCleared(road, roadOf(ctx), `B${n}-jefe`);
+const segurasCompletas = (ctx) => lapsCompleted(ctx.road, roadOf(ctx));
+const locasCompletas = (ctx) => lapsCompleted(ctx.roadLoco, roadOf(ctx));
 
 const counter = (fn, target) => ({ check: (ctx) => fn(ctx) >= target, progress: (ctx) => [Math.min(fn(ctx), target), target] });
 const fromProgress = (progress) => ({ check: (ctx) => { const [a, b] = progress(ctx); return b > 0 && a >= b; }, progress });
@@ -178,7 +184,7 @@ export const LOGROS = [
     icon: ['🏰', '🗿', '🐉', '👾'][n - 1],
     name: `Jefe del bloque ${['I', 'II', 'III', 'IV'][n - 1]}`,
     desc: `Vence al jefe del bloque ${['I', 'II', 'III', 'IV'][n - 1]} en el Road.`,
-    check: (c) => stageCleared(c.road, roadOf(c), `B${n}-jefe`),
+    check: (c) => jefeVencido(c.road, c, n),
   })),
   { id: 'road-mitad', cat: 'road', icon: '⛰️', name: 'Media montaña', desc: 'Llega a la mitad del Road.', ...fromProgress((c) => {
       const half = Math.ceil(roadOf(c).length / 2);
@@ -188,9 +194,14 @@ export const LOGROS = [
   { id: 'road-limpio', cat: 'road', icon: '✨', name: 'Sin tropiezos', desc: 'Supera 3 tramos seguidos del Road a la primera.', ...counter((c) => cleanStreak(c.road, roadOf(c)), 3) },
   { id: 'road-limpio-10', cat: 'road', icon: '💎', name: 'Pulso de cirujano', desc: 'Supera 10 tramos seguidos del Road a la primera.', ...counter((c) => cleanStreak(c.road, roadOf(c)), 10) },
   { id: 'loco-1', cat: 'road', icon: '🎲', name: 'Tirada alocada', desc: 'Supera un tramo del camino alocado: 10 preguntas seguidas de cualquier tema.', ...counter(locoCleared, 1) },
-  { id: 'loco-jefe', cat: 'road', icon: '🃏', name: 'Comodín', desc: 'Vence a un jefe de bloque en el camino alocado.', check: (c) => [1, 2, 3, 4].some((n) => stageCleared(c.roadLoco, roadOf(c), `B${n}-jefe`)) },
+  { id: 'loco-jefe', cat: 'road', icon: '🃏', name: 'Comodín', desc: 'Vence a un jefe de bloque en el camino alocado.', check: (c) => [1, 2, 3, 4].some((n) => jefeVencido(c.roadLoco, c, n)) },
   { id: 'loco-meta', cat: 'road', icon: '🌀', name: 'Caos dominado', desc: 'Completa el camino alocado entero.', ...fromProgress((c) => [locoCleared(c), roadOf(c).length]) },
   { id: 'road-perseverante', cat: 'road', icon: '🧗', name: 'Perseverante', desc: 'Supera un tramo del Road que habías fallado 3 veces o más.', check: (c) => passedAfterFails(c.road, roadOf(c), 3) },
+  // Vueltas: al completar un camino se puede reiniciar y recorrerlo otra vez.
+  { id: 'vuelta-reinicio', cat: 'road', icon: '🔁', name: 'Otra vuelta', desc: 'Completa un camino del Road y vuelve a empezarlo desde el principio.', check: (c) => (c.road?.vueltas ?? 0) + (c.roadLoco?.vueltas ?? 0) >= 1 },
+  { id: 'vuelta-seguro-2', cat: 'road', icon: '🥈', name: 'Segunda vuelta', desc: 'Completa el camino seguro por segunda vez.', ...counter(segurasCompletas, 2) },
+  { id: 'vuelta-loco-2', cat: 'road', icon: '🌪️', name: 'Caos al cuadrado', desc: 'Completa el camino alocado por segunda vez.', ...counter(locasCompletas, 2) },
+  { id: 'vuelta-leyenda', cat: 'road', icon: '👑', name: 'Leyenda del Road', desc: 'Completa tres veces cada camino, el seguro y el alocado.', ...counter((c) => Math.min(segurasCompletas(c), locasCompletas(c)), 3) },
 
   { id: 'dias-3', cat: 'constancia', icon: '📅', name: 'Tres en raya', desc: 'Estudia 3 días seguidos.', ...counter((c) => dayStreak(c.days), 3) },
   { id: 'dias-7', cat: 'constancia', icon: '🗓️', name: 'Semana completa', desc: 'Estudia 7 días seguidos.', ...counter((c) => dayStreak(c.days), 7) },

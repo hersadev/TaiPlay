@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildRoad, alocadoRoad, drawRun, passStage, failStage, cleanStreak, passedAfterFails, stageCleared, EMPTY_ROAD, RUN, MIN_POOL } from '../src/engine/road.js';
+import { buildRoad, alocadoRoad, drawRun, passStage, failStage, cleanStreak, passedAfterFails, stageCleared, restartRoad, lapsCompleted, EMPTY_ROAD, RUN, MIN_POOL } from '../src/engine/road.js';
 import { LOGROS, newlyEarned } from '../src/data/logros.js';
 import { seeded } from '../src/engine/drills/random.js';
 import { MNEMOTECNIAS } from '../src/data/mnemotecnias/index.js';
@@ -28,6 +28,10 @@ test('el camino recorre los 4 bloques en orden y acaba en la meta', () => {
   // Solo preguntas de la primera parte con respuesta oficial.
   const byId = new Map(ALL.map((q) => [q.id, q]));
   assert.ok(STAGES.every((s) => s.pool.every((id) => byId.get(id).partId === 'primera' && byId.get(id).answer)));
+  // Ni las que la norma de hoy ya no respalda (como en el simulacro mezclado).
+  const desfasadas = ALL.filter((q) => q.partId === 'primera' && q.vigencia?.cambia).map((q) => q.id);
+  assert.ok(desfasadas.length > 0, 'hay al menos una pregunta con la norma cambiada');
+  assert.ok(STAGES.every((s) => desfasadas.every((id) => !s.pool.includes(id))));
 });
 
 test('cada tirada son 10 preguntas distintas del tramo, primero las no respondidas', () => {
@@ -69,7 +73,8 @@ test('logros del Road', () => {
   assert.ok(!got.includes('road-jefe-2') && !got.includes('road-meta') && !got.includes('road-perseverante'));
   ctx.road = { cleared: STAGES.length, fails: { [STAGES[2].id]: 4 } };
   const all = newlyEarned(ctx, {});
-  for (const l of LOGROS.filter((x) => x.cat === 'road' && !x.id.startsWith('loco-'))) assert.ok(all.includes(l.id), l.id);
+  for (const l of LOGROS.filter((x) => x.cat === 'road' && !x.id.startsWith('loco-') && !x.id.startsWith('vuelta-'))) assert.ok(all.includes(l.id), l.id);
+  assert.ok(!all.some((id) => id.startsWith('vuelta-')), 'completar no es dar otra vuelta');
   assert.ok(!all.some((id) => id.startsWith('loco-')), 'el camino seguro no da los logros del alocado');
   assert.deepEqual(LOGROS.find((l) => l.id === 'road-meta').progress(ctx), [STAGES.length, STAGES.length]);
 });
@@ -93,6 +98,37 @@ test('camino alocado: mismos tramos, preguntas de todo el temario y avance propi
   assert.ok(!got.includes('loco-meta') && !got.includes('road-1'), 'el alocado no da los logros del seguro');
   ctx.roadLoco = { cleared: STAGES.length, fails: {} };
   assert.ok(newlyEarned(ctx, {}).includes('loco-meta'));
+});
+
+test('al llegar a la meta se puede empezar otra vuelta sin perder los logros', () => {
+  const mitad = { cleared: 5, fails: { [STAGES[0].id]: 2 } };
+  assert.equal(restartRoad(mitad, STAGES), mitad, 'antes de la meta no se reinicia');
+  assert.equal(lapsCompleted(mitad, STAGES), 0);
+  let road = { cleared: STAGES.length, fails: { [STAGES[0].id]: 2 } };
+  assert.equal(lapsCompleted(road, STAGES), 1);
+  road = restartRoad(road, STAGES);
+  assert.deepEqual(road, { cleared: 0, fails: {}, vueltas: 1 });
+  assert.equal(lapsCompleted(road, STAGES), 1);
+  road = failStage(road, STAGES, STAGES[0].id);
+  road = passStage(road, STAGES, STAGES[0].id);
+  assert.deepEqual(road, { cleared: 1, fails: { [STAGES[0].id]: 1 }, vueltas: 1 }, 'la vuelta se conserva al avanzar');
+
+  const ctx = { lessons: {}, answers: {}, attempts: [], streak: { current: 0, best: 0 }, days: [], questions: ALL, road, roadLoco: EMPTY_ROAD };
+  const got = newlyEarned(ctx, {});
+  // Con la vuelta dada, lo de la primera vuelta sigue contando.
+  for (const id of ['vuelta-reinicio', 'road-meta', 'road-jefe-4', 'road-mitad']) assert.ok(got.includes(id), id);
+  assert.deepEqual(LOGROS.find((l) => l.id === 'road-meta').progress(ctx), [STAGES.length, STAGES.length]);
+  assert.ok(!got.includes('vuelta-seguro-2') && !got.some((id) => id.startsWith('loco-')));
+  ctx.road = { cleared: STAGES.length, fails: {}, vueltas: 1 };
+  assert.ok(newlyEarned(ctx, {}).includes('vuelta-seguro-2'));
+  ctx.roadLoco = { cleared: STAGES.length, fails: {}, vueltas: 1 };
+  const dos = newlyEarned(ctx, {});
+  for (const id of ['vuelta-loco-2', 'loco-meta', 'loco-jefe']) assert.ok(dos.includes(id), id);
+  assert.ok(!dos.includes('vuelta-leyenda'));
+  assert.deepEqual(LOGROS.find((l) => l.id === 'vuelta-leyenda').progress(ctx), [2, 3]);
+  ctx.road = { cleared: STAGES.length, fails: {}, vueltas: 2 };
+  ctx.roadLoco = { cleared: 3, fails: {}, vueltas: 3 };
+  assert.ok(newlyEarned(ctx, {}).includes('vuelta-leyenda'));
 });
 
 test('cada pregunta del Road tiene su regla mnemotécnica para cuando se falla', () => {

@@ -794,6 +794,27 @@ async function pasada(cdp, base, modo, pantalla) {
           const error = (await p.llamar(pulsar, '^Empezar el tramo')) ? await p.llamar(fallarRoad) : 'no se puede empezar el tramo';
           if (error) fallo('road', error);
           else await revisar('road (tirada perdida)');
+          // Con el camino completado se puede empezar otra vuelta.
+          await p.evaluar(`(() => {
+            const guardado = JSON.parse(localStorage.getItem('taiplay:progress'));
+            guardado.state.road = { cleared: 99, fails: {} };
+            localStorage.setItem('taiplay:progress', JSON.stringify(guardado));
+          })()`);
+          await p.recargar();
+          if (await ir('road')) {
+            await revisar('road (completado)');
+            await p.evaluar(`window.confirm = () => true`);
+            if (!(await p.llamar(pulsar, 'Empezar otra vuelta'))) fallo('road', 'al completarlo no sale el botón de otra vuelta');
+            else {
+              await new Promise((r) => setTimeout(r, 100));
+              const r = await p.evaluar(`(() => {
+                const road = JSON.parse(localStorage.getItem('taiplay:progress')).state.road;
+                return road.cleared === 0 && road.vueltas === 1 && document.body.textContent.includes('Vuelta 2');
+              })()`);
+              if (!r) fallo('road', 'otra vuelta no vuelve al primer tramo ni apunta la vuelta');
+              else await revisar('road (segunda vuelta)');
+            }
+          }
         }
         if (!RUTAS) await recorrer('supuestos', '#/supuestos/');
       }

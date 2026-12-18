@@ -7,14 +7,16 @@
 // la meta son unos tramos finales con preguntas de todo el programa.
 //
 // Solo entran preguntas de la primera parte (las de los supuestos dependen
-// de su enunciado) con respuesta oficial.
+// de su enunciado) con respuesta oficial que la norma de hoy siga
+// respaldando (sin vigencia.cambia), como en el simulacro mezclado: el Road
+// obliga a acertar seguido y no debe premiar una respuesta ya desfasada.
 
 export const RUN = 10;
 export const MIN_POOL = 25;
 export const FINAL_STAGES = 3;
 const ROMAN = ['I', 'II', 'III', 'IV'];
 
-const usable = (q) => q.partId === 'primera' && q.answer && !q.annulled && /^B[1-4]T\d\d$/.test(q.tema ?? '');
+const usable = (q) => q.partId === 'primera' && q.answer && !q.annulled && !q.vigencia?.cambia && /^B[1-4]T\d\d$/.test(q.tema ?? '');
 
 // Tramos del camino, en orden. Cada uno: { id, kind, bloque, title, subtitle, pool: [ids] }.
 export function buildRoad(questions) {
@@ -104,9 +106,23 @@ export function drawRun(stage, questions, answers = {}, rng = Math.random) {
 }
 
 // Estado guardado: road = { cleared: nº de tramos superados, fails: { [id]: tiradas
-// falladas antes de superarlo } }. Se avanza de uno en uno: solo cuenta el
+// falladas antes de superarlo }, vueltas: veces que se ha completado y
+// reiniciado (si falta, 0) }. Se avanza de uno en uno: solo cuenta el
 // tramo actual (repetir uno ya superado no cambia nada).
 export const EMPTY_ROAD = { cleared: 0, fails: {} };
+
+export const roadDone = (road, stages) => stages.length > 0 && (road?.cleared ?? 0) >= stages.length;
+
+// Al llegar a la meta se puede volver a empezar: el avance y los fallos se
+// ponen a cero y se apunta la vuelta. Antes de la meta no hace nada.
+export function restartRoad(road, stages) {
+  const r = road ?? EMPTY_ROAD;
+  return roadDone(r, stages) ? { cleared: 0, fails: {}, vueltas: (r.vueltas ?? 0) + 1 } : r;
+}
+
+// Veces que se ha completado el camino entero: las vueltas ya reiniciadas
+// más la actual si está terminada.
+export const lapsCompleted = (road, stages) => (road?.vueltas ?? 0) + (roadDone(road, stages) ? 1 : 0);
 
 export function passStage(road, stages, id) {
   const r = road ?? EMPTY_ROAD;

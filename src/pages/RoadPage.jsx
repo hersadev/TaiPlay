@@ -7,7 +7,7 @@ import QuestionCard from '../components/quiz/QuestionCard';
 import KeyHints from '../components/ui/KeyHints';
 import { precargarMnemotecnias } from '../hooks/useMnemotecnia';
 import { useKeys } from '../hooks/useKeys';
-import { buildRoad, alocadoRoad, drawRun, PATHS, RUN, EMPTY_ROAD } from '../engine/road.js';
+import { buildRoad, alocadoRoad, drawRun, PATHS, RUN, EMPTY_ROAD, lapsCompleted } from '../engine/road.js';
 
 const SEGURO = buildRoad(ALL_QUESTIONS);
 const STAGES_BY_PATH = { seguro: SEGURO, alocado: alocadoRoad(SEGURO) };
@@ -25,6 +25,7 @@ export default function RoadPage({ params }) {
   const path = PATHS[mode];
   const STAGES = STAGES_BY_PATH[mode];
   const road = useProgress((s) => s[path.key]) ?? EMPTY_ROAD;
+  const roadRestart = useProgress((s) => s.roadRestart);
   const [run, setRun] = useState(null);
   const cleared = Math.min(road.cleared, STAGES.length);
   const current = STAGES[cleared] ?? null;
@@ -84,7 +85,10 @@ export default function RoadPage({ params }) {
           <p className="text-sm text-gray-400">
             Tramo {Math.min(cleared + 1, STAGES.length)} de {STAGES.length}
           </p>
-          <p className="font-mono text-sm text-gray-300">{Math.round((cleared / STAGES.length) * 100)} %</p>
+          <p className="font-mono text-sm text-gray-300">
+            {road.vueltas ? <span className="mr-2 text-gray-500">Vuelta {road.vueltas + 1}</span> : null}
+            {Math.round((cleared / STAGES.length) * 100)} %
+          </p>
         </div>
         <div className="mt-2 h-2 rounded-full bg-gray-800" role="progressbar" aria-valuemin={0} aria-valuemax={STAGES.length} aria-valuenow={cleared}>
           <div className="h-2 rounded-full bg-yellow-400" style={{ width: `${(cleared / STAGES.length) * 100}%`, minWidth: cleared ? '8px' : 0 }} />
@@ -103,7 +107,27 @@ export default function RoadPage({ params }) {
             </button>
           </div>
         ) : (
-          <p className="mt-4 text-lg font-semibold text-yellow-300">🏁 ¡Has completado el Road! Puedes repetir cualquier tramo para repasar.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-lg font-semibold text-yellow-300">
+                🏁 ¡Has completado el {mode === 'alocado' ? 'camino alocado' : 'Road'}
+                {lapsCompleted(road, STAGES) > 1 ? ` por ${ordinal(lapsCompleted(road, STAGES))} vez` : ''}!
+              </p>
+              <p className="text-sm text-gray-400">
+                Puedes repetir cualquier tramo para repasar o empezar otra vuelta desde el primero: te saldrán antes las preguntas que aún no
+                has visto, y conservas tus logros.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('¿Empezar otra vuelta? El camino vuelve al primer tramo; tus logros y tus respuestas se conservan.')) roadRestart(STAGES, path.key);
+              }}
+              className="rounded-lg bg-yellow-400 px-5 py-2.5 font-semibold text-gray-950 hover:bg-yellow-300"
+            >
+              🔁 Empezar otra vuelta
+            </button>
+          </div>
         )}
       </section>
 
@@ -131,6 +155,9 @@ export default function RoadPage({ params }) {
     </div>
   );
 }
+
+const ORDINALES = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima'];
+const ordinal = (n) => ORDINALES[n - 1] ?? `${n}.ª`;
 
 function StageNode({ stage, n, state, fails, onPlay }) {
   const icon = state === 'done' ? '✓' : state === 'locked' ? '🔒' : stage.kind === 'jefe' ? '⚔' : stage.kind === 'meta' ? '🏁' : n;
@@ -219,7 +246,7 @@ function RunView({ stage, stages: STAGES, mode, replay, onRetry, onNext, onExit 
         <h1 className="mt-3 text-2xl font-bold text-gray-100">{replay ? 'Tramo repasado' : next ? '¡Tramo superado!' : (mode === 'alocado' ? '¡Has completado el camino alocado!' : '¡Has completado el Road!')}</h1>
         <p className="mt-2 text-gray-400">
           {stage.title}: {RUN} de {RUN} seguidas.
-          {replay ? ' Ya lo tenías superado, así que tu avance no cambia.' : next ? ` Se abre «${next.title}».` : ' Has recorrido todo el temario.'}
+          {replay ? ' Ya lo tenías superado, así que tu avance no cambia.' : next ? ` Se abre «${next.title}».` : ' Has recorrido todo el temario. Desde el camino puedes empezar otra vuelta.'}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {next && !replay && (

@@ -3,7 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { today } from '../utils/dates';
 import { review } from '../engine/repaso/srs.js';
 import { nextRepaso } from '../engine/repaso/falladas.js';
-import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
+import { EMPTY_ROAD, passStage, failStage, restartRoad } from '../engine/road.js';
 
 // Todo el progreso vive en el navegador (localStorage), sin backend:
 //   lessons:  { [lessonId | temaId]: { done, objectives: [bool…], at } }
@@ -19,7 +19,7 @@ import { EMPTY_ROAD, passStage, failStage } from '../engine/road.js';
 //   streak:   aciertos seguidos en el banco { current, best }
 //   days:     días (AAAA-MM-DD, hora local) en los que se ha estudiado
 //   cards:    repaso espaciado de las tarjetas { [id]: { box, due, ok, ko } }
-//   road:     el camino seguro del Road { cleared, fails } (ver engine/road.js)
+//   road:     el camino seguro del Road { cleared, fails, vueltas } (ver engine/road.js)
 //   roadLoco: el camino alocado del Road, con la misma forma
 //   welcomed: si ya se ha visto (y cerrado) el panel de bienvenida
 //   nombrePedido: si ese panel ya se ha cerrado desde que pide el nombre;
@@ -127,6 +127,8 @@ export const useProgress = create(
       // 'road' (camino seguro) o 'roadLoco' (camino alocado).
       roadPass: (stages, id, key = 'road') => set((s) => ({ [key]: passStage(s[key], stages, id), days: withToday(s.days) })),
       roadFail: (stages, id, key = 'road') => set((s) => ({ [key]: failStage(s[key], stages, id), days: withToday(s.days) })),
+      // Solo con el camino completado: vuelve al primer tramo y suma la vuelta.
+      roadRestart: (stages, key = 'road') => set((s) => ({ [key]: restartRoad(s[key], stages) })),
 
       markWelcomed: () => set({ welcomed: true, nombrePedido: true }),
 
